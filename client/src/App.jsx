@@ -6,7 +6,6 @@ export default function App() {
   const [messages, setMessages] = useState([]);
   const [isTyping, setIsTyping] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
-  const openSettings = () => setShowSettings(true);
   // Messages before this index were already on screen, so they don't replay their entry animation.
   const [animateFrom, setAnimateFrom] = useState(0);
   // Starts from the device's "reduce motion" setting; the class switches off every animation.
@@ -30,17 +29,25 @@ export default function App() {
     }
   }
 
+  function openSettings() {
+    setShowSettings(true);
+  }
+
   // Messages live here, so leaving for settings and coming back keeps the chat.
+  function closeSettings() {
+    setAnimateFrom(messages.length);
+    setShowSettings(false);
+  }
+
+  function startNewChat() {
+    if (isTyping) return; // a late reply would land in the new chat
+    setMessages([]);
+    setAnimateFrom(0);
+  }
+
   if (showSettings) {
     return (
-      <SettingsPage
-        reduceMotion={reduceMotion}
-        onReduceMotionChange={setReduceMotion}
-        onBack={() => {
-          setAnimateFrom(messages.length);
-          setShowSettings(false);
-        }}
-      />
+      <SettingsPage reduceMotion={reduceMotion} onReduceMotionChange={setReduceMotion} onBack={closeSettings} />
     );
   }
   if (messages.length === 0) return <WelcomePage onAsk={ask} onSettings={openSettings} />;
@@ -50,11 +57,7 @@ export default function App() {
       isTyping={isTyping}
       animateFrom={animateFrom}
       onSend={ask}
-      onBack={() => {
-        if (isTyping) return;
-        setMessages([]);
-        setAnimateFrom(0);
-      }}
+      onBack={startNewChat}
       onSettings={openSettings}
     />
   );

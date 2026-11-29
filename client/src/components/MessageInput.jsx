@@ -9,6 +9,10 @@ import './components.css';
 export default function MessageInput({ onSend, disabled = false, placeholder = 'Ask your questions…' }) {
   const [text, setText] = useState('');
 
+  function handleChange(event) {
+    setText(event.target.value);
+  }
+
   function handleSubmit(event) {
     event.preventDefault();
     const message = text.trim();
@@ -22,7 +26,7 @@ export default function MessageInput({ onSend, disabled = false, placeholder = '
       <input
         className="message-input__field"
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={handleChange}
         placeholder={placeholder}
         aria-label="Message"
       />

@@ -24,7 +24,7 @@ export default function WelcomePage({ onAsk, onSettings }) {
 
         <div className="welcome__suggestions">
           {SUGGESTIONS.map((question, i) => (
-            <SuggestionButton key={question} number={i + 1} onClick={() => onAsk?.(question)}>
+            <SuggestionButton key={question} number={i + 1} onClick={() => onAsk(question)}>
               {question}
             </SuggestionButton>
           ))}

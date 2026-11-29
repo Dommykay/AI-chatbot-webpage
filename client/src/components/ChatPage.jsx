@@ -17,7 +17,8 @@ export default function ChatPage({ messages, isTyping, animateFrom = 0, onSend, 
   const hasScrolled = useRef(false);
   // The typing bubble sits in the same list at the index the reply will take, so React
   // reuses that element for the reply and it can grow from the dots into the message.
-  const bubbles = isTyping ? [...messages, { from: 'bot', typing: true }] : messages;
+  const shown = isTyping ? [...messages, { from: 'bot', typing: true }] : messages;
+  const bubbles = shown.map((message, i) => ({ ...message, still: i < animateFrom }));
 
   // Glide to the newest message whenever one is added or the typing bubble appears.
   // The first scroll is instant so returning from settings doesn't glide down the whole chat.
@@ -34,9 +35,9 @@ export default function ChatPage({ messages, isTyping, animateFrom = 0, onSend, 
         <BackButton onClick={onBack} />
 
         <div className="chat__messages" ref={listRef}>
-          {bubbles.map((message, i) => (
-            <ChatMessage key={i} from={message.from} typing={message.typing} still={i < animateFrom}>
-              {message.text}
+          {bubbles.map((bubble, i) => (
+            <ChatMessage key={i} from={bubble.from} typing={bubble.typing} still={bubble.still}>
+              {bubble.text}
             </ChatMessage>
           ))}
         </div>
