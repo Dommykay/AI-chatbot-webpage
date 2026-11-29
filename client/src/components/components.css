@@ -431,7 +431,7 @@
   cursor: pointer;
 }
 .settings-button:hover {
-  color: var(--color-blue);
+  border-bottom-color: var(--color-blue);
 }
 
 .settings {
