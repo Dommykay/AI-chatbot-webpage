@@ -30,7 +30,6 @@
 .message-input,
 .message-input__send,
 .suggestion-button,
-.settings-button,
 .settings__list,
 .switch__track {
   --edge: var(--color-stone-edge);
@@ -250,8 +249,9 @@
 /* ============================================================
    BackButton
    ============================================================ */
-.back-button {
-  align-self: flex-start;
+/* The settings button (SettingsButton section) shares this look. */
+.back-button,
+.settings-button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -263,9 +263,16 @@
   color: var(--color-ink);
   cursor: pointer;
 }
-.back-button img {
+.back-button {
+  align-self: flex-start;
+}
+.back-button img,
+.settings-button img {
   width: 11px;
   filter: var(--icon-filter);
+}
+.settings-button img {
+  width: 14px; /* the gear reads smaller than the arrow at the same width */
 }
 
 /* ============================================================
@@ -473,29 +480,9 @@
    ============================================================ */
 .temple__content > .settings-button {
   position: absolute; /* overrides the content-stacking rule above */
-  top: 10px;
-  right: 10px;
+  top: 0;
+  right: 0; /* its 10px 19px margin mirrors the back button in the top-left */
   z-index: 2;
-}
-
-.settings-button {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  padding: 0;
-  background: var(--color-card);
-  border-width: 1px 0;
-  border-radius: var(--radius);
-  color: var(--color-ink);
-  cursor: pointer;
-}
-.settings-button img {
-  filter: var(--icon-filter);
-}
-
-.settings-button:hover {
-  --edge: var(--color-blue);
 }
 
 .settings {
@@ -589,14 +576,39 @@
   .pillar:not(:nth-child(2)) {
     display: none;
   }
+  /* The gap between the message box and each pillar is half what it would be otherwise:
+     pillar padding 40 → 20, box margin 50 → 25, and the content takes half the empty space
+     it would leave beside itself. Width W: content = W/2 + 286px, so each side's leftover
+     space is (W − 988)/4 instead of (W − 988)/2 (988 = 700 content + 2 × 144 colonnade). */
   .colonnade {
-    padding: 0 40px;
+    padding: 0 20px;
+  }
+  .message-input {
+    margin: 0 25px;
+  }
+  .temple__content {
+    max-width: calc(50% + 286px);
+  }
+}
+
+/* Short windows: drop the roof and steps, keep the pillars. 851px = 587px Welcome content
+   + 200px roof + 48px steps + 16px --temple-margin; shorter and the content would have to scroll. */
+@media (max-height: 850px) {
+  .temple {
+    padding-top: 0; /* no roof, so the pillars run from the very top */
+  }
+  .temple__roof,
+  .temple__steps {
+    display: none;
   }
 }
 
 @media (max-width: 699px) {
   .temple {
     padding: 0; /* no temple drawn on phones, so no margin around it */
+  }
+  .temple__content {
+    max-width: none; /* no pillars beside it, so fill the width (undoes the tablet limit) */
   }
   .temple__roof,
   .temple__steps,

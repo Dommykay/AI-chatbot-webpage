@@ -1,5 +1,5 @@
 /**
- * @file Express backend for the Alexander chatbot: the chat API and the two pages (Welcome and Chat).
+ * @file Express backend for the Alexander chatbot: the chat API, and serving the built React app.
  * Listens on port 3002.
  */
 const express = require('express');
@@ -202,11 +202,15 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
-// The two pages Express serves, each its own HTML file. Settings is a sub-page inside each.
+// The built React app. Page routing (/ and /chat) happens in the browser with React Router,
+// so Express sends the same index.html for any page address; it only routes the API.
 const clientDist = path.join(__dirname, '..', 'client', 'dist');
-app.get('/', (req, res) => res.sendFile(path.join(clientDist, 'index.html')));
-app.get('/chat', (req, res) => res.sendFile(path.join(clientDist, 'chat.html')));
-app.use(express.static(clientDist)); // the pages' JS, CSS and images
+app.use(express.static(clientDist)); // the app's JS, CSS and images
+app.use((req, res, next) => {
+  // Unknown API routes and missing files (anything with an extension) still 404.
+  if (req.method !== 'GET' || req.path.startsWith('/api') || path.extname(req.path)) return next();
+  res.sendFile(path.join(clientDist, 'index.html'));
+});
 
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);

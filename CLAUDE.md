@@ -4,20 +4,20 @@ A chat page where users talk to an AI voice of Alexander the Great, styled as a 
 Group project: personas and requirements are in `Program guidance/` (read those before adding features).
 
 - `client/` — React 19 + Vite frontend. Built from a Figma design, then rewritten by hand.
-- `server/` — Express backend (`index.js`, port 3002): `POST /api/chat` plus the two pages, `/` → `client/dist/index.html` (Welcome) and `/chat` → `client/dist/chat.html` (Chat).
+- `server/` — Express backend (`index.js`, port 3002): `POST /api/chat`, and it serves the built client. It does no page routing: every non-API GET gets `client/dist/index.html`.
 
 ## Commands (run from repo root)
 
 - Dev server: `npm --prefix client run dev`
 - Build: `npm --prefix client run build`
 - Lint: `npm --prefix client run lint`
-- Server (serves the last build): `npm --prefix server start`. The Vite dev server forwards `/api` to it and maps `/chat` to `chat.html`.
+- Server (serves the last build): `npm --prefix server start`. The Vite dev server forwards `/api` to it.
 
 ## How the client fits together
 
-- Two HTML pages, two entries: `index.html` → `src/welcome.jsx`, `chat.html` → `src/chat.jsx`. Both render `App` with `page="welcome"` or `page="chat"`. Moving between them is a full page load, so the chat and `reduceMotion` are kept in `sessionStorage`.
+- All routing is in React: `main.jsx` wraps `App` in `BrowserRouter`, and `App` routes `/` → Welcome and `/chat` → Chat (anything else → `/`). The chat and settings are kept in `sessionStorage` so a reload doesn't lose them.
 - `App.jsx` owns all state: `messages`, `isTyping`, `showSettings`, `animateFrom`, `reduceMotion`. Settings is a full-page sub-menu (`showSettings`) inside either page, with no URL of its own.
-- Asking on Welcome saves the question and loads `/chat`; a chat ending in a user message means a reply is pending, and one effect in `App` fetches it. `/chat` with no chat redirects to `/`.
+- Asking on Welcome (`startChat`) starts a fresh chat and navigates to `/chat`; a chat ending in a user message means a reply is pending, and one effect in `App` fetches it. `/chat` with no chat redirects to `/`.
 - Every page is wrapped in `TempleLayout` (roof, pillars, steps, bust). It shows the gear only when given `onSettings`.
 - `client/src/chatApi.js` `getReply(messages)` is the single place that calls the backend. It waits at least 1 second so replies don't feel instant, and never throws (errors become a reply).
 - Sending is locked while `isTyping`. Back from the chat is also blocked then, so a late reply can't land in a new chat.
@@ -43,3 +43,4 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 - `animateFrom`: messages already shown before opening Settings get `still` so they don't replay their entry animation on return.
 - The temple sun is a separate image from the roof so the roof can stretch without distorting it. It's capped at 8% of the roof width to stay inside the blue triangle.
 - Breakpoints in `components.css`: phone ≤ 699px (no temple, no margin), tablet ≤ 1475px (one pillar per side). 1476 = 700 chat + 2 × 372 colonnade + 2 × 16 `--temple-margin`. Update it by hand if the pillar, chat or margin sizes change.
+- Height breakpoint: ≤ 850px tall hides the roof and steps and the top margin (pillars stay and start at the very top). 851 = 587 Welcome content + 200 roof + 48 steps + 16 margin. Update it by hand if any of those heights change.
