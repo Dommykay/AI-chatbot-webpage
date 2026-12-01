@@ -32,9 +32,6 @@ app.get('/api/sources', (req, res) => {
     res.status(500).json({ error: 'Failed to load sources' });
   }
 });
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
 
 function normalizeInput(text) {
   return text
@@ -164,4 +161,15 @@ app.post('/api/chat', async (req, res) => {
   } catch (err) {
     return res.status(500).json({ error: 'Unable to process chat request right now.' });
   }
+});
+
+// The two pages Express serves. Both are the React app; React Router picks the page, and Settings is a sub-page inside each.
+const clientDist = path.join(__dirname, '..', 'client', 'dist');
+app.use(express.static(clientDist));
+app.get(['/', '/chat'], (req, res) => {
+  res.sendFile(path.join(clientDist, 'index.html'));
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });
