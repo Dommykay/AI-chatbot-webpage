@@ -1,0 +1,26 @@
+WEEK 10 LAB - PROJECT CHECK-UP
+
+8 areas to review, including 6 priority checks. Start with the priority items and agree what can realistically be completed today.
+
+Address first
+1. Finish or verify: Review contributions and allocate meaningful implementation tasks to every member. Commit work under the correct account.
+   Owner: __________  Due: __________
+2. Develop and test meaningful conversational flows and appropriate fallback responses.
+   Owner: __________  Due: __________
+3. Implement the core conversation using your own data and logic. Check local JSON and logic first; use your own fallback and route any optional LLM extension through Express.
+   Owner: __________  Due: __________
+4. Finish or verify: Meet the React and Express requirement: connect both applications and test the complete request–response flow.
+   Owner: __________  Due: __________
+5. Finish or verify: Walk through the implementation together, improve maintainability, document key decisions and acknowledge AI use.
+   Owner: __________  Due: __________
+6. Check the source ZIP, video (maximum 6 minutes), report template (maximum 12 pages excluding references), individual peer evaluations and marking rubric. Allocate remaining work before 15 December at midday.
+   Owner: __________  Due: __________
+
+Other actions
+1. Improve the interaction, exploration or character-specific experience rather than simply presenting facts.
+   Owner: __________  Due: __________
+2. Ask Ben for feedback and show your application to someone outside your group. Record what you learn and use it to identify improvements.
+   Owner: __________  Due: __________
+
+Agree owners and deadlines. Add tasks to your project board or GitHub issues.
+This is a self-assessment, not an assessment grade.
