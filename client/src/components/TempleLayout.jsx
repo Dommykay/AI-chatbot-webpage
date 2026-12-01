@@ -1,10 +1,12 @@
-import roofImg from '../assets/temple-roof.png';
 import sunImg from '../assets/temple-sun.png';
-import bustImg from '../assets/alexander-bust.png';
 import SettingsButton from './SettingsButton.jsx';
 import './components.css';
 import './pillar.css';
 
+/**
+ * One column: capital, fluted shaft and base.
+ * @returns {JSX.Element}
+ */
 function Pillar() {
   return (
     <div className="pillar">
@@ -15,7 +17,10 @@ function Pillar() {
   );
 }
 
-// Three pillars on desktop; CSS hides the outer two on tablet and all on phone.
+/**
+ * Three pillars on desktop; CSS hides the outer two on tablet and all on phone.
+ * @returns {JSX.Element}
+ */
 function Colonnade() {
   return (
     <div className="colonnade" aria-hidden="true">
@@ -28,13 +33,16 @@ function Colonnade() {
 
 /**
  * Page frame: temple roof, pillars either side, steps below, bust behind the content.
- * Pass onSettings to show the gear button in the top-right corner.
+ * @param {object} props
+ * @param {() => void} [props.onSettings] Pass to show the gear button in the top-right corner.
+ * @param {import('react').ReactNode} props.children The page content.
+ * @returns {JSX.Element}
  */
 export default function TempleLayout({ onSettings, children }) {
   return (
     <div className="temple">
       <header className="temple__roof" aria-hidden="true">
-        <img className="temple__pediment" src={roofImg} alt="" />
+        <div className="temple__pediment" />
         <img className="temple__sun" src={sunImg} alt="" />
         <div className="temple__beam" />
         <div className="temple__frieze" />
@@ -43,7 +51,7 @@ export default function TempleLayout({ onSettings, children }) {
       <div className="temple__body">
         <Colonnade />
         <main className="temple__content">
-          <img className="temple__bust" src={bustImg} alt="" />
+          <div className="temple__bust" aria-hidden="true" />
           {onSettings && <SettingsButton onClick={onSettings} />}
           {children}
         </main>

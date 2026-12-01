@@ -1,3 +1,7 @@
+/**
+ * @file Express backend for the Alexander chatbot: the chat API, and serving the built React app.
+ * Listens on port 3002.
+ */
 const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
@@ -7,15 +11,23 @@ const app = express();
 const PORT = 3002;
 app.use(cors());
 app.use(express.json());
+/**
+ * Reads and parses a JSON file from server/data. Read on every request, so edits show up without a restart.
+ * @param {string} filename File name inside server/data, e.g. 'dialogue.json'.
+ * @returns {any} The parsed JSON.
+ * @throws {Error} If the file is missing or isn't valid JSON.
+ */
 function loadJSON(filename) {
   const filePath = path.join(__dirname, 'data', filename);
   const rawData = fs.readFileSync(filePath, 'utf-8'); 
   return JSON.parse(rawData);
 }
+/** GET /api/health: tells you the server is up. Responds `{ status, message }`. */
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Alexander chatbot backend is up and running' });
 });
 
+/** GET /api/dialogue/start: the opening dialogue node from dialogue.json. */
 app.get('/api/dialogue/start', (req, res) => {
   try {
     const dialogue = loadJSON('dialogue.json');
@@ -24,6 +36,7 @@ app.get('/api/dialogue/start', (req, res) => {
     res.status(500).json({ error: 'Failed to load starting dialogue' });
   }
 });
+/** GET /api/sources: every source from sources.json, keyed by source id. */
 app.get('/api/sources', (req, res) => {
   try {
     const sources = loadJSON('sources.json');
@@ -32,10 +45,13 @@ app.get('/api/sources', (req, res) => {
     res.status(500).json({ error: 'Failed to load sources' });
   }
 });
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
 
+/**
+ * Flattens a message for keyword matching: lowercase, letters and digits only, and common
+ * spelling variants merged (ph→f, ae/oe→e, y→i, long repeated letters cut to two).
+ * @param {string} text Raw text from the user or a keyword.
+ * @returns {string} The cleaned text, single-spaced and trimmed.
+ */
 function normalizeInput(text) {
   return text
     .toLowerCase()
@@ -48,6 +64,13 @@ function normalizeInput(text) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+/**
+ * Splits a reply into chat bubbles at sentence boundaries, packing sentences together while they fit.
+ * A single sentence longer than the limit still gets its own bubble.
+ * @param {string} text The full reply.
+ * @param {'desktop' | 'mobile'} [device='desktop'] Bubbles are at most 130 characters on mobile, 210 on desktop.
+ * @returns {string[]} The bubbles, in order.
+ */
 function buildBubbles(text, device = 'desktop') {
   const maxBubbleLength = device === 'mobile' ? 130 : 210;
   const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
@@ -80,6 +103,13 @@ function buildBubbles(text, device = 'desktop') {
 
   return bubbles;
 }
+/**
+ * Finds the first dialogue node whose keywords appear in the message.
+ * Nodes without `keywords` match on their own id; 'start' and 'fallback' are never matched.
+ * @param {string} normalizedMessage The user's message, already passed through normalizeInput.
+ * @param {Record<string, object>} dialogue Contents of dialogue.json, keyed by node id.
+ * @returns {object | null} The matching node, or null if none match.
+ */
 function findDialogueMatch(normalizedMessage, dialogue) {
   for (const [nodeId, node] of Object.entries(dialogue)) {
     if (nodeId === 'start' || nodeId === 'fallback') continue;
@@ -92,6 +122,12 @@ function findDialogueMatch(normalizedMessage, dialogue) {
   }
   return null;
 }
+/**
+ * POST /api/chat: Alexander's reply to a message.
+ * Body: `{ message, history?, device?, learnerMode?, scenario?, moment? }`; only `message` is required.
+ * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
+ * from the matching dialogue node or the fallback. 400 if the message is empty, 500 if the data can't be read.
+ */
 app.post('/api/chat', async (req, res) => {
   try {
     const {
@@ -164,4 +200,18 @@ app.post('/api/chat', async (req, res) => {
   } catch (err) {
     return res.status(500).json({ error: 'Unable to process chat request right now.' });
   }
+});
+
+// The built React app. Page routing (/ and /chat) happens in the browser with React Router,
+// so Express sends the same index.html for any page address; it only routes the API.
+const clientDist = path.join(__dirname, '..', 'client', 'dist');
+app.use(express.static(clientDist)); // the app's JS, CSS and images
+app.use((req, res, next) => {
+  // Unknown API routes and missing files (anything with an extension) still 404.
+  if (req.method !== 'GET' || req.path.startsWith('/api') || path.extname(req.path)) return next();
+  res.sendFile(path.join(clientDist, 'index.html'));
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`);
 });

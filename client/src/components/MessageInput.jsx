@@ -3,16 +3,28 @@ import pigeonImg from '../assets/send-pigeon.png';
 import './components.css';
 
 /**
- * Text box with the pigeon send button. Calls onSend(text) with the trimmed message.
- * While `disabled`, the user can keep typing but cannot send.
+ * Text box with the pigeon send button. Clears itself after sending.
+ * @param {object} props
+ * @param {(text: string) => void} [props.onSend] Called with the trimmed message; never with an empty one.
+ * @param {boolean} [props.disabled=false] The user can keep typing but cannot send.
+ * @param {string} [props.placeholder='Ask your questions…'] Hint shown in the empty box.
+ * @returns {JSX.Element}
  */
 export default function MessageInput({ onSend, disabled = false, placeholder = 'Ask your questions…' }) {
   const [text, setText] = useState('');
 
+  /**
+   * Keeps the typed text in state.
+   * @param {import('react').ChangeEvent<HTMLInputElement>} event
+   */
   function handleChange(event) {
     setText(event.target.value);
   }
 
+  /**
+   * Sends the message unless it's empty or sending is locked.
+   * @param {import('react').FormEvent<HTMLFormElement>} event
+   */
   function handleSubmit(event) {
     event.preventDefault();
     const message = text.trim();

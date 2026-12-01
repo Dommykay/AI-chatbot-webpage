@@ -3,10 +3,15 @@ import { reduceMotion } from './motion.js';
 import './components.css';
 
 /**
- * One chat bubble. `from` is "user" (blue, right) or "bot" (card, left, with author name).
- * `typing` shows three bouncing dots instead of text. When it flips to false on the same
- * element, the bubble grows from the dots' size to the message's size.
- * `still` skips the entry animation for a bubble that was already on screen before.
+ * One chat bubble. When `typing` flips to false on the same element, the bubble grows
+ * from the dots' size to the message's size.
+ * @param {object} props
+ * @param {'user' | 'bot'} props.from "user" is blue on the right; "bot" is a card on the left with the author's name.
+ * @param {string} [props.author='Alexander'] Name shown above bot bubbles and read out while typing.
+ * @param {boolean} [props.typing=false] Show three bouncing dots instead of the text.
+ * @param {boolean} [props.still=false] Skip the entry animation (the bubble was already on screen before).
+ * @param {import('react').ReactNode} [props.children] The message text.
+ * @returns {JSX.Element}
  */
 export default function ChatMessage({ from, author = 'Alexander', typing = false, still = false, children }) {
   const ref = useRef(null);

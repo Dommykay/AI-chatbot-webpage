@@ -1,7 +1,15 @@
 import './components.css';
 
-/** Temple-themed on/off switch. Calls onChange(newValue) when clicked. */
+/**
+ * Temple-themed on/off switch. Controlled: the value lives with the caller.
+ * @param {object} props
+ * @param {string} props.label Text shown beside the switch.
+ * @param {boolean} props.checked Whether the switch is on.
+ * @param {(value: boolean) => void} props.onChange Called with the new value when clicked.
+ * @returns {JSX.Element}
+ */
 export default function Switch({ label, checked, onChange }) {
+  /** Reports the opposite of the current value. */
   function toggle() {
     onChange(!checked);
   }

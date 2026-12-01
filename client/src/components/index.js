@@ -1,3 +1,4 @@
+/** @file Every component, so pages can import them from one place. */
 export { default as ChatPage } from './ChatPage.jsx';
 export { default as WelcomePage } from './WelcomePage.jsx';
 export { default as TempleLayout } from './TempleLayout.jsx';

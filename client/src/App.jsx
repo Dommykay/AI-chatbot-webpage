@@ -1,57 +1,177 @@
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { Navigate, Route, Routes, useNavigate } from 'react-router';
 import { ChatPage, SettingsPage, WelcomePage } from './components';
 import { getReply } from './chatApi.js';
+import { reduceMotion } from './components/motion.js';
 
+// Saved in sessionStorage (this tab only) so reloading keeps the chat and settings.
+const CHAT_KEY = 'chat';
+const MOTION_KEY = 'reduceMotion';
+const DARK_KEY = 'darkMode';
+const LOW_DETAIL_KEY = 'lowDetail';
+
+/**
+ * Reads the chat saved for this tab.
+ * @returns {import('./chatApi.js').Message[]} The saved chat, or an empty one.
+ */
+function loadMessages() {
+  return JSON.parse(sessionStorage.getItem(CHAT_KEY) || '[]');
+}
+
+/**
+ * Reads an on/off setting saved for this tab, falling back to the device's own setting.
+ * @param {string} key sessionStorage key.
+ * @param {string} [deviceQuery] Media query for the device's setting, used until the user picks one.
+ *   Without one, the setting starts off.
+ * @returns {boolean}
+ */
+function loadSetting(key, deviceQuery) {
+  const saved = sessionStorage.getItem(key);
+  if (saved !== null) return saved === 'true';
+  return deviceQuery ? window.matchMedia(deviceQuery).matches : false;
+}
+
+/**
+ * Runs a page change inside a view transition (styles in the Page transition section of components.css).
+ * Welcome ↔ Chat: the message box glides to its new place and the rest blurs out.
+ * Opening/closing Settings: the settings panel slides in from / out through the top and the rest blurs.
+ * Without browser support, or with Reduce animations on, the change just happens.
+ * @param {() => void} update State changes and navigation for the new page.
+ */
+function withPageTransition(update) {
+  if (!document.startViewTransition || reduceMotion()) {
+    update();
+    return;
+  }
+  document.startViewTransition(() => flushSync(update));
+}
+
+/**
+ * Owns all state and routes between the pages: Welcome (/) and Chat (/chat), with Settings shown over either.
+ * @returns {JSX.Element}
+ */
 export default function App() {
-  const [messages, setMessages] = useState([]);
-  const [isTyping, setIsTyping] = useState(false);
+  const navigate = useNavigate();
+  const [messages, setMessages] = useState(loadMessages);
+  // A saved chat ending in a question is still waiting for its reply (reloaded mid-reply).
+  const [isTyping, setIsTyping] = useState(() => loadMessages().at(-1)?.from === 'user');
+  // Settings is a sub-page shown over the current page; it has no URL of its own, so reloading just returns to that page.
   const [showSettings, setShowSettings] = useState(false);
   // Messages before this index were already on screen, so they don't replay their entry animation.
   const [animateFrom, setAnimateFrom] = useState(0);
   // Starts from the device's "reduce motion" setting; the class switches off every animation.
-  const [reduceMotion, setReduceMotion] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  const [reduceMotion, setReduceMotion] = useState(() =>
+    loadSetting(MOTION_KEY, '(prefers-reduced-motion: reduce)'),
   );
+  // Starts from the device's dark mode; switches the colours in theme.css.
+  const [darkMode, setDarkMode] = useState(() => loadSetting(DARK_KEY, '(prefers-color-scheme: dark)'));
+  // Off to start; the class drops expensive effects (blurs, the masked bust, the theme fade) for slow devices.
+  const [lowDetail, setLowDetail] = useState(() => loadSetting(LOW_DETAIL_KEY));
+
+  const hasChat = messages.length > 0;
+
   useEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', reduceMotion);
+    sessionStorage.setItem(MOTION_KEY, reduceMotion);
   }, [reduceMotion]);
 
-  async function ask(text) {
-    if (isTyping) return; // one question at a time
-    const withQuestion = [...messages, { from: 'user', text }];
-    setMessages(withQuestion);
-    setIsTyping(true);
-    try {
-      const reply = await getReply(withQuestion);
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
+    sessionStorage.setItem(DARK_KEY, darkMode);
+  }, [darkMode]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('low-detail', lowDetail);
+    sessionStorage.setItem(LOW_DETAIL_KEY, lowDetail);
+  }, [lowDetail]);
+
+  useEffect(() => {
+    sessionStorage.setItem(CHAT_KEY, JSON.stringify(messages));
+  }, [messages]);
+
+  // The only place a reply is fetched: runs whenever a question is waiting.
+  useEffect(() => {
+    if (!isTyping) return;
+    getReply(messages).then((reply) => {
       setMessages((prev) => [...prev, { from: 'bot', text: reply }]);
-    } finally {
-      setIsTyping(false); // unlock even if the request fails
-    }
+      setIsTyping(false);
+    });
+  }, [isTyping, messages]);
+
+  /**
+   * Asks a question from the chat page; the reply effect above fetches the answer.
+   * @param {string} text The question.
+   */
+  function ask(text) {
+    if (isTyping) return; // one question at a time
+    setMessages([...messages, { from: 'user', text }]);
+    setIsTyping(true);
   }
 
+  /**
+   * Asks a question from Welcome: always starts a fresh chat, then goes to /chat.
+   * @param {string} text The question.
+   */
+  function startChat(text) {
+    if (isTyping) return; // a late reply from an old chat would land in this one
+    withPageTransition(() => {
+      setMessages([{ from: 'user', text }]);
+      setAnimateFrom(0);
+      setIsTyping(true);
+      navigate('/chat');
+    });
+  }
+
+  /** Shows Settings over this page. */
   function openSettings() {
-    setShowSettings(true);
+    withPageTransition(() => setShowSettings(true));
   }
 
-  // Messages live here, so leaving for settings and coming back keeps the chat.
+  /** Hides Settings. Messages live here, so the chat is kept, and those already shown don't animate again. */
   function closeSettings() {
-    setAnimateFrom(messages.length);
-    setShowSettings(false);
+    withPageTransition(() => {
+      setAnimateFrom(messages.length);
+      setShowSettings(false);
+    });
   }
 
+  /**
+   * Switches dark mode, fading the colours across (theme-fade in theme.css) rather than snapping.
+   * @param {boolean} value Whether dark mode is on.
+   */
+  function handleDarkModeChange(value) {
+    document.documentElement.classList.add('theme-fade');
+    setDarkMode(value);
+  }
+
+  /** Clears the chat and goes back to Welcome. Blocked while a reply is coming. */
   function startNewChat() {
     if (isTyping) return; // a late reply would land in the new chat
-    setMessages([]);
-    setAnimateFrom(0);
+    withPageTransition(() => {
+      setMessages([]);
+      setAnimateFrom(0);
+      navigate('/');
+    });
   }
 
   if (showSettings) {
     return (
-      <SettingsPage reduceMotion={reduceMotion} onReduceMotionChange={setReduceMotion} onBack={closeSettings} />
+      <SettingsPage
+        reduceMotion={reduceMotion}
+        onReduceMotionChange={setReduceMotion}
+        darkMode={darkMode}
+        onDarkModeChange={handleDarkModeChange}
+        lowDetail={lowDetail}
+        onLowDetailChange={setLowDetail}
+        onBack={closeSettings}
+      />
     );
   }
-  if (messages.length === 0) return <WelcomePage onAsk={ask} onSettings={openSettings} />;
-  return (
+
+  const welcomePage = <WelcomePage onAsk={startChat} onSettings={openSettings} />;
+  // Nothing to show on the chat page without a chat, so it sends you to Welcome.
+  const chatPage = hasChat ? (
     <ChatPage
       messages={messages}
       isTyping={isTyping}
@@ -60,5 +180,15 @@ export default function App() {
       onBack={startNewChat}
       onSettings={openSettings}
     />
+  ) : (
+    <Navigate to="/" replace />
+  );
+
+  return (
+    <Routes>
+      <Route path="/" element={welcomePage} />
+      <Route path="/chat" element={chatPage} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
