@@ -286,6 +286,47 @@
   padding-bottom: 24px;
 }
 
+/* Holds the scrolling list and draws its edge fades: two strips of page colour fading to
+   transparent, laid over the top and bottom edges. Both show whenever the chat is too long to fit
+   (ChatPage adds --overflowing), and stay while scrolling. Overlays rather than a mask: a mask on or
+   around the scrolling list makes Chrome redraw it in pieces, so scrolling lags and text drifts out
+   of its bubbles when scrolling fast. */
+.chat__viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px; /* space between the bottom fade and the message box */
+}
+.chat__viewport::before,
+.chat__viewport::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 48px;
+  pointer-events: none; /* clicks and scrolling go through to the messages */
+  z-index: 1;
+  opacity: 0;
+  transition: opacity var(--theme-fade);
+}
+.chat__viewport::before {
+  top: 0;
+  background: linear-gradient(var(--color-marble), transparent);
+}
+/* Reaches down through the 16px gap to the message box, solid there, so nothing behind
+   (the bust) shows again between the fade and the box. */
+.chat__viewport::after {
+  bottom: -16px;
+  height: 64px;
+  background: linear-gradient(transparent, var(--color-marble) 48px);
+}
+.chat__viewport--overflowing::before,
+.chat__viewport--overflowing::after {
+  opacity: 1;
+}
+
 .chat__messages {
   flex: 1;
   min-height: 0;
@@ -565,6 +606,134 @@
   background: var(--color-card);
   box-shadow: 0 1px 2px var(--color-shadow);
   transform: translateX(calc(20px * var(--switch-on)));
+}
+
+/* ============================================================
+   Page transition: Welcome ↔ Chat, and opening/closing Settings (App's withPageTransition)
+   The message box, settings button and bust are named, so they're carried across on their own:
+   the box glides between its two positions and the other two stay put. Everything else in the
+   content area blurs out while the new page comes into focus. The temple frame doesn't change.
+   The settings panel is named too: it slides in from the top and back out through it, and the
+   box and settings button (not on the settings page) blur out and back in with the rest.
+   ============================================================ */
+.message-input {
+  view-transition-name: message-input;
+}
+.temple__content > .settings-button {
+  view-transition-name: settings-button;
+}
+.temple__bust {
+  view-transition-name: bust;
+}
+.temple__content {
+  view-transition-name: page-content;
+}
+.settings {
+  view-transition-name: settings-page;
+}
+
+/* 0.5s ease, the same pace as the theme fade (--theme-fade in theme.css). */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: ease;
+}
+/* Layer order during the transition, same as on the page: bust at the back (auto), then the
+   content, then the box and settings button. Without this the bust is drawn over the text. */
+::view-transition-group(page-content) {
+  z-index: 1;
+}
+::view-transition-group(message-input),
+::view-transition-group(settings-button),
+::view-transition-group(settings-page) {
+  z-index: 2;
+}
+/* Clip to the content area so the panel appears from under the roof, not over it. */
+::view-transition-group(settings-page) {
+  overflow: clip;
+}
+
+::view-transition-old(page-content) {
+  animation: page-blur-out 0.5s ease both;
+}
+::view-transition-new(page-content) {
+  animation: page-blur-in 0.5s ease both;
+}
+
+/* Only on one side of the change (the box and settings button aren't on the settings page),
+   so they blur out or in with the rest instead of just fading. */
+::view-transition-old(message-input):only-child,
+::view-transition-old(settings-button):only-child {
+  animation: page-blur-out 0.5s ease both;
+}
+::view-transition-new(message-input):only-child,
+::view-transition-new(settings-button):only-child {
+  animation: page-blur-in 0.5s ease both;
+}
+
+/* The settings panel is only ever on one side: arriving or leaving. */
+::view-transition-new(settings-page) {
+  animation: settings-in 0.5s ease both;
+}
+::view-transition-old(settings-page) {
+  animation: settings-out 0.5s ease both;
+}
+
+@keyframes page-blur-out {
+  to { filter: blur(8px); opacity: 0; }
+}
+@keyframes page-blur-in {
+  from { filter: blur(8px); opacity: 0; }
+}
+@keyframes settings-in {
+  from { transform: translateY(-100%); filter: blur(8px); opacity: 0; }
+}
+@keyframes settings-out {
+  to { transform: translateY(-100%); filter: blur(8px); opacity: 0; }
+}
+
+/* ============================================================
+   Low detail: App adds `low-detail` to <html> from the Settings switch, for slow devices.
+   Drops the expensive effects and keeps the layout:
+   - page transitions fade and slide without blurring,
+   - the bust (two SVG masks stacked for the theme crossfade) is hidden,
+   - light/dark switches instantly instead of fading every colour across the page.
+   ============================================================ */
+:root.low-detail::view-transition-old(page-content),
+:root.low-detail::view-transition-old(message-input):only-child,
+:root.low-detail::view-transition-old(settings-button):only-child {
+  animation-name: page-fade-out;
+}
+:root.low-detail::view-transition-new(page-content),
+:root.low-detail::view-transition-new(message-input):only-child,
+:root.low-detail::view-transition-new(settings-button):only-child {
+  animation-name: page-fade-in;
+}
+:root.low-detail::view-transition-new(settings-page) {
+  animation-name: settings-slide-in;
+}
+:root.low-detail::view-transition-old(settings-page) {
+  animation-name: settings-slide-out;
+}
+@keyframes page-fade-out {
+  to { opacity: 0; }
+}
+@keyframes page-fade-in {
+  from { opacity: 0; }
+}
+@keyframes settings-slide-in {
+  from { transform: translateY(-100%); opacity: 0; }
+}
+@keyframes settings-slide-out {
+  to { transform: translateY(-100%); opacity: 0; }
+}
+
+.low-detail .temple__bust {
+  display: none;
+}
+
+:root.low-detail,
+:root.low-detail img {
+  transition: none; /* no theme fade: light/dark switches at once */
 }
 
 /* ============================================================

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import TempleLayout from './TempleLayout.jsx';
 import BackButton from './BackButton.jsx';
 import ChatMessage from './ChatMessage.jsx';
@@ -20,6 +20,9 @@ import './components.css';
 export default function ChatPage({ messages, isTyping, animateFrom = 0, onSend, onBack, onSettings }) {
   const listRef = useRef(null);
   const hasScrolled = useRef(false);
+  // Whether the chat is too long to fit, so the list scrolls; both edges then fade, and stay faded
+  // while scrolling (switching each edge on and off as you scroll flickered on small screens).
+  const [overflows, setOverflows] = useState(false);
   // The typing bubble sits in the same list at the index the reply will take, so React
   // reuses that element for the reply and it can grow from the dots into the message.
   const shown = isTyping ? [...messages, { from: 'bot', typing: true }] : messages;
@@ -34,17 +37,35 @@ export default function ChatPage({ messages, isTyping, animateFrom = 0, onSend, 
     hasScrolled.current = true;
   }, [messages.length, isTyping]);
 
+  // Re-check when the list changes size (window resized, settings closed). A chat growing long
+  // enough to scroll is caught through onScroll, since the glide to the new message scrolls it.
+  useEffect(() => {
+    const observer = new ResizeObserver(updateOverflow);
+    observer.observe(listRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  /** Works out whether the chat is too long to fit, for the edge fades. */
+  function updateOverflow() {
+    const list = listRef.current;
+    setOverflows(list.scrollHeight > list.clientHeight + 1);
+  }
+
+  const viewportClass = overflows ? 'chat__viewport chat__viewport--overflowing' : 'chat__viewport';
+
   return (
     <TempleLayout onSettings={onSettings}>
       <section className="chat">
         <BackButton onClick={onBack} />
 
-        <div className="chat__messages" ref={listRef}>
-          {bubbles.map((bubble, i) => (
-            <ChatMessage key={i} from={bubble.from} typing={bubble.typing} still={bubble.still}>
-              {bubble.text}
-            </ChatMessage>
-          ))}
+        <div className={viewportClass}>
+          <div className="chat__messages" ref={listRef} onScroll={updateOverflow}>
+            {bubbles.map((bubble, i) => (
+              <ChatMessage key={i} from={bubble.from} typing={bubble.typing} still={bubble.still}>
+                {bubble.text}
+              </ChatMessage>
+            ))}
+          </div>
         </div>
 
         <MessageInput onSend={onSend} disabled={isTyping} />

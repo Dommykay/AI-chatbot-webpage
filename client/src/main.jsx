@@ -5,7 +5,9 @@ import './index.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter>
+  // useTransitions off: page changes render straight away, so the view transition in App
+  // (withPageTransition) captures the new page rather than the old one.
+  <BrowserRouter useTransitions={false}>
     <App />
   </BrowserRouter>
 )

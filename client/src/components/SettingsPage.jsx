@@ -10,10 +10,20 @@ import './components.css';
  * @param {(value: boolean) => void} props.onReduceMotionChange Called with the new value when the switch is flipped.
  * @param {boolean} props.darkMode Whether the dark colour scheme is on.
  * @param {(value: boolean) => void} props.onDarkModeChange Called with the new value when the switch is flipped.
+ * @param {boolean} props.lowDetail Whether expensive effects (blurs, masks, colour fades) are switched off.
+ * @param {(value: boolean) => void} props.onLowDetailChange Called with the new value when the switch is flipped.
  * @param {() => void} props.onBack Returns to whichever page opened settings.
  * @returns {JSX.Element}
  */
-export default function SettingsPage({ reduceMotion, onReduceMotionChange, darkMode, onDarkModeChange, onBack }) {
+export default function SettingsPage({
+  reduceMotion,
+  onReduceMotionChange,
+  darkMode,
+  onDarkModeChange,
+  lowDetail,
+  onLowDetailChange,
+  onBack,
+}) {
   return (
     <TempleLayout>
       <section className="settings">
@@ -22,6 +32,7 @@ export default function SettingsPage({ reduceMotion, onReduceMotionChange, darkM
         <div className="settings__list">
           <Switch label="Dark mode" checked={darkMode} onChange={onDarkModeChange} />
           <Switch label="Reduce animations" checked={reduceMotion} onChange={onReduceMotionChange} />
+          <Switch label="Low detail" checked={lowDetail} onChange={onLowDetailChange} />
         </div>
       </section>
     </TempleLayout>
