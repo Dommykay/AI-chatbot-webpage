@@ -1,0 +1,98 @@
+/* ============================================================
+   Colour scheme — every colour on the site is set here.
+   Change a value and the whole site follows (roof, pillars, steps, bubbles, icons).
+   :root is the light theme; [data-theme='dark'] overrides it when "Dark mode" is on in Settings.
+   ============================================================ */
+:root {
+  --color-marble: #f3f1ec;        /* page background */
+  --color-card: #fbfaf7;          /* bot messages, inputs, suggestions, pillar highlight */
+  --color-stone-light: #e9e5db;   /* top step, pillar mid-tone */
+  --color-stone: #e4e0d6;         /* pillars, beam, middle step, roof edge */
+  --color-stone-dark: #dbd6c9;    /* bottom step */
+  --color-stone-shadow: #d3cdbf;  /* pillar flute shadows */
+  --color-stone-edge: #c9c3b4;    /* borders/shadows on stone and cards, scroll bars */
+  --color-blue: #1b3a9c;          /* roof, user messages, send button, accents */
+  --color-blue-edge: #3a3f4c;     /* bottom border on blue things */
+  --color-on-blue: #ffffff;       /* text on blue (user messages) */
+  --color-ink: #16181f;           /* main text */
+  --color-muted: #5a5f6e;         /* placeholder, disclaimer, subtitle, typing dots */
+  --color-shadow: rgba(22, 24, 31, 0.25); /* switch knob shadow */
+  --icon-filter: none;            /* applied to the black icons (gear, back arrow) */
+  --color-bust: var(--color-stone-shadow); /* bust behind the content: darkest pillar colour */
+  --color-frieze: var(--color-stone-light); /* strip between the roof beam and the pillars */
+  --bust-light-opacity: 1;        /* how visible the light-mode bust SVG is (0–1) */
+  --bust-dark-opacity: 0;         /* how visible the dark-mode bust SVG is (0–1) */
+  --stroke-top: 0;                /* how much of each stroke shows on top (0–1) */
+  --stroke-bottom: 1;             /* how much of each stroke shows underneath (0–1) */
+  color-scheme: light;            /* browser's own scroll bars and form controls */
+  --theme-fade: 0.5s ease;        /* speed of the light/dark fade (and anything that should keep pace with it) */
+}
+
+:root[data-theme='dark'] {
+  --color-marble: #15171d;
+  --color-card: #20232c;
+  --color-stone-light: #2b2f39;
+  --color-stone: #272a33;
+  --color-stone-dark: #1f222a;
+  --color-stone-shadow: #1a1c23;
+  --color-stone-edge: #59606f;   /* lighter, since dark mode strokes sit on top */
+  --color-blue: #3d5fd1;
+  --color-blue-edge: #8ca3f2;
+  --color-on-blue: #ffffff;
+  --color-ink: #ece9e1;
+  --color-muted: #a2a6b3;
+  --color-shadow: rgba(0, 0, 0, 0.5);
+  --icon-filter: invert(0.92);    /* turns the black icons light */
+  --color-bust: var(--color-stone-light);  /* bust behind the content: lightest pillar colour */
+  --color-frieze: var(--color-stone-light);
+  --bust-light-opacity: 0;
+  --bust-dark-opacity: 1;
+  --stroke-top: 1;                /* dark mode: strokes move to the top */
+  --stroke-bottom: 0;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   Theme fade — when Dark mode is switched, every colour fades into the new one.
+   Registering the tokens as colours lets the browser animate them, so everything built from them
+   (gradients, the bust, borders) fades too. App adds `theme-fade` only when the switch is flipped,
+   so pages don't fade in on load. "Reduce animations" switches it off.
+   A new colour token needs an @property here and a place in the transition list to fade.
+   ============================================================ */
+@property --color-marble { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-card { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-stone-light { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-stone { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-stone-dark { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-stone-shadow { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-stone-edge { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-blue { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-blue-edge { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-on-blue { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-ink { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-muted { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-shadow { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-bust { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-frieze { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --bust-light-opacity { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --bust-dark-opacity { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --stroke-top { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --stroke-bottom { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+:root.theme-fade {
+  transition:
+    --color-marble var(--theme-fade), --color-card var(--theme-fade),
+    --color-stone-light var(--theme-fade), --color-stone var(--theme-fade),
+    --color-stone-dark var(--theme-fade), --color-stone-shadow var(--theme-fade),
+    --color-stone-edge var(--theme-fade), --color-blue var(--theme-fade),
+    --color-blue-edge var(--theme-fade), --color-on-blue var(--theme-fade),
+    --color-ink var(--theme-fade), --color-muted var(--theme-fade),
+    --color-shadow var(--theme-fade), --color-bust var(--theme-fade), --color-frieze var(--theme-fade),
+    --bust-light-opacity var(--theme-fade), --bust-dark-opacity var(--theme-fade),
+    --stroke-top var(--theme-fade), --stroke-bottom var(--theme-fade);
+}
+
+/* --icon-filter can't be registered, so the icons fade their filter themselves. */
+:root.theme-fade img {
+  transition: filter var(--theme-fade);
+}

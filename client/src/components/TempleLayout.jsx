@@ -1,6 +1,4 @@
-import roofImg from '../assets/temple-roof.png';
 import sunImg from '../assets/temple-sun.png';
-import bustImg from '../assets/alexander-bust.png';
 import SettingsButton from './SettingsButton.jsx';
 import './components.css';
 import './pillar.css';
@@ -44,7 +42,7 @@ export default function TempleLayout({ onSettings, children }) {
   return (
     <div className="temple">
       <header className="temple__roof" aria-hidden="true">
-        <img className="temple__pediment" src={roofImg} alt="" />
+        <div className="temple__pediment" />
         <img className="temple__sun" src={sunImg} alt="" />
         <div className="temple__beam" />
         <div className="temple__frieze" />
@@ -53,7 +51,7 @@ export default function TempleLayout({ onSettings, children }) {
       <div className="temple__body">
         <Colonnade />
         <main className="temple__content">
-          <img className="temple__bust" src={bustImg} alt="" />
+          <div className="temple__bust" aria-hidden="true" />
           {onSettings && <SettingsButton onClick={onSettings} />}
           {children}
         </main>

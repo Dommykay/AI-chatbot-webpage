@@ -1,19 +1,8 @@
 /* ============================================================
-   Design tokens — change colours, fonts and sizes here.
+   Design tokens — change fonts and sizes here.
+   Colours (light and dark) live in src/theme.css.
    ============================================================ */
 :root {
-  /* Colours */
-  --color-marble: #f3f1ec;        /* page background */
-  --color-card: #fbfaf7;          /* bot messages, inputs, suggestions */
-  --color-stone-light: #e9e5db;   /* top step */
-  --color-stone: #e4e0d6;         /* pillars, beam, middle step */
-  --color-stone-dark: #dbd6c9;    /* bottom step */
-  --color-stone-edge: #c9c3b4;    /* borders/shadows on stone and cards */
-  --color-blue: #1b3a9c;          /* user messages, send button, accents */
-  --color-blue-edge: #3a3f4c;
-  --color-ink: #16181f;           /* main text */
-  --color-muted: #5a5f6e;         /* placeholder, disclaimer, subtitle */
-
   /* Fonts (loaded in index.html) */
   --font-display: 'Marcellus', serif;
   --font-body: 'Cormorant Garamond', serif;
@@ -24,6 +13,30 @@
   --content-width: 700px;
   --pillar-width: 64px;
   --pillar-gap: 50px;
+  --temple-margin: 16px; /* gap between the temple and the top/left/right of the window */
+}
+
+/* ============================================================
+   Strokes: every stroked element has the same-width stroke on top and bottom.
+   Each sets its width (border-width: Npx 0) and colour (--edge); theme.css decides
+   which side shows it (--stroke-top / --stroke-bottom), so the theme can move it.
+   ============================================================ */
+.temple__frieze,
+.temple__step,
+.pillar__cap,
+.pillar__base,
+.chat-message--bot,
+.chat-message--user,
+.message-input,
+.message-input__send,
+.suggestion-button,
+.settings-button,
+.settings__list,
+.switch__track {
+  --edge: var(--color-stone-edge);
+  border-style: solid;
+  border-top-color: color-mix(in srgb, var(--edge) calc(var(--stroke-top) * 100%), transparent);
+  border-bottom-color: color-mix(in srgb, var(--edge) calc(var(--stroke-bottom) * 100%), transparent);
 }
 
 /* ============================================================
@@ -35,6 +48,7 @@
   height: 100dvh;
   display: flex;
   flex-direction: column;
+  padding: var(--temple-margin) var(--temple-margin) 0;
   background: var(--color-marble);
   color: var(--color-ink);
   font-family: var(--font-body);
@@ -44,12 +58,35 @@
   position: relative;
 }
 
-/* The triangle stretches with the screen; the sun is a separate image so it never does. */
+/* Stone triangle with a blue triangle inside, drawn in CSS so it follows the theme colours.
+   It stretches with the screen; the sun is a separate image so it never does. */
 .temple__pediment {
-  display: block;
-  width: 100%;
+  position: relative;
   height: 142px;
-  object-fit: fill;
+  /* Shows as a 3px stroke along the two top slopes when --stroke-top is on (dark mode);
+     in light mode it's plain stone, so the stroke disappears. */
+  background: color-mix(in srgb, var(--color-stone-edge) calc(var(--stroke-top) * 100%), var(--color-stone));
+  clip-path: polygon(0.8% 100%, 50% 0, 99.2% 100%);
+}
+
+/* The stone triangle, 3px lower than the stroke layer so the stroke shows above it. */
+.temple__pediment::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-stone);
+  clip-path: polygon(0.8% 100%, 50% 0, 99.2% 100%);
+}
+
+.temple__pediment::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-blue);
+  clip-path: polygon(7.7% 100%, 50% 16.5%, 92.3% 100%);
 }
 
 /* Centred where the sun sat in the original artwork (85px down). Capping the width
@@ -65,13 +102,16 @@
 .temple__beam {
   height: 26px;
   background: var(--color-stone);
-  border-bottom: 3px solid var(--color-stone-edge);
+  /* Not in the Strokes rule: the roof's top stroke is drawn along the triangle instead,
+     so the beam only has its bottom stroke, which fades out in dark mode. */
+  border-bottom: 3px solid color-mix(in srgb, var(--color-stone-edge) calc(var(--stroke-bottom) * 100%), transparent);
   border-radius: var(--radius) var(--radius) 0 0;
 }
 
 .temple__frieze {
   height: 32px;
-  border-bottom: 3px solid var(--color-stone-edge);
+  background: var(--color-frieze);
+  border-width: 3px 0;
   border-radius: 0 0 var(--radius) var(--radius);
 }
 
@@ -98,8 +138,27 @@
   top: 50%;
   left: 50%;
   width: min(352px, 70%);
+  aspect-ratio: 458 / 530;
   transform: translate(-50%, -50%);
   pointer-events: none;
+}
+
+/* Both busts are always drawn, stacked: the light-mode one (::before) and the dark-mode one (::after).
+   The SVG gives each its shape, --color-bust the colour, and theme.css sets how visible each is,
+   so switching theme crossfades one into the other. */
+.temple__bust::before,
+.temple__bust::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-bust);
+  mask: url('../assets/alexander-bust-light.svg') center / contain no-repeat;
+  opacity: var(--bust-light-opacity);
+}
+
+.temple__bust::after {
+  mask-image: url('../assets/alexander-bust-dark.svg');
+  opacity: var(--bust-dark-opacity);
 }
 
 .temple__content > :not(.temple__bust) {
@@ -108,7 +167,7 @@
 
 .temple__step {
   height: 16px;
-  border-top: 2px solid var(--color-stone-edge);
+  border-width: 2px 0;
   border-radius: var(--radius) var(--radius) 0 0;
 }
 .temple__step--top { margin: 0 28px; background: var(--color-stone-light); }
@@ -134,11 +193,11 @@
   background: var(--color-stone);
 }
 .pillar__cap {
-  border-bottom: 2px solid var(--color-stone-edge);
+  border-width: 2px 0;
   border-radius: 0 0 var(--radius) var(--radius);
 }
 .pillar__base {
-  border-top: 2px solid var(--color-stone-edge);
+  border-width: 2px 0;
   border-radius: var(--radius) var(--radius) 0 0;
 }
 .pillar__shaft {
@@ -154,12 +213,12 @@
 .message-input,
 .suggestion-button {
   background: var(--color-card);
-  border: none;
-  border-bottom: 1px solid var(--color-stone-edge);
+  border-width: 1px 0;
   border-radius: var(--radius);
 }
 
 /* Reduce animations: App adds this class from the Settings switch (defaults to the device setting) */
+.reduce-motion,
 .reduce-motion *,
 .reduce-motion *::before,
 .reduce-motion *::after {
@@ -206,6 +265,7 @@
 }
 .back-button img {
   width: 11px;
+  filter: var(--icon-filter);
 }
 
 /* ============================================================
@@ -287,8 +347,9 @@
 .chat-message--user {
   align-self: flex-end;
   background: var(--color-blue);
-  border-bottom: 1px solid var(--color-blue-edge);
-  color: #fff;
+  --edge: var(--color-blue-edge);
+  border-width: 1px 0;
+  color: var(--color-on-blue);
 }
 
 .chat-message--bot {
@@ -335,8 +396,8 @@
   display: grid;
   place-items: center;
   background: var(--color-blue);
-  border: none;
-  border-bottom: 1px solid var(--color-blue-edge);
+  --edge: var(--color-blue-edge);
+  border-width: 1px 0;
   border-radius: 4px;
   cursor: pointer;
 }
@@ -400,7 +461,7 @@
   cursor: pointer;
 }
 .suggestion-button:hover {
-  border-bottom-color: var(--color-blue);
+  --edge: var(--color-blue);
 }
 
 .suggestion-button__number {
@@ -424,14 +485,17 @@
   height: 38px;
   padding: 0;
   background: var(--color-card);
-  border: none;
-  border-bottom: 1px solid var(--color-stone-edge);
+  border-width: 1px 0;
   border-radius: var(--radius);
   color: var(--color-ink);
   cursor: pointer;
 }
+.settings-button img {
+  filter: var(--icon-filter);
+}
+
 .settings-button:hover {
-  border-bottom-color: var(--color-blue);
+  --edge: var(--color-blue);
 }
 
 .settings {
@@ -455,7 +519,7 @@
   margin: 0 50px;
   padding: 20px 24px;
   background: var(--color-card);
-  border-bottom: 2px solid var(--color-stone-edge);
+  border-width: 2px 0;
   border-radius: var(--radius);
 }
 
@@ -468,6 +532,10 @@
 /* ============================================================
    Switch
    ============================================================ */
+/* 0 = off, 1 = on. The track's colour, stroke and knob position are all worked out from it, so a
+   flip animates one value at the theme's fade speed instead of each part keeping its own pace. */
+@property --switch-on { syntax: '<number>'; inherits: true; initial-value: 0; }
+
 .switch {
   display: flex;
   align-items: center;
@@ -482,16 +550,16 @@
   width: 44px;
   height: 24px;
   padding: 0;
-  background: var(--color-stone);
-  border: none;
-  border-bottom: 2px solid var(--color-stone-edge);
+  --switch-on: 0;
+  background: color-mix(in srgb, var(--color-blue) calc(var(--switch-on) * 100%), var(--color-stone));
+  --edge: color-mix(in srgb, var(--color-blue-edge) calc(var(--switch-on) * 100%), var(--color-stone-edge));
+  border-width: 2px 0;
   border-radius: 12px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: --switch-on var(--theme-fade);
 }
 .switch__track[aria-checked='true'] {
-  background: var(--color-blue);
-  border-bottom-color: var(--color-blue-edge);
+  --switch-on: 1;
 }
 .switch__track:focus-visible {
   outline: 2px solid var(--color-blue);
@@ -500,24 +568,24 @@
 
 .switch__knob {
   position: absolute;
-  top: 3px;
+  /* 3px below the visible top edge. In light mode the track's 2px top stroke is transparent,
+     so the knob moves up 2px to sit evenly above the bottom stroke. */
+  top: calc(3px - 2px * var(--stroke-bottom));
   left: 3px;
   width: 16px;
   height: 16px;
   border-radius: 50%;
   background: var(--color-card);
-  box-shadow: 0 1px 2px rgba(22, 24, 31, 0.25);
-  transition: transform 0.2s;
-}
-.switch__track[aria-checked='true'] .switch__knob {
-  transform: translateX(20px);
+  box-shadow: 0 1px 2px var(--color-shadow);
+  transform: translateX(calc(20px * var(--switch-on)));
 }
 
 /* ============================================================
    Responsive: tablet keeps one pillar per side, phone drops the temple
    ============================================================ */
-/* 1444px = 700px chat + two 372px colonnades (40 + 3×64 + 2×50 + 40); narrower squeezes the chat */
-@media (max-width: 1443px) {
+/* 1476px = 700px chat + two 372px colonnades (40 + 3×64 + 2×50 + 40) + two 16px --temple-margin;
+   narrower squeezes the chat */
+@media (max-width: 1475px) {
   .pillar:not(:nth-child(2)) {
     display: none;
   }
@@ -527,6 +595,9 @@
 }
 
 @media (max-width: 699px) {
+  .temple {
+    padding: 0; /* no temple drawn on phones, so no margin around it */
+  }
   .temple__roof,
   .temple__steps,
   .colonnade {

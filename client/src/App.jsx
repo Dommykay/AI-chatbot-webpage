@@ -5,6 +5,7 @@ import { getReply } from './chatApi.js';
 // Welcome and Chat are separate pages served by Express, so anything shared between them lives in sessionStorage (this tab only).
 const CHAT_KEY = 'chat';
 const MOTION_KEY = 'reduceMotion';
+const DARK_KEY = 'darkMode';
 
 /**
  * Reads the chat saved for this tab.
@@ -15,13 +16,15 @@ function loadMessages() {
 }
 
 /**
- * Reads the saved "Reduce animations" setting, falling back to the device's setting.
+ * Reads an on/off setting saved for this tab, falling back to the device's own setting.
+ * @param {string} key sessionStorage key.
+ * @param {string} deviceQuery Media query for the device's setting, used until the user picks one.
  * @returns {boolean}
  */
-function loadReduceMotion() {
-  const saved = sessionStorage.getItem(MOTION_KEY);
+function loadSetting(key, deviceQuery) {
+  const saved = sessionStorage.getItem(key);
   if (saved !== null) return saved === 'true';
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return window.matchMedia(deviceQuery).matches;
 }
 
 /**
@@ -39,7 +42,11 @@ export default function App({ page }) {
   // Messages before this index were already on screen, so they don't replay their entry animation.
   const [animateFrom, setAnimateFrom] = useState(0);
   // Starts from the device's "reduce motion" setting; the class switches off every animation.
-  const [reduceMotion, setReduceMotion] = useState(loadReduceMotion);
+  const [reduceMotion, setReduceMotion] = useState(() =>
+    loadSetting(MOTION_KEY, '(prefers-reduced-motion: reduce)'),
+  );
+  // Starts from the device's dark mode; switches the colours in theme.css.
+  const [darkMode, setDarkMode] = useState(() => loadSetting(DARK_KEY, '(prefers-color-scheme: dark)'));
 
   const hasChat = messages.length > 0;
   const shouldLeaveChat = page === 'chat' && !hasChat;
@@ -48,6 +55,11 @@ export default function App({ page }) {
     document.documentElement.classList.toggle('reduce-motion', reduceMotion);
     sessionStorage.setItem(MOTION_KEY, reduceMotion);
   }, [reduceMotion]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
+    sessionStorage.setItem(DARK_KEY, darkMode);
+  }, [darkMode]);
 
   useEffect(() => {
     sessionStorage.setItem(CHAT_KEY, JSON.stringify(messages));
@@ -94,6 +106,15 @@ export default function App({ page }) {
     setShowSettings(false);
   }
 
+  /**
+   * Switches dark mode, fading the colours across (theme-fade in theme.css) rather than snapping.
+   * @param {boolean} value Whether dark mode is on.
+   */
+  function handleDarkModeChange(value) {
+    document.documentElement.classList.add('theme-fade');
+    setDarkMode(value);
+  }
+
   /** Clears the chat and goes back to Welcome. Blocked while a reply is coming. */
   function startNewChat() {
     if (isTyping) return; // a late reply would land in the new chat
@@ -103,7 +124,13 @@ export default function App({ page }) {
 
   if (showSettings) {
     return (
-      <SettingsPage reduceMotion={reduceMotion} onReduceMotionChange={setReduceMotion} onBack={closeSettings} />
+      <SettingsPage
+        reduceMotion={reduceMotion}
+        onReduceMotionChange={setReduceMotion}
+        darkMode={darkMode}
+        onDarkModeChange={handleDarkModeChange}
+        onBack={closeSettings}
+      />
     );
   }
   if (page === 'welcome') return <WelcomePage onAsk={ask} onSettings={openSettings} />;

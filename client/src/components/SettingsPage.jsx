@@ -8,16 +8,19 @@ import './components.css';
  * @param {object} props
  * @param {boolean} props.reduceMotion Whether animations are switched off.
  * @param {(value: boolean) => void} props.onReduceMotionChange Called with the new value when the switch is flipped.
+ * @param {boolean} props.darkMode Whether the dark colour scheme is on.
+ * @param {(value: boolean) => void} props.onDarkModeChange Called with the new value when the switch is flipped.
  * @param {() => void} props.onBack Returns to whichever page opened settings.
  * @returns {JSX.Element}
  */
-export default function SettingsPage({ reduceMotion, onReduceMotionChange, onBack }) {
+export default function SettingsPage({ reduceMotion, onReduceMotionChange, darkMode, onDarkModeChange, onBack }) {
   return (
     <TempleLayout>
       <section className="settings">
         <BackButton onClick={onBack} />
         <h1 className="settings__title">Settings</h1>
         <div className="settings__list">
+          <Switch label="Dark mode" checked={darkMode} onChange={onDarkModeChange} />
           <Switch label="Reduce animations" checked={reduceMotion} onChange={onReduceMotionChange} />
         </div>
       </section>
