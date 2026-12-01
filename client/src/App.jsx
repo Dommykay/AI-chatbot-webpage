@@ -6,17 +6,30 @@ import { getReply } from './chatApi.js';
 const CHAT_KEY = 'chat';
 const MOTION_KEY = 'reduceMotion';
 
+/**
+ * Reads the chat saved for this tab.
+ * @returns {import('./chatApi.js').Message[]} The saved chat, or an empty one.
+ */
 function loadMessages() {
   return JSON.parse(sessionStorage.getItem(CHAT_KEY) || '[]');
 }
 
+/**
+ * Reads the saved "Reduce animations" setting, falling back to the device's setting.
+ * @returns {boolean}
+ */
 function loadReduceMotion() {
   const saved = sessionStorage.getItem(MOTION_KEY);
   if (saved !== null) return saved === 'true';
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-// page: 'welcome' or 'chat'.
+/**
+ * Owns all state and picks what to show: the given page, or Settings over it.
+ * @param {object} props
+ * @param {'welcome' | 'chat'} props.page Which HTML page this is (index.html or chat.html).
+ * @returns {JSX.Element | null}
+ */
 export default function App({ page }) {
   const [messages, setMessages] = useState(loadMessages);
   // A chat ending in a question is still waiting for its reply: we just came from Welcome, or reloaded mid-reply.
@@ -54,6 +67,10 @@ export default function App({ page }) {
     if (shouldLeaveChat) window.location.replace('/');
   }, [shouldLeaveChat]);
 
+  /**
+   * Asks a question. On Welcome it starts a new chat and loads /chat; on Chat it waits for the reply.
+   * @param {string} text The question.
+   */
   function ask(text) {
     if (isTyping) return; // one question at a time
     if (page === 'welcome') {
@@ -66,16 +83,18 @@ export default function App({ page }) {
     setIsTyping(true);
   }
 
+  /** Shows Settings over this page. */
   function openSettings() {
     setShowSettings(true);
   }
 
-  // Messages live here, so leaving for settings and coming back keeps the chat.
+  /** Hides Settings. Messages live here, so the chat is kept, and those already shown don't animate again. */
   function closeSettings() {
     setAnimateFrom(messages.length);
     setShowSettings(false);
   }
 
+  /** Clears the chat and goes back to Welcome. Blocked while a reply is coming. */
   function startNewChat() {
     if (isTyping) return; // a late reply would land in the new chat
     sessionStorage.removeItem(CHAT_KEY);

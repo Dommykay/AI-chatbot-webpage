@@ -1,3 +1,7 @@
+/**
+ * @file Express backend for the Alexander chatbot: the chat API and the two pages (Welcome and Chat).
+ * Listens on port 3002.
+ */
 const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
@@ -7,15 +11,23 @@ const app = express();
 const PORT = 3002;
 app.use(cors());
 app.use(express.json());
+/**
+ * Reads and parses a JSON file from server/data. Read on every request, so edits show up without a restart.
+ * @param {string} filename File name inside server/data, e.g. 'dialogue.json'.
+ * @returns {any} The parsed JSON.
+ * @throws {Error} If the file is missing or isn't valid JSON.
+ */
 function loadJSON(filename) {
   const filePath = path.join(__dirname, 'data', filename);
   const rawData = fs.readFileSync(filePath, 'utf-8'); 
   return JSON.parse(rawData);
 }
+/** GET /api/health: tells you the server is up. Responds `{ status, message }`. */
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Alexander chatbot backend is up and running' });
 });
 
+/** GET /api/dialogue/start: the opening dialogue node from dialogue.json. */
 app.get('/api/dialogue/start', (req, res) => {
   try {
     const dialogue = loadJSON('dialogue.json');
@@ -24,6 +36,7 @@ app.get('/api/dialogue/start', (req, res) => {
     res.status(500).json({ error: 'Failed to load starting dialogue' });
   }
 });
+/** GET /api/sources: every source from sources.json, keyed by source id. */
 app.get('/api/sources', (req, res) => {
   try {
     const sources = loadJSON('sources.json');
@@ -33,6 +46,12 @@ app.get('/api/sources', (req, res) => {
   }
 });
 
+/**
+ * Flattens a message for keyword matching: lowercase, letters and digits only, and common
+ * spelling variants merged (ph→f, ae/oe→e, y→i, long repeated letters cut to two).
+ * @param {string} text Raw text from the user or a keyword.
+ * @returns {string} The cleaned text, single-spaced and trimmed.
+ */
 function normalizeInput(text) {
   return text
     .toLowerCase()
@@ -45,6 +64,13 @@ function normalizeInput(text) {
     .replace(/\s+/g, ' ')
     .trim();
 }
+/**
+ * Splits a reply into chat bubbles at sentence boundaries, packing sentences together while they fit.
+ * A single sentence longer than the limit still gets its own bubble.
+ * @param {string} text The full reply.
+ * @param {'desktop' | 'mobile'} [device='desktop'] Bubbles are at most 130 characters on mobile, 210 on desktop.
+ * @returns {string[]} The bubbles, in order.
+ */
 function buildBubbles(text, device = 'desktop') {
   const maxBubbleLength = device === 'mobile' ? 130 : 210;
   const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
@@ -77,6 +103,13 @@ function buildBubbles(text, device = 'desktop') {
 
   return bubbles;
 }
+/**
+ * Finds the first dialogue node whose keywords appear in the message.
+ * Nodes without `keywords` match on their own id; 'start' and 'fallback' are never matched.
+ * @param {string} normalizedMessage The user's message, already passed through normalizeInput.
+ * @param {Record<string, object>} dialogue Contents of dialogue.json, keyed by node id.
+ * @returns {object | null} The matching node, or null if none match.
+ */
 function findDialogueMatch(normalizedMessage, dialogue) {
   for (const [nodeId, node] of Object.entries(dialogue)) {
     if (nodeId === 'start' || nodeId === 'fallback') continue;
@@ -89,6 +122,12 @@ function findDialogueMatch(normalizedMessage, dialogue) {
   }
   return null;
 }
+/**
+ * POST /api/chat: Alexander's reply to a message.
+ * Body: `{ message, history?, device?, learnerMode?, scenario?, moment? }`; only `message` is required.
+ * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
+ * from the matching dialogue node or the fallback. 400 if the message is empty, 500 if the data can't be read.
+ */
 app.post('/api/chat', async (req, res) => {
   try {
     const {

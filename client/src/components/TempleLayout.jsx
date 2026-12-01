@@ -5,6 +5,10 @@ import SettingsButton from './SettingsButton.jsx';
 import './components.css';
 import './pillar.css';
 
+/**
+ * One column: capital, fluted shaft and base.
+ * @returns {JSX.Element}
+ */
 function Pillar() {
   return (
     <div className="pillar">
@@ -15,7 +19,10 @@ function Pillar() {
   );
 }
 
-// Three pillars on desktop; CSS hides the outer two on tablet and all on phone.
+/**
+ * Three pillars on desktop; CSS hides the outer two on tablet and all on phone.
+ * @returns {JSX.Element}
+ */
 function Colonnade() {
   return (
     <div className="colonnade" aria-hidden="true">
@@ -28,7 +35,10 @@ function Colonnade() {
 
 /**
  * Page frame: temple roof, pillars either side, steps below, bust behind the content.
- * Pass onSettings to show the gear button in the top-right corner.
+ * @param {object} props
+ * @param {() => void} [props.onSettings] Pass to show the gear button in the top-right corner.
+ * @param {import('react').ReactNode} props.children The page content.
+ * @returns {JSX.Element}
  */
 export default function TempleLayout({ onSettings, children }) {
   return (

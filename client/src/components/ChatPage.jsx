@@ -7,10 +7,15 @@ import { reduceMotion } from './motion.js';
 import './components.css';
 
 /**
- * Conversation screen.
- * messages: [{ from: 'user' | 'bot', text: string }]
- * isTyping: true while waiting for the bot; shows the typing dots and blocks sending.
- * animateFrom: messages before this index were already shown, so they appear without animating.
+ * Conversation screen: back button, scrolling message list and message box.
+ * @param {object} props
+ * @param {import('../chatApi.js').Message[]} props.messages The conversation, oldest first.
+ * @param {boolean} props.isTyping True while waiting for the bot; shows the typing dots and blocks sending.
+ * @param {number} [props.animateFrom=0] Messages before this index were already shown, so they appear without animating.
+ * @param {(text: string) => void} props.onSend Called with the user's trimmed message.
+ * @param {() => void} props.onBack Called by the back button (starts a new chat).
+ * @param {() => void} props.onSettings Called by the gear button.
+ * @returns {JSX.Element}
  */
 export default function ChatPage({ messages, isTyping, animateFrom = 0, onSend, onBack, onSettings }) {
   const listRef = useRef(null);

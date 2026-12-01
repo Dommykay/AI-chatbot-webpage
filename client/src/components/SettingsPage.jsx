@@ -3,7 +3,14 @@ import BackButton from './BackButton.jsx';
 import Switch from './Switch.jsx';
 import './components.css';
 
-/** Settings screen. Setting values live in App; onBack returns to whichever page opened it. */
+/**
+ * Settings screen, shown as a full page over Welcome or Chat. Setting values live in App.
+ * @param {object} props
+ * @param {boolean} props.reduceMotion Whether animations are switched off.
+ * @param {(value: boolean) => void} props.onReduceMotionChange Called with the new value when the switch is flipped.
+ * @param {() => void} props.onBack Returns to whichever page opened settings.
+ * @returns {JSX.Element}
+ */
 export default function SettingsPage({ reduceMotion, onReduceMotionChange, onBack }) {
   return (
     <TempleLayout>

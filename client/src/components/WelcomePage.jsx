@@ -3,13 +3,20 @@ import MessageInput from './MessageInput.jsx';
 import SuggestionButton from './SuggestionButton.jsx';
 import './components.css';
 
+/** Starter questions offered as buttons. @type {string[]} */
 const SUGGESTIONS = [
   'What did the oracle at Siwa tell you?',
   'Did you really cut the Gordian knot?',
   'What did you leave at the tomb of Achilles?',
 ];
 
-/** Landing screen: title, message box and starter questions. Both inputs call onAsk(question). */
+/**
+ * Landing screen: title, message box and starter questions.
+ * @param {object} props
+ * @param {(question: string) => void} props.onAsk Called by the message box and by each starter question.
+ * @param {() => void} props.onSettings Called by the gear button.
+ * @returns {JSX.Element}
+ */
 export default function WelcomePage({ onAsk, onSettings }) {
   return (
     <TempleLayout onSettings={onSettings}>

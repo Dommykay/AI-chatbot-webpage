@@ -28,6 +28,9 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 - Logic goes above the JSX `return`: named handlers, named booleans, and class names worked out first. Only `flag && <El />` and one-line per-item `onClick={() => fn(item)}` stay inline.
 - Values shown on screen change only through `useState`. `useRef` is only for values never displayed (measurements, flags, DOM elements).
 - Controlled components: e.g. `Switch` gets `checked` and reports `onChange`; the value lives in `App`.
+- JSDoc on every function, component and module-level constant, client and server, including code you add later.
+  Components document each prop as `@param {type} props.name`; inner handlers get a one-line `/** ... */` (plus `@param` if they take arguments).
+  Say what it does and why, not how. Shared shapes get one `@typedef` (e.g. `Message` in `chatApi.js`) and are referenced with `import('./chatApi.js').Message`.
 - Styles: `client/src/components/components.css`, design tokens at the top, then one section per component, BEM-style names (`block__element--modifier`). `pillar.css` holds only the pillar gradient.
 
 ## Gotchas
