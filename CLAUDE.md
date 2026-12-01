@@ -4,19 +4,22 @@ A chat page where users talk to an AI voice of Alexander the Great, styled as a 
 Group project: personas and requirements are in `Program guidance/` (read those before adding features).
 
 - `client/` — React 19 + Vite frontend. Built from a Figma design, then rewritten by hand.
-- `server/` — planned Express + cors backend. Only `package.json` exists so far.
+- `server/` — Express backend (`index.js`, port 3002): `POST /api/chat` plus the two pages, `/` → `client/dist/index.html` (Welcome) and `/chat` → `client/dist/chat.html` (Chat).
 
 ## Commands (run from repo root)
 
 - Dev server: `npm --prefix client run dev`
 - Build: `npm --prefix client run build`
-- Lint: `npm --prefix client run lint` (one known error: unused `StrictMode` import in `client/src/main.jsx`)
+- Lint: `npm --prefix client run lint`
+- Server (serves the last build): `npm --prefix server start`. The Vite dev server forwards `/api` to it and maps `/chat` to `chat.html`.
 
 ## How the client fits together
 
-- `App.jsx` owns all state: `messages`, `isTyping`, `showSettings`, `animateFrom`, `reduceMotion`. It picks one page: `WelcomePage` (no messages), `ChatPage`, or `SettingsPage`.
+- Two HTML pages, two entries: `index.html` → `src/welcome.jsx`, `chat.html` → `src/chat.jsx`. Both render `App` with `page="welcome"` or `page="chat"`. Moving between them is a full page load, so the chat and `reduceMotion` are kept in `sessionStorage`.
+- `App.jsx` owns all state: `messages`, `isTyping`, `showSettings`, `animateFrom`, `reduceMotion`. Settings is a full-page sub-menu (`showSettings`) inside either page, with no URL of its own.
+- Asking on Welcome saves the question and loads `/chat`; a chat ending in a user message means a reply is pending, and one effect in `App` fetches it. `/chat` with no chat redirects to `/`.
 - Every page is wrapped in `TempleLayout` (roof, pillars, steps, bust). It shows the gear only when given `onSettings`.
-- `client/src/chatApi.js` `getReply(messages)` is the single place to connect the backend. It currently returns a canned reply after 1 second.
+- `client/src/chatApi.js` `getReply(messages)` is the single place that calls the backend. It waits at least 1 second so replies don't feel instant, and never throws (errors become a reply).
 - Sending is locked while `isTyping`. Back from the chat is also blocked then, so a late reply can't land in a new chat.
 
 ## Conventions (asked for by the team)
@@ -31,7 +34,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 
 - Typing bubble → reply morph: the typing bubble is rendered in the same list, at the index the reply will take, so React reuses the element and `ChatMessage` animates its size. Don't render it outside the `bubbles` list.
 - `.chat-message` has `overflow: hidden` (for the grow) **and** `flex-shrink: 0`. Without the latter, bubbles squash instead of the list scrolling.
-- Reduce animations: `App` puts `reduce-motion` on `<html>`, and one CSS rule kills all CSS animations/transitions. JS animations (`el.animate`, smooth scrolling) must check `reduceMotion()` from `components/motion.js`. The setting isn't saved between visits.
+- Reduce animations: `App` puts `reduce-motion` on `<html>`, and one CSS rule kills all CSS animations/transitions. JS animations (`el.animate`, smooth scrolling) must check `reduceMotion()` from `components/motion.js`. The setting lasts for the browser tab (`sessionStorage`).
 - `animateFrom`: messages already shown before opening Settings get `still` so they don't replay their entry animation on return.
 - The temple sun is a separate image from the roof so the roof can stretch without distorting it. It's capped at 8% of the roof width to stay inside the blue triangle.
 - Breakpoints in `components.css`: phone ≤ 699px (no temple), tablet ≤ 1443px (one pillar per side). 1444 = 700 chat + 2 × 372 colonnade. Update it by hand if the pillar or chat sizes change.

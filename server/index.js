@@ -163,12 +163,11 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
-// The two pages Express serves. Both are the React app; React Router picks the page, and Settings is a sub-page inside each.
+// The two pages Express serves, each its own HTML file. Settings is a sub-page inside each.
 const clientDist = path.join(__dirname, '..', 'client', 'dist');
-app.use(express.static(clientDist));
-app.get(['/', '/chat'], (req, res) => {
-  res.sendFile(path.join(clientDist, 'index.html'));
-});
+app.get('/', (req, res) => res.sendFile(path.join(clientDist, 'index.html')));
+app.get('/chat', (req, res) => res.sendFile(path.join(clientDist, 'chat.html')));
+app.use(express.static(clientDist)); // the pages' JS, CSS and images
 
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
