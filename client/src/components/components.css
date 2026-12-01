@@ -1,0 +1,544 @@
+/* ============================================================
+   Design tokens — change colours, fonts and sizes here.
+   ============================================================ */
+:root {
+  /* Colours */
+  --color-marble: #f3f1ec;        /* page background */
+  --color-card: #fbfaf7;          /* bot messages, inputs, suggestions */
+  --color-stone-light: #e9e5db;   /* top step */
+  --color-stone: #e4e0d6;         /* pillars, beam, middle step */
+  --color-stone-dark: #dbd6c9;    /* bottom step */
+  --color-stone-edge: #c9c3b4;    /* borders/shadows on stone and cards */
+  --color-blue: #1b3a9c;          /* user messages, send button, accents */
+  --color-blue-edge: #3a3f4c;
+  --color-ink: #16181f;           /* main text */
+  --color-muted: #5a5f6e;         /* placeholder, disclaimer, subtitle */
+
+  /* Fonts (loaded in index.html) */
+  --font-display: 'Marcellus', serif;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-ui: 'Inter', sans-serif;
+
+  /* Sizes */
+  --radius: 10px;
+  --content-width: 700px;
+  --pillar-width: 64px;
+  --pillar-gap: 50px;
+}
+
+/* ============================================================
+   Layout: TempleLayout
+   ============================================================ */
+.temple {
+  /* Fixed to the viewport so long chats scroll inside .chat__messages instead of growing the page */
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-marble);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+.temple__roof {
+  position: relative;
+}
+
+/* The triangle stretches with the screen; the sun is a separate image so it never does. */
+.temple__pediment {
+  display: block;
+  width: 100%;
+  height: 142px;
+  object-fit: fill;
+}
+
+/* Centred where the sun sat in the original artwork (85px down). Capping the width
+   at 8% of the roof keeps it inside the blue triangle as the triangle narrows. */
+.temple__sun {
+  position: absolute;
+  top: 85px;
+  left: 50%;
+  width: min(72px, 8%);
+  transform: translate(-50%, -50%);
+}
+
+.temple__beam {
+  height: 26px;
+  background: var(--color-stone);
+  border-bottom: 3px solid var(--color-stone-edge);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.temple__frieze {
+  height: 32px;
+  border-bottom: 3px solid var(--color-stone-edge);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.temple__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.temple__content {
+  position: relative;
+  flex: 1;
+  max-width: var(--content-width);
+  min-height: 0;
+  overflow-y: auto; /* welcome page scrolls here on short screens */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Faded bust sits behind the page content */
+.temple__bust {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(352px, 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.temple__content > :not(.temple__bust) {
+  position: relative; /* stack above the bust */
+}
+
+.temple__step {
+  height: 16px;
+  border-top: 2px solid var(--color-stone-edge);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.temple__step--top { margin: 0 28px; background: var(--color-stone-light); }
+.temple__step--middle { margin: 0 14px; background: var(--color-stone); }
+.temple__step--bottom { background: var(--color-stone-dark); }
+
+/* Pillars */
+.colonnade {
+  display: flex;
+  gap: var(--pillar-gap);
+  padding: 0 40px;
+}
+
+.pillar {
+  width: var(--pillar-width);
+  display: flex;
+  flex-direction: column;
+}
+
+.pillar__cap,
+.pillar__base {
+  height: 24px;
+  background: var(--color-stone);
+}
+.pillar__cap {
+  border-bottom: 2px solid var(--color-stone-edge);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.pillar__base {
+  border-top: 2px solid var(--color-stone-edge);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.pillar__shaft {
+  flex: 1;
+  margin: 0 8px;
+  /* fluted gradient lives in pillar.css */
+}
+
+/* ============================================================
+   Shared: card look used by bot messages, input and suggestions
+   ============================================================ */
+.chat-message--bot,
+.message-input,
+.suggestion-button {
+  background: var(--color-card);
+  border: none;
+  border-bottom: 1px solid var(--color-stone-edge);
+  border-radius: var(--radius);
+}
+
+/* Reduce animations: App adds this class from the Settings switch (defaults to the device setting) */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Thin stone-coloured scroll bars on the two areas that scroll */
+.temple__content,
+.chat__messages {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-stone-edge) transparent;
+}
+
+.disclaimer {
+  margin: 12px 0 0;
+  padding: 0 10px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.accent {
+  color: var(--color-blue);
+}
+
+/* ============================================================
+   BackButton
+   ============================================================ */
+.back-button {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 19px;
+  padding: 5px;
+  background: none;
+  border: none;
+  font: 500 16px/18px var(--font-body);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.back-button img {
+  width: 11px;
+}
+
+/* ============================================================
+   ChatPage + ChatMessage
+   ============================================================ */
+.chat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+}
+
+.chat__messages {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 40px 50px;
+  overflow-y: auto;
+  scroll-padding-bottom: 40px; /* keep the list padding visible when a bubble scrolls into view */
+}
+
+.chat-message {
+  max-width: min(450px, 85%);
+  padding: 10px;
+  border-radius: var(--radius);
+  font: 500 16px/22.5px var(--font-body);
+  overflow: hidden; /* hide the text while the bubble grows out of the typing dots */
+  flex-shrink: 0; /* overflow: hidden would otherwise let bubbles squash to fit instead of the list scrolling */
+}
+.chat-message p {
+  margin: 0;
+}
+.chat-message--bot p {
+  animation: fade-in 0.3s ease-out;
+}
+.chat-message--user {
+  animation: fly-in 0.35s ease-out;
+}
+/* Already shown before (e.g. coming back from settings): no entry animation */
+.chat-message--still,
+.chat-message--still p {
+  animation: none;
+}
+
+/* Typing indicator: a small bubble with three bouncing dots */
+.chat-message--typing {
+  padding: 12px 14px;
+  /* Stay invisible for a moment after sending, then fade in. Sending is locked from the start. */
+  animation: fade-in 0.2s ease-out 0.5s both;
+}
+.typing-dots {
+  display: flex;
+  gap: 4px;
+}
+.typing-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-muted);
+  animation: typing-bounce 1.2s ease-in-out infinite;
+}
+.typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes fly-in {
+  from { transform: translateY(60px); opacity: 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+.chat-message--user {
+  align-self: flex-end;
+  background: var(--color-blue);
+  border-bottom: 1px solid var(--color-blue-edge);
+  color: #fff;
+}
+
+.chat-message--bot {
+  align-self: flex-start;
+  font-weight: 400;
+}
+
+.chat-message__author {
+  display: block;
+  font: 12px/18px var(--font-display);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   MessageInput
+   ============================================================ */
+.message-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 50px;
+  padding: 10px;
+}
+
+.message-input__field {
+  flex: 1;
+  min-width: 0;
+  padding: 0 10px;
+  background: none;
+  border: none;
+  outline: none;
+  font: italic 500 24px var(--font-body);
+  color: var(--color-ink);
+}
+.message-input__field::placeholder {
+  color: var(--color-muted);
+}
+
+.message-input__send {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  background: var(--color-blue);
+  border: none;
+  border-bottom: 1px solid var(--color-blue-edge);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.message-input__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.message-input__send img {
+  width: 30px;
+}
+
+/* ============================================================
+   WelcomePage + SuggestionButton
+   ============================================================ */
+.welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.welcome__eyebrow {
+  margin: 0;
+  font: 14px var(--font-display);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-blue);
+}
+
+.welcome__title {
+  margin: 0;
+  font: 400 clamp(28px, 4vw, 40px) / 1.1 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.welcome__subtitle {
+  margin: 0 0 24px;
+  font: italic 500 20px var(--font-body);
+  color: var(--color-muted);
+}
+
+.welcome__suggestions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.suggestion-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 25px;
+  font: 500 16px/18px var(--font-body);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.suggestion-button:hover {
+  border-bottom-color: var(--color-blue);
+}
+
+.suggestion-button__number {
+  font: 15px var(--font-display);
+}
+
+/* ============================================================
+   SettingsButton + SettingsPage
+   ============================================================ */
+.temple__content > .settings-button {
+  position: absolute; /* overrides the content-stacking rule above */
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+.settings-button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background: var(--color-card);
+  border: none;
+  border-bottom: 1px solid var(--color-stone-edge);
+  border-radius: var(--radius);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.settings-button:hover {
+  border-bottom-color: var(--color-blue);
+}
+
+.settings {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.settings__title {
+  margin: 20px 0 24px;
+  font: 400 clamp(28px, 4vw, 36px) / 1.1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.settings__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 50px;
+  padding: 20px 24px;
+  background: var(--color-card);
+  border-bottom: 2px solid var(--color-stone-edge);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 699px) {
+  .settings__list {
+    margin: 0 10px;
+  }
+}
+
+/* ============================================================
+   Switch
+   ============================================================ */
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font: 500 17px var(--font-body);
+}
+
+.switch__track {
+  flex-shrink: 0;
+  position: relative;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  background: var(--color-stone);
+  border: none;
+  border-bottom: 2px solid var(--color-stone-edge);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.switch__track[aria-checked='true'] {
+  background: var(--color-blue);
+  border-bottom-color: var(--color-blue-edge);
+}
+.switch__track:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.switch__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-card);
+  box-shadow: 0 1px 2px rgba(22, 24, 31, 0.25);
+  transition: transform 0.2s;
+}
+.switch__track[aria-checked='true'] .switch__knob {
+  transform: translateX(20px);
+}
+
+/* ============================================================
+   Responsive: tablet keeps one pillar per side, phone drops the temple
+   ============================================================ */
+/* 1444px = 700px chat + two 372px colonnades (40 + 3×64 + 2×50 + 40); narrower squeezes the chat */
+@media (max-width: 1443px) {
+  .pillar:not(:nth-child(2)) {
+    display: none;
+  }
+  .colonnade {
+    padding: 0 40px;
+  }
+}
+
+@media (max-width: 699px) {
+  .temple__roof,
+  .temple__steps,
+  .colonnade {
+    display: none;
+  }
+  .chat__messages {
+    padding: 30px 10px;
+  }
+  .message-input {
+    margin: 0 10px;
+  }
+  .welcome {
+    padding: 40px 10px;
+  }
+}
