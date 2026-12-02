@@ -100,7 +100,7 @@ Keep new replies to 1–3 sentences. Questions it doesn't recognise fall through
 **Integration status** (update this as each pull request is merged)
 - [x] Step 1: data files
 - [x] Step 2: helper tools (`textTools`, `typoTools`, `settings`)
-- [ ] Step 3: matching logic + tests
+- [x] Step 3: matching logic + tests
 - [ ] Step 4: connected in `index.js`, switch OFF by default
 - [ ] Step 5: switch ON by default (`USE_PREDICTED_REPLIES=false` turns it off)
 
