@@ -7,6 +7,7 @@
 // function, so they can be compared fairly.
 const stopWords = require('../data/stopWords.json');
 const synonyms = require('../data/synonyms.json');
+const abbreviations = require('../data/abbreviations.json');
 
 // 1a. Lower case, expand short forms, remove punctuation
 /**
@@ -29,6 +30,21 @@ function cleanText(text) {
     .replace(/[^a-z0-9\s]/g, ' ') // anything that isn't a letter, number or space → space
     .replace(/\s+/g, ' ')        // many spaces → one space
     .trim();
+}
+
+// 1a+. Spell out text-speak so it matches like the full words: "wyd" → "what are you doing", "idk" → "unsure"
+/**
+ * Replaces abbreviations with the words they stand for; fillers like "tbh" map to nothing and are dropped.
+ * Done before the other steps, so an abbreviation can stand for several words.
+ * @param {string} text Text from cleanText.
+ * @returns {string} The text with every abbreviation spelled out.
+ */
+function expandAbbreviations(text) {
+  return text
+    .split(' ')
+    .map((word) => (Object.hasOwn(abbreviations, word) ? abbreviations[word] : word))
+    .filter(Boolean)
+    .join(' ');
 }
 
 // 1b. Cut common word endings so different forms look the same
@@ -68,7 +84,7 @@ function useSynonym(word) {
  * @returns {string[]} Cleaned, stemmed, synonym-mapped words with filler words and repeats removed.
  */
 function getImportantWords(text) {
-  const words = cleanText(text).split(' ');
+  const words = expandAbbreviations(cleanText(text)).split(' ');
   const result = [];
 
   for (const word of words) {

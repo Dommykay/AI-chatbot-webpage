@@ -5,6 +5,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 
 - `client/` — React 19 + Vite frontend. Built from a Figma design, then rewritten by hand.
 - `server/` — Express backend (`index.js`, port 3002): `POST /api/chat`, and it serves the built client. It does no page routing: every non-API GET gets `client/dist/index.html`.
+- `POST /api/chat` tries, in order: `dialogue.json` → predicted replies → the AI (`server/llmReply.js`, only when `LLM_API_KEY` holds an Anthropic API key) → the fallback text. The AI gets a short task note, `server/data/persona.md` (who Alexander is and how he talks; edit his voice there) and the chat as labelled `User:` / `Alexander:` lines, and answers as JSON `{ reply, sources, mood }`. In Student mode it must cite sources or decline. Any AI error is logged and falls through to the fallback.
 
 ## Commands (run from repo root)
 
@@ -80,9 +81,10 @@ Keep new replies to 1–3 sentences, and give each new question 3 versions. Ques
   - `mood` is only `composed` or `thoughtful`; these are the values the frontend portrait supports.
   - Every `followUps` item must itself match a predicted question.
 - `data/synonyms.json`, `data/stopWords.json`: word lists used by the matcher.
+- `data/abbreviations.json`: text-speak spelled out before anything else (`wyd` → `what are you doing`, `idk` → `unsure`); `""` drops a filler like `tbh`. Map to words that don't land on the wrong topic (`omg` → `wow`, not `god`).
 - `matching/predictedReply.js`: **main file**. It only lists the steps; each step is one function in its own file:
   - `conversation.js`: user questions from `message` + `history`
-  - `textTools.js`: sentence → important words (lower case, drop filler words, cut endings, synonyms)
+  - `textTools.js`: sentence → important words (lower case, spell out abbreviations, drop filler words, cut endings, synonyms)
   - `typoTools.js`: word comparison that allows small typos
   - `predictedList.js`: loads the questions file once
   - `candidates.js`: topic check (topic word, OR exactly one of the examples, OR a follow-up in the right place)

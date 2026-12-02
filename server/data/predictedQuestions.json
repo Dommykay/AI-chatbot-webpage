@@ -1612,5 +1612,54 @@
       "What should I listen to?",
       "Give me some music to study to"
     ]
+  },
+  {
+    "id": "laughing",
+    "topicWords": [
+      "haha"
+    ],
+    "examples": [
+      "haha",
+      "lol",
+      "lmao",
+      "That is hilarious",
+      "lol that is so funny"
+    ]
+  },
+  {
+    "id": "unsure",
+    "topicWords": [
+      "unsure"
+    ],
+    "examples": [
+      "idk",
+      "I am not sure",
+      "I am unsure",
+      "dunno"
+    ]
+  },
+  {
+    "id": "agree",
+    "topicWords": [
+      "exactly",
+      "agree",
+      "facts",
+      "indeed"
+    ],
+    "examples": [
+      "ikr",
+      "Exactly",
+      "I agree",
+      "Facts"
+    ]
+  },
+  {
+    "id": "what-are-you-doing",
+    "topicWords": [],
+    "examples": [
+      "wyd",
+      "What are you doing?",
+      "What are you up to?"
+    ]
   }
 ]

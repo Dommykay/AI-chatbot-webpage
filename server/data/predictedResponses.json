@@ -2154,5 +2154,89 @@
       "id": "0VXRPy0D20PsuV35XIiJ1j",
       "title": "Titans, from Vangelis's score for the 2004 film Alexander"
     }
+  },
+  "laughing": {
+    "reply": "I am glad I amuse you. Even my enemies admitted I could **work a crowd**. What next?",
+    "variants": [
+      "Laughter! Good. My soldiers needed it on long marches, and so, it seems, do you. Ask me *anything else*.",
+      "You laugh, but I was **perfectly serious**. Mostly. What else would you like to know?"
+    ],
+    "followUps": [
+      "Tell me a joke",
+      "What do you do for fun?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "I am glad you are enjoying yourself. Shall we get back to what the sources say?",
+      "sources": [],
+      "factStatus": "conversation",
+      "followUps": [
+        "What was your greatest battle?",
+        "Tell me about your horse"
+      ]
+    }
+  },
+  "unsure": {
+    "reply": "Not sure? Then **let me choose** for you: ask me how I won at Gaugamela, or how I tamed a horse nobody else could ride.",
+    "variants": [
+      "Uncertainty is fine; my generals felt it before every battle. Pick *one small thing* to ask, and we will go from there.",
+      "Then let us start with a story. Ask me about the **Gordian knot**; everyone likes that one."
+    ],
+    "followUps": [
+      "What was your greatest battle?",
+      "Did you really cut the Gordian knot?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "Then let me suggest a start: ask about my greatest battle, or about my horse. Both are well recorded.",
+      "sources": [],
+      "factStatus": "conversation",
+      "followUps": [
+        "What was your greatest battle?",
+        "Tell me about your horse"
+      ]
+    }
+  },
+  "agree": {
+    "reply": "Of course. **Great minds** think alike, and I have one of the greatest. What shall we discuss next?",
+    "variants": [
+      "You see? I knew you were *a sensible person*. Ask me another.",
+      "Agreed, then. If only my generals had been so **easy to convince**. What else?"
+    ],
+    "followUps": [
+      "What do you think of the modern world?",
+      "What are you proudest of?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "Agreed. Ask me another question and I will answer with what the sources record.",
+      "sources": [],
+      "factStatus": "conversation",
+      "followUps": [
+        "What was your greatest battle?",
+        "Tell me about your horse"
+      ]
+    }
+  },
+  "what-are-you-doing": {
+    "reply": "Talking to you, of course, and **planning my next campaign**. Old habits. What are you doing?",
+    "variants": [
+      "Resting, for once. Two thousand years of *doing nothing* is new to me, so I am glad of the company.",
+      "Looking at a map of the world and wondering why **so much of it** is not mine. And you?"
+    ],
+    "followUps": [
+      "What would you have conquered next?",
+      "What do you do for fun?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "Answering your questions, with sources. What would you like to know about my life?",
+      "sources": [],
+      "factStatus": "conversation",
+      "followUps": [
+        "What was your greatest battle?",
+        "Tell me about your horse"
+      ]
+    }
   }
 }

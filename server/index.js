@@ -25,6 +25,21 @@ try {
   console.error('Predicted replies not loaded:', err.message);
 }
 
+// ---- AI replies (Claude) ----
+// Only when LLM_API_KEY is set; loaded safely like the predicted replies.
+/**
+ * Asks Claude for Alexander's reply (see llmReply.js), or null when LLM_API_KEY isn't set or llmReply.js failed to load.
+ * @type {((message: string, history?: object[], learnerMode?: boolean) => Promise<{ reply: string, sources: string[], mood: string }>) | null}
+ */
+let getLlmReply = null;
+if (process.env.LLM_API_KEY) {
+  try {
+    ({ getLlmReply } = require('./llmReply'));
+  } catch (err) {
+    console.error('AI replies not loaded:', err.message);
+  }
+}
+
 const app = express();
 const PORT = 3002;
 app.use(cors());
@@ -219,8 +234,27 @@ app.post('/api/chat', async (req, res) => {
       });
     }
 
-    // When the AI is added: with learnerMode (Student mode) on it must cite sources and decline anything they don't record.
-    if (process.env.LLM_API_KEY) {
+    // Nothing matched: ask the AI. In Student mode it cites sources and declines anything they don't record.
+    // Any failure (no network, refusal, bad output) falls through to the fallback below.
+    if (getLlmReply) {
+      try {
+        const ai = await getLlmReply(message, history, learnerMode);
+        return res.json({
+          messages: buildBubbles(ai.reply, device),
+          timestamp,
+          portraitMood: ai.mood,
+          factStatus: ai.sources.length ? 'historical_record' : 'uncertain_or_disputed',
+          sourceTraditions: [],
+          pronunciations: [],
+          artifact: null,
+          sources: ai.sources.map((title) => ({ title })),
+          embed: null,
+          suggestedReplies: [],
+          context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
+        });
+      } catch (err) {
+        console.error('AI reply failed:', err.message);
+      }
     }
     const fallbackNode = dialogue.fallback || {};
     const fallbackBody = Array.isArray(fallbackNode.messages)

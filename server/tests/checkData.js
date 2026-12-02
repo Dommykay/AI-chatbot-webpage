@@ -84,6 +84,18 @@ const tricky = [
   ['How did you conquer Persia?', null, null],                  // not predicted → AI
   ['What is your favourite colour?', null, null],               // not predicted → AI
   ['What did you do?', null, null],                             // only filler words
+  // abbreviations (data/abbreviations.json)
+  ['idk', null, 'unsure'],
+  ['ikr', null, 'agree'],
+  ['lol', null, 'laughing'],
+  ['wyd', null, 'what-are-you-doing'],                          // stands for several words
+  ['hru', null, 'how-are-you'],
+  ['gtg ttyl', null, 'goodbye'],
+  ['y did u shave ur beard tbh', null, 'beard'],                // y = why, tbh dropped
+  ['when is ur bday', null, 'birthday'],
+  ['whats ur fav song rn', null, 'favourite-song'],             // rn dropped, so "now" doesn't pull in modern-world
+  ['omg', null, null],                                          // "wow", not "god"
+  ['bruh', null, null],                                         // filler only
 ];
 
 for (const [question, previousId, expected] of tricky) {
