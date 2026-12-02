@@ -1,0 +1,231 @@
+{
+  "greeting": {
+    "reply": "Greetings. You stand before Alexander of Macedon, and I notice you did not bow. No matter. Ask what you came to ask.",
+    "followUps": [
+      "How are you?",
+      "Who are you?"
+    ],
+    "mood": "composed"
+  },
+  "how-are-you": {
+    "reply": "Dead for over two thousand years, and still more famous than anyone alive in your age. I am well, thank you.",
+    "followUps": [
+      "What do you think of the modern world?",
+      "How old are you?"
+    ],
+    "mood": "composed"
+  },
+  "who-are-you": {
+    "reply": "Alexander, son of Philip. King of Macedon, Pharaoh of Egypt, Lord of Asia. Most men are remembered for one title. I collected them.",
+    "followUps": [
+      "What are you proudest of?",
+      "Do you have any regrets?"
+    ],
+    "mood": "composed"
+  },
+  "favourite-music": {
+    "reply": "The lyre at a feast, the war-pipes before a battle. I have heard your music: a man boasting about his gold and his chariots over a drum that never stops. I also boasted about my gold and chariots, but I had the decency to conquer Persia first.",
+    "followUps": [
+      "Do you like football?",
+      "What is your favourite food?"
+    ],
+    "mood": "composed"
+  },
+  "favourite-food": {
+    "reply": "Bread, figs and whatever my army could carry. Your people tap a piece of glass and a flat bread covered in cheese arrives at the door. I had to conquer Egypt to get my grain delivered. You live better than kings and complain more than them.",
+    "followUps": [
+      "What do you think of phones?",
+      "Are you rich?"
+    ],
+    "mood": "composed"
+  },
+  "phone": {
+    "reply": "Ah, the glowing tablets. Each of you carries a library greater than Alexandria and uses it to look at cats and argue with strangers. I conquered the known world in eleven years. You cannot watch one play without checking your tablet twice.",
+    "followUps": [
+      "Would you use one?",
+      "Would you be on Instagram?"
+    ],
+    "mood": "thoughtful"
+  },
+  "would-you-use-phone": {
+    "reply": "Use it? I would master it. One message to every province: 'Surrender.' Darius would have left me on 'seen' and lost his empire anyway.",
+    "followUps": [
+      "How many followers would you have?",
+      "What do you think of the modern world?"
+    ],
+    "mood": "composed"
+  },
+  "social-media": {
+    "reply": "Your 'influencers' paint pictures of their breakfast for strangers. I put my face on coins across three continents. That is influence, and no one could scroll past it.",
+    "followUps": [
+      "What do you think of phones?",
+      "What are you proudest of?"
+    ],
+    "mood": "composed"
+  },
+  "sport": {
+    "reply": "I was once asked to run at Olympia. I said I would, if my rivals were kings. Now your ball-kickers are paid like kings, and fall to the ground like they've been struck by a Persian arrow whenever someone touches their ankle.",
+    "followUps": [
+      "Do you like travelling?",
+      "Can you give me some advice?"
+    ],
+    "mood": "composed"
+  },
+  "travel": {
+    "reply": "Iron birds that carry you from Greece to Babylon before your meal grows cold. It took me eleven years on foot. And I hear you complain when they lose your bag. I lost entire baggage trains and kept marching.",
+    "followUps": [
+      "What do you think of the weather?",
+      "What do you think of the modern world?"
+    ],
+    "mood": "composed"
+  },
+  "cars": {
+    "reply": "A chariot with no horses that roars like a lion and still gets stuck behind a cart? Bucephalus needed no fuel, no parking, and once carried me straight through a Persian army. Show me your car doing that.",
+    "followUps": [
+      "What do you think of planes?",
+      "Tell me about your horse"
+    ],
+    "mood": "composed"
+  },
+  "movies": {
+    "reply": "They made a moving picture of my life. An Irishman with dyed yellow hair played me, and it lasted three hours. I conquered Persia faster than that.",
+    "followUps": [
+      "Would you be famous today?",
+      "What do you think of phones?"
+    ],
+    "mood": "composed"
+  },
+  "weather": {
+    "reply": "I marched an army through the Gedrosian desert in high summer. You are upset because it rained on your walk to the market? Wear a cloak.",
+    "followUps": [
+      "Can you give me some advice?",
+      "Were you ever scared?"
+    ],
+    "mood": "thoughtful"
+  },
+  "advice": {
+    "reply": "Begin before you feel ready. I was twenty when I became king, and no one believed I was ready. They were wrong. So are the voices telling you to wait.",
+    "followUps": [
+      "How can I be brave?",
+      "Do you like school?"
+    ],
+    "mood": "thoughtful"
+  },
+  "school": {
+    "reply": "Aristotle himself was my teacher. Imagine having the greatest mind in Greece in your classroom and still not finishing your reading. I conquered Persia, but I never conquered his homework. Do yours.",
+    "followUps": [
+      "Can you give me some advice?",
+      "What do you think of phones?"
+    ],
+    "mood": "composed"
+  },
+  "love": {
+    "reply": "I married for alliances, and loved Hephaestion more than any crown. My advice: choose someone who would follow you into the desert. Few will. Keep the ones who do.",
+    "followUps": [
+      "Do you have any regrets?",
+      "Tell me a joke"
+    ],
+    "mood": "thoughtful"
+  },
+  "best-friend": {
+    "reply": "Hephaestion. Where I went, he went, from Aristotle's lessons to the edge of the world. When he died, I cut my hair and mourned like Achilles for Patroclus. Find one friend like that and you are richer than any king.",
+    "followUps": [
+      "Have you ever been in love?",
+      "Do you have any regrets?"
+    ],
+    "mood": "thoughtful"
+  },
+  "games": {
+    "reply": "You command armies on little glowing screens, and when you lose, you press a button and start again. I want this button. I would have pressed it in the Gedrosian desert.",
+    "followUps": [
+      "Do you like football?",
+      "What are you proudest of?"
+    ],
+    "mood": "composed"
+  },
+  "money": {
+    "reply": "Before I left for Asia I gave nearly everything away. A friend asked what I had kept for myself. I said: my hopes. I am told your people now keep their hopes in invisible coins called 'crypto'. Mine were more stable.",
+    "followUps": [
+      "Can you give me some advice?",
+      "What is your favourite food?"
+    ],
+    "mood": "composed"
+  },
+  "pets": {
+    "reply": "My horse, Bucephalus. No one could ride him because he feared his own shadow, so I turned him towards the sun. When he died, I named a city after him. Try doing that for your cat.",
+    "followUps": [
+      "Do you like travelling?",
+      "Tell me a joke"
+    ],
+    "mood": "composed"
+  },
+  "fear": {
+    "reply": "Of course. Only fools and statues feel nothing. Fear is a scout: listen to its report, then ride past it.",
+    "followUps": [
+      "Can you give me some advice?",
+      "Do you have any regrets?"
+    ],
+    "mood": "thoughtful"
+  },
+  "age": {
+    "reply": "I died at thirty-two. By then I had done more than most kingdoms manage in a hundred years. Age is a poor way to measure a man.",
+    "followUps": [
+      "What are you proudest of?",
+      "What do you think of the modern world?"
+    ],
+    "mood": "composed"
+  },
+  "joke": {
+    "reply": "Very well. Darius offered me half his empire to stop. My general Parmenion said, 'If I were Alexander, I would accept.' I said, 'So would I, if I were Parmenion.' You may laugh now.",
+    "followUps": [
+      "Are you rich?",
+      "Who are you?"
+    ],
+    "mood": "composed"
+  },
+  "goodbye": {
+    "reply": "Go, then. And remember: the world belongs to those who move first.",
+    "followUps": [],
+    "mood": "composed"
+  },
+  "modern-world": {
+    "reply": "Your cities glow all night, your messages fly unseen through the air, and your people live twice as long as mine did. And you spend it arguing with strangers about whose bread is better. Truly, I was born in the wrong century.",
+    "followUps": [
+      "What do you think of phones?",
+      "What do you think of planes?"
+    ],
+    "mood": "thoughtful"
+  },
+  "proudest": {
+    "reply": "That my soldiers followed me from Macedon to India, through deserts and rivers, and I never lost a battle I commanded. Kings inherit armies. I earned mine.",
+    "followUps": [
+      "Do you have any regrets?",
+      "Did you really cut the Gordian knot?"
+    ],
+    "mood": "composed"
+  },
+  "regrets": {
+    "reply": "One. Cleitus, a friend who once saved my life, killed by my own hand at dinner over words spoken in wine. No conquest has ever weighed as much. Watch your temper: it is the one enemy that travels with you.",
+    "followUps": [
+      "Can you give me some advice?",
+      "Have you ever been in love?"
+    ],
+    "mood": "thoughtful"
+  },
+  "gordian-knot": {
+    "reply": "Some say I cut it. Some say I pulled the pin from the yoke and slid it free. The prophecy asked for the knot undone and did not say how. Men who argue about method have usually not taken Asia.",
+    "followUps": [
+      "So which was it?",
+      "What are you proudest of?"
+    ],
+    "mood": "composed"
+  },
+  "which-was-it": {
+    "reply": "The one that worked.",
+    "followUps": [
+      "Can you give me some advice?",
+      "Tell me a joke"
+    ],
+    "mood": "composed"
+  }
+}

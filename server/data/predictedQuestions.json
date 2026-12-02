@@ -1,0 +1,526 @@
+[
+  {
+    "id": "greeting",
+    "topicWords": [
+      "hello",
+      "hi",
+      "hey",
+      "greetings",
+      "morning",
+      "evening",
+      "afternoon"
+    ],
+    "examples": [
+      "Hello",
+      "Hi",
+      "Hey Alexander",
+      "Good morning",
+      "Greetings"
+    ]
+  },
+  {
+    "id": "how-are-you",
+    "topicWords": [
+      "doing",
+      "feeling",
+      "going",
+      "okay"
+    ],
+    "examples": [
+      "How are you?",
+      "How are you doing?",
+      "How's it going?",
+      "Are you okay?",
+      "How are you feeling today?"
+    ]
+  },
+  {
+    "id": "who-are-you",
+    "topicWords": [
+      "name",
+      "introduce",
+      "call"
+    ],
+    "examples": [
+      "Who are you?",
+      "What is your name?",
+      "Introduce yourself",
+      "What should I call you?"
+    ]
+  },
+  {
+    "id": "favourite-music",
+    "topicWords": [
+      "music",
+      "song",
+      "listen",
+      "band",
+      "singer",
+      "rap",
+      "spotify",
+      "concert",
+      "dance"
+    ],
+    "examples": [
+      "What is your favourite music?",
+      "What music do you listen to?",
+      "What's your favourite song?",
+      "Do you like modern music?",
+      "Can you dance?",
+      "Do you listen to rap?"
+    ]
+  },
+  {
+    "id": "favourite-food",
+    "topicWords": [
+      "food",
+      "eat",
+      "hungry",
+      "dish",
+      "meal",
+      "dinner",
+      "lunch",
+      "breakfast",
+      "pizza",
+      "burger",
+      "cook",
+      "drink",
+      "wine"
+    ],
+    "examples": [
+      "What is your favourite food?",
+      "What do you like to eat?",
+      "Are you hungry?",
+      "Do you like pizza?",
+      "What did you drink?"
+    ]
+  },
+  {
+    "id": "phone",
+    "topicWords": [
+      "phone",
+      "internet",
+      "technology",
+      "computer",
+      "ai",
+      "screen",
+      "wifi",
+      "robot"
+    ],
+    "examples": [
+      "What do you think of phones?",
+      "Do you know what the internet is?",
+      "What do you think about modern technology?",
+      "Have you heard of AI?",
+      "Are you a robot?"
+    ]
+  },
+  {
+    "id": "would-you-use-phone",
+    "topicWords": [],
+    "followUpOf": [
+      "phone"
+    ],
+    "examples": [
+      "Would you use one?",
+      "Would you have used one?",
+      "Would you want one?"
+    ]
+  },
+  {
+    "id": "social-media",
+    "topicWords": [
+      "instagram",
+      "tiktok",
+      "follower",
+      "famous",
+      "influencer",
+      "youtube",
+      "twitter",
+      "snapchat",
+      "viral",
+      "post"
+    ],
+    "examples": [
+      "Would you be on Instagram?",
+      "Do you have TikTok?",
+      "How many followers would you have?",
+      "Would you be famous today?"
+    ]
+  },
+  {
+    "id": "sport",
+    "topicWords": [
+      "football",
+      "sport",
+      "gym",
+      "olympics",
+      "basketball",
+      "race",
+      "team",
+      "workout",
+      "exercise",
+      "fit"
+    ],
+    "examples": [
+      "Do you like football?",
+      "What sport do you play?",
+      "Do you go to the gym?",
+      "Would you watch the Olympics?"
+    ]
+  },
+  {
+    "id": "travel",
+    "topicWords": [
+      "plane",
+      "fly",
+      "travel",
+      "train",
+      "holiday",
+      "vacation",
+      "airport",
+      "trip"
+    ],
+    "examples": [
+      "What do you think of planes?",
+      "Where would you go on holiday?",
+      "Do you like travelling?",
+      "Have you ever been on a plane?"
+    ]
+  },
+  {
+    "id": "cars",
+    "topicWords": [
+      "car",
+      "drive",
+      "driving",
+      "engine",
+      "licence",
+      "license",
+      "motorbike"
+    ],
+    "examples": [
+      "What do you think of cars?",
+      "Would you like to drive a car?",
+      "What car would you drive?",
+      "Do you like fast cars?"
+    ]
+  },
+  {
+    "id": "movies",
+    "topicWords": [
+      "movie",
+      "film",
+      "netflix",
+      "tv",
+      "series",
+      "cinema",
+      "actor"
+    ],
+    "examples": [
+      "Have you seen any movies?",
+      "Is there a film about you?",
+      "Do you watch Netflix?",
+      "Who played you in the movie?"
+    ]
+  },
+  {
+    "id": "weather",
+    "topicWords": [
+      "weather",
+      "rain",
+      "hot",
+      "cold",
+      "sun",
+      "snow",
+      "sunny",
+      "raining",
+      "winter",
+      "summer"
+    ],
+    "examples": [
+      "What do you think of the weather?",
+      "Is it hot where you are?",
+      "Do you like rain?",
+      "Do you prefer summer or winter?"
+    ]
+  },
+  {
+    "id": "advice",
+    "topicWords": [
+      "advice",
+      "motivation",
+      "motivate",
+      "lazy",
+      "tired",
+      "quit",
+      "give",
+      "stressed",
+      "success",
+      "successful",
+      "goal"
+    ],
+    "examples": [
+      "Can you give me some advice?",
+      "How do I stay motivated?",
+      "I feel lazy today",
+      "How can I be successful?",
+      "I want to give up"
+    ]
+  },
+  {
+    "id": "school",
+    "topicWords": [
+      "school",
+      "homework",
+      "exam",
+      "study",
+      "teacher",
+      "test",
+      "university",
+      "class",
+      "learn",
+      "aristotle"
+    ],
+    "examples": [
+      "Do you like school?",
+      "Can you help with my homework?",
+      "How do I study for exams?",
+      "Who was your teacher?"
+    ]
+  },
+  {
+    "id": "love",
+    "topicWords": [
+      "love",
+      "girlfriend",
+      "boyfriend",
+      "crush",
+      "marry",
+      "married",
+      "wife",
+      "dating",
+      "relationship",
+      "romance"
+    ],
+    "examples": [
+      "Have you ever been in love?",
+      "Do you have a girlfriend?",
+      "Were you married?",
+      "Any advice for my crush?"
+    ]
+  },
+  {
+    "id": "best-friend",
+    "topicWords": [
+      "friend",
+      "hephaestion"
+    ],
+    "examples": [
+      "Who is your best friend?",
+      "Do you have friends?",
+      "Tell me about Hephaestion",
+      "Who was your closest friend?"
+    ]
+  },
+  {
+    "id": "games",
+    "topicWords": [
+      "game",
+      "gaming",
+      "fortnite",
+      "minecraft",
+      "xbox",
+      "playstation",
+      "chess",
+      "play"
+    ],
+    "examples": [
+      "Do you play video games?",
+      "What is your favourite game?",
+      "Have you played Fortnite?",
+      "Do you like chess?"
+    ]
+  },
+  {
+    "id": "money",
+    "topicWords": [
+      "money",
+      "rich",
+      "job",
+      "salary",
+      "work",
+      "wealth",
+      "gold",
+      "pay",
+      "career",
+      "poor"
+    ],
+    "examples": [
+      "Are you rich?",
+      "How do I make money?",
+      "What job should I get?",
+      "Do you like money?"
+    ]
+  },
+  {
+    "id": "pets",
+    "topicWords": [
+      "pet",
+      "dog",
+      "cat",
+      "animal",
+      "horse",
+      "bucephalus"
+    ],
+    "examples": [
+      "Do you have a pet?",
+      "Do you like dogs?",
+      "Tell me about your horse",
+      "Do you like cats?"
+    ]
+  },
+  {
+    "id": "fear",
+    "topicWords": [
+      "fear",
+      "scared",
+      "afraid",
+      "nervous",
+      "anxious",
+      "brave",
+      "courage",
+      "worry"
+    ],
+    "examples": [
+      "Were you ever scared?",
+      "What are you afraid of?",
+      "How can I be brave?",
+      "I'm nervous"
+    ]
+  },
+  {
+    "id": "age",
+    "topicWords": [
+      "old",
+      "age",
+      "birthday",
+      "young"
+    ],
+    "examples": [
+      "How old are you?",
+      "When is your birthday?",
+      "How old were you when you died?",
+      "How young were you when you became king?"
+    ]
+  },
+  {
+    "id": "joke",
+    "topicWords": [
+      "joke",
+      "funny",
+      "laugh",
+      "humour"
+    ],
+    "examples": [
+      "Tell me a joke",
+      "Are you funny?",
+      "Make me laugh",
+      "Do you have a sense of humour?"
+    ]
+  },
+  {
+    "id": "goodbye",
+    "topicWords": [
+      "bye",
+      "goodbye",
+      "thanks",
+      "thank",
+      "later",
+      "farewell",
+      "goodnight",
+      "night"
+    ],
+    "examples": [
+      "Bye",
+      "Goodbye",
+      "Thank you",
+      "Thanks Alexander",
+      "See you later",
+      "Good night"
+    ]
+  },
+  {
+    "id": "modern-world",
+    "topicWords": [
+      "today",
+      "modern",
+      "world",
+      "future",
+      "now",
+      "century"
+    ],
+    "examples": [
+      "What do you think of the modern world?",
+      "What would you do if you lived today?",
+      "What do you think of the 21st century?"
+    ]
+  },
+  {
+    "id": "proudest",
+    "topicWords": [
+      "proud",
+      "proudest",
+      "achievement",
+      "greatest",
+      "accomplish"
+    ],
+    "examples": [
+      "What are you proudest of?",
+      "What was your greatest achievement?",
+      "What was your best achievement?"
+    ]
+  },
+  {
+    "id": "regrets",
+    "topicWords": [
+      "regret",
+      "mistake",
+      "sorry",
+      "wrong"
+    ],
+    "examples": [
+      "Do you have any regrets?",
+      "What was your biggest mistake?",
+      "Do you regret anything?"
+    ]
+  },
+  {
+    "id": "gordian-knot",
+    "topicWords": [
+      "gordian",
+      "knot",
+      "gordium"
+    ],
+    "examples": [
+      "Did you really cut the Gordian knot?",
+      "Tell me about the Gordian knot",
+      "How did you undo the knot?"
+    ]
+  },
+  {
+    "id": "which-was-it",
+    "topicWords": [
+      "sword",
+      "pin"
+    ],
+    "followUpOf": [
+      "gordian-knot"
+    ],
+    "examples": [
+      "So which was it?",
+      "Which one is true?",
+      "Did you cut it or pull out the pin?"
+    ]
+  }
+]
