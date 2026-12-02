@@ -47,3 +47,61 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 - The temple sun is a separate image from the roof so the roof can stretch without distorting it. It's capped at 8% of the roof width to stay inside the blue triangle.
 - Breakpoints in `components.css`: phone ≤ 699px (no temple, no margin), tablet ≤ 1475px (one pillar per side). 1476 = 700 chat + 2 × 372 colonnade + 2 × 16 `--temple-margin`. Update it by hand if the pillar, chat or margin sizes change.
 - Height breakpoint: ≤ 850px tall hides the roof and steps and the top margin (pillars stay and start at the very top). 851 = 587 Welcome content + 200 roof + 48 steps + 16 margin. Update it by hand if any of those heights change.
+
+## Predicted replies (question → written answer)
+
+Owner: Daniel. Ask them before changing how matching works.
+
+**What it does.** It answers common everyday questions ("hello", "favourite music?", "what do you think of phones?") with pre-written replies in Alexander's voice.
+
+**Tone:**
+- Proud but wise, describing modern things in ancient terms (planes are "iron birds", phones are "glowing tablets").
+- Modern topics (cars, music, phones, social media, films, sport, games) are played for laughs.
+- Personal topics (regrets, love, friends, fear) stay serious.
+
+Keep new replies to 1–3 sentences. Questions it doesn't recognise fall through to the normal fallback (later, the AI).
+
+**Files**
+- `data/predictedQuestions.json`: one entry per question.
+  - `id`
+  - `topicWords`: at least one must appear in the question
+  - `examples`: 3–5 ways people ask it
+  - `followUpOf` (optional): this entry only matches straight after one of these ids
+- `data/predictedResponses.json`: `id` → `{ reply, followUps, mood }`.
+  - `mood` is only `composed` or `thoughtful`; these are the values the frontend portrait supports.
+  - Every `followUps` item must itself match a predicted question.
+- `data/synonyms.json`, `data/stopWords.json`: word lists used by the matcher.
+- `matching/predictedReply.js`: **main file**. It only lists the steps; each step is one function in its own file:
+  - `conversation.js`: user questions from `message` + `history`
+  - `textTools.js`: sentence → important words (lower case, drop filler words, cut endings, synonyms)
+  - `typoTools.js`: word comparison that allows small typos
+  - `predictedList.js`: loads the questions file once
+  - `candidates.js`: topic check (topic word, OR exactly one of the examples, OR a follow-up in the right place)
+  - `scoring.js`: 0–1 similarity score; topic words count double
+  - `decision.js`: accept only if score ≥ 0.5 AND clearly ahead of the second best; otherwise return null
+  - `responses.js`: looks up the reply
+  - `settings.js`: all tunable numbers
+- `tests/checkData.js`: automatic checks. `tests/tryMatcher.js "question"` shows every step for one question.
+
+**How it plugs into `index.js`**
+- In `POST /api/chat` it runs **after** `findDialogueMatch` (so `dialogue.json` wins) and **before** the fallback.
+- Its reply uses the same response shape as the other replies (`messages` via `buildBubbles`, `portraitMood`, `suggestedReplies`…).
+- The switch is `USE_PREDICTED_REPLIES` (env var).
+- It's loaded and called inside `try/catch`, so if it breaks, the chat falls back instead of crashing.
+
+**Rules when working on it**
+- Run `node tests/checkData.js` after ANY change to `data/` or `matching/`. It must print "All good ✓".
+- Adding a question means adding the entry to `predictedQuestions.json` AND the same `id` to `predictedResponses.json`, then running the checks.
+- If a question is ambiguous, make it return null, not a wrong answer. Don't lower `MIN_SCORE` or `MIN_GAP` to force a match; add topic words, examples or synonyms instead.
+- Keep `predictedReply.js` as a list of steps. New logic goes in its own helper file.
+- No npm packages in `matching/`.
+- Don't edit `dialogue.json` or `sources.json` for this feature.
+
+**Integration status** (update this as each pull request is merged)
+- [x] Step 1: data files
+- [ ] Step 2: helper tools (`textTools`, `typoTools`, `settings`)
+- [ ] Step 3: matching logic + tests
+- [ ] Step 4: connected in `index.js`, switch OFF by default
+- [ ] Step 5: switch ON by default (`USE_PREDICTED_REPLIES=false` turns it off)
+
+Full step-by-step plan: `docs/predicted-replies-integration.md`.
