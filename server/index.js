@@ -7,6 +7,24 @@ const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 
+// ---- Predicted replies ----
+// OFF unless you start the server with USE_PREDICTED_REPLIES=true
+/** Whether POST /api/chat tries a pre-written predicted reply before the fallback. Set by the USE_PREDICTED_REPLIES env var. */
+const USE_PREDICTED_REPLIES = process.env.USE_PREDICTED_REPLIES === 'true';
+
+// Loaded safely: if anything in matching/ is broken, the chatbot keeps working without it
+/**
+ * Finds the predicted reply for a message (see matching/predictedReply.js), or null if matching/ failed to load,
+ * so a broken matcher can't stop the server starting.
+ * @type {((message: string, history?: object[]) => { id: string, reply: string, followUps: string[], mood: string } | null) | null}
+ */
+let getPredictedReply = null;
+try {
+  ({ getPredictedReply } = require('./matching/predictedReply'));
+} catch (err) {
+  console.error('Predicted replies not loaded:', err.message);
+}
+
 const app = express();
 const PORT = 3002;
 app.use(cors());
@@ -174,6 +192,31 @@ app.post('/api/chat', async (req, res) => {
         context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
       });
     }
+    // ---- Predicted replies: only used when dialogue.json had no match ----
+    let predicted = null;
+    if (USE_PREDICTED_REPLIES && getPredictedReply) {
+      try {
+        predicted = getPredictedReply(message, history);
+      } catch (err) {
+        console.error('Predicted replies failed:', err.message); // carry on to the fallback
+      }
+    }
+
+    if (predicted) {
+      return res.json({
+        messages: buildBubbles(predicted.reply, device),
+        timestamp,
+        portraitMood: predicted.mood,
+        factStatus: 'uncertain_or_disputed',
+        sourceTraditions: [],
+        pronunciations: [],
+        artifact: null,
+        sources: [],
+        suggestedReplies: predicted.followUps,
+        context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
+      });
+    }
+
     if (process.env.LLM_API_KEY) {
     }
     const fallbackNode = dialogue.fallback || {};

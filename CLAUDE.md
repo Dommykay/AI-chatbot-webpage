@@ -101,7 +101,7 @@ Keep new replies to 1–3 sentences. Questions it doesn't recognise fall through
 - [x] Step 1: data files
 - [x] Step 2: helper tools (`textTools`, `typoTools`, `settings`)
 - [x] Step 3: matching logic + tests
-- [ ] Step 4: connected in `index.js`, switch OFF by default
+- [x] Step 4: connected in `index.js`, switch OFF by default
 - [ ] Step 5: switch ON by default (`USE_PREDICTED_REPLIES=false` turns it off)
 
 Full step-by-step plan: `docs/predicted-replies-integration.md`.

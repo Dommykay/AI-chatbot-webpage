@@ -10,10 +10,10 @@
 /**
  * Whether a history item was written by the user, so only their questions are replayed.
  * @param {object} item One item from the request's history.
- * @returns {boolean} True if its role or sender is 'user'.
+ * @returns {boolean} True if its role, sender or from is 'user' (our frontend sends `from`).
  */
 function isUserMessage(item) {
-  return item && (item.role === 'user' || item.sender === 'user');
+  return item && (item.role === 'user' || item.sender === 'user' || item.from === 'user');
 }
 
 /**
