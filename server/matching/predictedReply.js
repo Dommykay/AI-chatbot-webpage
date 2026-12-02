@@ -1,0 +1,54 @@
+// MAIN FILE for predicted replies.
+// It only lists the steps. Every step is a function from another file.
+//
+// Used in index.js:   const predicted = getPredictedReply(message, history);
+const { getUserQuestions } = require('./conversation');
+const { getImportantWords } = require('./textTools');
+const { findCandidates } = require('./candidates');
+const { rankCandidates } = require('./scoring');
+const { isMatched } = require('./decision');
+const { getResponse } = require('./responses');
+
+// Returns { id, reply, followUps, mood } or null (= not one of our questions)
+/**
+ * The pre-written reply for a common question, so everyday questions get an in-character answer without the fallback.
+ * @param {string} message The new message.
+ * @param {object[]} [history=[]] Earlier messages, used to recognise follow-ups.
+ * @returns {{ id: string, reply: string, followUps: string[], mood: string } | null} The reply, or null if it isn't a predicted question.
+ */
+function getPredictedReply(message, history = []) {
+  const questions = getUserQuestions(message, history);
+
+  // Match every question in order, so follow-ups like "Would you use one?" know what came before
+  let previousId = null;
+  let matchedId = null;
+  for (const question of questions) {
+    matchedId = matchQuestion(question, previousId);
+    previousId = matchedId;
+  }
+
+  if (!matchedId) return null;
+  return getResponse(matchedId);
+}
+
+// Which predicted question is this? Returns its id, or null.
+/**
+ * Which predicted question a single question is, so it can be looked up or tested on its own.
+ * @param {string} question One question from the user.
+ * @param {string | null} [previousId=null] Id matched for the question before it, or null.
+ * @returns {string | null} The matched id, or null.
+ */
+function matchQuestion(question, previousId = null) {
+  const words = getImportantWords(question);
+  if (words.length === 0) return null;
+
+  const candidates = findCandidates(words, previousId);
+  if (candidates.length === 0) return null;
+
+  const ranked = rankCandidates(words, candidates, previousId);
+  if (!isMatched(ranked)) return null;
+
+  return ranked[0].id;
+}
+
+module.exports = { getPredictedReply, matchQuestion };
