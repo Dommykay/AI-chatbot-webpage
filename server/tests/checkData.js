@@ -169,9 +169,15 @@ for (const [id, response] of Object.entries(responses)) {
   }
   const embed = response.embed;
   if (!embed) continue;
-  if (!['audio', 'video'].includes(embed.kind)) fail(`${id}: embed kind must be audio or video`);
-  if (!String(embed.src).startsWith('https://upload.wikimedia.org/')) fail(`${id}: embed src must be on upload.wikimedia.org (the client plays nothing else)`);
-  if (!embed.title || !embed.credit || !embed.page) fail(`${id}: embed needs title, credit and page (licence attribution)`);
+  if (!embed.title) fail(`${id}: embed needs a title`);
+  if (embed.kind === 'spotify') {
+    if (!/^[A-Za-z0-9]{22}$/.test(embed.id)) fail(`${id}: Spotify embed needs a 22-character track id (the client plays nothing else)`);
+  } else if (['audio', 'video'].includes(embed.kind)) {
+    if (!String(embed.src).startsWith('https://upload.wikimedia.org/')) fail(`${id}: embed src must be on upload.wikimedia.org (the client plays nothing else)`);
+    if (!embed.credit || !embed.page) fail(`${id}: embed needs credit and page (licence attribution)`);
+  } else {
+    fail(`${id}: embed kind must be audio, video or spotify`);
+  }
 }
 const musicNormal = getPredictedReply('What is your favourite music?');
 const musicStudent = getPredictedReply('What is your favourite music?', [], true);
@@ -187,6 +193,13 @@ for (const [id, response] of Object.entries(responses)) {
   const versions = [response.reply, ...(response.variants || [])];
   if (versions.length < MIN_VERSIONS) fail(`${id}: only ${versions.length} version(s), needs ${MIN_VERSIONS}`);
   if (new Set(versions).size !== versions.length) fail(`${id}: two versions are identical`);
+}
+/** Ancient writers that only Student mode may name: playful answers are not a source and shouldn't look like one. */
+const SOURCE_NAMES = /\b(Arrian|Plutarch|Diodorus|Livy|Suetonius|Polybius|Herodotus|Strabo|Curtius)\b/;
+for (const [id, response] of Object.entries(responses)) {
+  for (const version of [response.reply, ...(response.variants || [])]) {
+    if (SOURCE_NAMES.test(version)) fail(`${id}: a playful answer names a source (${version.match(SOURCE_NAMES)[0]}); citations are for Student mode only`);
+  }
 }
 const knot = { reply: 'A', variants: ['B', 'C'] };
 const first = () => 0;

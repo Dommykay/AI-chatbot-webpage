@@ -422,6 +422,13 @@
   width: 100%;
   border-radius: var(--radius);
 }
+.chat-embed__spotify {
+  display: block;
+  width: 100%;
+  height: 152px; /* Spotify's compact player height */
+  border: 0;
+  border-radius: 12px;
+}
 .chat-embed__video {
   aspect-ratio: 16 / 9;
   background: var(--color-marble);

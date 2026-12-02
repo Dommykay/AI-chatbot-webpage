@@ -21,8 +21,11 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 - Every page is wrapped in `TempleLayout` (roof, pillars, steps, bust). It shows the gear only when given `onSettings`.
 - `client/src/chatApi.js` `getReply(messages)` is the single place that calls the backend. It waits at least 1 second so replies don't feel instant, and never throws (errors become a reply).
 - Student mode (Settings switch) is sent to `/api/chat` as `learnerMode`. The server then answers only from the ancient sources and returns `sources` (`{ title }`), shown under the bubble (`ChatMessage` `sources`). Flipping it mid-reply re-asks; the old answer is dropped.
+- Sources are named **only** in Student mode: citations on old messages hide when it is off (`ChatPage`), the line under the message box changes (`Disclaimer.jsx`), and `checkData.js` fails if a playful answer names an ancient writer.
 - Bot text may use `**bold**` and `*italic*` (`RichText.jsx`: React elements, never raw HTML; no nesting). User text is shown as typed. Citations use it too, for work titles (`Arrian, *Anabasis* 2.3`).
-- A reply may carry `embed` (`{ kind: 'audio' | 'video', src, title, credit, page }`), played by `ChatEmbed.jsx` under the bubble. Only `upload.wikimedia.org` files play (freely licensed, no tracking); `credit` + `page` are the licence attribution, so keep them. Never sent in Student mode.
+- A reply may carry `embed`, played by `ChatEmbed.jsx` under the bubble. Never sent in Student mode.
+  - `{ kind: 'audio' | 'video', src, title, credit, page }`: only `upload.wikimedia.org` files play (freely licensed, no tracking); `credit` + `page` are the licence attribution, so keep them.
+  - `{ kind: 'spotify', id, title }`: a Spotify track id only; the client builds the `open.spotify.com/embed/track/` URL. Check a new id with `https://open.spotify.com/oembed?url=https://open.spotify.com/track/<id>` first. The Spotify player sets Spotify's own cookies.
 - Sending is locked while `isTyping`. Back from the chat is also blocked then, so a late reply can't land in a new chat.
 
 ## Conventions (asked for by the team)

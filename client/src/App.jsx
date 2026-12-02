@@ -184,7 +184,7 @@ export default function App() {
     );
   }
 
-  const welcomePage = <WelcomePage onAsk={startChat} onSettings={openSettings} />;
+  const welcomePage = <WelcomePage onAsk={startChat} onSettings={openSettings} studentMode={studentMode} />;
   // Nothing to show on the chat page without a chat, so it sends you to Welcome.
   const chatPage = hasChat ? (
     <ChatPage
@@ -194,6 +194,7 @@ export default function App() {
       onSend={ask}
       onBack={startNewChat}
       onSettings={openSettings}
+      studentMode={studentMode}
     />
   ) : (
     <Navigate to="/" replace />

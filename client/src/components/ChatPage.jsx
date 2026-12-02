@@ -3,6 +3,7 @@ import TempleLayout from './TempleLayout.jsx';
 import BackButton from './BackButton.jsx';
 import ChatMessage from './ChatMessage.jsx';
 import MessageInput from './MessageInput.jsx';
+import Disclaimer from './Disclaimer.jsx';
 import { reduceMotion } from './motion.js';
 import './components.css';
 
@@ -15,9 +16,18 @@ import './components.css';
  * @param {(text: string) => void} props.onSend Called with the user's trimmed message.
  * @param {() => void} props.onBack Called by the back button (starts a new chat).
  * @param {() => void} props.onSettings Called by the gear button.
+ * @param {boolean} [props.studentMode=false] Whether Student mode is on. Citations only show while it is.
  * @returns {JSX.Element}
  */
-export default function ChatPage({ messages, isTyping, animateFrom = 0, onSend, onBack, onSettings }) {
+export default function ChatPage({
+  messages,
+  isTyping,
+  animateFrom = 0,
+  onSend,
+  onBack,
+  onSettings,
+  studentMode = false,
+}) {
   const listRef = useRef(null);
   const hasScrolled = useRef(false);
   // Whether the chat is too long to fit, so the list scrolls; both edges then fade, and stay faded
@@ -26,7 +36,12 @@ export default function ChatPage({ messages, isTyping, animateFrom = 0, onSend, 
   // The typing bubble sits in the same list at the index the reply will take, so React
   // reuses that element for the reply and it can grow from the dots into the message.
   const shown = isTyping ? [...messages, { from: 'bot', typing: true }] : messages;
-  const bubbles = shown.map((message, i) => ({ ...message, still: i < animateFrom }));
+  // Replies answered in Student mode keep their citations, but they only show while Student mode is on.
+  const bubbles = shown.map((message, i) => ({
+    ...message,
+    still: i < animateFrom,
+    sources: studentMode ? message.sources : [],
+  }));
 
   // Glide to the newest message whenever one is added or the typing bubble appears.
   // The first scroll is instant so returning from settings doesn't glide down the whole chat.
@@ -76,7 +91,7 @@ export default function ChatPage({ messages, isTyping, animateFrom = 0, onSend, 
         </div>
 
         <MessageInput onSend={onSend} disabled={isTyping} />
-        <p className="disclaimer">A character voice drawn from Arrian and Plutarch. Not a historical source.</p>
+        <Disclaimer studentMode={studentMode} />
       </section>
     </TempleLayout>
   );

@@ -1,6 +1,7 @@
 import TempleLayout from './TempleLayout.jsx';
 import MessageInput from './MessageInput.jsx';
 import SuggestionButton from './SuggestionButton.jsx';
+import Disclaimer from './Disclaimer.jsx';
 import './components.css';
 
 /** Starter questions offered as buttons. @type {string[]} */
@@ -15,9 +16,10 @@ const SUGGESTIONS = [
  * @param {object} props
  * @param {(question: string) => void} props.onAsk Called by the message box and by each starter question.
  * @param {() => void} props.onSettings Called by the gear button.
+ * @param {boolean} [props.studentMode=false] Whether Student mode is on (changes the disclaimer).
  * @returns {JSX.Element}
  */
-export default function WelcomePage({ onAsk, onSettings }) {
+export default function WelcomePage({ onAsk, onSettings, studentMode = false }) {
   return (
     <TempleLayout onSettings={onSettings}>
       <section className="welcome">
@@ -37,7 +39,7 @@ export default function WelcomePage({ onAsk, onSettings }) {
           ))}
         </div>
 
-        <p className="disclaimer">A character voice drawn from Arrian and Plutarch. Not a historical source.</p>
+        <Disclaimer studentMode={studentMode} />
       </section>
     </TempleLayout>
   );

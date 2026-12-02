@@ -10,11 +10,12 @@
 /**
  * Media shown under a bot reply.
  * @typedef {object} Embed
- * @property {'audio' | 'video'} kind Which player to show.
- * @property {string} src File URL (only upload.wikimedia.org is played).
+ * @property {'audio' | 'video' | 'spotify'} kind Which player to show.
+ * @property {string} [src] Audio/video file URL (only upload.wikimedia.org is played).
+ * @property {string} [id] Spotify track id (22 letters and digits), for kind 'spotify'.
  * @property {string} title What it is, shown under the player.
- * @property {string} credit Author and licence, as the licence requires.
- * @property {string} page Where the file and its licence are described.
+ * @property {string} [credit] Author and licence, as the licence requires (audio/video).
+ * @property {string} [page] Where the file and its licence are described (audio/video).
  */
 
 /**

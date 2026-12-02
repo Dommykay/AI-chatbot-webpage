@@ -145,7 +145,7 @@ function findDialogueMatch(normalizedMessage, dialogue) {
  * Body: `{ message, history?, device?, learnerMode?, scenario?, moment? }`; only `message` is required.
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
  * from the matching dialogue node, a predicted reply or the fallback.
- * Text may contain **bold** and *italic*; a predicted reply may add `embed: { kind: 'audio' | 'video', src, title, credit, page }` (never with learnerMode). 400 if the message is empty, 500 if the data can't be read.
+ * Text may contain **bold** and *italic*; a predicted reply may add `embed` (`{ kind: 'audio' | 'video', src, title, credit, page }` or `{ kind: 'spotify', id, title }`, never with learnerMode). 400 if the message is empty, 500 if the data can't be read.
  */
 app.post('/api/chat', async (req, res) => {
   try {

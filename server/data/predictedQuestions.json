@@ -1582,5 +1582,35 @@
       "Do you like swimming?",
       "Did you swim in the sea?"
     ]
+  },
+  {
+    "id": "songs-about-you",
+    "topicWords": [
+      "maiden",
+      "metal",
+      "rock",
+      "written"
+    ],
+    "examples": [
+      "Is there a song about you?",
+      "Has anyone written a song about you?",
+      "Do you like Iron Maiden?",
+      "Do you like heavy metal?"
+    ]
+  },
+  {
+    "id": "music-recommend",
+    "topicWords": [
+      "recommend",
+      "playlist",
+      "suggest",
+      "recommendation"
+    ],
+    "examples": [
+      "Can you recommend a song?",
+      "Make me a playlist",
+      "What should I listen to?",
+      "Give me some music to study to"
+    ]
   }
 ]

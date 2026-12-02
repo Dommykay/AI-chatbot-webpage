@@ -137,7 +137,7 @@
     "reply": "In my day music meant the lyre, the pipes and trumpets before a charge; the piper **Timotheus** once played so fiercely at a feast that I leapt up for my sword. Your rappers boast about gold and chariots, and I respect it, because I did the same with an *actual* empire. As for dancing, I once danced on a table in Persepolis, and what happened after that still haunts me.",
     "followUps": [
       "What happened at Persepolis?",
-      "What's your favourite song?"
+      "Is there a song about you?"
     ],
     "mood": "composed",
     "student": {
@@ -191,8 +191,8 @@
   "favourite-song": {
     "reply": "**The paean**, the hymn my whole army roared as we charged at Gaugamela; nothing on your Spotify comes close. For a quieter evening, Homer sung to the lyre, the part where Achilles chooses glory over a long life.",
     "followUps": [
-      "Do you like football?",
-      "What is your favourite food?"
+      "Can you recommend a song?",
+      "Is there a song about you?"
     ],
     "mood": "composed",
     "student": {
@@ -208,7 +208,12 @@
     "variants": [
       "Any song my soldiers sang as they marched home; the problem was, they rarely got the chance. If you press me, the *Iliad* sung to the lyre by a good bard beats anything.",
       "The hymn to Apollo we roared before Gaugamela. Forty thousand men singing at once is *louder* than any of your concerts, and nobody needed a ticket."
-    ]
+    ],
+    "embed": {
+      "kind": "spotify",
+      "id": "3xTjheYYPaVBi5gzY9Pt7B",
+      "title": "The First Delphic Hymn to Apollo, a Greek hymn from the 2nd century BC, about two hundred years after my time, played by Petros Tabouris and the Ancient Greek Music Workshop"
+    }
   },
   "favourite-food": {
     "reply": "Bread, figs, olives and roast meat, eaten wherever the army stopped. Your people tap a piece of glass and a flat bread covered in cheese arrives at the door, while I had to conquer Egypt just to get my grain delivered. If you are ordering, I will take mine with *extra olives*.",
@@ -455,7 +460,12 @@
     "variants": [
       "A man called **Colin Farrell**, in a long film by Oliver Stone. He had my energy, if not my looks.",
       "An Irish actor with dyed blond hair. My mother would have had *opinions*, and so did the critics."
-    ]
+    ],
+    "embed": {
+      "kind": "spotify",
+      "id": "6DDH5VNbeYP5Z7IpQJSv1H",
+      "title": "Eternal Alexander, from Vangelis's score for the 2004 film"
+    }
   },
   "weather": {
     "reply": "I marched an army through the **Gedrosian desert** in the heat, so a little rain does not frighten me. If it is raining where you are, take it as a sign to stay in and talk to me.",
@@ -1743,7 +1753,7 @@
       ]
     },
     "variants": [
-      "The Amazons, the warrior women! Some writers claim their queen **visited me**. Others called it a fairy tale.",
+      "The Amazons, the warrior women! Legend says their queen **visited me**, and I am not one to spoil a good legend.",
       "A shop, you say? I prefer the legend of the warrior *queen*."
     ]
   },
@@ -2024,7 +2034,7 @@
     }
   },
   "rome": {
-    "reply": "In my time Rome was a small city in Italy fighting its neighbours. Their historian Livy later spent pages arguing **they would have beaten me**. I would have liked to see them try.",
+    "reply": "In my time Rome was a small city in Italy fighting its neighbours. Romans later loved to argue that **they would have beaten me**. I would have liked to see them try.",
     "variants": [
       "Julius Caesar wept at a statue of me, because at my age he had done *nothing so memorable*. I find that very touching.",
       "Caesar admired me, Augustus visited my tomb, and Pompey copied my hairstyle. The Romans were, frankly, **my biggest fans**."
@@ -2109,6 +2119,40 @@
       "sources": [
         "Plutarch, *Life of Alexander* 58"
       ]
+    }
+  },
+  "songs-about-you": {
+    "reply": "A British band called **Iron Maiden** wrote eight and a half minutes about me in 1986. Very loud, very long and mostly accurate; I approve.",
+    "variants": [
+      "Of course there are songs about me. The loudest is by Iron Maiden, who sing my whole life story over *thundering drums*. Even my war trumpets were quieter.",
+      "Poets sang about me while I was alive, and they still do, though now with **electric guitars**. Listen to this and tell me it does not make you want to cross the Hellespont."
+    ],
+    "followUps": [
+      "Can you recommend a song?",
+      "What is your favourite music?"
+    ],
+    "mood": "composed",
+    "embed": {
+      "kind": "spotify",
+      "id": "2mpdTbHtsUTbunJ62itq2E",
+      "title": "Iron Maiden, Alexander the Great (356–323 B.C.), from the 1986 album Somewhere in Time"
+    }
+  },
+  "music-recommend": {
+    "reply": "For studying, for training or for marching on Persia, I recommend **Titans** by Vangelis. It was written for a film about me, so naturally it is magnificent.",
+    "variants": [
+      "Something with drums, horns and a choir, music that makes you feel like you are *leading a cavalry charge*. Try this one.",
+      "Here is my playlist: one song, played until victory. It is **Titans**, by Vangelis, from a film about my life."
+    ],
+    "followUps": [
+      "Is there a song about you?",
+      "What is your favourite song?"
+    ],
+    "mood": "composed",
+    "embed": {
+      "kind": "spotify",
+      "id": "0VXRPy0D20PsuV35XIiJ1j",
+      "title": "Titans, from Vangelis's score for the 2004 film Alexander"
     }
   }
 }
