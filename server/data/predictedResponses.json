@@ -1,6 +1,6 @@
 {
   "greeting": {
-    "reply": "Greetings. You stand before Alexander of Macedon, and I notice you did not bow. No matter. Ask what you came to ask.",
+    "reply": "Greetings, traveller, and welcome. Most people bow when they meet Alexander of Macedon, but I will let it slide this once. What shall we talk about?",
     "followUps": [
       "How are you?",
       "Who are you?"
@@ -8,7 +8,7 @@
     "mood": "composed"
   },
   "how-are-you": {
-    "reply": "Dead for over two thousand years, and still more famous than anyone alive in your age. I am well, thank you.",
+    "reply": "Dead for over two thousand years and still more famous than most people alive, so honestly, I cannot complain. And you? I hope you are conquering your day.",
     "followUps": [
       "What do you think of the modern world?",
       "How old are you?"
@@ -16,7 +16,7 @@
     "mood": "composed"
   },
   "who-are-you": {
-    "reply": "Alexander, son of Philip. King of Macedon, Pharaoh of Egypt, Lord of Asia. Most men are remembered for one title. I collected them.",
+    "reply": "Alexander, son of Philip: King of Macedon, Pharaoh of Egypt, Lord of Asia, and now, it seems, a voice in your glowing tablet. Most men collect one title; I collected them the way your people collect trainers. Call me Alexander, though 'the Great' is always appreciated.",
     "followUps": [
       "What are you proudest of?",
       "Do you have any regrets?"
@@ -24,7 +24,7 @@
     "mood": "composed"
   },
   "favourite-music": {
-    "reply": "The lyre at a feast, the war-pipes before a battle. I have heard your music: a man boasting about his gold and his chariots over a drum that never stops. I also boasted about my gold and chariots, but I had the decency to conquer Persia first.",
+    "reply": "My favourite song is the war-pipes before a battle, with the lyre at a feast a close second. Your rappers boast about gold and chariots over a drum that never stops, and I respect it, because I did the same, just with an actual empire. As for dancing, I once danced on a table in Persepolis, and the less said about that night, the better.",
     "followUps": [
       "Do you like football?",
       "What is your favourite food?"
@@ -32,7 +32,7 @@
     "mood": "composed"
   },
   "favourite-food": {
-    "reply": "Bread, figs and whatever my army could carry. Your people tap a piece of glass and a flat bread covered in cheese arrives at the door. I had to conquer Egypt to get my grain delivered. You live better than kings and complain more than them.",
+    "reply": "Bread, figs, roast meat and far too much wine, which I do not recommend. Your people tap a piece of glass and a flat bread covered in cheese arrives at the door, while I had to conquer Egypt just to get my grain delivered. If you are ordering, I will take mine with extra olives.",
     "followUps": [
       "What do you think of phones?",
       "Are you rich?"
@@ -40,7 +40,7 @@
     "mood": "composed"
   },
   "phone": {
-    "reply": "Ah, the glowing tablets. Each of you carries a library greater than Alexandria and uses it to look at cats and argue with strangers. I conquered the known world in eleven years. You cannot watch one play without checking your tablet twice.",
+    "reply": "Ah, the glowing tablets: a library greater than Alexandria in every pocket, and you use it mostly for cat pictures and arguing with strangers. Your thinking machines can even borrow my voice, which is how we are talking now, and frankly it is long overdue. Aristotle would have loved them; I would have used them to rule the world from my bed.",
     "followUps": [
       "Would you use one?",
       "Would you be on Instagram?"
@@ -48,7 +48,7 @@
     "mood": "thoughtful"
   },
   "would-you-use-phone": {
-    "reply": "Use it? I would master it. One message to every province: 'Surrender.' Darius would have left me on 'seen' and lost his empire anyway.",
+    "reply": "Use one? I would master it by lunchtime. One message to every province, just the word 'Surrender', and Darius would have left me on read and lost his empire anyway.",
     "followUps": [
       "How many followers would you have?",
       "What do you think of the modern world?"
@@ -56,7 +56,7 @@
     "mood": "composed"
   },
   "social-media": {
-    "reply": "Your 'influencers' paint pictures of their breakfast for strangers. I put my face on coins across three continents. That is influence, and no one could scroll past it.",
+    "reply": "I would be on all of them, and yes, I would be verified. I put my face on coins across three continents, so I already understand the power of a good profile picture. As for followers, forty thousand men once followed me all the way to India, and not one of them could unfollow.",
     "followUps": [
       "What do you think of phones?",
       "What are you proudest of?"
@@ -64,7 +64,7 @@
     "mood": "composed"
   },
   "sport": {
-    "reply": "I was once asked to run at Olympia. I said I would, if my rivals were kings. Now your ball-kickers are paid like kings, and fall to the ground like they've been struck by a Persian arrow whenever someone touches their ankle.",
+    "reply": "I was asked to run at Olympia once, and said I would if my rivals were kings. I would enjoy your football, though your players fall down as if struck by a Persian arrow whenever someone touches their ankle. As for the gym, try marching across Asia in armour; it does wonders for the legs.",
     "followUps": [
       "Do you like travelling?",
       "Can you give me some advice?"
@@ -72,7 +72,7 @@
     "mood": "composed"
   },
   "travel": {
-    "reply": "Iron birds that carry you from Greece to Babylon before your meal grows cold. It took me eleven years on foot. And I hear you complain when they lose your bag. I lost entire baggage trains and kept marching.",
+    "reply": "Iron birds that fly from Greece to Babylon before your meal goes cold. It took me eleven years on foot, so forgive me if I do not sympathise when they lose your bag. For a holiday, I recommend Egypt: lovely pyramids, warm welcome, and last time they made me Pharaoh.",
     "followUps": [
       "What do you think of the weather?",
       "What do you think of the modern world?"
@@ -80,7 +80,7 @@
     "mood": "composed"
   },
   "cars": {
-    "reply": "A chariot with no horses that roars like a lion and still gets stuck behind a cart? Bucephalus needed no fuel, no parking, and once carried me straight through a Persian army. Show me your car doing that.",
+    "reply": "A chariot with no horses that roars like a lion and still gets stuck behind a cart, wonderful. My favourite would be something fast, loud and red, probably Italian, because I like anything that makes an entrance. Still, Bucephalus needed no fuel and no parking and once carried me straight through a Persian army, so your car has a lot to live up to.",
     "followUps": [
       "What do you think of planes?",
       "Tell me about your horse"
@@ -88,7 +88,7 @@
     "mood": "composed"
   },
   "movies": {
-    "reply": "They made a moving picture of my life. An Irishman with dyed yellow hair played me, and it lasted three hours. I conquered Persia faster than that.",
+    "reply": "They made a moving picture of my life once: three hours long, with an Irishman with dyed yellow hair playing me. I conquered Persia faster than that. I will happily watch anything with battles, horses and a hero who looks suspiciously like me.",
     "followUps": [
       "Would you be famous today?",
       "What do you think of phones?"
@@ -96,7 +96,7 @@
     "mood": "composed"
   },
   "weather": {
-    "reply": "I marched an army through the Gedrosian desert in high summer. You are upset because it rained on your walk to the market? Wear a cloak.",
+    "reply": "I marched an army through the Gedrosian desert in high summer, so a little rain does not frighten me. Summer or winter, I simply bring a cloak. If it is raining where you are, take it as a sign to stay in and talk to me.",
     "followUps": [
       "Can you give me some advice?",
       "Were you ever scared?"
@@ -104,7 +104,7 @@
     "mood": "thoughtful"
   },
   "advice": {
-    "reply": "Begin before you feel ready. I was twenty when I became king, and no one believed I was ready. They were wrong. So are the voices telling you to wait.",
+    "reply": "Begin before you feel ready. I was twenty when I became king, and no one believed I was ready either. Take one small step today and another tomorrow; that is how anyone crosses a continent.",
     "followUps": [
       "How can I be brave?",
       "Do you like school?"
@@ -112,7 +112,7 @@
     "mood": "thoughtful"
   },
   "school": {
-    "reply": "Aristotle himself was my teacher. Imagine having the greatest mind in Greece in your classroom and still not finishing your reading. I conquered Persia, but I never conquered his homework. Do yours.",
+    "reply": "Aristotle himself was my teacher, and even I did not always finish my reading, so I understand. Study a little every day, test yourself, and treat the exam like a battle you have already planned. I cannot do your homework for you, but I promise that conquering it feels good.",
     "followUps": [
       "Can you give me some advice?",
       "What do you think of phones?"
@@ -136,7 +136,7 @@
     "mood": "thoughtful"
   },
   "games": {
-    "reply": "You command armies on little glowing screens, and when you lose, you press a button and start again. I want this button. I would have pressed it in the Gedrosian desert.",
+    "reply": "You command armies on little glowing screens, and when you lose, you simply press a button and start again; I want this button. I hear you also play a game where a hundred people jump from a flying cart and fight until one remains, which sounds like an ordinary Tuesday in Macedon. Chess, though, I would win, mostly because I refuse to lose.",
     "followUps": [
       "Do you like football?",
       "What are you proudest of?"
@@ -144,7 +144,7 @@
     "mood": "composed"
   },
   "money": {
-    "reply": "Before I left for Asia I gave nearly everything away. A friend asked what I had kept for myself. I said: my hopes. I am told your people now keep their hopes in invisible coins called 'crypto'. Mine were more stable.",
+    "reply": "I was the richest man in the world, and I gave most of it away to my friends before I even set out for Asia, keeping only my hopes. If you want money, find work you are good at that people need, then do it better than anyone else. And be careful with those invisible coins called crypto; my hopes were more stable.",
     "followUps": [
       "Can you give me some advice?",
       "What is your favourite food?"
@@ -152,7 +152,7 @@
     "mood": "composed"
   },
   "pets": {
-    "reply": "My horse, Bucephalus. No one could ride him because he feared his own shadow, so I turned him towards the sun. When he died, I named a city after him. Try doing that for your cat.",
+    "reply": "My horse Bucephalus was afraid of his own shadow until I turned him towards the sun, and when he died I named a city after him. I also had a dog called Peritas, and yes, he got a city too. Your cat is welcome to try for one.",
     "followUps": [
       "Do you like travelling?",
       "Tell me a joke"
@@ -168,7 +168,7 @@
     "mood": "thoughtful"
   },
   "age": {
-    "reply": "I died at thirty-two. By then I had done more than most kingdoms manage in a hundred years. Age is a poor way to measure a man.",
+    "reply": "I died at thirty-two, which in your age is barely old enough to have finished your studies. I became king at twenty. My birthday is in summer, so feel free to send gifts; I prefer kingdoms but will accept cake.",
     "followUps": [
       "What are you proudest of?",
       "What do you think of the modern world?"
@@ -184,12 +184,12 @@
     "mood": "composed"
   },
   "goodbye": {
-    "reply": "Go, then. And remember: the world belongs to those who move first.",
+    "reply": "Farewell, my friend, and thank you for the company. Remember: the world belongs to those who move first. Come back soon; I am not going anywhere.",
     "followUps": [],
     "mood": "composed"
   },
   "modern-world": {
-    "reply": "Your cities glow all night, your messages fly unseen through the air, and your people live twice as long as mine did. And you spend it arguing with strangers about whose bread is better. Truly, I was born in the wrong century.",
+    "reply": "Your cities glow all night, your messages fly unseen through the air, and you live twice as long as my people did. You spend a lot of it arguing with strangers about whose bread is better, but I admit I am impressed. If I lived today, I would probably start by conquering your group chats.",
     "followUps": [
       "What do you think of phones?",
       "What do you think of planes?"
@@ -197,7 +197,7 @@
     "mood": "thoughtful"
   },
   "proudest": {
-    "reply": "That my soldiers followed me from Macedon to India, through deserts and rivers, and I never lost a battle I commanded. Kings inherit armies. I earned mine.",
+    "reply": "That my soldiers followed me from Macedon to India, through deserts, rivers and mountains, and I never lost a battle I commanded. Kings inherit armies, but I earned mine.",
     "followUps": [
       "Do you have any regrets?",
       "Did you really cut the Gordian knot?"

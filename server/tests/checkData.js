@@ -95,5 +95,13 @@ const history = [
 const result = getPredictedReply('Would you use one?', history);
 if (!result || result.id !== 'would-you-use-phone') fail('follow-up with history did not match');
 
+/** The same conversation in the shape our frontend sends (client/src/chatApi.js: `{ from, text }`). */
+const frontendHistory = [
+  { from: 'user', text: 'What do you think of phones?' },
+  { from: 'bot', text: 'Ah, the glowing tablets...' },
+];
+const frontendResult = getPredictedReply('Would you use one?', frontendHistory);
+if (!frontendResult || frontendResult.id !== 'would-you-use-phone') fail('follow-up with frontend { from, text } history did not match');
+
 console.log(problems === 0 ? '\nAll good ✓' : `\n${problems} problem(s) found`);
 process.exit(problems === 0 ? 0 : 1);
