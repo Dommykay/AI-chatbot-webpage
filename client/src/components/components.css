@@ -412,6 +412,36 @@
   text-transform: uppercase;
 }
 
+/* Media under a bot reply (videos and music, never in Student mode) */
+.chat-embed {
+  margin: 8px 0 0;
+}
+.chat-embed__video,
+.chat-embed__audio {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+}
+.chat-embed__video {
+  aspect-ratio: 16 / 9;
+  background: var(--color-marble);
+}
+.chat-embed__caption {
+  margin-top: 4px;
+  font: 12px/18px var(--font-ui);
+  color: var(--color-muted);
+}
+.chat-embed__caption a {
+  color: inherit;
+}
+
+/* Student mode citations under a bot reply */
+.chat-message .chat-message__sources {
+  margin-top: 6px;
+  font: 12px/18px var(--font-ui);
+  color: var(--color-muted);
+}
+
 /* ============================================================
    MessageInput
    ============================================================ */

@@ -16,10 +16,13 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 ## How the client fits together
 
 - All routing is in React: `main.jsx` wraps `App` in `BrowserRouter`, and `App` routes `/` → Welcome and `/chat` → Chat (anything else → `/`). The chat and settings are kept in `sessionStorage` so a reload doesn't lose them.
-- `App.jsx` owns all state: `messages`, `isTyping`, `showSettings`, `animateFrom`, `reduceMotion`, `darkMode`, `lowDetail`. Settings is a full-page sub-menu (`showSettings`) inside either page, with no URL of its own.
+- `App.jsx` owns all state: `messages`, `isTyping`, `showSettings`, `animateFrom`, `reduceMotion`, `darkMode`, `lowDetail`, `studentMode`. Settings is a full-page sub-menu (`showSettings`) inside either page, with no URL of its own.
 - Asking on Welcome (`startChat`) starts a fresh chat and navigates to `/chat`; a chat ending in a user message means a reply is pending, and one effect in `App` fetches it. `/chat` with no chat redirects to `/`.
 - Every page is wrapped in `TempleLayout` (roof, pillars, steps, bust). It shows the gear only when given `onSettings`.
 - `client/src/chatApi.js` `getReply(messages)` is the single place that calls the backend. It waits at least 1 second so replies don't feel instant, and never throws (errors become a reply).
+- Student mode (Settings switch) is sent to `/api/chat` as `learnerMode`. The server then answers only from the ancient sources and returns `sources` (`{ title }`), shown under the bubble (`ChatMessage` `sources`). Flipping it mid-reply re-asks; the old answer is dropped.
+- Bot text may use `**bold**` and `*italic*` (`RichText.jsx`: React elements, never raw HTML; no nesting). User text is shown as typed. Citations use it too, for work titles (`Arrian, *Anabasis* 2.3`).
+- A reply may carry `embed` (`{ kind: 'audio' | 'video', src, title, credit, page }`), played by `ChatEmbed.jsx` under the bubble. Only `upload.wikimedia.org` files play (freely licensed, no tracking); `credit` + `page` are the licence attribution, so keep them. Never sent in Student mode.
 - Sending is locked while `isTyping`. Back from the chat is also blocked then, so a late reply can't land in a new chat.
 
 ## Conventions (asked for by the team)
@@ -59,7 +62,7 @@ Owner: Daniel. Ask them before changing how matching works.
 - Modern topics (cars, music, phones, social media, films, sport, games) are played for laughs.
 - Personal topics (regrets, love, friends, fear) stay serious.
 
-Keep new replies to 1–3 sentences. Questions it doesn't recognise fall through to the normal fallback (later, the AI).
+Keep new replies to 1–3 sentences, and give each new question 3 versions. Questions it doesn't recognise fall through to the normal fallback (later, the AI).
 
 **Files**
 - `data/predictedQuestions.json`: one entry per question.
@@ -67,7 +70,10 @@ Keep new replies to 1–3 sentences. Questions it doesn't recognise fall through
   - `topicWords`: at least one must appear in the question
   - `examples`: 3–5 ways people ask it
   - `followUpOf` (optional): this entry only matches straight after one of these ids
-- `data/predictedResponses.json`: `id` → `{ reply, followUps, mood }`.
+- `data/predictedResponses.json`: `id` → `{ reply, variants, followUps, mood, student?, embed? }`.
+  - `variants`: other ways to give the same answer. One of `reply` + `variants` is picked at random, skipping ones already said in this chat. Every reply needs at least 3 versions in total, and every version must suit the same `followUps` (if `reply` teases a follow-up story, so must each variant). Student mode has one sourced version, no variants.
+  - Formatting: `**bold**` for the key answer or punchline, `*italic*` for titles (*Iliad*), ancient terms and spoken emphasis; one or two per reply. Never put `.`, `!` or `?` inside a mark: `index.js` splits bubbles at sentence ends.
+  - `student` (Student mode): `{ reply, sources, factStatus?, followUps?, mood? }`. The reply may only say what `sources` record (e.g. `"Arrian, Anabasis 2.3"`); where sources disagree, say so and set `factStatus: "uncertain_or_disputed"`. `"conversation"` (greetings) may have no sources. No `student` block means the sources say nothing on it (phones, cars, advice), and Student mode declines with `NOT_RECORDED` in `matching/studentMode.js`. Never invent a student reply to fill a gap.
   - `mood` is only `composed` or `thoughtful`; these are the values the frontend portrait supports.
   - Every `followUps` item must itself match a predicted question.
 - `data/synonyms.json`, `data/stopWords.json`: word lists used by the matcher.
@@ -80,6 +86,8 @@ Keep new replies to 1–3 sentences. Questions it doesn't recognise fall through
   - `scoring.js`: 0–1 similarity score; topic words count double
   - `decision.js`: accept only if score ≥ 0.5 AND clearly ahead of the second best; otherwise return null
   - `responses.js`: looks up the reply
+  - `studentMode.js`: swaps in the `student` version, or the decline
+  - `variety.js`: picks one version at random, avoiding repeats
   - `settings.js`: all tunable numbers
 - `tests/checkData.js`: automatic checks. `tests/tryMatcher.js "question"` shows every step for one question.
 
@@ -90,7 +98,7 @@ Keep new replies to 1–3 sentences. Questions it doesn't recognise fall through
 - It's loaded and called inside `try/catch`, so if it breaks, the chat falls back instead of crashing.
 
 **Rules when working on it**
-- Run `node tests/checkData.js` after ANY change to `data/` or `matching/`. It must print "All good ✓".
+- Run `node tests/checkData.js` after ANY change to `data/` or `matching/`. It must print "All good ✓". It also checks marks, embeds and student-mode sourcing.
 - Adding a question means adding the entry to `predictedQuestions.json` AND the same `id` to `predictedResponses.json`, then running the checks.
 - If a question is ambiguous, make it return null, not a wrong answer. Don't lower `MIN_SCORE` or `MIN_GAP` to force a match; add topic words, examples or synonyms instead.
 - Keep `predictedReply.js` as a list of steps. New logic goes in its own helper file.

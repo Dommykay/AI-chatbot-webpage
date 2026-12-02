@@ -16,7 +16,7 @@ const USE_PREDICTED_REPLIES = process.env.USE_PREDICTED_REPLIES === 'true';
 /**
  * Finds the predicted reply for a message (see matching/predictedReply.js), or null if matching/ failed to load,
  * so a broken matcher can't stop the server starting.
- * @type {((message: string, history?: object[]) => { id: string, reply: string, followUps: string[], mood: string } | null) | null}
+ * @type {((message: string, history?: object[], studentMode?: boolean) => { id: string, reply: string, followUps: string[], mood: string, factStatus?: string, sources?: string[] } | null) | null}
  */
 let getPredictedReply = null;
 try {
@@ -144,7 +144,8 @@ function findDialogueMatch(normalizedMessage, dialogue) {
  * POST /api/chat: Alexander's reply to a message.
  * Body: `{ message, history?, device?, learnerMode?, scenario?, moment? }`; only `message` is required.
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
- * from the matching dialogue node or the fallback. 400 if the message is empty, 500 if the data can't be read.
+ * from the matching dialogue node, a predicted reply or the fallback.
+ * Text may contain **bold** and *italic*; a predicted reply may add `embed: { kind: 'audio' | 'video', src, title, credit, page }` (never with learnerMode). 400 if the message is empty, 500 if the data can't be read.
  */
 app.post('/api/chat', async (req, res) => {
   try {
@@ -196,7 +197,7 @@ app.post('/api/chat', async (req, res) => {
     let predicted = null;
     if (USE_PREDICTED_REPLIES && getPredictedReply) {
       try {
-        predicted = getPredictedReply(message, history);
+        predicted = getPredictedReply(message, history, learnerMode); // learnerMode = the Student mode switch
       } catch (err) {
         console.error('Predicted replies failed:', err.message); // carry on to the fallback
       }
@@ -207,16 +208,18 @@ app.post('/api/chat', async (req, res) => {
         messages: buildBubbles(predicted.reply, device),
         timestamp,
         portraitMood: predicted.mood,
-        factStatus: 'uncertain_or_disputed',
+        factStatus: predicted.factStatus || 'uncertain_or_disputed',
         sourceTraditions: [],
         pronunciations: [],
         artifact: null,
-        sources: [],
+        sources: (predicted.sources || []).map((title) => ({ title })), // same { title } shape as sources.json
+        embed: learnerMode ? null : predicted.embed || null, // media is for fun, so Student mode never gets it
         suggestedReplies: predicted.followUps,
         context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
       });
     }
 
+    // When the AI is added: with learnerMode (Student mode) on it must cite sources and decline anything they don't record.
     if (process.env.LLM_API_KEY) {
     }
     const fallbackNode = dialogue.fallback || {};

@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { reduceMotion } from './motion.js';
+import RichText from './RichText.jsx';
+import ChatEmbed from './ChatEmbed.jsx';
 import './components.css';
 
 /**
@@ -10,10 +12,20 @@ import './components.css';
  * @param {string} [props.author='Alexander'] Name shown above bot bubbles and read out while typing.
  * @param {boolean} [props.typing=false] Show three bouncing dots instead of the text.
  * @param {boolean} [props.still=false] Skip the entry animation (the bubble was already on screen before).
- * @param {import('react').ReactNode} [props.children] The message text.
+ * @param {string[]} [props.sources=[]] Citations shown under a bot reply (Student mode).
+ * @param {import('../chatApi.js').Embed | null} [props.embed=null] Audio or video shown under a bot reply.
+ * @param {string} [props.children] The message text; bot text may use **bold** and *italic*.
  * @returns {JSX.Element}
  */
-export default function ChatMessage({ from, author = 'Alexander', typing = false, still = false, children }) {
+export default function ChatMessage({
+  from,
+  author = 'Alexander',
+  typing = false,
+  still = false,
+  sources = [],
+  embed = null,
+  children,
+}) {
   const ref = useRef(null);
   const lastSize = useRef(null);
 
@@ -57,11 +69,21 @@ export default function ChatMessage({ from, author = 'Alexander', typing = false
 
   const className = still ? `${baseClass} chat-message--still` : baseClass;
   const showAuthor = from === 'bot';
+  const hasSources = sources.length > 0;
+  const sourcesText = `Sources: ${sources.join('; ')}`;
+  // Only Alexander's replies are formatted; what the user typed is shown exactly as typed.
+  const body = from === 'bot' ? <RichText text={children} /> : children;
 
   return (
     <div ref={ref} className={className}>
       {showAuthor && <span className="chat-message__author">{author}</span>}
-      <p>{children}</p>
+      <p>{body}</p>
+      {embed && <ChatEmbed embed={embed} />}
+      {hasSources && (
+        <p className="chat-message__sources">
+          <RichText text={sourcesText} />
+        </p>
+      )}
     </div>
   );
 }

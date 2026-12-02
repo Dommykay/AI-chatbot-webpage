@@ -61,7 +61,14 @@ export default function ChatPage({ messages, isTyping, animateFrom = 0, onSend, 
         <div className={viewportClass}>
           <div className="chat__messages" ref={listRef} onScroll={updateOverflow}>
             {bubbles.map((bubble, i) => (
-              <ChatMessage key={i} from={bubble.from} typing={bubble.typing} still={bubble.still}>
+              <ChatMessage
+                key={i}
+                from={bubble.from}
+                typing={bubble.typing}
+                still={bubble.still}
+                sources={bubble.sources}
+                embed={bubble.embed}
+              >
                 {bubble.text}
               </ChatMessage>
             ))}

@@ -1,11 +1,11 @@
 // Looks up the written answer for a matched id in data/predictedResponses.json.
-// Returns { id, reply, followUps, mood }, or null if someone forgot to write one.
+// Returns { id, reply, variants, followUps, mood, student, embed }, or null if someone forgot to write one.
 const responses = require('../data/predictedResponses.json');
 
 /**
  * The written reply for a matched question, with defaults filled in so index.js always gets the same shape.
  * @param {string} id A predicted question id.
- * @returns {{ id: string, reply: string, followUps: string[], mood: string } | null} The reply, or null (with a warning) if none is written.
+ * @returns {{ id: string, reply: string, variants: string[], followUps: string[], mood: string, student: object | null, embed: object | null } | null} The reply, or null (with a warning) if none is written.
  */
 function getResponse(id) {
   const response = responses[id];
@@ -18,8 +18,11 @@ function getResponse(id) {
   return {
     id,
     reply: response.reply,
+    variants: response.variants || [], // other ways to answer; variety.js picks one
     followUps: response.followUps || [],
     mood: response.mood || 'composed',
+    student: response.student || null, // sourced version for student mode (see studentMode.js)
+    embed: response.embed || null, // audio/video player shown under the reply, never in student mode
   };
 }
 

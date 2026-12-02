@@ -8,15 +8,19 @@ const { findCandidates } = require('./candidates');
 const { rankCandidates } = require('./scoring');
 const { isMatched } = require('./decision');
 const { getResponse } = require('./responses');
+const { forStudents } = require('./studentMode');
+const { pickVariant } = require('./variety');
 
-// Returns { id, reply, followUps, mood } or null (= not one of our questions)
+// Returns { id, reply, followUps, mood, ... } or null (= not one of our questions)
 /**
  * The pre-written reply for a common question, so everyday questions get an in-character answer without the fallback.
  * @param {string} message The new message.
  * @param {object[]} [history=[]] Earlier messages, used to recognise follow-ups.
- * @returns {{ id: string, reply: string, followUps: string[], mood: string } | null} The reply, or null if it isn't a predicted question.
+ * @param {boolean} [studentMode=false] Give the sourced version (or a refusal) instead of the playful one.
+ * @returns {{ id: string, reply: string, followUps: string[], mood: string, factStatus?: string, sources?: string[] } | null}
+ *   The reply, or null if it isn't a predicted question.
  */
-function getPredictedReply(message, history = []) {
+function getPredictedReply(message, history = [], studentMode = false) {
   const questions = getUserQuestions(message, history);
 
   // Match every question in order, so follow-ups like "Would you use one?" know what came before
@@ -28,7 +32,10 @@ function getPredictedReply(message, history = []) {
   }
 
   if (!matchedId) return null;
-  return getResponse(matchedId);
+  const response = getResponse(matchedId);
+  if (!response) return null;
+  if (studentMode) return forStudents(response);
+  return pickVariant(response, history);
 }
 
 // Which predicted question is this? Returns its id, or null.

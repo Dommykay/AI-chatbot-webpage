@@ -61,7 +61,8 @@ const tricky = [
   // [question, previous id, expected id or null]
   ['hey alexander!!', null, 'greeting'],
   ['how r u doing', null, 'how-are-you'],                      // text speak
-  ['whats ur fav song', null, 'favourite-music'],               // slang + synonym
+  ['whats ur fav song', null, 'favourite-song'],                // slang + synonym (the sub-question, not general music)
+  ['what music did you have back then', null, 'favourite-music'], // general question → general answer
   ['do u know what tiktok is', null, 'social-media'],
   ['I feel so tired and lazy', null, 'advice'],
   ['what do you think about smartphones', null, 'phone'],       // synonym + plural
@@ -72,6 +73,11 @@ const tricky = [
   ['did u cut the gordain knot', null, 'gordian-knot'],         // typo
   ['So which was it?', 'gordian-knot', 'which-was-it'],
   ['So which was it?', null, null],
+  ['How did you win?', 'greatest-battle', 'gaugamela-tactics'], // teaser reply → follow-up
+  ['Tell me more', 'favourite-music', 'persepolis'],
+  ['Tell me more', null, null],                                 // no teaser before it
+  ['What happened?', 'granicus', 'cleitus'],                    // follow-up of a follow-up
+  ['Were you poisoned?', 'death', 'poisoned'],
   ['what do u think of cars', null, 'cars'],
   ['is there a movie about you', null, 'movies'],
   ['do you listen to rap', null, 'favourite-music'],
@@ -102,6 +108,95 @@ const frontendHistory = [
 ];
 const frontendResult = getPredictedReply('Would you use one?', frontendHistory);
 if (!frontendResult || frontendResult.id !== 'would-you-use-phone') fail('follow-up with frontend { from, text } history did not match');
+
+// ---- 6. student mode ----
+console.log('6. Student mode: sourced replies, and buttons that lead to more of them');
+const { NOT_RECORDED } = require('../matching/studentMode');
+/** factStatus values a student reply may have. */
+const FACT_STATUSES = ['historical_record', 'uncertain_or_disputed', 'conversation'];
+/**
+ * Checks that every student-mode button leads to a reply with a sourced version, so students never hit a refusal by clicking.
+ * @param {string[]} followUps The buttons.
+ * @param {string} id Id of the reply they appear under.
+ */
+function checkStudentButtons(followUps, id) {
+  for (const followUp of followUps) {
+    const target = matchQuestion(followUp, id);
+    if (!target) fail(`student button "${followUp}" (under ${id}) matches nothing`);
+    else if (!responses[target].student) fail(`student button "${followUp}" (under ${id}) leads to ${target}, which has no student version`);
+  }
+}
+for (const [id, response] of Object.entries(responses)) {
+  const student = response.student;
+  if (!student) continue;
+  const factStatus = student.factStatus || 'historical_record';
+  if (!FACT_STATUSES.includes(factStatus)) fail(`${id}: unknown student factStatus "${factStatus}"`);
+  if (factStatus !== 'conversation' && !(student.sources && student.sources.length)) fail(`${id}: student reply has no sources`);
+  checkStudentButtons(student.followUps || response.followUps, id);
+}
+checkStudentButtons(NOT_RECORDED.followUps, 'not-recorded');
+const modernTopic = getPredictedReply('What do you think of phones?', [], true);
+if (!modernTopic || modernTopic.factStatus !== 'not_recorded') fail('student mode answered a modern topic instead of declining');
+const horseHistory = [
+  { from: 'user', text: 'Tell me about your horse' },
+  { from: 'bot', text: '...' },
+];
+const sourced = getPredictedReply('How did you tame him?', horseHistory, true);
+if (!sourced || sourced.id !== 'tame-bucephalus' || sourced.sources.length === 0) fail('student follow-up did not come back with sources');
+
+// ---- 7. rich text and embeds ----
+console.log('7. Bold/italic marks are well formed, embeds are valid and never reach student mode');
+/**
+ * Checks **bold** / *italic* marks: every mark is closed, and none spans a sentence end
+ * (index.js splits replies into bubbles at . ! ?, which would cut a mark in two).
+ * @param {string} text Reply or citation.
+ * @param {string} where For the error message.
+ */
+function checkMarks(text, where) {
+  const unmarked = text.replace(/\*\*[^*]+\*\*|\*[^*]+\*/g, '');
+  if (unmarked.includes('*')) fail(`${where}: unclosed or nested * mark`);
+  for (const [run] of text.matchAll(/\*\*[^*]+\*\*|\*[^*]+\*/g)) {
+    if (/[.!?]/.test(run)) fail(`${where}: sentence punctuation inside ${run}`);
+  }
+}
+checkMarks(NOT_RECORDED.reply, 'NOT_RECORDED');
+for (const [id, response] of Object.entries(responses)) {
+  checkMarks(response.reply, id);
+  (response.variants || []).forEach((variant, i) => checkMarks(variant, `${id} variant ${i + 1}`));
+  if (response.student) {
+    checkMarks(response.student.reply, `${id} (student)`);
+    for (const source of response.student.sources) checkMarks(source, `${id} source`);
+  }
+  const embed = response.embed;
+  if (!embed) continue;
+  if (!['audio', 'video'].includes(embed.kind)) fail(`${id}: embed kind must be audio or video`);
+  if (!String(embed.src).startsWith('https://upload.wikimedia.org/')) fail(`${id}: embed src must be on upload.wikimedia.org (the client plays nothing else)`);
+  if (!embed.title || !embed.credit || !embed.page) fail(`${id}: embed needs title, credit and page (licence attribution)`);
+}
+const musicNormal = getPredictedReply('What is your favourite music?');
+const musicStudent = getPredictedReply('What is your favourite music?', [], true);
+if (!musicNormal || !musicNormal.embed) fail('favourite-music lost its embed');
+if (!musicStudent || musicStudent.embed) fail('student mode returned an embed');
+
+// ---- 8. variety ----
+console.log('8. Every reply has several versions, and a repeated question gets a fresh one');
+const { pickVariant } = require('../matching/variety');
+/** Fewest versions (reply + variants) a reply may have, so the chatbot doesn't feel repetitive. */
+const MIN_VERSIONS = 3;
+for (const [id, response] of Object.entries(responses)) {
+  const versions = [response.reply, ...(response.variants || [])];
+  if (versions.length < MIN_VERSIONS) fail(`${id}: only ${versions.length} version(s), needs ${MIN_VERSIONS}`);
+  if (new Set(versions).size !== versions.length) fail(`${id}: two versions are identical`);
+}
+const knot = { reply: 'A', variants: ['B', 'C'] };
+const first = () => 0;
+if (pickVariant(knot, [], first).reply !== 'A') fail('pickVariant did not pick the first version with random() = 0');
+const afterA = pickVariant(knot, [{ from: 'bot', text: 'A' }], first).reply;
+if (afterA === 'A') fail('pickVariant repeated a version already said in this chat');
+const allSaid = ['A', 'B', 'C'].map((text) => ({ role: 'assistant', text }));
+if (!pickVariant(knot, allSaid, first).reply) fail('pickVariant gave nothing once every version was used');
+const greetings = new Set(Array.from({ length: 40 }, () => getPredictedReply('Hello').reply));
+if (greetings.size < 2) fail('asking "Hello" 40 times always gave the same answer');
 
 console.log(problems === 0 ? '\nAll good ✓' : `\n${problems} problem(s) found`);
 process.exit(problems === 0 ? 0 : 1);

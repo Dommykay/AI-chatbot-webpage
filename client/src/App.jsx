@@ -10,6 +10,7 @@ const CHAT_KEY = 'chat';
 const MOTION_KEY = 'reduceMotion';
 const DARK_KEY = 'darkMode';
 const LOW_DETAIL_KEY = 'lowDetail';
+const STUDENT_KEY = 'studentMode';
 
 /**
  * Reads the chat saved for this tab.
@@ -68,6 +69,8 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(() => loadSetting(DARK_KEY, '(prefers-color-scheme: dark)'));
   // Off to start; the class drops expensive effects (blurs, the masked bust, the theme fade) for slow devices.
   const [lowDetail, setLowDetail] = useState(() => loadSetting(LOW_DETAIL_KEY));
+  // Off to start; replies then stick to what the ancient sources record, with citations.
+  const [studentMode, setStudentMode] = useState(() => loadSetting(STUDENT_KEY));
 
   const hasChat = messages.length > 0;
 
@@ -87,17 +90,27 @@ export default function App() {
   }, [lowDetail]);
 
   useEffect(() => {
+    sessionStorage.setItem(STUDENT_KEY, studentMode);
+  }, [studentMode]);
+
+  useEffect(() => {
     sessionStorage.setItem(CHAT_KEY, JSON.stringify(messages));
   }, [messages]);
 
   // The only place a reply is fetched: runs whenever a question is waiting.
+  // Flipping Student mode while waiting re-asks in the new mode; the cancelled answer is dropped, so only one lands.
   useEffect(() => {
     if (!isTyping) return;
-    getReply(messages).then((reply) => {
-      setMessages((prev) => [...prev, { from: 'bot', text: reply }]);
+    let cancelled = false;
+    getReply(messages, studentMode).then((reply) => {
+      if (cancelled) return;
+      setMessages((prev) => [...prev, { from: 'bot', text: reply.text, sources: reply.sources, embed: reply.embed }]);
       setIsTyping(false);
     });
-  }, [isTyping, messages]);
+    return () => {
+      cancelled = true;
+    };
+  }, [isTyping, messages, studentMode]);
 
   /**
    * Asks a question from the chat page; the reply effect above fetches the answer.
@@ -164,6 +177,8 @@ export default function App() {
         onDarkModeChange={handleDarkModeChange}
         lowDetail={lowDetail}
         onLowDetailChange={setLowDetail}
+        studentMode={studentMode}
+        onStudentModeChange={setStudentMode}
         onBack={closeSettings}
       />
     );

@@ -19,6 +19,20 @@
     ]
   },
   {
+    "id": "bow",
+    "topicWords": [
+      "bow",
+      "kneel",
+      "greet",
+      "bowing"
+    ],
+    "examples": [
+      "Should I bow to you?",
+      "How should I greet you?",
+      "Do I have to kneel?"
+    ]
+  },
+  {
     "id": "how-are-you",
     "topicWords": [
       "doing",
@@ -32,6 +46,18 @@
       "How's it going?",
       "Are you okay?",
       "How are you feeling today?"
+    ]
+  },
+  {
+    "id": "happy",
+    "topicWords": [
+      "happy",
+      "happiness"
+    ],
+    "examples": [
+      "Are you happy?",
+      "What makes you happy?",
+      "Were you happy?"
     ]
   },
   {
@@ -49,10 +75,21 @@
     ]
   },
   {
+    "id": "why-the-great",
+    "topicWords": [
+      "title",
+      "nickname"
+    ],
+    "examples": [
+      "Why are you called the Great?",
+      "What titles did you have?",
+      "Do you have a nickname?"
+    ]
+  },
+  {
     "id": "favourite-music",
     "topicWords": [
       "music",
-      "song",
       "listen",
       "band",
       "singer",
@@ -64,10 +101,34 @@
     "examples": [
       "What is your favourite music?",
       "What music do you listen to?",
-      "What's your favourite song?",
       "Do you like modern music?",
       "Can you dance?",
       "Do you listen to rap?"
+    ]
+  },
+  {
+    "id": "persepolis",
+    "topicWords": [],
+    "examples": [
+      "What happened at Persepolis?",
+      "What happened that night?",
+      "Tell me more"
+    ],
+    "followUpOf": [
+      "favourite-music"
+    ]
+  },
+  {
+    "id": "favourite-song",
+    "topicWords": [
+      "song",
+      "anthem",
+      "hymn"
+    ],
+    "examples": [
+      "What's your favourite song?",
+      "Which song do you like best?",
+      "What song would you sing?"
     ]
   },
   {
@@ -83,16 +144,30 @@
       "breakfast",
       "pizza",
       "burger",
-      "cook",
-      "drink",
-      "wine"
+      "cook"
     ],
     "examples": [
       "What is your favourite food?",
       "What do you like to eat?",
       "Are you hungry?",
-      "Do you like pizza?",
-      "What did you drink?"
+      "Do you like pizza?"
+    ]
+  },
+  {
+    "id": "favourite-drink",
+    "topicWords": [
+      "drink",
+      "wine",
+      "beer",
+      "water",
+      "coffee",
+      "tea"
+    ],
+    "examples": [
+      "What did you drink?",
+      "What is your favourite drink?",
+      "Do you like wine?",
+      "Do you drink coffee?"
     ]
   },
   {
@@ -102,17 +177,30 @@
       "internet",
       "technology",
       "computer",
-      "ai",
       "screen",
-      "wifi",
-      "robot"
+      "wifi"
     ],
     "examples": [
       "What do you think of phones?",
       "Do you know what the internet is?",
-      "What do you think about modern technology?",
+      "What do you think about modern technology?"
+    ]
+  },
+  {
+    "id": "ai",
+    "topicWords": [
+      "ai",
+      "robot",
+      "chatbot",
+      "machine",
+      "real",
+      "bot"
+    ],
+    "examples": [
       "Have you heard of AI?",
-      "Are you a robot?"
+      "Are you a robot?",
+      "Are you real?",
+      "Are you a chatbot?"
     ]
   },
   {
@@ -133,7 +221,6 @@
       "instagram",
       "tiktok",
       "follower",
-      "famous",
       "influencer",
       "youtube",
       "twitter",
@@ -144,8 +231,20 @@
     "examples": [
       "Would you be on Instagram?",
       "Do you have TikTok?",
-      "How many followers would you have?",
-      "Would you be famous today?"
+      "How many followers would you have?"
+    ]
+  },
+  {
+    "id": "famous-today",
+    "topicWords": [
+      "famous",
+      "fame",
+      "celebrity"
+    ],
+    "examples": [
+      "Would you be famous today?",
+      "Are you famous?",
+      "Would you be a celebrity?"
     ]
   },
   {
@@ -154,9 +253,7 @@
       "football",
       "sport",
       "gym",
-      "olympics",
       "basketball",
-      "race",
       "team",
       "workout",
       "exercise",
@@ -165,27 +262,53 @@
     "examples": [
       "Do you like football?",
       "What sport do you play?",
-      "Do you go to the gym?",
-      "Would you watch the Olympics?"
+      "Do you go to the gym?"
+    ]
+  },
+  {
+    "id": "olympics",
+    "topicWords": [
+      "olympics",
+      "olympic",
+      "olympia",
+      "run",
+      "running",
+      "race",
+      "fast"
+    ],
+    "examples": [
+      "Would you watch the Olympics?",
+      "Did you compete at Olympia?",
+      "Can you run fast?"
     ]
   },
   {
     "id": "travel",
     "topicWords": [
-      "plane",
-      "fly",
       "travel",
       "train",
       "holiday",
       "vacation",
-      "airport",
       "trip"
     ],
     "examples": [
-      "What do you think of planes?",
       "Where would you go on holiday?",
-      "Do you like travelling?",
-      "Have you ever been on a plane?"
+      "Do you like travelling?"
+    ]
+  },
+  {
+    "id": "planes",
+    "topicWords": [
+      "plane",
+      "fly",
+      "flying",
+      "airport",
+      "flight"
+    ],
+    "examples": [
+      "What do you think of planes?",
+      "Have you ever been on a plane?",
+      "Would you like to fly?"
     ]
   },
   {
@@ -202,8 +325,18 @@
     "examples": [
       "What do you think of cars?",
       "Would you like to drive a car?",
-      "What car would you drive?",
       "Do you like fast cars?"
+    ]
+  },
+  {
+    "id": "dream-car",
+    "topicWords": [
+      "car"
+    ],
+    "examples": [
+      "What is your dream car?",
+      "What is your favourite car?",
+      "What kind of car would you want?"
     ]
   },
   {
@@ -214,14 +347,25 @@
       "netflix",
       "tv",
       "series",
-      "cinema",
-      "actor"
+      "cinema"
     ],
     "examples": [
       "Have you seen any movies?",
       "Is there a film about you?",
-      "Do you watch Netflix?",
-      "Who played you in the movie?"
+      "Do you watch Netflix?"
+    ]
+  },
+  {
+    "id": "who-played-you",
+    "topicWords": [
+      "actor",
+      "farrell",
+      "cast"
+    ],
+    "examples": [
+      "Who played you in the movie?",
+      "Which actor played you?",
+      "Who would play you in a film?"
     ]
   },
   {
@@ -234,15 +378,27 @@
       "sun",
       "snow",
       "sunny",
-      "raining",
-      "winter",
-      "summer"
+      "raining"
     ],
     "examples": [
       "What do you think of the weather?",
       "Is it hot where you are?",
-      "Do you like rain?",
-      "Do you prefer summer or winter?"
+      "Do you like rain?"
+    ]
+  },
+  {
+    "id": "seasons",
+    "topicWords": [
+      "summer",
+      "winter",
+      "season",
+      "spring",
+      "autumn"
+    ],
+    "examples": [
+      "Do you prefer summer or winter?",
+      "What is your favourite season?",
+      "Do you like winter?"
     ]
   },
   {
@@ -255,24 +411,34 @@
       "tired",
       "quit",
       "give",
-      "stressed",
-      "success",
-      "successful",
-      "goal"
+      "stressed"
     ],
     "examples": [
       "Can you give me some advice?",
       "How do I stay motivated?",
       "I feel lazy today",
-      "How can I be successful?",
       "I want to give up"
+    ]
+  },
+  {
+    "id": "success",
+    "topicWords": [
+      "success",
+      "successful",
+      "goal",
+      "win",
+      "winner"
+    ],
+    "examples": [
+      "How can I be successful?",
+      "How do I reach my goals?",
+      "How do I become a winner?"
     ]
   },
   {
     "id": "school",
     "topicWords": [
       "school",
-      "homework",
       "exam",
       "study",
       "teacher",
@@ -284,9 +450,21 @@
     ],
     "examples": [
       "Do you like school?",
-      "Can you help with my homework?",
       "How do I study for exams?",
       "Who was your teacher?"
+    ]
+  },
+  {
+    "id": "homework",
+    "topicWords": [
+      "homework",
+      "assignment",
+      "essay"
+    ],
+    "examples": [
+      "Can you help with my homework?",
+      "Can you do my homework?",
+      "I have too much homework"
     ]
   },
   {
@@ -295,7 +473,6 @@
       "love",
       "girlfriend",
       "boyfriend",
-      "crush",
       "marry",
       "married",
       "wife",
@@ -306,8 +483,21 @@
     "examples": [
       "Have you ever been in love?",
       "Do you have a girlfriend?",
-      "Were you married?",
-      "Any advice for my crush?"
+      "Were you married?"
+    ]
+  },
+  {
+    "id": "crush",
+    "topicWords": [
+      "crush",
+      "ask",
+      "date",
+      "flirt"
+    ],
+    "examples": [
+      "Any advice for my crush?",
+      "How do I talk to my crush?",
+      "I have a crush"
     ]
   },
   {
@@ -324,6 +514,17 @@
     ]
   },
   {
+    "id": "hephaestion-death",
+    "topicWords": [
+      "hephaestion"
+    ],
+    "examples": [
+      "How did Hephaestion die?",
+      "What happened to Hephaestion?",
+      "When did Hephaestion die?"
+    ]
+  },
+  {
     "id": "games",
     "topicWords": [
       "game",
@@ -332,14 +533,25 @@
       "minecraft",
       "xbox",
       "playstation",
-      "chess",
       "play"
     ],
     "examples": [
       "Do you play video games?",
       "What is your favourite game?",
-      "Have you played Fortnite?",
-      "Do you like chess?"
+      "Have you played Fortnite?"
+    ]
+  },
+  {
+    "id": "chess",
+    "topicWords": [
+      "chess",
+      "board",
+      "strategy"
+    ],
+    "examples": [
+      "Do you like chess?",
+      "Would you be good at chess?",
+      "Do you like strategy games?"
     ]
   },
   {
@@ -347,20 +559,29 @@
     "topicWords": [
       "money",
       "rich",
-      "job",
       "salary",
-      "work",
       "wealth",
       "gold",
       "pay",
-      "career",
       "poor"
     ],
     "examples": [
       "Are you rich?",
-      "How do I make money?",
-      "What job should I get?",
       "Do you like money?"
+    ]
+  },
+  {
+    "id": "job",
+    "topicWords": [
+      "job",
+      "career",
+      "work",
+      "earn"
+    ],
+    "examples": [
+      "What job should I get?",
+      "How do I make money?",
+      "What career should I choose?"
     ]
   },
   {
@@ -369,15 +590,37 @@
       "pet",
       "dog",
       "cat",
-      "animal",
-      "horse",
-      "bucephalus"
+      "animal"
     ],
     "examples": [
       "Do you have a pet?",
       "Do you like dogs?",
-      "Tell me about your horse",
       "Do you like cats?"
+    ]
+  },
+  {
+    "id": "bucephalus",
+    "topicWords": [
+      "horse",
+      "bucephalus",
+      "ride"
+    ],
+    "examples": [
+      "Tell me about your horse",
+      "What was your horse called?",
+      "Did you ride a horse?"
+    ]
+  },
+  {
+    "id": "tame-bucephalus",
+    "topicWords": [],
+    "examples": [
+      "How did you tame him?",
+      "What was the trick?",
+      "Yes, tell me the trick"
+    ],
+    "followUpOf": [
+      "bucephalus"
     ]
   },
   {
@@ -388,15 +631,37 @@
       "afraid",
       "nervous",
       "anxious",
-      "brave",
-      "courage",
       "worry"
     ],
     "examples": [
       "Were you ever scared?",
       "What are you afraid of?",
-      "How can I be brave?",
       "I'm nervous"
+    ]
+  },
+  {
+    "id": "be-brave",
+    "topicWords": [
+      "brave",
+      "courage",
+      "bravery"
+    ],
+    "examples": [
+      "How can I be brave?",
+      "How do I find courage?",
+      "Were you brave?"
+    ]
+  },
+  {
+    "id": "granicus",
+    "topicWords": [],
+    "examples": [
+      "What happened at the Granicus?",
+      "What happened at the river?",
+      "Did you get hurt?"
+    ],
+    "followUpOf": [
+      "be-brave"
     ]
   },
   {
@@ -404,29 +669,58 @@
     "topicWords": [
       "old",
       "age",
-      "birthday",
       "young"
     ],
     "examples": [
       "How old are you?",
-      "When is your birthday?",
       "How old were you when you died?",
       "How young were you when you became king?"
+    ]
+  },
+  {
+    "id": "birthday",
+    "topicWords": [
+      "birthday"
+    ],
+    "examples": [
+      "When is your birthday?",
+      "When were you born?",
+      "What did you get for your birthday?"
     ]
   },
   {
     "id": "joke",
     "topicWords": [
       "joke",
-      "funny",
-      "laugh",
-      "humour"
+      "laugh"
     ],
     "examples": [
       "Tell me a joke",
+      "Make me laugh"
+    ]
+  },
+  {
+    "id": "parmenion",
+    "topicWords": [],
+    "examples": [
+      "Who was Parmenion?",
+      "Was Parmenion angry?",
+      "What happened to Parmenion?"
+    ],
+    "followUpOf": [
+      "joke"
+    ]
+  },
+  {
+    "id": "are-you-funny",
+    "topicWords": [
+      "funny",
+      "humour"
+    ],
+    "examples": [
       "Are you funny?",
-      "Make me laugh",
-      "Do you have a sense of humour?"
+      "Do you have a sense of humour?",
+      "Are you a funny person?"
     ]
   },
   {
@@ -434,8 +728,6 @@
     "topicWords": [
       "bye",
       "goodbye",
-      "thanks",
-      "thank",
       "later",
       "farewell",
       "goodnight",
@@ -444,10 +736,21 @@
     "examples": [
       "Bye",
       "Goodbye",
+      "See you later",
+      "Good night",
+      "Thanks, bye"
+    ]
+  },
+  {
+    "id": "thanks",
+    "topicWords": [
+      "thanks",
+      "thank"
+    ],
+    "examples": [
       "Thank you",
       "Thanks Alexander",
-      "See you later",
-      "Good night"
+      "Thanks for the chat"
     ]
   },
   {
@@ -462,8 +765,20 @@
     ],
     "examples": [
       "What do you think of the modern world?",
-      "What would you do if you lived today?",
       "What do you think of the 21st century?"
+    ]
+  },
+  {
+    "id": "live-today",
+    "topicWords": [
+      "live",
+      "alive",
+      "lived"
+    ],
+    "examples": [
+      "What would you do if you lived today?",
+      "What if you were alive today?",
+      "How would you live today?"
     ]
   },
   {
@@ -482,6 +797,39 @@
     ]
   },
   {
+    "id": "greatest-battle",
+    "topicWords": [
+      "battle",
+      "victory",
+      "fight",
+      "won"
+    ],
+    "examples": [
+      "What was your greatest battle?",
+      "What was your best victory?",
+      "Which battle are you proudest of?"
+    ]
+  },
+  {
+    "id": "gaugamela-tactics",
+    "topicWords": [
+      "win",
+      "beat",
+      "plan",
+      "strategy",
+      "tactic",
+      "darius"
+    ],
+    "examples": [
+      "How did you win?",
+      "How did you beat Darius?",
+      "What was your strategy?"
+    ],
+    "followUpOf": [
+      "greatest-battle"
+    ]
+  },
+  {
     "id": "regrets",
     "topicWords": [
       "regret",
@@ -493,6 +841,34 @@
       "Do you have any regrets?",
       "What was your biggest mistake?",
       "Do you regret anything?"
+    ]
+  },
+  {
+    "id": "cleitus",
+    "topicWords": [],
+    "examples": [
+      "What happened with Cleitus?",
+      "Why did you kill him?",
+      "Who was Cleitus?",
+      "What happened?"
+    ],
+    "followUpOf": [
+      "regrets",
+      "granicus",
+      "favourite-drink"
+    ]
+  },
+  {
+    "id": "do-differently",
+    "topicWords": [
+      "differently",
+      "change",
+      "heir"
+    ],
+    "examples": [
+      "What would you do differently?",
+      "If you could go back, what would you change?",
+      "Did you have an heir?"
     ]
   },
   {
@@ -509,6 +885,18 @@
     ]
   },
   {
+    "id": "gordian-prophecy",
+    "topicWords": [
+      "prophecy",
+      "prediction"
+    ],
+    "examples": [
+      "What was the prophecy?",
+      "What did the prophecy say?",
+      "Why did you want to undo the knot?"
+    ]
+  },
+  {
     "id": "which-was-it",
     "topicWords": [
       "sword",
@@ -521,6 +909,678 @@
       "So which was it?",
       "Which one is true?",
       "Did you cut it or pull out the pin?"
+    ]
+  },
+  {
+    "id": "family",
+    "topicWords": [
+      "family",
+      "mother",
+      "olympias",
+      "parent",
+      "brother",
+      "sister"
+    ],
+    "examples": [
+      "Tell me about your family",
+      "Who were your parents?",
+      "Who was your mother?"
+    ]
+  },
+  {
+    "id": "father",
+    "topicWords": [
+      "father",
+      "philip"
+    ],
+    "examples": [
+      "Did you get on with your father?",
+      "Tell me about your father",
+      "Who was your dad?"
+    ]
+  },
+  {
+    "id": "death",
+    "topicWords": [
+      "death",
+      "kill",
+      "afterlife"
+    ],
+    "examples": [
+      "How did you die?",
+      "Are you afraid of death?",
+      "What happened when you died?"
+    ]
+  },
+  {
+    "id": "poisoned",
+    "topicWords": [],
+    "examples": [
+      "Were you poisoned?",
+      "Was it poison?",
+      "Who killed you?"
+    ],
+    "followUpOf": [
+      "death"
+    ]
+  },
+  {
+    "id": "tomb",
+    "topicWords": [
+      "tomb",
+      "grave",
+      "buried",
+      "body"
+    ],
+    "examples": [
+      "Where is your tomb?",
+      "Where were you buried?",
+      "What happened to your body?"
+    ]
+  },
+  {
+    "id": "gods",
+    "topicWords": [
+      "god",
+      "religion",
+      "pray",
+      "heaven",
+      "temple",
+      "oracle"
+    ],
+    "examples": [
+      "Do you believe in the gods?",
+      "Did you pray to Zeus?",
+      "Did you visit an oracle?"
+    ]
+  },
+  {
+    "id": "are-you-a-god",
+    "topicWords": [
+      "immortal",
+      "divine",
+      "zeus"
+    ],
+    "examples": [
+      "Are you a god?",
+      "Are you the son of Zeus?",
+      "Are you immortal?"
+    ]
+  },
+  {
+    "id": "books",
+    "topicWords": [
+      "book",
+      "read",
+      "iliad",
+      "homer",
+      "story",
+      "poem",
+      "library"
+    ],
+    "examples": [
+      "What is your favourite book?",
+      "Do you like reading?",
+      "Have you read the Iliad?"
+    ]
+  },
+  {
+    "id": "hero",
+    "topicWords": [
+      "hero",
+      "achilles",
+      "idol"
+    ],
+    "examples": [
+      "Who is your hero?",
+      "Who did you look up to?",
+      "Tell me about Achilles"
+    ]
+  },
+  {
+    "id": "fashion",
+    "topicWords": [
+      "fashion",
+      "clothes",
+      "wear",
+      "outfit",
+      "style",
+      "shoe",
+      "trainer",
+      "hair"
+    ],
+    "examples": [
+      "What do you think of modern fashion?",
+      "What clothes do you wear?",
+      "Do you like my outfit?"
+    ]
+  },
+  {
+    "id": "beard",
+    "topicWords": [
+      "beard",
+      "shave",
+      "shaved"
+    ],
+    "examples": [
+      "Why did you shave your beard?",
+      "Did you have a beard?",
+      "Should I grow a beard?"
+    ]
+  },
+  {
+    "id": "space",
+    "topicWords": [
+      "space",
+      "moon",
+      "star",
+      "planet",
+      "rocket",
+      "astronaut",
+      "mars",
+      "universe"
+    ],
+    "examples": [
+      "What do you think of space?",
+      "Would you go to the moon?",
+      "Have you heard of rockets?"
+    ]
+  },
+  {
+    "id": "aliens",
+    "topicWords": [
+      "alien",
+      "ufo",
+      "extraterrestrial"
+    ],
+    "examples": [
+      "Do you believe in aliens?",
+      "Are aliens real?",
+      "What if aliens came?"
+    ]
+  },
+  {
+    "id": "hobbies",
+    "topicWords": [
+      "hobby",
+      "fun",
+      "free",
+      "relax",
+      "weekend",
+      "hunt"
+    ],
+    "examples": [
+      "What do you do for fun?",
+      "Do you have any hobbies?",
+      "What do you do on the weekend?"
+    ]
+  },
+  {
+    "id": "bored",
+    "topicWords": [
+      "bored",
+      "boring",
+      "boredom"
+    ],
+    "examples": [
+      "I am bored",
+      "What should I do when I am bored?",
+      "This is boring"
+    ]
+  },
+  {
+    "id": "dreams",
+    "topicWords": [
+      "dream",
+      "ambition",
+      "wish",
+      "hope"
+    ],
+    "examples": [
+      "What is your dream?",
+      "What was your ambition?",
+      "What did you wish for?"
+    ]
+  },
+  {
+    "id": "hyphasis",
+    "topicWords": [],
+    "examples": [
+      "Why did they refuse?",
+      "Why did your army stop?",
+      "Were you angry?"
+    ],
+    "followUpOf": [
+      "dreams"
+    ]
+  },
+  {
+    "id": "next-conquest",
+    "topicWords": [
+      "next",
+      "arabia",
+      "plan"
+    ],
+    "examples": [
+      "What were your plans?",
+      "What would you have conquered next?",
+      "Where were you going next?"
+    ]
+  },
+  {
+    "id": "sleep",
+    "topicWords": [
+      "sleep",
+      "sleepy",
+      "bed",
+      "nap",
+      "bedtime"
+    ],
+    "examples": [
+      "How much do you sleep?",
+      "When do you go to bed?",
+      "Do you take naps?"
+    ]
+  },
+  {
+    "id": "cant-sleep",
+    "topicWords": [
+      "insomnia",
+      "asleep",
+      "awake"
+    ],
+    "examples": [
+      "I can not sleep",
+      "How do I fall asleep?",
+      "I keep waking up at night"
+    ]
+  },
+  {
+    "id": "sad",
+    "topicWords": [
+      "sad",
+      "upset",
+      "depressed",
+      "cry",
+      "unhappy",
+      "grief",
+      "miss"
+    ],
+    "examples": [
+      "I feel sad",
+      "Have you ever cried?",
+      "How do you deal with grief?"
+    ]
+  },
+  {
+    "id": "lonely",
+    "topicWords": [
+      "lonely",
+      "alone",
+      "loneliness"
+    ],
+    "examples": [
+      "I am lonely",
+      "I feel alone",
+      "Were you ever lonely?"
+    ]
+  },
+  {
+    "id": "homeland",
+    "topicWords": [
+      "home",
+      "macedon",
+      "macedonia",
+      "pella",
+      "born",
+      "homeland",
+      "country"
+    ],
+    "examples": [
+      "Where are you from?",
+      "Where were you born?",
+      "Tell me about Macedon"
+    ]
+  },
+  {
+    "id": "are-you-greek",
+    "topicWords": [
+      "greek",
+      "greece"
+    ],
+    "examples": [
+      "Are you Greek?",
+      "Were Macedonians Greek?",
+      "Did you speak Greek?"
+    ]
+  },
+  {
+    "id": "shopping",
+    "topicWords": [
+      "shop",
+      "shopping",
+      "buy",
+      "mall",
+      "spend",
+      "delivery"
+    ],
+    "examples": [
+      "What do you think of shopping?",
+      "Do you like shopping?",
+      "What would you buy?"
+    ]
+  },
+  {
+    "id": "amazon",
+    "topicWords": [
+      "amazon",
+      "amazons"
+    ],
+    "examples": [
+      "Have you heard of Amazon?",
+      "Do you use Amazon?",
+      "Who are the Amazons?"
+    ]
+  },
+  {
+    "id": "darius",
+    "topicWords": [
+      "darius",
+      "bessus"
+    ],
+    "examples": [
+      "Who was Darius?",
+      "What did you think of Darius?",
+      "Did you kill Darius?",
+      "Tell me about Darius"
+    ]
+  },
+  {
+    "id": "issus",
+    "topicWords": [
+      "issus"
+    ],
+    "examples": [
+      "Tell me about Issus",
+      "What happened at Issus?",
+      "Who won at Issus?",
+      "Tell me about the battle of Issus"
+    ]
+  },
+  {
+    "id": "india",
+    "topicWords": [
+      "india",
+      "indian",
+      "porus",
+      "hydaspes",
+      "indus"
+    ],
+    "examples": [
+      "Tell me about India",
+      "What happened in India?",
+      "Who was Porus?",
+      "Tell me about the Hydaspes"
+    ]
+  },
+  {
+    "id": "elephants",
+    "topicWords": [
+      "elephant"
+    ],
+    "examples": [
+      "Did you fight elephants?",
+      "Do you like elephants?",
+      "Were you scared of elephants?"
+    ]
+  },
+  {
+    "id": "egypt",
+    "topicWords": [
+      "egypt",
+      "egyptian",
+      "alexandria",
+      "pharaoh",
+      "pyramid",
+      "nile"
+    ],
+    "examples": [
+      "Tell me about Alexandria",
+      "Did you found Alexandria?",
+      "What did you do in Egypt?",
+      "Were you a pharaoh?"
+    ]
+  },
+  {
+    "id": "army",
+    "topicWords": [
+      "army",
+      "soldier",
+      "phalanx",
+      "sarissa",
+      "cavalry",
+      "weapon",
+      "spear",
+      "troops"
+    ],
+    "examples": [
+      "Tell me about your army",
+      "How big was your army?",
+      "What weapons did you use?",
+      "What is a phalanx?",
+      "How many soldiers did you have?"
+    ]
+  },
+  {
+    "id": "wounds",
+    "topicWords": [
+      "wound",
+      "wounded",
+      "injured",
+      "injury",
+      "arrow"
+    ],
+    "examples": [
+      "Were you ever injured?",
+      "What was your worst wound?",
+      "Do you have any scars?",
+      "Were you ever shot by an arrow?"
+    ]
+  },
+  {
+    "id": "language",
+    "topicWords": [
+      "language",
+      "speak",
+      "english",
+      "macedonian",
+      "translate"
+    ],
+    "examples": [
+      "What language do you speak?",
+      "Can you speak English?",
+      "What languages did you know?"
+    ]
+  },
+  {
+    "id": "appearance",
+    "topicWords": [
+      "appearance",
+      "handsome",
+      "tall",
+      "height",
+      "ugly",
+      "statue",
+      "short"
+    ],
+    "examples": [
+      "What did you look like?",
+      "Were you handsome?",
+      "How tall were you?",
+      "Do you have statues?"
+    ]
+  },
+  {
+    "id": "leadership",
+    "topicWords": [
+      "leader",
+      "leadership",
+      "lead",
+      "command",
+      "boss",
+      "manager"
+    ],
+    "examples": [
+      "How do I become a leader?",
+      "What makes a good leader?",
+      "How did you lead your army?"
+    ]
+  },
+  {
+    "id": "children",
+    "topicWords": [
+      "children",
+      "kid",
+      "baby",
+      "daughter",
+      "son"
+    ],
+    "examples": [
+      "Did you have children?",
+      "Do you have kids?",
+      "Did you have a son?"
+    ]
+  },
+  {
+    "id": "parties",
+    "topicWords": [
+      "christmas",
+      "halloween",
+      "easter",
+      "festival",
+      "celebrate",
+      "party"
+    ],
+    "examples": [
+      "Do you celebrate Christmas?",
+      "Do you like parties?",
+      "What festivals did you have?"
+    ]
+  },
+  {
+    "id": "superheroes",
+    "topicWords": [
+      "superhero",
+      "superman",
+      "batman",
+      "marvel",
+      "spiderman",
+      "avengers"
+    ],
+    "examples": [
+      "Who would win, you or Superman?",
+      "Do you like superheroes?",
+      "Are you a superhero?"
+    ]
+  },
+  {
+    "id": "legacy",
+    "topicWords": [
+      "legacy",
+      "remembered",
+      "impact",
+      "influence"
+    ],
+    "examples": [
+      "What is your legacy?",
+      "How do you want to be remembered?",
+      "Did you change the world?"
+    ]
+  },
+  {
+    "id": "tyre",
+    "topicWords": [
+      "tyre",
+      "siege",
+      "wall"
+    ],
+    "examples": [
+      "Tell me about the siege of Tyre",
+      "What was your hardest siege?",
+      "How did you take Tyre?"
+    ]
+  },
+  {
+    "id": "rome",
+    "topicWords": [
+      "rome",
+      "roman",
+      "caesar",
+      "julius",
+      "augustus"
+    ],
+    "examples": [
+      "Could you have beaten Rome?",
+      "What do you think of Julius Caesar?",
+      "Did you know about the Romans?"
+    ]
+  },
+  {
+    "id": "greatest-general",
+    "topicWords": [
+      "general",
+      "napoleon",
+      "genghis",
+      "hannibal",
+      "commander",
+      "khan"
+    ],
+    "examples": [
+      "Who was the greatest general?",
+      "Are you better than Napoleon?",
+      "Who would win, you or Genghis Khan?",
+      "Was Hannibal better than you?"
+    ]
+  },
+  {
+    "id": "babylon",
+    "topicWords": [
+      "city",
+      "babylon",
+      "capital"
+    ],
+    "examples": [
+      "What was your favourite city?",
+      "Tell me about Babylon",
+      "How many cities did you found?"
+    ]
+  },
+  {
+    "id": "philosophy",
+    "topicWords": [
+      "philosophy",
+      "philosopher",
+      "meaning",
+      "wisdom",
+      "wise"
+    ],
+    "examples": [
+      "What is the meaning of life?",
+      "Do you like philosophy?",
+      "What is wisdom?"
+    ]
+  },
+  {
+    "id": "swim",
+    "topicWords": [
+      "swim",
+      "swimming",
+      "pool"
+    ],
+    "examples": [
+      "Can you swim?",
+      "Do you like swimming?",
+      "Did you swim in the sea?"
     ]
   }
 ]
