@@ -69,16 +69,14 @@ function labelConversation(message, history) {
 }
 
 /**
- * Gets Alexander's reply from Claude.
+ * The exact request sent to Claude for one message, kept separate so tests/tryLlm.js can show and check it without calling the API.
  * @param {string} message The visitor's new message.
  * @param {object[]} [history=[]] Earlier messages, oldest first.
  * @param {boolean} [learnerMode=false] Student mode: sourced answers only, with citations.
- * @returns {Promise<{ reply: string, sources: string[], mood: 'composed' | 'thoughtful', recognisedTopic: boolean }>} The reply,
- *   and whether the AI could tell what the visitor was talking about.
- * @throws {Error} If the API fails, refuses, or sends back something unusable.
+ * @returns {object} Parameters for client.beta.messages.create.
  */
-async function getLlmReply(message, history = [], learnerMode = false) {
-  const response = await client.beta.messages.create({
+function buildRequest(message, history = [], learnerMode = false) {
+  return {
     model: MODEL,
     max_tokens: 4000,
     // A short chat reply: low effort keeps it quick.
@@ -86,14 +84,43 @@ async function getLlmReply(message, history = [], learnerMode = false) {
     // If a safety check declines, the API retries on a fallback model inside the same call.
     betas: ['server-side-fallback-2026-07-01'],
     fallbacks: 'default',
-    system: `${TASK_NOTE}\n\n${PERSONA}\n\n${learnerMode ? STUDENT_RULES : PLAY_RULES}`,
+    system: `${TASK_NOTE}
+
+${PERSONA}
+
+${learnerMode ? STUDENT_RULES : PLAY_RULES}`,
     messages: [{ role: 'user', content: labelConversation(message, Array.isArray(history) ? history : []) }],
-  });
+  };
+}
+
+/**
+ * Turns Claude's response into the reply the server sends on, so a bad answer is caught here and the chat falls back.
+ * @param {object} response What client.beta.messages.create returned.
+ * @param {boolean} [learnerMode=false] Whether Student mode is on (sources are dropped otherwise).
+ * @returns {{ reply: string, sources: string[], mood: 'composed' | 'thoughtful', recognisedTopic: boolean }} The reply,
+ *   and whether the AI could tell what the visitor was talking about.
+ * @throws {Error} If the model stopped early, sent no text, or sent an empty reply.
+ */
+function readReply(response, learnerMode = false) {
   if (response.stop_reason !== 'end_turn') throw new Error(`LLM stopped early: ${response.stop_reason}`);
   const text = response.content.find((block) => block.type === 'text');
+  if (!text) throw new Error('LLM sent no text');
   const parsed = JSON.parse(text.text);
   if (!parsed.reply) throw new Error('LLM sent an empty reply');
   return { reply: parsed.reply, sources: learnerMode ? parsed.sources : [], mood: parsed.mood, recognisedTopic: parsed.recognisedTopic !== false };
 }
 
-module.exports = { getLlmReply, labelConversation };
+/**
+ * Gets Alexander's reply from Claude.
+ * @param {string} message The visitor's new message.
+ * @param {object[]} [history=[]] Earlier messages, oldest first.
+ * @param {boolean} [learnerMode=false] Student mode: sourced answers only, with citations.
+ * @returns {Promise<{ reply: string, sources: string[], mood: 'composed' | 'thoughtful', recognisedTopic: boolean }>} See readReply.
+ * @throws {Error} If the API fails, refuses, or sends back something unusable.
+ */
+async function getLlmReply(message, history = [], learnerMode = false) {
+  const response = await client.beta.messages.create(buildRequest(message, history, learnerMode));
+  return readReply(response, learnerMode);
+}
+
+module.exports = { getLlmReply, buildRequest, readReply, labelConversation };
