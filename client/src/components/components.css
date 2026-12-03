@@ -7,6 +7,7 @@
   --font-display: 'Marcellus', serif;
   --font-body: 'Cormorant Garamond', serif;
   --font-ui: 'Inter', sans-serif;
+  --font-readable: 'Atkinson Hyperlegible', sans-serif;
 
   /* Sizes */
   --radius: 10px;
@@ -830,4 +831,15 @@
   .welcome {
     padding: 40px 10px;
   }
+}
+
+/* ============================================================
+   Reading-friendly font: App adds `readable-font` to <html> from the Settings switch.
+   Every font token becomes Atkinson Hyperlegible (designed for low vision; clear letter shapes),
+   so all text changes without touching each component.
+   ============================================================ */
+.readable-font {
+  --font-display: var(--font-readable);
+  --font-body: var(--font-readable);
+  --font-ui: var(--font-readable);
 }

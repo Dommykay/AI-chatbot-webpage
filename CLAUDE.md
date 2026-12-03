@@ -17,7 +17,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 ## How the client fits together
 
 - All routing is in React: `main.jsx` wraps `App` in `BrowserRouter`, and `App` routes `/` → Welcome and `/chat` → Chat (anything else → `/`). The chat and settings are kept in `sessionStorage` so a reload doesn't lose them.
-- `App.jsx` owns all state: `messages`, `isTyping`, `showSettings`, `animateFrom`, `reduceMotion`, `darkMode`, `lowDetail`, `studentMode`. Settings is a full-page sub-menu (`showSettings`) inside either page, with no URL of its own.
+- `App.jsx` owns all state: `messages`, `isTyping`, `showSettings`, `animateFrom`, `reduceMotion`, `darkMode`, `lowDetail`, `readableFont`, `studentMode`. Settings is a full-page sub-menu (`showSettings`) inside either page, with no URL of its own.
 - Asking on Welcome (`startChat`) starts a fresh chat and navigates to `/chat`; a chat ending in a user message means a reply is pending, and one effect in `App` fetches it. `/chat` with no chat redirects to `/`.
 - Every page is wrapped in `TempleLayout` (roof, pillars, steps, bust). It shows the gear only when given `onSettings`.
 - `client/src/chatApi.js` `getReply(messages)` is the single place that calls the backend. It waits at least 1 second so replies don't feel instant, and never throws (errors become a reply).
@@ -49,6 +49,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 - Chat edge fades are gradient overlays (`.chat__viewport::before/::after`), not `mask-image`. A mask on or around the scrolling list made fast scrolling lag and text drift out of its bubbles in Chrome. Don't put masks or filters on the list or its wrappers.
 - `.chat-message` has `overflow: hidden` (for the grow) **and** `flex-shrink: 0`. Without the latter, bubbles squash instead of the list scrolling.
 - Reduce animations: `App` puts `reduce-motion` on `<html>`, and one CSS rule kills all CSS animations/transitions. JS animations (`el.animate`, smooth scrolling) must check `reduceMotion()` from `components/motion.js`. The setting lasts for the browser tab (`sessionStorage`).
+- Reading-friendly font: `App` puts `readable-font` on `<html>`, which points every font token at `--font-readable` (Atkinson Hyperlegible, loaded in `index.html`). Use the font tokens, never a font name, so new text follows it.
 - Low detail: `App` puts `low-detail` on `<html>`; the Low detail section of `components.css` turns off page-transition blurs, hides the masked bust and stops the theme fade. New expensive effects (big blurs, masks, page-wide transitions) should get an off-switch there.
 - `animateFrom`: messages already shown before opening Settings get `still` so they don't replay their entry animation on return.
 - The temple sun is a separate image from the roof so the roof can stretch without distorting it. It's capped at 8% of the roof width to stay inside the blue triangle.
@@ -73,7 +74,7 @@ Keep new replies to 1–3 sentences, and give each new question 3 versions. Ques
   - `id`
   - `topicWords`: at least one must appear in the question
   - `examples`: 3–5 ways people ask it
-  - `followUpOf` (optional): this entry only matches straight after one of these ids
+  - `followUpOf` (optional): this entry only matches after one of these ids (straight after, or with up to `KEEP_TOPIC_FOR` unrecognised messages in between)
 - `data/predictedResponses.json`: `id` → `{ reply, variants, followUps, mood, student?, embed? }`.
   - `variants`: other ways to give the same answer. One of `reply` + `variants` is picked at random, skipping ones already said in this chat. Every reply needs at least 3 versions in total, and every version must suit the same `followUps` (if `reply` teases a follow-up story, so must each variant). Student mode has one sourced version, no variants.
   - Formatting: `**bold**` for the key answer or punchline, `*italic*` for titles (*Iliad*), ancient terms and spoken emphasis; one or two per reply. Never put `.`, `!` or `?` inside a mark: `index.js` splits bubbles at sentence ends.
@@ -81,9 +82,10 @@ Keep new replies to 1–3 sentences, and give each new question 3 versions. Ques
   - `mood` is only `composed` or `thoughtful`; these are the values the frontend portrait supports.
   - Every `followUps` item must itself match a predicted question.
 - `data/synonyms.json`, `data/stopWords.json`: word lists used by the matcher.
-- `data/abbreviations.json`: text-speak spelled out before anything else (`wyd` → `what are you doing`, `idk` → `unsure`); `""` drops a filler like `tbh`. Map to words that don't land on the wrong topic (`omg` → `wow`, not `god`).
+- `data/abbreviations.json`: text-speak spelled out before anything else (`wyd` → `what are you doing`, `idk` → `unsure`); `""` drops a filler like `tbh`. Keys may be phrases, matched as whole words in the cleaned text (`please do` → `yes`, `no thanks` → `no`): use them for replies made only of filler words. Phrases run on every sentence, so avoid ones that start real questions (`i do`, `tell me`). Map to words that don't land on the wrong topic (`omg` → `wow`, not `god`).
 - `matching/predictedReply.js`: **main file**. It only lists the steps; each step is one function in its own file:
   - `conversation.js`: user questions from `message` + `history`
+  - `topic.js`: remembers the last recognised question through up to `KEEP_TOPIC_FOR` unrecognised messages, so a follow-up still works after a miss
   - `textTools.js`: sentence → important words (lower case, spell out abbreviations, drop filler words, cut endings, synonyms)
   - `typoTools.js`: word comparison that allows small typos
   - `predictedList.js`: loads the questions file once

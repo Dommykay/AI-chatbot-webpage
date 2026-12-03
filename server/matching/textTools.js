@@ -8,6 +8,10 @@
 const stopWords = require('../data/stopWords.json');
 const synonyms = require('../data/synonyms.json');
 const abbreviations = require('../data/abbreviations.json');
+/** Entries of abbreviations.json that are several words long ("please do", "no thanks"), longest first. */
+const PHRASES = Object.keys(abbreviations)
+  .filter((key) => key.includes(' '))
+  .sort((a, b) => b.length - a.length);
 
 // 1a. Lower case, expand short forms, remove punctuation
 /**
@@ -40,7 +44,12 @@ function cleanText(text) {
  * @returns {string} The text with every abbreviation spelled out.
  */
 function expandAbbreviations(text) {
-  return text
+  // Whole phrases first ("please do" → "yes"), longest first, so a short phrase can't break up a longer one.
+  const withPhrases = PHRASES.reduce(
+    (current, phrase) => current.replaceAll(` ${phrase} `, ` ${abbreviations[phrase]} `),
+    ` ${text} `
+  ).trim();
+  return withPhrases
     .split(' ')
     .map((word) => (Object.hasOwn(abbreviations, word) ? abbreviations[word] : word))
     .filter(Boolean)

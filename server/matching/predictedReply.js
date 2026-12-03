@@ -3,6 +3,7 @@
 //
 // Used in index.js:   const predicted = getPredictedReply(message, history);
 const { getUserQuestions } = require('./conversation');
+const { NO_TOPIC, nextTopic } = require('./topic');
 const { getImportantWords } = require('./textTools');
 const { findCandidates } = require('./candidates');
 const { rankCandidates } = require('./scoring');
@@ -23,12 +24,13 @@ const { pickVariant } = require('./variety');
 function getPredictedReply(message, history = [], studentMode = false) {
   const questions = getUserQuestions(message, history);
 
-  // Match every question in order, so follow-ups like "Would you use one?" know what came before
-  let previousId = null;
+  // Match every question in order, so follow-ups like "Would you use one?" know what came before,
+  // even with a message or two in between that weren't recognised
+  let topic = NO_TOPIC;
   let matchedId = null;
   for (const question of questions) {
-    matchedId = matchQuestion(question, previousId);
-    previousId = matchedId;
+    matchedId = matchQuestion(question, topic.id);
+    topic = nextTopic(topic, matchedId);
   }
 
   if (!matchedId) return null;

@@ -108,11 +108,22 @@
   },
   {
     "id": "persepolis",
-    "topicWords": [],
+    "topicWords": [
+      "persepolis",
+      "palace",
+      "burn",
+      "fire",
+      "night",
+      "happen",
+      "more",
+      "yes"
+    ],
     "examples": [
       "What happened at Persepolis?",
+      "Why did you burn the palace?",
+      "Did you start the fire?",
       "What happened that night?",
-      "Tell me more"
+      "Yes, tell me more"
     ],
     "followUpOf": [
       "favourite-music"
@@ -205,14 +216,20 @@
   },
   {
     "id": "would-you-use-phone",
-    "topicWords": [],
+    "topicWords": [
+      "use",
+      "own",
+      "buy",
+      "get"
+    ],
     "followUpOf": [
       "phone"
     ],
     "examples": [
       "Would you use one?",
       "Would you have used one?",
-      "Would you want one?"
+      "Would you want one?",
+      "Would you buy one?"
     ]
   },
   {
@@ -613,11 +630,23 @@
   },
   {
     "id": "tame-bucephalus",
-    "topicWords": [],
+    "topicWords": [
+      "tame",
+      "tamed",
+      "taming",
+      "trick",
+      "secret",
+      "calm",
+      "calmed",
+      "more",
+      "yes"
+    ],
     "examples": [
       "How did you tame him?",
-      "What was the trick?",
-      "Yes, tell me the trick"
+      "What was the secret trick?",
+      "How did you calm him?",
+      "How was he tamed?",
+      "Yes, tell me more about the trick"
     ],
     "followUpOf": [
       "bucephalus"
@@ -654,11 +683,21 @@
   },
   {
     "id": "granicus",
-    "topicWords": [],
+    "topicWords": [
+      "granicus",
+      "river",
+      "hurt",
+      "injured",
+      "wound",
+      "happen",
+      "more",
+      "yes"
+    ],
     "examples": [
       "What happened at the Granicus?",
       "What happened at the river?",
-      "Did you get hurt?"
+      "Did you get hurt?",
+      "Yes, tell me more"
     ],
     "followUpOf": [
       "be-brave"
@@ -701,7 +740,11 @@
   },
   {
     "id": "parmenion",
-    "topicWords": [],
+    "topicWords": [
+      "parmenion",
+      "angry",
+      "offer"
+    ],
     "examples": [
       "Who was Parmenion?",
       "Was Parmenion angry?",
@@ -814,16 +857,21 @@
     "id": "gaugamela-tactics",
     "topicWords": [
       "win",
+      "won",
       "beat",
-      "plan",
       "strategy",
-      "tactic",
-      "darius"
+      "darius",
+      "more",
+      "yes",
+      "defeat",
+      "defeated"
     ],
     "examples": [
       "How did you win?",
       "How did you beat Darius?",
-      "What was your strategy?"
+      "What was your strategy?",
+      "How did you defeat them?",
+      "Yes, tell me more"
     ],
     "followUpOf": [
       "greatest-battle"
@@ -845,12 +893,22 @@
   },
   {
     "id": "cleitus",
-    "topicWords": [],
+    "topicWords": [
+      "cleitus",
+      "kill",
+      "killed",
+      "fight",
+      "drunk",
+      "happen",
+      "more",
+      "yes"
+    ],
     "examples": [
       "What happened with Cleitus?",
       "Why did you kill him?",
       "Who was Cleitus?",
-      "What happened?"
+      "What happened?",
+      "Yes, tell me more"
     ],
     "followUpOf": [
       "regrets",
@@ -900,7 +958,12 @@
     "id": "which-was-it",
     "topicWords": [
       "sword",
-      "pin"
+      "pin",
+      "cut",
+      "untie",
+      "true",
+      "truth",
+      "which"
     ],
     "followUpOf": [
       "gordian-knot"
@@ -908,7 +971,9 @@
     "examples": [
       "So which was it?",
       "Which one is true?",
-      "Did you cut it or pull out the pin?"
+      "What is the truth?",
+      "You cut it with the sword",
+      "You pulled out the pin"
     ]
   },
   {
@@ -954,11 +1019,22 @@
   },
   {
     "id": "poisoned",
-    "topicWords": [],
+    "topicWords": [
+      "poison",
+      "poisoned",
+      "murder",
+      "killed",
+      "theory",
+      "other",
+      "more",
+      "yes"
+    ],
     "examples": [
       "Were you poisoned?",
-      "Was it poison?",
-      "Who killed you?"
+      "Was it murder?",
+      "Who killed you?",
+      "What are the other theories?",
+      "Yes, tell me more"
     ],
     "followUpOf": [
       "death"
@@ -1144,11 +1220,24 @@
   },
   {
     "id": "hyphasis",
-    "topicWords": [],
+    "topicWords": [
+      "refuse",
+      "refused",
+      "stop",
+      "stopped",
+      "mutiny",
+      "angry",
+      "army",
+      "soldier",
+      "more",
+      "yes"
+    ],
     "examples": [
       "Why did they refuse?",
       "Why did your army stop?",
-      "Were you angry?"
+      "Was it a mutiny?",
+      "Were you angry?",
+      "Yes, tell me more"
     ],
     "followUpOf": [
       "dreams"
@@ -1660,6 +1749,16 @@
       "wyd",
       "What are you doing?",
       "What are you up to?"
+    ]
+  },
+  {
+    "id": "decline",
+    "topicWords": [],
+    "examples": [
+      "No",
+      "No thanks",
+      "Not really",
+      "Nope"
     ]
   }
 ]

@@ -2238,5 +2238,27 @@
         "Tell me about your horse"
       ]
     }
+  },
+  "decline": {
+    "reply": "As you wish. Even I learned that **not every story needs telling**. What would you like to talk about instead?",
+    "variants": [
+      "No? Then you are *wiser than my generals*, who never stopped me once I began. Ask me anything else.",
+      "Very well, I will keep that one for another day. What else would you like to know?",
+      "A refusal! You would have made a fine *Spartan*. Pick another question, then."
+    ],
+    "followUps": [
+      "What was your greatest battle?",
+      "Tell me about your horse"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "Of course. Ask me something else about my life and I will answer with what the sources record.",
+      "sources": [],
+      "factStatus": "conversation",
+      "followUps": [
+        "What was your greatest battle?",
+        "Tell me about your horse"
+      ]
+    }
   }
 }

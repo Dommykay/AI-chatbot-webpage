@@ -11,6 +11,7 @@ const MOTION_KEY = 'reduceMotion';
 const DARK_KEY = 'darkMode';
 const LOW_DETAIL_KEY = 'lowDetail';
 const STUDENT_KEY = 'studentMode';
+const READABLE_FONT_KEY = 'readableFont';
 
 /**
  * Reads the chat saved for this tab.
@@ -71,6 +72,8 @@ export default function App() {
   const [lowDetail, setLowDetail] = useState(() => loadSetting(LOW_DETAIL_KEY));
   // Off to start; replies then stick to what the ancient sources record, with citations.
   const [studentMode, setStudentMode] = useState(() => loadSetting(STUDENT_KEY));
+  // Off to start; the class swaps the decorative fonts for one that is easier to read (e.g. for dyslexia or low vision).
+  const [readableFont, setReadableFont] = useState(() => loadSetting(READABLE_FONT_KEY));
 
   const hasChat = messages.length > 0;
 
@@ -88,6 +91,11 @@ export default function App() {
     document.documentElement.classList.toggle('low-detail', lowDetail);
     sessionStorage.setItem(LOW_DETAIL_KEY, lowDetail);
   }, [lowDetail]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('readable-font', readableFont);
+    sessionStorage.setItem(READABLE_FONT_KEY, readableFont);
+  }, [readableFont]);
 
   useEffect(() => {
     sessionStorage.setItem(STUDENT_KEY, studentMode);
@@ -177,6 +185,8 @@ export default function App() {
         onDarkModeChange={handleDarkModeChange}
         lowDetail={lowDetail}
         onLowDetailChange={setLowDetail}
+        readableFont={readableFont}
+        onReadableFontChange={setReadableFont}
         studentMode={studentMode}
         onStudentModeChange={setStudentMode}
         onBack={closeSettings}

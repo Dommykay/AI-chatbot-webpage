@@ -96,6 +96,39 @@ const tricky = [
   ['whats ur fav song rn', null, 'favourite-song'],             // rn dropped, so "now" doesn't pull in modern-world
   ['omg', null, null],                                          // "wow", not "god"
   ['bruh', null, null],                                         // filler only
+  // saying yes to a reply that offers a story
+  ['sure', 'bucephalus', 'tame-bucephalus'],
+  ['how was he tamed', 'bucephalus', 'tame-bucephalus'],        // tamed, not tame
+  ['how did you tame it', 'bucephalus', 'tame-bucephalus'],
+  ['yeah go on', 'greatest-battle', 'gaugamela-tactics'],
+  ['yep', 'regrets', 'cleitus'],
+  ['sure', null, null],                                         // yes to nothing
+  ['sure', 'phone', null],                                      // phone reply offers no story
+  ['I am not sure', null, 'unsure'],                            // "sure" → yes must not break this
+  ['please do', 'bucephalus', 'tame-bucephalus'],               // a phrase in abbreviations.json, all filler words otherwise
+  ["I'd like that", 'bucephalus', 'tame-bucephalus'],
+  ['why not', 'bucephalus', 'tame-bucephalus'],
+  ['ok', 'death', 'poisoned'],
+  ['please do', null, null],
+  ['nope', 'bucephalus', 'decline'],
+  ['no thanks', null, 'decline'],                               // not "thanks"
+  ['maybe later', 'greatest-battle', 'decline'],
+  ["I don't want to", null, 'decline'],
+  ['do you have no regrets', null, 'regrets'],                  // "no" inside a question is not a refusal
+  ['go on', 'favourite-music', 'persepolis'],                   // go / carry / continue → more
+  ['carry on', 'death', 'poisoned'],
+  ['go ahead', 'bucephalus', 'tame-bucephalus'],
+  ['go on', null, null],
+  ['why did you burn the palace', 'favourite-music', 'persepolis'],
+  ['whats the secret', 'bucephalus', 'tame-bucephalus'],
+  ['what were your tactics', 'greatest-battle', 'gaugamela-tactics'],
+  ['was it murder', 'death', 'poisoned'],
+  ['was there a mutiny', 'dreams', 'hyphasis'],
+  ['why', 'dreams', 'hyphasis'],
+  ['i think you cut it', 'gordian-knot', 'which-was-it'],      // "think" dropped, not read as "thank"
+  ['the pin', 'gordian-knot', 'which-was-it'],
+  ['would you buy one', 'phone', 'would-you-use-phone'],
+  ['how old were you', 'bucephalus', 'age'],                    // a new question still wins over the follow-up
 ];
 
 for (const [question, previousId, expected] of tricky) {
@@ -120,6 +153,26 @@ const frontendHistory = [
 ];
 const frontendResult = getPredictedReply('Would you use one?', frontendHistory);
 if (!frontendResult || frontendResult.id !== 'would-you-use-phone') fail('follow-up with frontend { from, text } history did not match');
+
+/**
+ * A frontend-shaped history where the user asked these questions (each answered with a placeholder).
+ * @param {...string} questions The user's earlier questions, oldest first.
+ * @returns {{ from: string, text: string }[]} The history.
+ */
+function asked(...questions) {
+  return questions.flatMap((text) => [{ from: 'user', text }, { from: 'bot', text: '...' }]);
+}
+/** [earlier questions, new message, expected id or null]: the topic survives a couple of unrecognised messages (matching/topic.js). */
+const topicCases = [
+  [['Tell me about your horse', 'hmm interesting'], 'how did you tame it', 'tame-bucephalus'],     // 1 miss
+  [['Tell me about your horse', 'hmm', 'blah'], 'how did you tame it', 'tame-bucephalus'],         // 2 misses
+  [['Tell me about your horse', 'hmm', 'blah', 'zzz'], 'how did you tame it', null],                // too many: forgotten
+  [['Tell me about your horse', 'What is your favourite food?'], 'how did you tame it', null],     // moved on to a new topic
+];
+for (const [earlier, message, expected] of topicCases) {
+  const got = getPredictedReply(message, asked(...earlier));
+  if ((got ? got.id : null) !== expected) fail(`"${message}" after ${JSON.stringify(earlier)} → ${got ? got.id : null} (expected ${expected})`);
+}
 
 // ---- 6. student mode ----
 console.log('6. Student mode: sourced replies, and buttons that lead to more of them');
