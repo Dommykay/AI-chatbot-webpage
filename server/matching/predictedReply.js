@@ -5,6 +5,7 @@
 const { getUserQuestions } = require('./conversation');
 const { NO_TOPIC, nextTopic } = require('./topic');
 const { getImportantWords } = require('./textTools');
+const { asShortReply } = require('./shortReplies');
 const { findCandidates } = require('./candidates');
 const { rankCandidates } = require('./scoring');
 const { isMatched } = require('./decision');
@@ -48,7 +49,8 @@ function getPredictedReply(message, history = [], studentMode = false) {
  * @returns {string | null} The matched id, or null.
  */
 function matchQuestion(question, previousId = null) {
-  const words = getImportantWords(question);
+  // Biggest match first: a whole message like "please do" is a short answer before it is a set of words
+  const words = getImportantWords(asShortReply(question));
   if (words.length === 0) return null;
 
   const candidates = findCandidates(words, previousId);

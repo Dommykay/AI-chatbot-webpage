@@ -82,10 +82,12 @@ Keep new replies to 1–3 sentences, and give each new question 3 versions. Ques
   - `mood` is only `composed` or `thoughtful`; these are the values the frontend portrait supports.
   - Every `followUps` item must itself match a predicted question.
 - `data/synonyms.json`, `data/stopWords.json`: word lists used by the matcher.
-- `data/abbreviations.json`: text-speak spelled out before anything else (`wyd` → `what are you doing`, `idk` → `unsure`); `""` drops a filler like `tbh`. Keys may be phrases, matched as whole words in the cleaned text (`please do` → `yes`, `no thanks` → `no`): use them for replies made only of filler words. Phrases run on every sentence, so avoid ones that start real questions (`i do`, `tell me`). Map to words that don't land on the wrong topic (`omg` → `wow`, not `god`).
+- `data/abbreviations.json`: text-speak spelled out before anything else (`wyd` → `what are you doing`, `idk` → `unsure`); `""` drops a filler like `tbh`. Single words only.
+- `data/shortReplies.json`: short answers and what they mean (`please do` → `yes`, `nah I'm good` → `no`, `no idea` → `unsure`). They count only when they are the **whole** message, and then they are checked first, before any word matching (the biggest match wins). Inside a longer message they mean nothing, so `tell me about your horse` is still the horse question. Put phrases made only of filler words here.
 - `matching/predictedReply.js`: **main file**. It only lists the steps; each step is one function in its own file:
   - `conversation.js`: user questions from `message` + `history`
   - `topic.js`: remembers the last recognised question through up to `KEEP_TOPIC_FOR` unrecognised messages, so a follow-up still works after a miss
+  - `shortReplies.js`: a whole message that is a short answer becomes its meaning, before word matching
   - `textTools.js`: sentence → important words (lower case, spell out abbreviations, drop filler words, cut endings, synonyms)
   - `typoTools.js`: word comparison that allows small typos
   - `predictedList.js`: loads the questions file once

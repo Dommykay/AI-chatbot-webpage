@@ -8,10 +8,6 @@
 const stopWords = require('../data/stopWords.json');
 const synonyms = require('../data/synonyms.json');
 const abbreviations = require('../data/abbreviations.json');
-/** Entries of abbreviations.json that are several words long ("please do", "no thanks"), longest first. */
-const PHRASES = Object.keys(abbreviations)
-  .filter((key) => key.includes(' '))
-  .sort((a, b) => b.length - a.length);
 
 // 1a. Lower case, expand short forms, remove punctuation
 /**
@@ -44,12 +40,7 @@ function cleanText(text) {
  * @returns {string} The text with every abbreviation spelled out.
  */
 function expandAbbreviations(text) {
-  // Whole phrases first ("please do" → "yes"), longest first, so a short phrase can't break up a longer one.
-  const withPhrases = PHRASES.reduce(
-    (current, phrase) => current.replaceAll(` ${phrase} `, ` ${abbreviations[phrase]} `),
-    ` ${text} `
-  ).trim();
-  return withPhrases
+  return text
     .split(' ')
     .map((word) => (Object.hasOwn(abbreviations, word) ? abbreviations[word] : word))
     .filter(Boolean)
@@ -110,4 +101,13 @@ function getImportantWords(text) {
   return result;
 }
 
-module.exports = { getImportantWords };
+/**
+ * A sentence cleaned and with abbreviations spelled out, but every word kept, so whole messages can be compared ("Nah, I'm good!" → "nah i am good").
+ * @param {string} text Raw sentence.
+ * @returns {string} The normalised sentence.
+ */
+function normaliseText(text) {
+  return expandAbbreviations(cleanText(text));
+}
+
+module.exports = { getImportantWords, normaliseText };

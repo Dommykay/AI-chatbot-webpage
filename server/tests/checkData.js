@@ -115,6 +115,16 @@ const tricky = [
   ['maybe later', 'greatest-battle', 'decline'],
   ["I don't want to", null, 'decline'],
   ['do you have no regrets', null, 'regrets'],                  // "no" inside a question is not a refusal
+  // short answers (data/shortReplies.json) count only as the whole message
+  ['tell me', 'bucephalus', 'tame-bucephalus'],
+  ['i do', 'bucephalus', 'tame-bucephalus'],
+  ["Nah, I'm good", 'bucephalus', 'decline'],
+  ['never mind', null, 'decline'],
+  ["I don't know", null, 'unsure'],
+  ['tell me about your horse', 'greatest-battle', 'bucephalus'], // contains "tell me", but the whole question wins
+  ['tell me a joke', null, 'joke'],
+  ['I would like to know about your horse', null, 'bucephalus'], // contains "i would"
+  ['i am good', null, null],                                    // not a short answer on its own: could be "how are you?"
   ['go on', 'favourite-music', 'persepolis'],                   // go / carry / continue → more
   ['carry on', 'death', 'poisoned'],
   ['go ahead', 'bucephalus', 'tame-bucephalus'],
