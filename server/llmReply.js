@@ -16,7 +16,9 @@ const PERSONA = fs.readFileSync(path.join(__dirname, 'data', 'persona.md'), 'utf
 const TASK_NOTE =
   'You are generating the next reply of a chatbot on an educational web page. ' +
   'Below is the persona you play, then the conversation so far, each line labelled with who sent it ' +
-  '("User" is the visitor, "Alexander" is you). Write only Alexander\'s next reply.';
+  '("User" is the visitor, "Alexander" is you). Write only Alexander\'s next reply. ' +
+  'Set "recognisedTopic" to true if you could tell what the visitor wants to talk about, or false if their message ' +
+  'is gibberish, unclear, or impossible to connect to anything; after a few false answers in a row the page offers them topics.';
 
 /** Extra rules for Student mode: only what the ancient sources record, with citations. */
 const STUDENT_RULES =
@@ -29,7 +31,7 @@ const STUDENT_RULES =
 const PLAY_RULES =
   'Student mode is off: be entertaining. Do not name ancient writers or cite sources, and return "sources" as an empty list.';
 
-/** Shape the reply must come back in, so Student-mode citations and the portrait mood arrive separately from the text. */
+/** Shape the reply must come back in, so Student-mode citations, the portrait mood and whether the topic was recognised arrive separately from the text. */
 const REPLY_FORMAT = {
   type: 'json_schema',
   schema: {
@@ -38,8 +40,9 @@ const REPLY_FORMAT = {
       reply: { type: 'string' },
       sources: { type: 'array', items: { type: 'string' } },
       mood: { type: 'string', enum: ['composed', 'thoughtful'] },
+      recognisedTopic: { type: 'boolean' },
     },
-    required: ['reply', 'sources', 'mood'],
+    required: ['reply', 'sources', 'mood', 'recognisedTopic'],
     additionalProperties: false,
   },
 };
@@ -70,7 +73,8 @@ function labelConversation(message, history) {
  * @param {string} message The visitor's new message.
  * @param {object[]} [history=[]] Earlier messages, oldest first.
  * @param {boolean} [learnerMode=false] Student mode: sourced answers only, with citations.
- * @returns {Promise<{ reply: string, sources: string[], mood: 'composed' | 'thoughtful' }>} The reply.
+ * @returns {Promise<{ reply: string, sources: string[], mood: 'composed' | 'thoughtful', recognisedTopic: boolean }>} The reply,
+ *   and whether the AI could tell what the visitor was talking about.
  * @throws {Error} If the API fails, refuses, or sends back something unusable.
  */
 async function getLlmReply(message, history = [], learnerMode = false) {
@@ -89,7 +93,7 @@ async function getLlmReply(message, history = [], learnerMode = false) {
   const text = response.content.find((block) => block.type === 'text');
   const parsed = JSON.parse(text.text);
   if (!parsed.reply) throw new Error('LLM sent an empty reply');
-  return { reply: parsed.reply, sources: learnerMode ? parsed.sources : [], mood: parsed.mood };
+  return { reply: parsed.reply, sources: learnerMode ? parsed.sources : [], mood: parsed.mood, recognisedTopic: parsed.recognisedTopic !== false };
 }
 
 module.exports = { getLlmReply, labelConversation };

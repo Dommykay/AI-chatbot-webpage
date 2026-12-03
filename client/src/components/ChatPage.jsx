@@ -83,6 +83,8 @@ export default function ChatPage({
                 still={bubble.still}
                 sources={bubble.sources}
                 embed={bubble.embed}
+                topics={bubble.topics}
+                onTopic={onSend}
               >
                 {bubble.text}
               </ChatMessage>

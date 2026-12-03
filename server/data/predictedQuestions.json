@@ -1760,5 +1760,433 @@
       "Nope",
       "Nah"
     ]
+  },
+  {
+    "id": "acknowledge",
+    "topicWords": [],
+    "examples": [
+      "I see",
+      "Understood",
+      "Got it",
+      "Makes sense"
+    ]
+  },
+  {
+    "id": "favourite-colour",
+    "topicWords": [
+      "colour",
+      "purple"
+    ],
+    "examples": [
+      "What's your favourite colour?",
+      "What is your favorite color?",
+      "Do you like purple?",
+      "What colour do you like best?"
+    ]
+  },
+  {
+    "id": "tattoo",
+    "topicWords": [
+      "tattoo",
+      "piercing"
+    ],
+    "examples": [
+      "Do you have a tattoo?",
+      "Would you get a tattoo?",
+      "What tattoo would you get?"
+    ]
+  },
+  {
+    "id": "rizz",
+    "topicWords": [
+      "rizz",
+      "cool",
+      "swag",
+      "drip",
+      "slay",
+      "sigma",
+      "aura",
+      "goat"
+    ],
+    "examples": [
+      "Do you have rizz?",
+      "Are you the GOAT?",
+      "Are you cool?",
+      "Do you have aura?"
+    ]
+  },
+  {
+    "id": "memes",
+    "topicWords": [
+      "meme"
+    ],
+    "examples": [
+      "Do you know any memes?",
+      "What do you think of memes?",
+      "Send me a meme",
+      "Are you a meme?"
+    ]
+  },
+  {
+    "id": "star-sign",
+    "topicWords": [
+      "zodiac",
+      "horoscope",
+      "astrology",
+      "leo"
+    ],
+    "examples": [
+      "What's your star sign?",
+      "What is your zodiac sign?",
+      "Do you believe in horoscopes?",
+      "Are you a Leo?"
+    ]
+  },
+  {
+    "id": "dinosaurs",
+    "topicWords": [
+      "dinosaur",
+      "fossil",
+      "dragon",
+      "jurassic"
+    ],
+    "examples": [
+      "Do you know about dinosaurs?",
+      "Have you heard of dinosaurs?",
+      "Did you ever find fossils?",
+      "Do you believe in dragons?",
+      "Are dinosaurs real?"
+    ]
+  },
+  {
+    "id": "zombies",
+    "topicWords": [
+      "zombie",
+      "apocalypse",
+      "undead"
+    ],
+    "examples": [
+      "Would you survive a zombie apocalypse?",
+      "What would you do in a zombie apocalypse?",
+      "Could you fight zombies?"
+    ]
+  },
+  {
+    "id": "anime",
+    "topicWords": [
+      "anime",
+      "manga",
+      "cartoon",
+      "animation"
+    ],
+    "examples": [
+      "Do you watch anime?",
+      "Do you like anime?",
+      "Are you in an anime?",
+      "Do you like cartoons?"
+    ]
+  },
+  {
+    "id": "instrument",
+    "topicWords": [
+      "instrument",
+      "lyre",
+      "guitar",
+      "piano",
+      "drum",
+      "violin",
+      "harp"
+    ],
+    "examples": [
+      "Can you play an instrument?",
+      "Do you play the guitar?",
+      "Can you play the lyre?",
+      "Did you learn an instrument?"
+    ]
+  },
+  {
+    "id": "maps",
+    "topicWords": [
+      "map",
+      "gps",
+      "navigation",
+      "navigate",
+      "lost",
+      "direction"
+    ],
+    "examples": [
+      "Do you use Google Maps?",
+      "How did you not get lost?",
+      "How did you find your way without GPS?",
+      "Did you have maps?"
+    ]
+  },
+  {
+    "id": "bematists",
+    "topicWords": [
+      "step",
+      "counter",
+      "count",
+      "bematist",
+      "more",
+      "yes"
+    ],
+    "examples": [
+      "Who were the step counters?",
+      "How did they count?",
+      "Yes, tell me about the step counters",
+      "Tell me about the bematists",
+      "Yes, tell me more about the step counters"
+    ],
+    "followUpOf": [
+      "maps"
+    ]
+  },
+  {
+    "id": "selfie",
+    "topicWords": [
+      "selfie",
+      "photo",
+      "picture",
+      "camera",
+      "portrait",
+      "painting"
+    ],
+    "examples": [
+      "Do you take selfies?",
+      "Can I take a picture with you?",
+      "Can I take a photo of you?",
+      "Did anyone paint you?"
+    ]
+  },
+  {
+    "id": "official-portraits",
+    "topicWords": [
+      "painter",
+      "sculptor",
+      "artist",
+      "allowed",
+      "apelles",
+      "lysippos",
+      "more",
+      "yes"
+    ],
+    "examples": [
+      "Who was allowed to paint you?",
+      "Who were the artists?",
+      "Who made your statues?",
+      "Yes, who were they?",
+      "Yes, tell me more about the artists"
+    ],
+    "followUpOf": [
+      "selfie"
+    ]
+  },
+  {
+    "id": "crypto",
+    "topicWords": [
+      "crypto",
+      "nft",
+      "stock",
+      "invest",
+      "investment",
+      "trading"
+    ],
+    "examples": [
+      "Should I buy bitcoin?",
+      "What do you think of crypto?",
+      "Do you invest?",
+      "Should I buy stocks?"
+    ]
+  },
+  {
+    "id": "coins",
+    "topicWords": [
+      "coin",
+      "drachma",
+      "tetradrachm",
+      "currency"
+    ],
+    "examples": [
+      "Was your face on coins?",
+      "Were there coins with your face on?",
+      "What were your coins like?",
+      "Was your face on money?"
+    ]
+  },
+  {
+    "id": "superpower",
+    "topicWords": [
+      "superpower",
+      "invisible",
+      "invisibility",
+      "teleport",
+      "teleportation"
+    ],
+    "examples": [
+      "What superpower would you want?",
+      "If you had a superpower what would it be?",
+      "Would you rather teleport or be invisible?"
+    ]
+  },
+  {
+    "id": "what-time",
+    "topicWords": [
+      "time",
+      "clock",
+      "hour"
+    ],
+    "examples": [
+      "What time is it?",
+      "Do you know the time?",
+      "What's the time?",
+      "Have you got the time?"
+    ]
+  },
+  {
+    "id": "time-travel",
+    "topicWords": [
+      "time",
+      "past"
+    ],
+    "examples": [
+      "If you could time travel where would you go?",
+      "Would you use a time machine?",
+      "Would you go back in time?",
+      "Where would you go in a time machine?"
+    ]
+  },
+  {
+    "id": "dessert",
+    "topicWords": [
+      "dessert",
+      "sweet",
+      "cake",
+      "chocolate",
+      "candy",
+      "sugar",
+      "ice",
+      "cream",
+      "honey"
+    ],
+    "examples": [
+      "Do you like ice cream?",
+      "What is your favourite dessert?",
+      "Do you like chocolate?",
+      "Do you like sweets?"
+    ]
+  },
+  {
+    "id": "medicine",
+    "topicWords": [
+      "doctor",
+      "medicine",
+      "hospital",
+      "sick",
+      "ill",
+      "illness",
+      "flu",
+      "vaccine",
+      "nurse",
+      "health"
+    ],
+    "examples": [
+      "What do you think of modern medicine?",
+      "Did you ever get sick?",
+      "Do you trust doctors?",
+      "Were you ever ill?"
+    ]
+  },
+  {
+    "id": "trusted-doctor",
+    "topicWords": [
+      "doctor",
+      "letter",
+      "poison",
+      "trust",
+      "drink",
+      "happen",
+      "more",
+      "yes"
+    ],
+    "examples": [
+      "What happened with your doctor?",
+      "What did you do with the letter?",
+      "Yes, tell me what happened",
+      "Did you drink the medicine?",
+      "Yes, tell me more about the doctor"
+    ],
+    "followUpOf": [
+      "medicine"
+    ]
+  },
+  {
+    "id": "emoji",
+    "topicWords": [
+      "emoji",
+      "emoticon"
+    ],
+    "examples": [
+      "What's your favourite emoji?",
+      "Do you use emojis?",
+      "Send me an emoji"
+    ]
+  },
+  {
+    "id": "build",
+    "topicWords": [
+      "build",
+      "building",
+      "architecture",
+      "architect",
+      "lego",
+      "skyscraper"
+    ],
+    "examples": [
+      "What would you build?",
+      "Do you like Lego?",
+      "What do you think of skyscrapers?",
+      "Did you build anything?"
+    ]
+  },
+  {
+    "id": "athos",
+    "topicWords": [
+      "mountain",
+      "athos",
+      "architect",
+      "answer",
+      "more",
+      "yes"
+    ],
+    "examples": [
+      "What did you say to the architect?",
+      "What was your answer?",
+      "Did you say yes?",
+      "Yes, tell me about the mountain",
+      "Yes, tell me more about the mountain"
+    ],
+    "followUpOf": [
+      "build"
+    ]
+  },
+  {
+    "id": "sea",
+    "topicWords": [
+      "sea",
+      "beach",
+      "ocean",
+      "boat",
+      "ship",
+      "sail",
+      "sailing",
+      "underwater"
+    ],
+    "examples": [
+      "Do you like the beach?",
+      "Have you been to the sea?",
+      "Do you like the ocean?",
+      "Did you go underwater?"
+    ]
   }
 ]

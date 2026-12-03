@@ -40,4 +40,4 @@ function pickVariant(response, history, random = Math.random) {
   return { ...response, reply };
 }
 
-module.exports = { pickVariant };
+module.exports = { pickVariant, saidBefore, squash };

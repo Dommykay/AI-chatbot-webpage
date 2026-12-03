@@ -82,7 +82,8 @@ const tricky = [
   ['is there a movie about you', null, 'movies'],
   ['do you listen to rap', null, 'favourite-music'],
   ['How did you conquer Persia?', null, null],                  // not predicted → AI
-  ['What is your favourite colour?', null, null],               // not predicted → AI
+  ['What is your favourite colour?', null, 'favourite-colour'],
+  ['What is your favourite number?', null, null],               // not predicted → AI
   ['What did you do?', null, null],                             // only filler words
   // abbreviations (data/abbreviations.json)
   ['idk', null, 'unsure'],
@@ -94,7 +95,7 @@ const tricky = [
   ['y did u shave ur beard tbh', null, 'beard'],                // y = why, tbh dropped
   ['when is ur bday', null, 'birthday'],
   ['whats ur fav song rn', null, 'favourite-song'],             // rn dropped, so "now" doesn't pull in modern-world
-  ['omg', null, null],                                          // "wow", not "god"
+  ['omg', null, 'acknowledge'],                                 // "wow", not "god"
   ['bruh', null, null],                                         // filler only
   // saying yes to a reply that offers a story
   ['sure', 'bucephalus', 'tame-bucephalus'],
@@ -124,7 +125,13 @@ const tricky = [
   ['tell me about your horse', 'greatest-battle', 'bucephalus'], // contains "tell me", but the whole question wins
   ['tell me a joke', null, 'joke'],
   ['I would like to know about your horse', null, 'bucephalus'], // contains "i would"
-  ['i am good', null, null],                                    // not a short answer on its own: could be "how are you?"
+  ['i am good', null, null],
+  // acknowledgements: the reply asks "anything else?" and the page shows topic buttons
+  ['I see', 'bucephalus', 'acknowledge'],
+  ['That makes sense!', null, 'acknowledge'],
+  ["I didn't know that", null, 'acknowledge'],
+  ['interesting', null, 'acknowledge'],
+  ['i see your point about the horse', null, 'bucephalus'],     // only the whole message counts                                    // not a short answer on its own: could be "how are you?"
   ['go on', 'favourite-music', 'persepolis'],                   // go / carry / continue → more
   ['carry on', 'death', 'poisoned'],
   ['go ahead', 'bucephalus', 'tame-bucephalus'],
@@ -210,6 +217,8 @@ for (const [id, response] of Object.entries(responses)) {
   checkStudentButtons(student.followUps || response.followUps, id);
 }
 checkStudentButtons(NOT_RECORDED.followUps, 'not-recorded');
+// Topic buttons on the Welcome page and after repeated misses (client/src/topics.json) must work in both modes.
+checkStudentButtons(require('../../client/src/topics.json'), 'client topics.json');
 const modernTopic = getPredictedReply('What do you think of phones?', [], true);
 if (!modernTopic || modernTopic.factStatus !== 'not_recorded') fail('student mode answered a modern topic instead of declining');
 const horseHistory = [
@@ -238,6 +247,7 @@ checkMarks(NOT_RECORDED.reply, 'NOT_RECORDED');
 for (const [id, response] of Object.entries(responses)) {
   checkMarks(response.reply, id);
   (response.variants || []).forEach((variant, i) => checkMarks(variant, `${id} variant ${i + 1}`));
+  if (response.more) checkMarks(response.more, `${id} more`);
   if (response.student) {
     checkMarks(response.student.reply, `${id} (student)`);
     for (const source of response.student.sources) checkMarks(source, `${id} source`);
@@ -272,7 +282,7 @@ for (const [id, response] of Object.entries(responses)) {
 /** Ancient writers that only Student mode may name: playful answers are not a source and shouldn't look like one. */
 const SOURCE_NAMES = /\b(Arrian|Plutarch|Diodorus|Livy|Suetonius|Polybius|Herodotus|Strabo|Curtius)\b/;
 for (const [id, response] of Object.entries(responses)) {
-  for (const version of [response.reply, ...(response.variants || [])]) {
+  for (const version of [response.reply, ...(response.variants || []), response.more || '']) {
     if (SOURCE_NAMES.test(version)) fail(`${id}: a playful answer names a source (${version.match(SOURCE_NAMES)[0]}); citations are for Student mode only`);
   }
 }
@@ -283,6 +293,35 @@ const afterA = pickVariant(knot, [{ from: 'bot', text: 'A' }], first).reply;
 if (afterA === 'A') fail('pickVariant repeated a version already said in this chat');
 const allSaid = ['A', 'B', 'C'].map((text) => ({ role: 'assistant', text }));
 if (!pickVariant(knot, allSaid, first).reply) fail('pickVariant gave nothing once every version was used');
+const acknowledged = getPredictedReply('Got it', [], true);
+if (!acknowledged || !acknowledged.offerTopics) fail('acknowledgement lost offerTopics in Student mode');
+// "tell me more": a topic's extra detail, then "that's all"; a follow-up story still wins
+const { NOTHING_MORE } = require('../matching/moreAbout');
+const parentIds = new Set(predictedQuestions.flatMap((entry) => entry.followUpOf || []));
+for (const [id, response] of Object.entries(responses)) {
+  if (response.more && parentIds.has(id)) fail(`${id}: has a follow-up story, so "tell me more" goes there and its \`more\` text is never used`);
+}
+/** [earlier questions, new message, expected id]. */
+const moreCases = [
+  [['Who was Darius?'], 'tell me more', 'darius'],
+  [['Who was Darius?'], 'Can you elaborate?', 'darius'],
+  [['Who was Darius?'], 'go on', 'darius'],
+  [['Hello'], 'tell me more', 'nothing-more'],                             // nothing more written
+  [[], 'tell me more', 'nothing-more'],                                     // no topic yet
+  [['Tell me about your horse'], 'tell me more', 'tame-bucephalus'],       // the story wins
+];
+for (const [earlier, message, expected] of moreCases) {
+  const got = getPredictedReply(message, asked(...earlier));
+  if (!got || got.id !== expected) fail(`"${message}" after ${JSON.stringify(earlier)} → ${got ? got.id : null} (expected ${expected})`);
+}
+const dariusMore = getPredictedReply('tell me more', asked('Who was Darius?'));
+const afterDariusMore = [...asked('Who was Darius?'), { from: 'user', text: 'tell me more' }, { from: 'bot', text: responses.darius.more }];
+const moreAgain = getPredictedReply('keep going', afterDariusMore);
+if (!moreAgain || moreAgain.id !== 'nothing-more') fail('asking for more twice repeated the same extra detail');
+if (!dariusMore || dariusMore.reply !== responses.darius.more) fail('"tell me more" about Darius did not give its more text');
+const studentMore = getPredictedReply('tell me more', asked('Who was Darius?'), true);
+if (!studentMore || studentMore.id !== 'nothing-more' || studentMore.sources.length) fail('Student mode gave unsourced extra detail');
+if (!NOTHING_MORE.offerTopics) fail('NOTHING_MORE should offer topic buttons');
 const greetings = new Set(Array.from({ length: 40 }, () => getPredictedReply('Hello').reply));
 if (greetings.size < 2) fail('asking "Hello" 40 times always gave the same answer');
 

@@ -2,14 +2,11 @@ import TempleLayout from './TempleLayout.jsx';
 import MessageInput from './MessageInput.jsx';
 import SuggestionButton from './SuggestionButton.jsx';
 import Disclaimer from './Disclaimer.jsx';
+import { pickTopics } from '../suggestTopics.js';
 import './components.css';
 
-/** Starter questions offered as buttons. @type {string[]} */
-const SUGGESTIONS = [
-  'What did the oracle at Siwa tell you?',
-  'Did you really cut the Gordian knot?',
-  'What did you leave at the tomb of Achilles?',
-];
+/** Starter questions offered as buttons: picked at random once per page load, so they stay put while you move around the site. @type {string[]} */
+const SUGGESTIONS = pickTopics();
 
 /**
  * Landing screen: title, message box and starter questions.

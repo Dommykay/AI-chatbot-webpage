@@ -3,6 +3,7 @@
 //   node tests/tryMatcher.js "did u cut the gordain knot"
 //   node tests/tryMatcher.js "why not" told-mother      ← 2nd part = previous id
 const { getImportantWords } = require('../matching/textTools');
+const { asShortReply } = require('../matching/shortReplies');
 const { findCandidates } = require('../matching/candidates');
 const { rankCandidates } = require('../matching/scoring');
 const { isMatched } = require('../matching/decision');
@@ -15,7 +16,7 @@ if (!question) {
   process.exit(1);
 }
 
-const words = getImportantWords(question);
+const words = getImportantWords(asShortReply(question)); // a whole-message short answer ("I see") becomes its meaning first
 const candidates = findCandidates(words, previousId);
 const ranked = rankCandidates(words, candidates, previousId);
 

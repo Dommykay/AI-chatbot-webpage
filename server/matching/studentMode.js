@@ -34,6 +34,7 @@ function forStudents(response) {
     mood: student.mood || response.mood,
     factStatus: student.factStatus || 'historical_record',
     sources: student.sources,
+    offerTopics: response.offerTopics,
   };
 }
 

@@ -5,6 +5,8 @@
  * @property {string} text What it says. Bot text may use **bold** and *italic*.
  * @property {string[]} [sources] Citations for a bot reply (Student mode only).
  * @property {Embed | null} [embed] Audio or video shown under a bot reply (never in Student mode).
+ * @property {boolean} [understood] False on a bot reply that didn't understand the question (the server's fallback).
+ * @property {string[]} [topics] Topic questions offered as buttons inside a bot reply, after several misses in a row.
  */
 
 /**
@@ -23,7 +25,9 @@
  * Waits at least 1 second, and never rejects: errors come back as a reply the user can read.
  * @param {Message[]} messages The conversation, with the new question last.
  * @param {boolean} [studentMode=false] Ask for sourced replies only, with citations (sent as `learnerMode`).
- * @returns {Promise<{ text: string, sources: string[], embed: Embed | null }>} The reply text, its citations (empty outside Student mode) and any media.
+ * @returns {Promise<{ text: string, sources: string[], embed: Embed | null, understood: boolean, offerTopics: boolean }>} The reply text,
+ *   its citations (empty outside Student mode), any media, whether the question was understood (false for the server's fallback
+ *   or when the AI didn't recognise the topic), and whether the reply asks for topic buttons (e.g. after "I see").
  */
 export async function getReply(messages, studentMode = false) {
   const history = messages.slice(0, -1);
@@ -37,13 +41,13 @@ export async function getReply(messages, studentMode = false) {
       body: JSON.stringify({ message, history, learnerMode: studentMode }),
     }), minDelay]);
     const data = await res.json();
-    if (!res.ok) return { text: data.error || 'Something went wrong. Please try again.', sources: [], embed: null };
+    if (!res.ok) return { text: data.error || 'Something went wrong. Please try again.', sources: [], embed: null, understood: true, offerTopics: false };
     // shortcut: the server splits the reply into several bubbles; we show them as one until the UI supports multiple.
     const text = data.messages.join(' ');
     const sources = (data.sources || []).map((source) => source.title);
-    return { text, sources, embed: data.embed || null };
+    return { text, sources, embed: data.embed || null, understood: data.understood !== false, offerTopics: data.offerTopics === true };
   } catch {
     await minDelay;
-    return { text: 'The oracle cannot be reached right now. Please try again in a moment.', sources: [], embed: null };
+    return { text: 'The oracle cannot be reached right now. Please try again in a moment.', sources: [], embed: null, understood: true, offerTopics: false };
   }
 }

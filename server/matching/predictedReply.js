@@ -12,6 +12,7 @@ const { isMatched } = require('./decision');
 const { getResponse } = require('./responses');
 const { forStudents } = require('./studentMode');
 const { pickVariant } = require('./variety');
+const { isMoreRequest, moreAbout } = require('./moreAbout');
 
 // Returns { id, reply, followUps, mood, ... } or null (= not one of our questions)
 /**
@@ -28,12 +29,16 @@ function getPredictedReply(message, history = [], studentMode = false) {
   // Match every question in order, so follow-ups like "Would you use one?" know what came before,
   // even with a message or two in between that weren't recognised
   let topic = NO_TOPIC;
+  let topicBefore = NO_TOPIC; // what was being talked about before the new message
   let matchedId = null;
   for (const question of questions) {
+    topicBefore = topic;
     matchedId = matchQuestion(question, topic.id);
     topic = nextTopic(topic, matchedId);
   }
 
+  // "Tell me more" about a topic with no follow-up story: its extra detail, or a polite "that's all"
+  if (!matchedId && isMoreRequest(message)) return moreAbout(topicBefore.id, history, studentMode);
   if (!matchedId) return null;
   const response = getResponse(matchedId);
   if (!response) return null;

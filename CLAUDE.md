@@ -5,7 +5,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 
 - `client/` — React 19 + Vite frontend. Built from a Figma design, then rewritten by hand.
 - `server/` — Express backend (`index.js`, port 3002): `POST /api/chat`, and it serves the built client. It does no page routing: every non-API GET gets `client/dist/index.html`.
-- `POST /api/chat` tries, in order: `dialogue.json` → predicted replies → the AI (`server/llmReply.js`, only when `LLM_API_KEY` holds an Anthropic API key) → the fallback text. The AI gets a short task note, `server/data/persona.md` (who Alexander is and how he talks; edit his voice there) and the chat as labelled `User:` / `Alexander:` lines, and answers as JSON `{ reply, sources, mood }`. In Student mode it must cite sources or decline. Any AI error is logged and falls through to the fallback.
+- `POST /api/chat` tries, in order: `dialogue.json` → predicted replies → the AI (`server/llmReply.js`, only when `LLM_API_KEY` holds an Anthropic API key) → the fallback text. The AI gets a short task note, `server/data/persona.md` (who Alexander is and how he talks; edit his voice there) and the chat as labelled `User:` / `Alexander:` lines, and answers as JSON `{ reply, sources, mood, recognisedTopic }`; `recognisedTopic: false` (it couldn't tell what the visitor meant) is sent on as `understood: false`, like the fallback. In Student mode it must cite sources or decline. Any AI error is logged and falls through to the fallback.
 
 ## Commands (run from repo root)
 
@@ -27,6 +27,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 - A reply may carry `embed`, played by `ChatEmbed.jsx` under the bubble. Never sent in Student mode.
   - `{ kind: 'audio' | 'video', src, title, credit, page }`: only `upload.wikimedia.org` files play (freely licensed, no tracking); `credit` + `page` are the licence attribution, so keep them.
   - `{ kind: 'spotify', id, title }`: a Spotify track id only; the client builds the `open.spotify.com/embed/track/` URL. Check a new id with `https://open.spotify.com/oembed?url=https://open.spotify.com/track/<id>` first. The Spotify player sets Spotify's own cookies.
+- Topic suggestions: `client/src/topics.json` is the one list of topic questions. Welcome shows 3 at random (picked once per page load), and after every 3 replies in a row that didn't understand (the server's fallback sends `understood: false`), the reply carries 3 random ones as buttons inside it (`suggestTopics.js`, `ChatMessage` `topics`). AI replies count as misses only when the AI says it didn't recognise the topic. A predicted reply with `offerTopics: true` (the `acknowledge` reply to "I see", "got it", "interesting"…) also gets topic buttons. `checkData.js` checks every topic gets an answer in both modes, so only add questions with a Student mode version.
 - Sending is locked while `isTyping`. Back from the chat is also blocked then, so a late reply can't land in a new chat.
 
 ## Conventions (asked for by the team)
@@ -74,8 +75,10 @@ Keep new replies to 1–3 sentences, and give each new question 3 versions. Ques
   - `id`
   - `topicWords`: at least one must appear in the question
   - `examples`: 3–5 ways people ask it
+  - Examples go through the same short-answer step, so an example `I see` means `acknowledge`.
   - `followUpOf` (optional): this entry only matches after one of these ids (straight after, or with up to `KEEP_TOPIC_FOR` unrecognised messages in between)
-- `data/predictedResponses.json`: `id` → `{ reply, variants, followUps, mood, student?, embed? }`.
+- `data/predictedResponses.json`: `id` → `{ reply, variants, followUps, mood, student?, embed?, offerTopics?, more? }`. `offerTopics: true` makes the page add random topic buttons (`client/src/topics.json`) inside the reply, in both modes.
+  - `more` (optional): one extra-detail reply given when the visitor says "tell me more" (or "go on", "elaborate"…, the `more` phrases in `shortReplies.json`) right after this topic. Playful mode only, same rules as `reply` (no ancient writers named). Don't add it to an entry whose `followUps` already tell a story ("Shall I tell you how?"): that follow-up wins.
   - `variants`: other ways to give the same answer. One of `reply` + `variants` is picked at random, skipping ones already said in this chat. Every reply needs at least 3 versions in total, and every version must suit the same `followUps` (if `reply` teases a follow-up story, so must each variant). Student mode has one sourced version, no variants.
   - Formatting: `**bold**` for the key answer or punchline, `*italic*` for titles (*Iliad*), ancient terms and spoken emphasis; one or two per reply. Never put `.`, `!` or `?` inside a mark: `index.js` splits bubbles at sentence ends.
   - `student` (Student mode): `{ reply, sources, factStatus?, followUps?, mood? }`. The reply may only say what `sources` record (e.g. `"Arrian, Anabasis 2.3"`); where sources disagree, say so and set `factStatus: "uncertain_or_disputed"`. `"conversation"` (greetings) may have no sources. No `student` block means the sources say nothing on it (phones, cars, advice), and Student mode declines with `NOT_RECORDED` in `matching/studentMode.js`. Never invent a student reply to fill a gap.
@@ -83,7 +86,7 @@ Keep new replies to 1–3 sentences, and give each new question 3 versions. Ques
   - Every `followUps` item must itself match a predicted question.
 - `data/synonyms.json`, `data/stopWords.json`: word lists used by the matcher.
 - `data/abbreviations.json`: text-speak spelled out before anything else (`wyd` → `what are you doing`, `idk` → `unsure`); `""` drops a filler like `tbh`. Single words only.
-- `data/shortReplies.json`: short answers and what they mean (`please do` → `yes`, `nah I'm good` → `no`, `no idea` → `unsure`). They count only when they are the **whole** message, and then they are checked first, before any word matching (the biggest match wins). Inside a longer message they mean nothing, so `tell me about your horse` is still the horse question. Put phrases made only of filler words here.
+- `data/shortReplies.json`: short answers and what they mean (`please do` → `yes`, `nah I'm good` → `no`, `no idea` → `unsure`, `i see` → `acknowledge`, `go on` → `more`). They count only when they are the **whole** message, and then they are checked first, before any word matching (the biggest match wins). Inside a longer message they mean nothing, so `tell me about your horse` is still the horse question. Put phrases made only of filler words here.
 - `matching/predictedReply.js`: **main file**. It only lists the steps; each step is one function in its own file:
   - `conversation.js`: user questions from `message` + `history`
   - `topic.js`: remembers the last recognised question through up to `KEEP_TOPIC_FOR` unrecognised messages, so a follow-up still works after a miss
@@ -97,6 +100,7 @@ Keep new replies to 1–3 sentences, and give each new question 3 versions. Ques
   - `responses.js`: looks up the reply
   - `studentMode.js`: swaps in the `student` version, or the decline
   - `variety.js`: picks one version at random, avoiding repeats
+  - `moreAbout.js`: "tell me more" with no topic words gives the last topic's `more`. If there is none, it was already said, or Student mode is on, it says that's all for now and offers topic buttons (`NOTHING_MORE`); that one has `preferAi`, so `index.js` lets the AI answer instead when it's on
   - `settings.js`: all tunable numbers
 - `tests/checkData.js`: automatic checks. `tests/tryMatcher.js "question"` shows every step for one question.
 

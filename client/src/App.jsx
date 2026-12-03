@@ -4,6 +4,7 @@ import { Navigate, Route, Routes, useNavigate } from 'react-router';
 import { ChatPage, SettingsPage, WelcomePage } from './components';
 import { getReply } from './chatApi.js';
 import { reduceMotion } from './components/motion.js';
+import { MISSES_BEFORE_TOPICS, missStreak, pickTopics } from './suggestTopics.js';
 
 // Saved in sessionStorage (this tab only) so reloading keeps the chat and settings.
 const CHAT_KEY = 'chat';
@@ -112,7 +113,15 @@ export default function App() {
     let cancelled = false;
     getReply(messages, studentMode).then((reply) => {
       if (cancelled) return;
-      setMessages((prev) => [...prev, { from: 'bot', text: reply.text, sources: reply.sources, embed: reply.embed }]);
+      setMessages((prev) => {
+        const { offerTopics: replyAsksForTopics, ...botReply } = reply;
+        const botMessage = { from: 'bot', ...botReply };
+        // Random topics as buttons: when the reply asks for them ("Anything else?"), or after every few misses in a row.
+        const misses = missStreak([...prev, botMessage]);
+        const lostTheThread = misses > 0 && misses % MISSES_BEFORE_TOPICS === 0;
+        const offerTopics = replyAsksForTopics || lostTheThread;
+        return [...prev, offerTopics ? { ...botMessage, topics: pickTopics() } : botMessage];
+      });
       setIsTyping(false);
     });
     return () => {

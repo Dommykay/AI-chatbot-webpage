@@ -2,6 +2,7 @@
 // This runs ONCE when the server starts, not every time a user asks something.
 const predictedQuestions = require('../data/predictedQuestions.json');
 const { getImportantWords } = require('./textTools');
+const { asShortReply } = require('./shortReplies');
 
 /**
  * Every predicted question with its topic words and examples already turned into important words,
@@ -12,7 +13,8 @@ const predictedList = predictedQuestions.map((entry) => ({
   id: entry.id,
   topicWords: entry.topicWords.flatMap((word) => getImportantWords(word)),
   followUpOf: entry.followUpOf || [],
-  examples: entry.examples.map((example) => getImportantWords(example)),
+  // Same steps as a typed message, so an example like "I see" becomes its short-answer meaning too
+  examples: entry.examples.map((example) => getImportantWords(asShortReply(example))),
 }));
 
 module.exports = { predictedList };

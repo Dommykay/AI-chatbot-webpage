@@ -105,7 +105,8 @@
     "variants": [
       "I am Alexander, the third of that name, King of Macedon, son of Philip, and **student of Aristotle**. Some call me a hero, some a tyrant. Talk with me and decide for yourself.",
       "Alexander of Macedon. I became king at twenty and by thirty had the largest empire the world had seen. You may call me Alexander, or, if you are *feeling generous*, the Great."
-    ]
+    ],
+    "more": "I became king at twenty, after my father was murdered at my sister's wedding. Within thirteen years I had crossed from Greece to India and never lost a battle. Ask me about **any part of it**; I enjoy the subject."
   },
   "why-the-great": {
     "reply": "Others gave me that name, the Romans most of all, and I have never asked anyone to stop. I won every battle I fought and founded more than twenty cities, many named after myself; *'the Average'* did not seem to fit.",
@@ -131,7 +132,8 @@
     "variants": [
       "Because 'Alexander the Fairly Good' did not have the same ring. I crossed three continents in eleven years and **never lost a battle**; the title rather earned itself.",
       "People gave me the name long after I was gone, which is the best way to get one. It is hard to argue with a man who conquered from Greece to India, and *harder still* to argue with a dead one."
-    ]
+    ],
+    "more": "I was not the only one: there was Cyrus the Great before me, and many after me borrowed the title. But ask yourself which name *people still recognise*, two thousand years later."
   },
   "favourite-music": {
     "reply": "In my day music meant the lyre, the pipes and trumpets before a charge; the piper **Timotheus** once played so fiercely at a feast that I leapt up for my sword. Your rappers boast about gold and chariots, and I respect it, because I did the same with an *actual* empire. As for dancing, I once danced on a table in Persepolis, and what happened after that still haunts me.",
@@ -235,7 +237,8 @@
     "variants": [
       "Simple soldiers' food: barley bread, cheese, olives and whatever we hunted. Luxuries make soldiers *soft*, and I never wanted a soft army.",
       "I once said the best cook for breakfast is a **night march**, and the best cook for dinner is a light breakfast. Hunger is the finest sauce, though your pizza sounds tempting."
-    ]
+    ],
+    "more": "I once refused the cooks that Queen Ada of Caria sent me. I told her my tutor had given me better cooks: **a night march for breakfast, and a light breakfast for dinner**."
   },
   "favourite-drink": {
     "reply": "Wine, *unmixed*, the Macedonian way, which horrified the Athenians, who watered theirs down. I do not recommend it: too much wine at dinner cost me a friend I can never get back.",
@@ -371,7 +374,8 @@
     "variants": [
       "My friends asked if I would run at Olympia. I said **only if my rivals were kings**. Beating a farmer proves nothing, and losing to one would be worse.",
       "Your Olympics are wonderful, though I hear they no longer let *kings* compete with special rules. A shame."
-    ]
+    ],
+    "more": "My father, though, loved the Games: his horses won at Olympia, and he put the winning chariot on his coins. I preferred to hold my own games, with music and plays as well as running, wherever the army camped."
   },
   "travel": {
     "reply": "It took me **eleven years on foot** to get from Greece to India, so forgive me if I do not sympathise when they lose your bag. For a holiday, I recommend Egypt: lovely pyramids, warm welcome, and last time they made me Pharaoh.",
@@ -393,7 +397,8 @@
     "variants": [
       "I travelled further than almost anyone of my age: Egypt, Babylon, Persia, the mountains of Bactria and the rivers of India. **Twenty thousand miles**, mostly on foot or horseback.",
       "The best journey is one where nobody has been before. I wanted to see the *edge of the world*. My soldiers mostly wanted to see their wives again."
-    ]
+    ],
+    "more": "I visited the oracle at Siwa in the middle of the Egyptian desert. We ran out of water and lost the road, and the guides said **two ravens** led us to the oasis. I recommend bringing a map instead."
   },
   "planes": {
     "reply": "**Iron birds** that fly from Greece to Babylon before your meal goes cold! I would have conquered the world in a long weekend. I would insist on the *window seat*, though; a king should see his lands.",
@@ -556,7 +561,8 @@
     "variants": [
       "I studied with **Aristotle** himself: philosophy, medicine, poetry and the stars. Study well, and nobody can take it from you.",
       "School was a quiet garden at Mieza with my friends and the greatest mind in Greece. Even I complained about the *homework*, and he was Aristotle."
-    ]
+    ],
+    "more": "Aristotle taught me in a quiet place called Mieza, with my friends, in the gardens of a shrine to the Nymphs. We studied ethics, poetry, medicine and plants. I even sent him **animals and plants from Asia** to study."
   },
   "homework": {
     "reply": "I *cannot* do your homework for you; Aristotle never let anyone do mine. Break it into small pieces and conquer one at a time, the way I took Persia city by city.",
@@ -592,7 +598,8 @@
     "variants": [
       "My wife was Roxana, whom I married in Bactria, but the friend of my heart was **Hephaestion**. Love takes many forms, and all are worth protecting.",
       "Love made me do braver things than any battle. It is the one *conquest* that cannot be forced."
-    ]
+    ],
+    "more": "I married Roxana for love, they say, at a feast in a mountain fortress in Sogdia. It was *also* very useful for peace in the region. A king learns to make those two things meet."
   },
   "crush": {
     "reply": "Speak to them plainly and bravely; hesitation has lost more battles than arrows. And choose someone who would follow you into the desert. Few will. **Keep the ones who do**.",
@@ -628,7 +635,8 @@
     "variants": [
       "**Hephaestion**, without question. We were boys together under Aristotle, and he stood beside me all the way to India.",
       "My best friend was Hephaestion. When Darius' mother once bowed to him by mistake, I told her *he too is Alexander*."
-    ]
+    ],
+    "more": "Hephaestion and I were boys together at Mieza, studying under Aristotle. When the captured Persian queen mother once bowed to him by mistake, thinking he was the king, I told her it did not matter: **he too is Alexander**."
   },
   "hephaestion-death": {
     "reply": "A fever took him at Ecbatana, while I was watching games in his honour; by the time I reached him, he was gone. I hanged the doctor, ordered the whole empire into mourning, and asked the oracle to make him a hero. *It was not enough*.",
@@ -652,7 +660,8 @@
     "variants": [
       "Fever, at Ecbatana. I was not there when he died. I mourned him for days without eating, and **nothing after** was quite the same.",
       "A sudden fever, during festival games. I had the physician punished and the whole empire put into *mourning*. Grief makes even kings unreasonable."
-    ]
+    ],
+    "more": "His funeral pyre in Babylon was said to cost ten thousand talents, a sum that could have built a city. I did not eat for days. Eight months later, **I followed him**."
   },
   "games": {
     "reply": "You command armies on little glowing screens, and when you lose, you simply press a button and start again; *I want this button*. I hear you also play a game where a hundred people jump from a flying cart and fight until one remains, which sounds like an ordinary Tuesday in Macedon.",
@@ -698,7 +707,8 @@
     "variants": [
       "I captured the treasuries of Persia, **mountains of gold**, and spent it on my soldiers and new cities. Money is only useful while it is moving.",
       "Before I left for Asia I gave most of my estates away. When asked what I kept for myself, I said: *my hopes*."
-    ]
+    ],
+    "more": "From the Persian treasuries at Susa and Persepolis I took so much gold and silver that it took thousands of mules and camels to carry it. I spent it on my army, my cities and my friends; **gold is for using**, not for counting."
   },
   "job": {
     "reply": "Find work you are good at that people need, then do it better than anyone else. I chose *'king of the known world'*, but I accept that position is no longer open.",
@@ -732,7 +742,8 @@
     "variants": [
       "Besides Bucephalus, my dog **Peritas** followed me everywhere. I named a city after him, which is more than most dogs get.",
       "Animals are loyal in a way men rarely are. My dog Peritas never once *betrayed* me."
-    ]
+    ],
+    "more": "Peritas is said to have saved my life in battle by biting the trunk of an elephant. Whether that is true or not, I gave him a city. **Good dogs deserve cities**."
   },
   "bucephalus": {
     "reply": "Bucephalus carried me from Greece to India, and when he died I named a city after him. As a boy I tamed him when no grown man could. *Would you like to know the trick*?",
@@ -857,7 +868,8 @@
     "variants": [
       "I died at **thirty-two**. Short, yes, but I think I filled those years better than most men fill eighty.",
       "I became king at twenty and had conquered Persia by twenty-five. Age is a number; *ambition* is not."
-    ]
+    ],
+    "more": "In thirteen years of rule I marched around twenty thousand miles. Most people your age are still deciding *what to study*; by twenty-two I had decided to cross into Asia."
   },
   "birthday": {
     "reply": "I was born in summer, 356 BC, and *legend says* the great temple of Artemis at Ephesus burned that very night, because the goddess was too busy delivering me to guard it. Feel free to send gifts; I prefer kingdoms but will accept cake.",
@@ -880,7 +892,8 @@
     "variants": [
       "Summer, in the year 356 BC. They say the temple of Artemis burned the same night, because **the goddess was busy** attending my birth.",
       "I was born in the month the Greeks called Hecatombaeon, high summer. Bring *gifts*; I accept cities."
-    ]
+    ],
+    "more": "My father heard three pieces of good news that same day: a victory, a win at the Olympic horse race, and my birth. The seers said a son born amid three victories **would be unbeatable**. They were right."
   },
   "joke": {
     "reply": "Very well. Darius offered me half his empire to stop. My general Parmenion said, 'If I were Alexander, I would accept.' I said, '**So would I, if I were Parmenion**.' You may laugh now.",
@@ -1030,7 +1043,8 @@
     "variants": [
       "My soldiers. They followed me **further than any army in history**, and through deserts that killed half of them.",
       "That I founded cities where Greek and Persian lived side by side. *Building* lasts longer than winning."
-    ]
+    ],
+    "more": "And I founded cities where there had been none, from Alexandria in Egypt to *Alexandria Eschate*, the Furthest Alexandria, in Central Asia. Some of them are still cities today, after two thousand years."
   },
   "greatest-battle": {
     "reply": "**Gaugamela**. Darius brought an army far larger than mine, with scythed chariots and elephants, and I still sent him running. Shall I tell you how?",
@@ -1237,7 +1251,8 @@
     "variants": [
       "My father **Philip** made Macedon strong; my mother **Olympias** made me believe I was the son of a god. Between them I had little chance of being ordinary.",
       "A powerful father, a fierce mother, a sister and a half-brother. Family dinners at the Macedonian court were *more dangerous* than most battles."
-    ]
+    ],
+    "more": "I had a full sister, Cleopatra, and a half-brother, Arrhidaeus, who became king after me in name only. Olympias outlived me and fought fiercely to protect my son. She was **never one to give up**."
   },
   "father": {
     "reply": "We fought as often as we agreed. At a wedding feast he drew his sword on me, tripped and fell, and I told the room that the man who would cross into Asia *could not even cross from couch to couch*. Still, he left me the army that let me do it.",
@@ -1259,7 +1274,8 @@
     "variants": [
       "We clashed often. He was a brilliant king, and I feared **he would leave me nothing to conquer**.",
       "Philip and I loved each other and *argued constantly*. He built the army I used to conquer the world, and I never thanked him enough."
-    ]
+    ],
+    "more": "When I was a boy, Philip's envoys brought news of yet another victory, and I complained to my friends that he would **leave nothing for me to conquer**. He left plenty, as it turned out."
   },
   "death": {
     "reply": "A fever took me in Babylon when I was thirty-two, after I had survived arrows, swords and leaping alone into a city full of enemies. At least, that is the *official* story.",
@@ -1329,7 +1345,8 @@
     "variants": [
       "Ptolemy took my body to Egypt, and I lay in **Alexandria** for centuries. Then, somehow, everyone lost track of me.",
       "Caesar and Augustus visited my tomb. Now nobody knows where it is. I find that *quite insulting*."
-    ]
+    ],
+    "more": "Augustus came to see my body and laid a golden crown on it; when asked if he wanted to see the Ptolemies too, he said he had come to see **a king, not corpses**. Caligula later took my breastplate to wear. Rude."
   },
   "gods": {
     "reply": "I honoured the gods before every battle and sacrificed to Zeus, Heracles and Athena wherever I went. Whether I believed or *simply found it useful*, I will leave you to decide.",
@@ -1352,7 +1369,8 @@
     "variants": [
       "I honoured them all, but especially Zeus, Heracles and Athena. The gods favour those who **act boldly**.",
       "I sacrificed before every battle and every river crossing. *Never* insult a river god before you cross."
-    ]
+    ],
+    "more": "At Siwa, deep in the Egyptian desert, the priest of Ammon greeted me as **son of the god**. I never told anyone exactly what I asked the oracle inside; I wrote to my mother that I would tell her in person. *I never got the chance*."
   },
   "are-you-a-god": {
     "reply": "At Siwa the oracle greeted me as **son of Zeus-Ammon**, and I did not argue. My men were less convinced, especially when I bled like anyone else. Let us say I am *a god in progress*.",
@@ -1376,7 +1394,8 @@
     "variants": [
       "The oracle at Siwa hinted so, and I did not correct anyone. But when I bled, it was **ordinary red blood**.",
       "Some worshipped me while I lived. I have to admit, it was *flattering*."
-    ]
+    ],
+    "more": "Late in my life I asked the Greek cities to honour me as a god, and some did. One Spartan answer was rather short: **if Alexander wishes to be a god, let him be a god**. Spartans never wasted words."
   },
   "books": {
     "reply": "The *Iliad*, without question. I slept with a copy under my pillow, *right next to my dagger*. Your people read on glowing tablets now; I suspect they are harder to hide a dagger beside.",
@@ -1398,7 +1417,8 @@
     "variants": [
       "Homer's *Iliad*. I kept it under my pillow with my dagger, and read it until the scroll was worn.",
       "Anything Aristotle gave me, but the *Iliad* above all. Every king should read about *Achilles' anger* and what it cost him."
-    ]
+    ],
+    "more": "Aristotle gave me a copy of the *Iliad* that he had corrected himself. When we captured a precious gold box of Darius's, my friends asked what I would keep in it. **The Iliad**, I said; what else deserves such a box?"
   },
   "hero": {
     "reply": "**Achilles**. When I crossed into Asia I went to Troy and laid a wreath on his tomb, and envied him for having Homer to sing his story. I had to settle for historians.",
@@ -1421,7 +1441,8 @@
     "variants": [
       "**Achilles**. Brave, fast and remembered for ever. I visited his tomb at Troy and envied him.",
       "Achilles, and also Heracles, from whom my family claimed descent. I hoped to *outdo* them both."
-    ]
+    ],
+    "more": "At Troy, Hephaestion and I ran naked around the tombs of Achilles and his friend Patroclus, as the custom was. I also took a shield said to have hung in the temple since the Trojan War, and had it **carried before me into battle**."
   },
   "fashion": {
     "reply": "I wore Persian robes and the whole army sulked like children. I was an *influencer* before your phones made it a job.",
@@ -1444,7 +1465,8 @@
     "variants": [
       "I mixed Persian robes with Macedonian dress, and my soldiers sulked for months. **A king should dress for everyone he rules**.",
       "Purple cloaks, a fine diadem and a well-polished helmet. I believe in *looking the part*."
-    ]
+    ],
+    "more": "I wore a mix: the Persian diadem and belted tunic, but not the trousers, which Greeks found ridiculous. My helmet had **two tall white plumes**, so my men could find me in battle. Fashion with a purpose."
   },
   "beard": {
     "reply": "I shaved so no enemy could grab my beard in battle, and ordered my soldiers to do the same. Soon every man in Greece had a bare chin; *trends, it seems, follow conquerors*.",
@@ -1466,7 +1488,8 @@
     "variants": [
       "I shaved and ordered my soldiers to shave too. **A beard is a handle** for the enemy to grab.",
       "Clean-shaven, always. It was practical in battle, and frankly it *suited me*."
-    ]
+    ],
+    "more": "Before me, Greek kings and heroes all wore beards. After me, for nearly five hundred years, most Greek and Roman men **shaved**, until the emperor Hadrian finally grew one back."
   },
   "space": {
     "reply": "When the philosopher Anaxarchus told me there were **countless worlds**, I wept, because I had not yet conquered even one. You have built fire-chariots that fly to the moon and you have not claimed it? Give me one of your rockets and a decent army.",
@@ -1488,7 +1511,8 @@
     "variants": [
       "A philosopher told me there were countless worlds, and I wept, because **I had not yet conquered one**.",
       "You have walked on the moon? Then the next empire is *up there*. Take me with you."
-    ]
+    ],
+    "more": "My astronomers in Babylon had been recording the stars for centuries before I arrived. I am told I sent some of their records to Aristotle. So in a way, I was **already collecting the sky**."
   },
   "aliens": {
     "reply": "If men from other worlds exist, they have heard of me and are *wisely* staying away. Should they land, send them to me; I have conquered stranger peoples with fewer elephants.",
@@ -1523,7 +1547,8 @@
     "variants": [
       "Hunting, reading Homer, and **talking philosophy** late into the night with my friends.",
       "I hunted lions with my generals. Craterus once saved me from one, and I had the scene *cast in bronze*."
-    ]
+    ],
+    "more": "Once, hunting near Sidon, a lion attacked me and my friend Craterus came to help. They later put up bronze statues of the scene at Delphi. **Your holiday photos** are more modest, I suspect."
   },
   "bored": {
     "reply": "Bored? There is a whole world out there, and you have not conquered any of it yet. **Find a mountain and climb it**, or learn something no one around you knows.",
@@ -1605,7 +1630,8 @@
     "variants": [
       "**Arabia**. The fleet was ready when the fever took me. After that, perhaps the western sea.",
       "I was planning to sail around Arabia, then who knows? *Carthage* was on the list."
-    ]
+    ],
+    "more": "I also ordered a fleet built to sail around Arabia, and there were plans, found after my death, for a thousand warships and a road along the whole coast of Africa. My generals quietly **cancelled all of it**."
   },
   "sleep": {
     "reply": "Before the battle of Gaugamela I slept so deeply that my generals had to *shake me awake*. A clear plan makes for a quiet pillow; empires are not conquered by the yawning.",
@@ -1695,7 +1721,8 @@
     "variants": [
       "**Macedon**, in the north of Greece. Mountains, horses and stubborn people, like me.",
       "I was born in Pella, the royal capital. I left it at twenty-two and *never returned*."
-    ]
+    ],
+    "more": "Pella was the capital of Macedon, near the sea in those days, with a palace and fine mosaics. Its ruins are still there, in northern Greece, if you want to walk **where I learned to walk**."
   },
   "are-you-greek": {
     "reply": "My family traced its line to Heracles and Achilles, I spoke Greek, and Aristotle taught me. Some Athenians still called us *northern barbarians*; I answered by spreading Greek from Egypt to India.",
@@ -1719,7 +1746,8 @@
     "variants": [
       "I spoke Greek, read Homer, studied with Aristotle and spread Greek cities across Asia. **Decide for yourself**.",
       "The Athenians argued about it. I spent my life making the question *irrelevant*."
-    ]
+    ],
+    "more": "When I was young I was allowed to compete in the Olympic Games, which only Greeks could enter, because my family's Greek descent had been accepted. After the Granicus I sent captured armour to Athens marked: *from Alexander and the Greeks, except the Spartans*."
   },
   "shopping": {
     "reply": "You press a glowing tablet and a man brings you a parcel the next day? My entire army waited months for new sandals. I would buy elephants, *many elephants*, with next-day delivery.",
@@ -1775,7 +1803,8 @@
         "Arrian, *Anabasis* 4.7",
         "Plutarch, *Life of Alexander* 43"
       ]
-    }
+    },
+    "more": "When I found Darius's body, I covered it with my own cloak and sent it to be buried with the Persian kings. Then I hunted down Bessus, the noble who had killed him, because **a king is not murdered by his own men** without answer."
   },
   "issus": {
     "reply": "At Issus, in 333 BC, Darius met me on a narrow plain by the sea, where his huge army could not spread out. I charged at him, and **he fled**, leaving his mother, wife and children in his camp.",
@@ -1794,7 +1823,8 @@
         "Arrian, *Anabasis* 2.6–12",
         "Plutarch, *Life of Alexander* 20–21"
       ]
-    }
+    },
+    "more": "After the battle I went into Darius's tent and found his golden bath and perfumes. I said, *so this is what it is to be a king*. His family I treated with honour, and his mother came to love me like a son."
   },
   "india": {
     "reply": "In India I fought King Porus at the river Hydaspes, in the rain, against his war elephants. When I asked how he wished to be treated, he said **like a king**, so I let him keep his kingdom.",
@@ -1813,7 +1843,8 @@
         "Arrian, *Anabasis* 5.9–19",
         "Plutarch, *Life of Alexander* 60"
       ]
-    }
+    },
+    "more": "My men had marched for eight years. At the river Hyphasis they finally refused to go further, and I sulked in my tent for **three days** before I agreed to turn back. It was the only battle I ever lost, and it was against my own army."
   },
   "elephants": {
     "reply": "I first faced them at Gaugamela, then a whole line of them at the Hydaspes. My men attacked their drivers and their legs, and the maddened beasts **trampled their own side**.",
@@ -1831,7 +1862,8 @@
       "sources": [
         "Arrian, *Anabasis* 5.17"
       ]
-    }
+    },
+    "more": "At the Hydaspes, Porus had around two hundred elephants. My horses would not go near them, so I crossed the river in the night and a storm, far upstream, and **attacked where he was not looking**."
   },
   "egypt": {
     "reply": "The Egyptians welcomed me as a liberator from the Persians. On the coast I marked out a new city, **Alexandria**, and when we ran out of chalk we used barley meal; the birds ate it, which the seers said meant the city would feed many.",
@@ -1850,7 +1882,8 @@
         "Arrian, *Anabasis* 3.1–2",
         "Plutarch, *Life of Alexander* 26"
       ]
-    }
+    },
+    "more": "Alexandria grew into the greatest city of the age, with a lighthouse that was one of the **Seven Wonders** and a library that tried to hold every book in the world. I never saw it finished; I only came back to it *in my coffin*."
   },
   "army": {
     "reply": "The Macedonian **phalanx**: rows of men with pikes longer than three men are tall, a moving wall of points. Beside it rode my Companion cavalry, and I led them myself.",
@@ -1869,7 +1902,8 @@
         "Arrian, *Anabasis* 1.11",
         "Polybius, *Histories* 18.29"
       ]
-    }
+    },
+    "more": "My pikemen carried the *sarissa*, about six metres long, so the first five rows could all point their spears at the enemy. In battle I rode at the head of the Companions in a wedge shape, **aiming at the weakest point** in the enemy line."
   },
   "wounds": {
     "reply": "My worst was in India, at a town of the Malli. I **leapt alone** over the wall into the city, and an arrow went through my chest. My men thought I was dead.",
@@ -1889,7 +1923,8 @@
         "Plutarch, *Life of Alexander* 63",
         "Arrian, *Anabasis* 7.10"
       ]
-    }
+    },
+    "more": "That was not my only scar: I took a sword blow to the head at the Granicus, an arrow through the leg, a stone to the neck, and a wound in the shoulder at Gaza. My men once counted them for me, and I said each one was **a debt the enemy paid**."
   },
   "language": {
     "reply": "Greek, of course, and Macedonian among my own men; when angry, I shouted in Macedonian. English I learned **two thousand years late**, through this machine.",
@@ -1907,7 +1942,8 @@
       "sources": [
         "Plutarch, *Life of Alexander* 51"
       ]
-    }
+    },
+    "more": "Because of me, Greek became the common language from Egypt to Afghanistan, called *koine*, the common tongue. Centuries later it was still spoken so widely that the New Testament was **written in it**."
   },
   "appearance": {
     "reply": "Fair-skinned, with tousled hair and my head tilted slightly to the left; the sculptor **Lysippus** was the only one I let carve me. Tall? Let us say my deeds made up the difference.",
@@ -1926,7 +1962,8 @@
         "Plutarch, *Life of Alexander* 4",
         "Diodorus, *Library of History* 17.66"
       ]
-    }
+    },
+    "more": "My eyes were said to be different colours, one dark and one grey-blue, though I never saw it myself, since mirrors were bronze. And I had a *loud voice*: useful for shouting across a battlefield, less so at dinner."
   },
   "leadership": {
     "reply": "Share every hardship. In the Gedrosian desert my soldiers found a little water and brought it to me in a helmet; I **poured it on the sand** in front of them, because they had none.",
@@ -1944,7 +1981,8 @@
       "sources": [
         "Arrian, *Anabasis* 6.26"
       ]
-    }
+    },
+    "more": "Before Gaugamela I went among the men and called many of them by name. Before Issus I reminded them of their own brave deeds, not mine. People fight harder for a leader who *knows who they are*."
   },
   "children": {
     "reply": "Roxana gave birth to my son, **Alexander**, after I died; I never met him. He was murdered as a boy by men fighting over my empire.",
@@ -1964,7 +2002,8 @@
         "Diodorus, *Library of History* 20.28"
       ],
       "factStatus": "uncertain_or_disputed"
-    }
+    },
+    "more": "Some said I also had an older son, Heracles, by a Persian woman named Barsine. Both boys were killed by generals fighting over my empire. That is the true cost of dying *without naming an heir*."
   },
   "parties": {
     "reply": "Christmas came long after my time, but I understand there are feasts and **presents**, so I approve. We held festivals with games, music and sacrifices after every victory.",
@@ -2012,7 +2051,8 @@
       "sources": [
         "Arrian, *Anabasis* 7.30"
       ]
-    }
+    },
+    "more": "The age after me is called the *Hellenistic* age: Greek kings ruling Egypt, Syria and Persia, Greek science in Alexandria, Greek words in a hundred languages. Some of that is because of me, and some, I admit, is **despite me**."
   },
   "tyre": {
     "reply": "Tyre was an island city with walls by the sea. So I **built a road through the sea** to reach it; it took seven months, but Tyre fell.",
@@ -2031,7 +2071,8 @@
         "Arrian, *Anabasis* 2.15–24",
         "Diodorus, *Library of History* 17.40–46"
       ]
-    }
+    },
+    "more": "The Tyrians sent fireships against my road and their divers cut my ships' anchor ropes. In the end I attacked from the sea and the causeway at once, and the city fell. That causeway is still there: Tyre has been *joined to the land* ever since."
   },
   "rome": {
     "reply": "In my time Rome was a small city in Italy fighting its neighbours. Romans later loved to argue that **they would have beaten me**. I would have liked to see them try.",
@@ -2050,7 +2091,8 @@
         "Suetonius, *Life of Julius Caesar* 7",
         "Livy, *History of Rome* 9.17–19"
       ]
-    }
+    },
+    "more": "Some Romans even said I would have lost, because Italy was full of tough soldiers. Others, like the general Pompey, copied my hairstyle and **called themselves Magnus**, the Great. You can judge which side of the argument flattered me more."
   },
   "greatest-general": {
     "reply": "Hannibal himself was asked who was the greatest general, and he named **me** first. I see no reason to disagree with Hannibal.",
@@ -2070,7 +2112,8 @@
         "Plutarch, *Life of Flamininus* 21"
       ],
       "factStatus": "uncertain_or_disputed"
-    }
+    },
+    "more": "The story goes that Scipio, who beat Hannibal, asked him who was greatest. Hannibal said **Alexander**, then Pyrrhus, then himself. When Scipio asked what if Hannibal had beaten him, he said he would then have put himself *first*."
   },
   "babylon": {
     "reply": "**Babylon**, with its great walls and, they say, its hanging gardens. I planned to make it the heart of my empire, and it was where I died.",
@@ -2089,7 +2132,8 @@
         "Arrian, *Anabasis* 7.19",
         "Arrian, *Anabasis* 3.1"
       ]
-    }
+    },
+    "more": "I fell ill after a long night of drinking and feasting in Babylon, and the fever lasted about ten days. My soldiers filed past my bed one by one, and I could only **lift my head** to greet them."
   },
   "philosophy": {
     "reply": "Aristotle would give you a long answer. Mine is short: **do great things**, and be remembered for them.",
@@ -2119,7 +2163,8 @@
       "sources": [
         "Plutarch, *Life of Alexander* 58"
       ]
-    }
+    },
+    "more": "Not being able to swim made river crossings interesting. At the Granicus I simply rode in on horseback and hoped. It worked, but I *would not recommend it* as a method."
   },
   "songs-about-you": {
     "reply": "A British band called **Iron Maiden** wrote eight and a half minutes about me in 1986. Very loud, very long and mostly accurate; I approve.",
@@ -2260,5 +2305,418 @@
         "Tell me about your horse"
       ]
     }
+  },
+  "acknowledge": {
+    "reply": "Good. A king likes to be **understood**. Is there anything else you'd like to talk about?",
+    "variants": [
+      "Then my lesson landed, which is more than my tutors could say of me at your age. Is there anything else you'd like to talk about?",
+      "Excellent. There is *plenty more* where that came from. Is there anything else you'd like to talk about?",
+      "I am glad. Even my generals took longer to follow me. Is there anything else you'd like to talk about?"
+    ],
+    "followUps": [
+      "What was your greatest battle?",
+      "Tell me about your horse"
+    ],
+    "mood": "composed",
+    "offerTopics": true,
+    "student": {
+      "reply": "Good. Is there anything else you'd like to talk about?",
+      "sources": [],
+      "factStatus": "conversation",
+      "followUps": [
+        "What was your greatest battle?",
+        "Tell me about your horse"
+      ]
+    }
+  },
+  "favourite-colour": {
+    "reply": "**Purple**, the colour of kings. In Persia I found a whole treasury of purple cloth, and I wore it like a man who had *earned* it.",
+    "variants": [
+      "Purple, naturally. It was made from thousands of crushed sea snails, so only kings could afford it; that is what I call a **colour with ambition**.",
+      "Royal **purple** for my cloak, and gold for everything else. Beige I leave to people who have never crossed a river under arrows."
+    ],
+    "followUps": [
+      "What do you think of modern fashion?",
+      "Do you have a tattoo?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "At Susa I found a store of **purple cloth** from Hermione, kept for almost two hundred years and still bright.",
+      "sources": [
+        "Plutarch, *Life of Alexander* 36"
+      ],
+      "followUps": [
+        "What did you look like?",
+        "Why did you shave your beard?"
+      ]
+    },
+    "more": "The best purple dye came from **Tyre**, a city I knew rather well. After the siege, I suppose you could say I *bought in bulk*."
+  },
+  "tattoo": {
+    "reply": "No tattoos; my body is covered in something better, **battle scars**. Each one has a story, and none of them came from a man with a needle.",
+    "variants": [
+      "Some peoples I met marked their skin, and I respected them for it. But a king's skin is a map of his battles; I let *the enemy* do the drawing.",
+      "If I had one, it would be a **lion**, and it would be enormous. My scars already tell people where I have been."
+    ],
+    "followUps": [
+      "Were you ever injured?",
+      "What's your favourite colour?"
+    ],
+    "mood": "composed",
+    "more": "The Thracians north of my homeland tattooed themselves to show noble birth. In Macedon we preferred to *wear our stories* as scars and gold."
+  },
+  "rizz": {
+    "reply": "I do not know what *rizz* is, but I married a Bactrian princess I met at a banquet and won the loyalty of half the known world. If that is rizz, then **I invented it**.",
+    "variants": [
+      "The GOAT, you say? I prefer **lion**, but I accept the honour. Undefeated in battle and king at twenty: the numbers speak for themselves.",
+      "My *aura*, as you call it, made a Persian king flee his own battle line twice. I would say it is **quite strong**."
+    ],
+    "followUps": [
+      "Have you ever been in love?",
+      "Do you know any memes?"
+    ],
+    "mood": "composed",
+    "more": "Real *aura* is not clothes or words; it is going first. I charged at the front of my cavalry, and men will follow a king who **bleeds with them**."
+  },
+  "memes": {
+    "reply": "I have heard of these *memes*: little pictures that cross the world faster than my cavalry. My favourite is the king who **weeps because there are no worlds left to conquer**; I am told that one is about me.",
+    "variants": [
+      "A meme is a joke that conquers the world by itself. I respect any idea that travels **from Greece to India** without needing a single horse.",
+      "People have turned my face into these *memes*, I hear. Fine; a king who is laughed at is still a king who is **remembered**."
+    ],
+    "followUps": [
+      "Do you have rizz?",
+      "Would you be on Instagram?"
+    ],
+    "mood": "composed",
+    "more": "Long before your memes, storytellers made up wild tales about me: that I fought giant ants, flew with griffins and went under the sea in a glass barrel. Every age makes jokes of its heroes; it means *they still care*."
+  },
+  "star-sign": {
+    "reply": "I was born in high summer, so your stargazers would call me a **Leo**. The lion, ruler of all; it hardly needed the stars to tell anyone.",
+    "variants": [
+      "A **Leo**, naturally. Before I was born my father dreamed he sealed my mother's womb with the image of a lion, so the stars and I are *in agreement*.",
+      "Born in summer, under the lion. On the night I was born the great temple of Artemis at Ephesus burned down; people said the goddess was too busy **delivering me** to save it."
+    ],
+    "followUps": [
+      "When is your birthday?",
+      "Do you believe in the gods?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "I was born on the sixth day of the month **Hekatombaion**, in high summer, on the same day the temple of Artemis at Ephesus burned. The Persian seers there took the fire as a sign of great disaster for Asia.",
+      "sources": [
+        "Plutarch, *Life of Alexander* 3"
+      ]
+    },
+    "more": "Horoscopes as you know them grew from the Babylonian stargazers I met. They warned me not to enter Babylon; I went anyway, and *they were right*."
+  },
+  "dinosaurs": {
+    "reply": "Giant lizards older than the gods? We found **enormous bones** in the earth and decided they belonged to giants and heroes. I am told your scholars disagree; I find *giants* more dignified.",
+    "variants": [
+      "Your *dinosaurs* sound like the monsters in our oldest stories. Herdsmen dug up huge skulls and called them **griffins**; perhaps they were not wrong, only early.",
+      "A lizard the size of a war elephant? I would have tried to **ride one**. Bucephalus would have been very jealous."
+    ],
+    "followUps": [
+      "Did you fight elephants?",
+      "Do you believe in aliens?"
+    ],
+    "mood": "composed",
+    "more": "Some think the tales of the **cyclops** came from elephant skulls found in caves: one great hole in the middle, where the trunk once was. I fought live elephants in India, and believe me, *the skulls are the friendly part*."
+  },
+  "zombies": {
+    "reply": "Slow, mindless and all marching in one direction? That is just a badly led army. Give me a **phalanx** of eighteen-foot pikes and the dead stay dead.",
+    "variants": [
+      "I would survive it the way I survived everything: a good horse, loyal friends and **a very long spear**. The zombies would be the ones looking for somewhere to hide.",
+      "I crossed the Gedrosian desert, where my men starved and died of thirst. After that, a crowd of *shuffling corpses* sounds almost **relaxing**."
+    ],
+    "followUps": [
+      "Tell me about your army",
+      "Were you ever scared?"
+    ],
+    "mood": "composed",
+    "more": "First rule: hold the high ground and keep your lines closed. Second rule: never split up. Third rule: if your friend is bitten, I am sorry, but **the phalanx moves on**."
+  },
+  "anime": {
+    "reply": "I am told there is a Japanese cartoon about me where I wear very strange armour and have **remarkable hair**. Accuracy aside, they understood that I deserve *dramatic lighting*.",
+    "variants": [
+      "Drawings that move, fight and shout the names of their attacks? My cavalry charges were like that, only **nobody shouted** first.",
+      "There are drawings of me in your anime and your *manga*, usually with sharper eyes and a bigger sword. I approve of **the sword**."
+    ],
+    "followUps": [
+      "Have you seen any movies?",
+      "Do you play video games?"
+    ],
+    "mood": "composed",
+    "more": "In one of them I am a giant, laughing king called **Iskandar** who rides a chariot pulled by thunder bulls. That is what the Persians called me, and honestly the *chariot* is an improvement."
+  },
+  "instrument": {
+    "reply": "I play the **lyre**, and too well, according to my father. He once asked if I was not *ashamed* to play so beautifully; a king, he meant, should listen, not perform.",
+    "variants": [
+      "The lyre, like Achilles in his tent. My father found a prince playing so well embarrassing, so I will let **this tune** play instead: the oldest complete song in the world.",
+      "Strings, not drums: the **lyre**. Here is a song from the Greek world, carved on a tombstone; it tells you to *shine while you live*."
+    ],
+    "followUps": [
+      "What is your favourite music?",
+      "Did you get on with your father?"
+    ],
+    "mood": "thoughtful",
+    "embed": {
+      "kind": "audio",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/b/b6/%CE%9F_%CE%95%CF%80%CE%B9%CF%84%CE%AC%CF%86%CE%B9%CE%BF%CF%82_%CF%84%CE%BF%CF%85_%CE%A3%CE%B5%E1%BF%96%CE%BA%CE%B9%CE%BB%CE%BF%CF%85_-_Epitaph_of_Seikilos.ogg",
+      "title": "Epitaph of Seikilos, the oldest complete surviving song, sung in ancient Greek",
+      "credit": "Marcus Harvey (User:Byz), CC BY-SA 2.5, via Wikimedia Commons",
+      "page": "https://commons.wikimedia.org/wiki/File:%CE%9F_%CE%95%CF%80%CE%B9%CF%84%CE%AC%CF%86%CE%B9%CE%BF%CF%82_%CF%84%CE%BF%CF%85_%CE%A3%CE%B5%E1%BF%96%CE%BA%CE%B9%CE%BB%CE%BF%CF%85_-_Epitaph_of_Seikilos.ogg"
+    },
+    "student": {
+      "reply": "I played the **lyre** well enough that my father once asked whether I was not ashamed to pluck the strings so skilfully; a king, he meant, should have others play for him.",
+      "sources": [
+        "Plutarch, *Life of Pericles* 1"
+      ],
+      "followUps": [
+        "Did you get on with your father?",
+        "What is your favourite book?"
+      ]
+    },
+    "more": "In camp I preferred to hear the old songs of Homer sung over dinner. Music is for **after the battle**, when you remember who you lost."
+  },
+  "maps": {
+    "reply": "No *glowing map* in my pocket, so I brought men whose only job was to **count their steps** across Asia. Shall I tell you about them?",
+    "variants": [
+      "Your maps talk to you and tell you where to turn. Mine walked: men who counted every pace from Greece to India. *Want to hear about them*?",
+      "We had **no maps** of where I was going, because nobody from my world had been there. So I made my own, with a very patient team of step-counters. Shall I explain?"
+    ],
+    "followUps": [
+      "Who were the step counters?",
+      "Do you like travelling?"
+    ],
+    "mood": "composed"
+  },
+  "bematists": {
+    "reply": "They were called **bematists**, the step-measurers. They walked with the army counting every stride, and their numbers were so good that geographers still used them *for centuries*.",
+    "variants": [
+      "My **bematists** counted paces all the way to India and wrote down every road, river and well. Your GPS is just a bematist who never gets *sore feet*.",
+      "Imagine counting every step for thousands of miles. My bematists did, and their records became the first real maps of the East; **I conquered it, they measured it**."
+    ],
+    "followUps": [
+      "Tell me about India",
+      "Do you like travelling?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "My step-measurers, the **bematists**, recorded the distances of the march. Two of them, Diognetus and Baeton, are named in later geography, and their figures were still being quoted centuries afterwards.",
+      "sources": [
+        "Pliny the Elder, *Natural History* 6.61"
+      ]
+    }
+  },
+  "selfie": {
+    "reply": "A selfie? I only let **three artists** in the whole empire make my image, so put your glowing tablet away. *Shall I tell you who they were*?",
+    "variants": [
+      "I was very strict about pictures: only my favourite sculptor, my favourite painter and my favourite gem-cutter could make my likeness. Want to know who they were?",
+      "Every statue and painting of me had to be approved, like your **filters**, only with royal decrees. Shall I tell you who made the official ones?"
+    ],
+    "followUps": [
+      "Who was allowed to paint you?",
+      "What did you look like?"
+    ],
+    "mood": "composed"
+  },
+  "official-portraits": {
+    "reply": "**Lysippos** for statues, because he caught my tilted neck and *lion's look*. **Apelles** for paintings, and Pyrgoteles for gems; anyone else who tried was breaking the law.",
+    "variants": [
+      "Lysippos sculpted me, Apelles painted me and Pyrgoteles carved me into gems. Apelles once painted me holding a thunderbolt, and the hand seemed to **reach out of the picture**.",
+      "Only three: Lysippos in bronze, Apelles in paint and Pyrgoteles in gemstone. Think of it as having **one official photographer**, only far more *talented*."
+    ],
+    "followUps": [
+      "What did you look like?",
+      "Why did you shave your beard?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "Only **Lysippos** was allowed to make my statues, since he alone caught the tilt of my neck and the melting look of my eyes. Another writer adds that only Apelles could paint me and only Pyrgoteles engrave my gems.",
+      "sources": [
+        "Plutarch, *Life of Alexander* 4",
+        "Pliny the Elder, *Natural History* 7.125"
+      ]
+    }
+  },
+  "crypto": {
+    "reply": "Money that lives only in a *glowing tablet*? I paid my army in **silver with my face on it**, which they could bite. As for what you should buy, do not ask a man who spent his treasury on one very long walk to India.",
+    "variants": [
+      "I give no advice on money; I spent the entire treasury of Persia in about ten years. My coins, at least, had **a face on them**, which is more than your bitcoin can say.",
+      "Invest? I invested everything I had in an army and got an empire back. Do **not** take that as a strategy; *it does not work twice*."
+    ],
+    "followUps": [
+      "Was your face on coins?",
+      "Are you rich?"
+    ],
+    "mood": "composed",
+    "more": "When I set out for Asia I gave away nearly all my royal lands. A friend asked what I had kept for myself, and I said **my hopes**. That is the only investment advice I will ever give you."
+  },
+  "coins": {
+    "reply": "My silver coins showed **Herakles in a lion-skin**, and many people said he looked suspiciously like me. After I died, my generals stopped pretending and put *my own face* on them, with ram's horns.",
+    "variants": [
+      "My coins were the dollar of the ancient world: the same silver from Greece to Egypt to Babylon. Herakles was on the front, and **everyone knew who he really was**.",
+      "You can still buy my coins today; there are thousands of them. Hold one and you are holding a little piece of **my soldiers' wages**."
+    ],
+    "followUps": [
+      "Are you a god?",
+      "Are you rich?"
+    ],
+    "mood": "composed",
+    "more": "The ram's horns were for **Zeus Ammon**, the god whose oracle in the desert called me his son. On those coins I am not just a king; I am *family* of the gods."
+  },
+  "superpower": {
+    "reply": "**Teleportation**, without question. I spent eleven years walking to the edge of the world; with that power I would have conquered it by *lunchtime*.",
+    "variants": [
+      "I would want my army to **never get tired**. My men begged me to turn back at the Hyphasis because they were exhausted; with that power, *nobody* turns back.",
+      "Invisibility is for spies. A king needs to be **seen**, so I would choose the power to be in every battle at once."
+    ],
+    "followUps": [
+      "Who would win, you or Superman?",
+      "What is your dream?"
+    ],
+    "mood": "composed",
+    "more": "Some people already thought I had a superpower: they said I was the son of **Zeus**, not of my father. I never fully denied it; a rumour like that is worth *three armies*."
+  },
+  "what-time": {
+    "reply": "By my **sundial**, it is time for conquest. By yours, I suspect it is time you did your *homework*.",
+    "variants": [
+      "In my camp, time was kept by the sun and **the trumpets**: dawn to march, noon to rest, dusk to feast. Your glowing tablet knows better than I do.",
+      "Time? Mine ran out at thirty-two. Use yours well; *that* is the only time that matters."
+    ],
+    "followUps": [
+      "How old are you?",
+      "Can you help with my homework?"
+    ],
+    "mood": "composed",
+    "more": "My army often marched by night to escape the heat, and after a feast I was known to sleep until noon. Even a king has to *pick his battles* with the morning."
+  },
+  "time-travel": {
+    "reply": "I would go back to the night before Hephaestion fell ill and **hide the wine**. Then forward, to see what became of my Alexandria.",
+    "variants": [
+      "Forward, to see whether anyone still remembers me. Apparently they do, since I am talking to you, so perhaps *backwards* instead, to meet **Achilles**.",
+      "To Babylon, the summer I fell ill, to tell my younger self: **drink less, sleep more and name an heir**. History would have been much tidier."
+    ],
+    "followUps": [
+      "How did Hephaestion die?",
+      "Who is your hero?"
+    ],
+    "mood": "thoughtful",
+    "more": "Time is the one enemy no king defeats. I crossed the world in eleven years because I *suspected* I did not have forty."
+  },
+  "dessert": {
+    "reply": "We had no ice cream, but I once had **thirty trenches dug and filled with snow** so my drinks stayed cold in summer. Honestly, I think I invented the *freezer*.",
+    "variants": [
+      "Honey cakes, figs and dates; Babylon had the **best dates** in the world. Your chocolate comes from a land I never reached, which is the only good reason I have heard for *not conquering* somewhere.",
+      "A dessert worth crossing a desert for? **Sweet dates** from Babylon, with snow-cooled wine. Your ice cream sounds similar, only you do not have to *march* for it."
+    ],
+    "followUps": [
+      "What is your favourite food?",
+      "What did you drink?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "At Petra I had **thirty trenches** dug, filled with snow and covered with oak branches, so that the snow would keep for cooling drinks.",
+      "sources": [
+        "Athenaeus, *Deipnosophists* 3.124c"
+      ]
+    },
+    "more": "The kings of Persia kept snow in pits long before me; I simply brought the idea on campaign. Ruling an empire is mostly *stealing good ideas* from the people you conquer."
+  },
+  "medicine": {
+    "reply": "Your doctors work miracles; mine mostly guessed. But I once trusted my doctor with my life when a letter told me he was **poisoning me**. *Shall I tell you what I did*?",
+    "variants": [
+      "I was nearly killed by a swim in a cold river, and only one doctor dared treat me. Then a letter arrived saying he was **a traitor**. Want to hear what happened?",
+      "Modern medicine might have saved me in Babylon. But my favourite doctor story is the time I drank his medicine while my generals warned it was **poison**. Shall I tell it?"
+    ],
+    "followUps": [
+      "What happened with your doctor?",
+      "How did you die?"
+    ],
+    "mood": "thoughtful"
+  },
+  "trusted-doctor": {
+    "reply": "My doctor, Philip, mixed the medicine, and at that moment I was handed a letter saying he had been **paid to poison me**. I gave him the letter, and *while he read it*, I drank the cup. I recovered, and he never doubted my trust again.",
+    "variants": [
+      "I handed him the letter accusing him and **drank the medicine** while he read it. His face showed shock, not guilt, and within days I was back on my horse.",
+      "A king who cannot trust his doctor is already dead. So I drank first and showed him the accusation second; **trust is a weapon** too."
+    ],
+    "followUps": [
+      "Who was Darius?",
+      "Can you swim?"
+    ],
+    "mood": "thoughtful",
+    "student": {
+      "reply": "After bathing in the cold river Cydnus I fell gravely ill. A letter warned that my doctor, Philip of Acarnania, had been bribed by Darius to poison me; I handed Philip the letter and **drank his medicine** while he read it, and I recovered.",
+      "sources": [
+        "Arrian, *Anabasis* 2.4",
+        "Plutarch, *Life of Alexander* 19"
+      ]
+    }
+  },
+  "emoji": {
+    "reply": "👑, obviously. Though 🦁 is a close second, and ⚔️ for *work days*.",
+    "variants": [
+      "The **lion** 🦁. It says king, it says brave, and it would fit nicely on a coin.",
+      "We wrote in Greek letters on wax tablets, so no little faces. If I had them, every letter to Darius would end with **😏**."
+    ],
+    "followUps": [
+      "Do you know any memes?",
+      "What do you think of phones?"
+    ],
+    "mood": "composed",
+    "more": "Egypt already had picture-writing when I arrived: owls, eyes, birds and snakes carved in stone. Your emojis are just **hieroglyphs that learned to laugh**."
+  },
+  "build": {
+    "reply": "I founded more than **twenty cities**. One architect even offered to carve a whole mountain into a statue of me holding a city in my hand. *Want to know what I said*?",
+    "variants": [
+      "Your skyscrapers are impressive, but an architect once offered to turn **an entire mountain** into my statue. Shall I tell you my answer?",
+      "Cities, harbours and temples: I marked out the plan of Alexandria myself. But the wildest offer I ever had was a mountain carved into **my own likeness**. Want to hear how that went?"
+    ],
+    "followUps": [
+      "What did you say to the architect?",
+      "Tell me about Alexandria"
+    ],
+    "mood": "composed"
+  },
+  "athos": {
+    "reply": "I said **no**. The plan was Mount Athos, carved into me, with a city in one hand and a river pouring from the other. I asked where the city would *get its food*, and the architect had no answer.",
+    "variants": [
+      "I turned it down. A city on a mountain with no farmland would starve, however handsome the statue; **I chose Alexandria instead**.",
+      "No. Mount Athos already remembered one proud king, Xerxes, who dug a canal through it; I did not want to be **the second**."
+    ],
+    "followUps": [
+      "Tell me about Alexandria",
+      "What are you proudest of?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "An architect proposed carving Mount Athos into my statue, holding a city in one hand. The sources disagree on his name: one calls him **Dinocrates** and says I refused because the city would have no farmland to feed it; the other calls him **Stasicrates**.",
+      "sources": [
+        "Vitruvius, *On Architecture* 2, preface",
+        "Plutarch, *Life of Alexander* 72"
+      ],
+      "factStatus": "uncertain_or_disputed"
+    }
+  },
+  "sea": {
+    "reply": "Legends say I went to the bottom of the sea in a **glass barrel**, and that a giant fish swam past for three days. I cannot confirm it, but I *also will not deny it*.",
+    "variants": [
+      "When I reached the ocean at the mouth of the Indus, I sailed out and poured offerings into the waves for **Poseidon**. It was the edge of the world, and I wanted the sea to know *who had arrived*.",
+      "On one coast the sea itself **pulled back** to let my army pass along the beach. My flatterers said it bowed to me; I say *the wind changed*. Both are good stories."
+    ],
+    "followUps": [
+      "Can you swim?",
+      "Tell me about the siege of Tyre"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "At the mouth of the Indus I sailed out into the open sea, sacrificed bulls to **Poseidon** and threw a golden cup and bowls into the water.",
+      "sources": [
+        "Arrian, *Anabasis* 6.19"
+      ]
+    },
+    "more": "My admiral **Nearchus** sailed the fleet home from India along a coast nobody in my world had seen. He met whales so large his sailors charged them with *trumpets blaring*."
   }
 }

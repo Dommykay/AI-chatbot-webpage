@@ -29,7 +29,7 @@ try {
 // Only when LLM_API_KEY is set; loaded safely like the predicted replies.
 /**
  * Asks Claude for Alexander's reply (see llmReply.js), or null when LLM_API_KEY isn't set or llmReply.js failed to load.
- * @type {((message: string, history?: object[], learnerMode?: boolean) => Promise<{ reply: string, sources: string[], mood: string }>) | null}
+ * @type {((message: string, history?: object[], learnerMode?: boolean) => Promise<{ reply: string, sources: string[], mood: string, recognisedTopic: boolean }>) | null}
  */
 let getLlmReply = null;
 if (process.env.LLM_API_KEY) {
@@ -217,6 +217,8 @@ app.post('/api/chat', async (req, res) => {
         console.error('Predicted replies failed:', err.message); // carry on to the fallback
       }
     }
+    // A stand-in like "that's all I'll say on that" gives way to the AI when it's on, since the AI can say more.
+    if (predicted && predicted.preferAi && getLlmReply) predicted = null;
 
     if (predicted) {
       return res.json({
@@ -229,6 +231,7 @@ app.post('/api/chat', async (req, res) => {
         artifact: null,
         sources: (predicted.sources || []).map((title) => ({ title })), // same { title } shape as sources.json
         embed: learnerMode ? null : predicted.embed || null, // media is for fun, so Student mode never gets it
+        offerTopics: Boolean(predicted.offerTopics), // e.g. after "I see": the page adds random topic buttons
         suggestedReplies: predicted.followUps,
         context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
       });
@@ -249,6 +252,7 @@ app.post('/api/chat', async (req, res) => {
           artifact: null,
           sources: ai.sources.map((title) => ({ title })),
           embed: null,
+          understood: ai.recognisedTopic, // false counts towards the topic buttons, like the fallback
           suggestedReplies: [],
           context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
         });
@@ -260,7 +264,7 @@ app.post('/api/chat', async (req, res) => {
     const fallbackBody = Array.isArray(fallbackNode.messages)
       ? fallbackNode.messages.join(' ')
       : fallbackNode.text ||
-        "My scribes kept orders and marches, not every rumor—and I won't guess where the ink runs dry. Would you like to hear more?"
+        "My scribes kept orders and marches, not every rumor—and I won't guess where the ink runs dry."
     return res.json({
       messages: buildBubbles(fallbackBody, device),
       timestamp,
@@ -270,6 +274,7 @@ app.post('/api/chat', async (req, res) => {
       pronunciations: fallbackNode.pronunciations || [],
       artifact: null,
       sources: [],
+      understood: false, // the client offers topic buttons after several of these in a row
       suggestedReplies: fallbackNode.suggestedReplies || [
         'Ask about Gaugamela',
         'Compare Arrian and Plutarch',

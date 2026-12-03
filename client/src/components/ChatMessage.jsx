@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { reduceMotion } from './motion.js';
 import RichText from './RichText.jsx';
 import ChatEmbed from './ChatEmbed.jsx';
+import SuggestionButton from './SuggestionButton.jsx';
 import './components.css';
 
 /**
@@ -14,6 +15,8 @@ import './components.css';
  * @param {boolean} [props.still=false] Skip the entry animation (the bubble was already on screen before).
  * @param {string[]} [props.sources=[]] Citations shown under a bot reply (Student mode).
  * @param {import('../chatApi.js').Embed | null} [props.embed=null] Audio or video shown under a bot reply.
+ * @param {string[]} [props.topics=[]] Topic questions offered as buttons inside a bot reply.
+ * @param {(question: string) => void} [props.onTopic] Called with the topic question the user picks.
  * @param {string} [props.children] The message text; bot text may use **bold** and *italic*.
  * @returns {JSX.Element}
  */
@@ -24,6 +27,8 @@ export default function ChatMessage({
   still = false,
   sources = [],
   embed = null,
+  topics = [],
+  onTopic,
   children,
 }) {
   const ref = useRef(null);
@@ -70,6 +75,7 @@ export default function ChatMessage({
   const className = still ? `${baseClass} chat-message--still` : baseClass;
   const showAuthor = from === 'bot';
   const hasSources = sources.length > 0;
+  const hasTopics = topics.length > 0 && Boolean(onTopic);
   const sourcesText = `Sources: ${sources.join('; ')}`;
   // Only Alexander's replies are formatted; what the user typed is shown exactly as typed.
   const body = from === 'bot' ? <RichText text={children} /> : children;
@@ -79,6 +85,15 @@ export default function ChatMessage({
       {showAuthor && <span className="chat-message__author">{author}</span>}
       <p>{body}</p>
       {embed && <ChatEmbed embed={embed} />}
+      {hasTopics && (
+        <div className="chat-message__topics">
+          {topics.map((topic, i) => (
+            <SuggestionButton key={topic} number={i + 1} onClick={() => onTopic(topic)}>
+              {topic}
+            </SuggestionButton>
+          ))}
+        </div>
+      )}
       {hasSources && (
         <p className="chat-message__sources">
           <RichText text={sourcesText} />
