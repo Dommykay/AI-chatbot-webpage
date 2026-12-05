@@ -4,12 +4,15 @@ import { Navigate, Route, Routes, useNavigate } from 'react-router';
 import { ChatPage, SettingsPage, WelcomePage } from './components';
 import { getReply } from './chatApi.js';
 import { reduceMotion } from './components/motion.js';
+import { MISSES_BEFORE_TOPICS, missStreak, pickTopics } from './suggestTopics.js';
 
 // Saved in sessionStorage (this tab only) so reloading keeps the chat and settings.
 const CHAT_KEY = 'chat';
 const MOTION_KEY = 'reduceMotion';
 const DARK_KEY = 'darkMode';
 const LOW_DETAIL_KEY = 'lowDetail';
+const STUDENT_KEY = 'studentMode';
+const READABLE_FONT_KEY = 'readableFont';
 
 /**
  * Reads the chat saved for this tab.
@@ -68,6 +71,10 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(() => loadSetting(DARK_KEY, '(prefers-color-scheme: dark)'));
   // Off to start; the class drops expensive effects (blurs, the masked bust, the theme fade) for slow devices.
   const [lowDetail, setLowDetail] = useState(() => loadSetting(LOW_DETAIL_KEY));
+  // Off to start; replies then stick to what the ancient sources record, with citations.
+  const [studentMode, setStudentMode] = useState(() => loadSetting(STUDENT_KEY));
+  // Off to start; the class swaps the decorative fonts for one that is easier to read (e.g. for dyslexia or low vision).
+  const [readableFont, setReadableFont] = useState(() => loadSetting(READABLE_FONT_KEY));
 
   const hasChat = messages.length > 0;
 
@@ -87,17 +94,40 @@ export default function App() {
   }, [lowDetail]);
 
   useEffect(() => {
+    document.documentElement.classList.toggle('readable-font', readableFont);
+    sessionStorage.setItem(READABLE_FONT_KEY, readableFont);
+  }, [readableFont]);
+
+  useEffect(() => {
+    sessionStorage.setItem(STUDENT_KEY, studentMode);
+  }, [studentMode]);
+
+  useEffect(() => {
     sessionStorage.setItem(CHAT_KEY, JSON.stringify(messages));
   }, [messages]);
 
   // The only place a reply is fetched: runs whenever a question is waiting.
+  // Flipping Student mode while waiting re-asks in the new mode; the cancelled answer is dropped, so only one lands.
   useEffect(() => {
     if (!isTyping) return;
-    getReply(messages).then((reply) => {
-      setMessages((prev) => [...prev, { from: 'bot', text: reply }]);
+    let cancelled = false;
+    getReply(messages, studentMode).then((reply) => {
+      if (cancelled) return;
+      setMessages((prev) => {
+        const { offerTopics: replyAsksForTopics, ...botReply } = reply;
+        const botMessage = { from: 'bot', ...botReply };
+        // Random topics as buttons: when the reply asks for them ("Anything else?"), or after every few misses in a row.
+        const misses = missStreak([...prev, botMessage]);
+        const lostTheThread = misses > 0 && misses % MISSES_BEFORE_TOPICS === 0;
+        const offerTopics = replyAsksForTopics || lostTheThread;
+        return [...prev, offerTopics ? { ...botMessage, topics: pickTopics() } : botMessage];
+      });
       setIsTyping(false);
     });
-  }, [isTyping, messages]);
+    return () => {
+      cancelled = true;
+    };
+  }, [isTyping, messages, studentMode]);
 
   /**
    * Asks a question from the chat page; the reply effect above fetches the answer.
@@ -164,12 +194,16 @@ export default function App() {
         onDarkModeChange={handleDarkModeChange}
         lowDetail={lowDetail}
         onLowDetailChange={setLowDetail}
+        readableFont={readableFont}
+        onReadableFontChange={setReadableFont}
+        studentMode={studentMode}
+        onStudentModeChange={setStudentMode}
         onBack={closeSettings}
       />
     );
   }
 
-  const welcomePage = <WelcomePage onAsk={startChat} onSettings={openSettings} />;
+  const welcomePage = <WelcomePage onAsk={startChat} onSettings={openSettings} studentMode={studentMode} />;
   // Nothing to show on the chat page without a chat, so it sends you to Welcome.
   const chatPage = hasChat ? (
     <ChatPage
@@ -179,6 +213,7 @@ export default function App() {
       onSend={ask}
       onBack={startNewChat}
       onSettings={openSettings}
+      studentMode={studentMode}
     />
   ) : (
     <Navigate to="/" replace />

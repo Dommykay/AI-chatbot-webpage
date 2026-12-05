@@ -16,13 +16,28 @@ const USE_PREDICTED_REPLIES = process.env.USE_PREDICTED_REPLIES === 'true';
 /**
  * Finds the predicted reply for a message (see matching/predictedReply.js), or null if matching/ failed to load,
  * so a broken matcher can't stop the server starting.
- * @type {((message: string, history?: object[]) => { id: string, reply: string, followUps: string[], mood: string } | null) | null}
+ * @type {((message: string, history?: object[], studentMode?: boolean) => { id: string, reply: string, followUps: string[], mood: string, factStatus?: string, sources?: string[] } | null) | null}
  */
 let getPredictedReply = null;
 try {
   ({ getPredictedReply } = require('./matching/predictedReply'));
 } catch (err) {
   console.error('Predicted replies not loaded:', err.message);
+}
+
+// ---- AI replies (Claude) ----
+// Only when LLM_API_KEY is set; loaded safely like the predicted replies.
+/**
+ * Asks Claude for Alexander's reply (see llmReply.js), or null when LLM_API_KEY isn't set or llmReply.js failed to load.
+ * @type {((message: string, history?: object[], learnerMode?: boolean) => Promise<{ reply: string, sources: string[], mood: string, recognisedTopic: boolean }>) | null}
+ */
+let getLlmReply = null;
+if (process.env.LLM_API_KEY) {
+  try {
+    ({ getLlmReply } = require('./llmReply'));
+  } catch (err) {
+    console.error('AI replies not loaded:', err.message);
+  }
 }
 
 const app = express();
@@ -144,7 +159,8 @@ function findDialogueMatch(normalizedMessage, dialogue) {
  * POST /api/chat: Alexander's reply to a message.
  * Body: `{ message, history?, device?, learnerMode?, scenario?, moment? }`; only `message` is required.
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
- * from the matching dialogue node or the fallback. 400 if the message is empty, 500 if the data can't be read.
+ * from the matching dialogue node, a predicted reply or the fallback.
+ * Text may contain **bold** and *italic*; a predicted reply may add `embed` (`{ kind: 'audio' | 'video', src, title, credit, page }` or `{ kind: 'spotify', id, title }`, never with learnerMode). 400 if the message is empty, 500 if the data can't be read.
  */
 app.post('/api/chat', async (req, res) => {
   try {
@@ -196,34 +212,59 @@ app.post('/api/chat', async (req, res) => {
     let predicted = null;
     if (USE_PREDICTED_REPLIES && getPredictedReply) {
       try {
-        predicted = getPredictedReply(message, history);
+        predicted = getPredictedReply(message, history, learnerMode); // learnerMode = the Student mode switch
       } catch (err) {
         console.error('Predicted replies failed:', err.message); // carry on to the fallback
       }
     }
+    // A stand-in like "that's all I'll say on that" gives way to the AI when it's on, since the AI can say more.
+    if (predicted && predicted.preferAi && getLlmReply) predicted = null;
 
     if (predicted) {
       return res.json({
         messages: buildBubbles(predicted.reply, device),
         timestamp,
         portraitMood: predicted.mood,
-        factStatus: 'uncertain_or_disputed',
+        factStatus: predicted.factStatus || 'uncertain_or_disputed',
         sourceTraditions: [],
         pronunciations: [],
         artifact: null,
-        sources: [],
+        sources: (predicted.sources || []).map((title) => ({ title })), // same { title } shape as sources.json
+        embed: learnerMode ? null : predicted.embed || null, // media is for fun, so Student mode never gets it
+        offerTopics: Boolean(predicted.offerTopics), // e.g. after "I see": the page adds random topic buttons
         suggestedReplies: predicted.followUps,
         context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
       });
     }
 
-    if (process.env.LLM_API_KEY) {
+    // Nothing matched: ask the AI. In Student mode it cites sources and declines anything they don't record.
+    // Any failure (no network, refusal, bad output) falls through to the fallback below.
+    if (getLlmReply) {
+      try {
+        const ai = await getLlmReply(message, history, learnerMode);
+        return res.json({
+          messages: buildBubbles(ai.reply, device),
+          timestamp,
+          portraitMood: ai.mood,
+          factStatus: ai.sources.length ? 'historical_record' : 'uncertain_or_disputed',
+          sourceTraditions: [],
+          pronunciations: [],
+          artifact: null,
+          sources: ai.sources.map((title) => ({ title })),
+          embed: null,
+          understood: ai.recognisedTopic, // false counts towards the topic buttons, like the fallback
+          suggestedReplies: [],
+          context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
+        });
+      } catch (err) {
+        console.error('AI reply failed:', err.message);
+      }
     }
     const fallbackNode = dialogue.fallback || {};
     const fallbackBody = Array.isArray(fallbackNode.messages)
       ? fallbackNode.messages.join(' ')
       : fallbackNode.text ||
-        "My scribes kept orders and marches, not every rumor—and I won't guess where the ink runs dry. Would you like to hear more?"
+        "My scribes kept orders and marches, not every rumor—and I won't guess where the ink runs dry."
     return res.json({
       messages: buildBubbles(fallbackBody, device),
       timestamp,
@@ -233,6 +274,7 @@ app.post('/api/chat', async (req, res) => {
       pronunciations: fallbackNode.pronunciations || [],
       artifact: null,
       sources: [],
+      understood: false, // the client offers topic buttons after several of these in a row
       suggestedReplies: fallbackNode.suggestedReplies || [
         'Ask about Gaugamela',
         'Compare Arrian and Plutarch',

@@ -12,6 +12,10 @@ import './components.css';
  * @param {(value: boolean) => void} props.onDarkModeChange Called with the new value when the switch is flipped.
  * @param {boolean} props.lowDetail Whether expensive effects (blurs, masks, colour fades) are switched off.
  * @param {(value: boolean) => void} props.onLowDetailChange Called with the new value when the switch is flipped.
+ * @param {boolean} props.readableFont Whether text uses an easy-to-read font instead of the decorative ones.
+ * @param {(value: boolean) => void} props.onReadableFontChange Called with the new value when the switch is flipped.
+ * @param {boolean} props.studentMode Whether replies stick to the ancient sources and show citations.
+ * @param {(value: boolean) => void} props.onStudentModeChange Called with the new value when the switch is flipped.
  * @param {() => void} props.onBack Returns to whichever page opened settings.
  * @returns {JSX.Element}
  */
@@ -22,6 +26,10 @@ export default function SettingsPage({
   onDarkModeChange,
   lowDetail,
   onLowDetailChange,
+  readableFont,
+  onReadableFontChange,
+  studentMode,
+  onStudentModeChange,
   onBack,
 }) {
   return (
@@ -33,6 +41,8 @@ export default function SettingsPage({
           <Switch label="Dark mode" checked={darkMode} onChange={onDarkModeChange} />
           <Switch label="Reduce animations" checked={reduceMotion} onChange={onReduceMotionChange} />
           <Switch label="Low detail" checked={lowDetail} onChange={onLowDetailChange} />
+          <Switch label="Reading-friendly font" checked={readableFont} onChange={onReadableFontChange} />
+          <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} />
         </div>
       </section>
     </TempleLayout>

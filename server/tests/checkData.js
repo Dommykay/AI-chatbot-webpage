@@ -61,7 +61,8 @@ const tricky = [
   // [question, previous id, expected id or null]
   ['hey alexander!!', null, 'greeting'],
   ['how r u doing', null, 'how-are-you'],                      // text speak
-  ['whats ur fav song', null, 'favourite-music'],               // slang + synonym
+  ['whats ur fav song', null, 'favourite-song'],                // slang + synonym (the sub-question, not general music)
+  ['what music did you have back then', null, 'favourite-music'], // general question → general answer
   ['do u know what tiktok is', null, 'social-media'],
   ['I feel so tired and lazy', null, 'advice'],
   ['what do you think about smartphones', null, 'phone'],       // synonym + plural
@@ -72,12 +73,79 @@ const tricky = [
   ['did u cut the gordain knot', null, 'gordian-knot'],         // typo
   ['So which was it?', 'gordian-knot', 'which-was-it'],
   ['So which was it?', null, null],
+  ['How did you win?', 'greatest-battle', 'gaugamela-tactics'], // teaser reply → follow-up
+  ['Tell me more', 'favourite-music', 'persepolis'],
+  ['Tell me more', null, null],                                 // no teaser before it
+  ['What happened?', 'granicus', 'cleitus'],                    // follow-up of a follow-up
+  ['Were you poisoned?', 'death', 'poisoned'],
   ['what do u think of cars', null, 'cars'],
   ['is there a movie about you', null, 'movies'],
   ['do you listen to rap', null, 'favourite-music'],
   ['How did you conquer Persia?', null, null],                  // not predicted → AI
-  ['What is your favourite colour?', null, null],               // not predicted → AI
+  ['What is your favourite colour?', null, 'favourite-colour'],
+  ['What is your favourite number?', null, null],               // not predicted → AI
   ['What did you do?', null, null],                             // only filler words
+  // abbreviations (data/abbreviations.json)
+  ['idk', null, 'unsure'],
+  ['ikr', null, 'agree'],
+  ['lol', null, 'laughing'],
+  ['wyd', null, 'what-are-you-doing'],                          // stands for several words
+  ['hru', null, 'how-are-you'],
+  ['gtg ttyl', null, 'goodbye'],
+  ['y did u shave ur beard tbh', null, 'beard'],                // y = why, tbh dropped
+  ['when is ur bday', null, 'birthday'],
+  ['whats ur fav song rn', null, 'favourite-song'],             // rn dropped, so "now" doesn't pull in modern-world
+  ['omg', null, 'acknowledge'],                                 // "wow", not "god"
+  ['bruh', null, null],                                         // filler only
+  // saying yes to a reply that offers a story
+  ['sure', 'bucephalus', 'tame-bucephalus'],
+  ['how was he tamed', 'bucephalus', 'tame-bucephalus'],        // tamed, not tame
+  ['how did you tame it', 'bucephalus', 'tame-bucephalus'],
+  ['yeah go on', 'greatest-battle', 'gaugamela-tactics'],
+  ['yep', 'regrets', 'cleitus'],
+  ['sure', null, null],                                         // yes to nothing
+  ['sure', 'phone', null],                                      // phone reply offers no story
+  ['I am not sure', null, 'unsure'],                            // "sure" → yes must not break this
+  ['please do', 'bucephalus', 'tame-bucephalus'],               // a phrase in abbreviations.json, all filler words otherwise
+  ["I'd like that", 'bucephalus', 'tame-bucephalus'],
+  ['why not', 'bucephalus', 'tame-bucephalus'],
+  ['ok', 'death', 'poisoned'],
+  ['please do', null, null],
+  ['nope', 'bucephalus', 'decline'],
+  ['no thanks', null, 'decline'],                               // not "thanks"
+  ['maybe later', 'greatest-battle', 'decline'],
+  ["I don't want to", null, 'decline'],
+  ['do you have no regrets', null, 'regrets'],                  // "no" inside a question is not a refusal
+  // short answers (data/shortReplies.json) count only as the whole message
+  ['tell me', 'bucephalus', 'tame-bucephalus'],
+  ['i do', 'bucephalus', 'tame-bucephalus'],
+  ["Nah, I'm good", 'bucephalus', 'decline'],
+  ['never mind', null, 'decline'],
+  ["I don't know", null, 'unsure'],
+  ['tell me about your horse', 'greatest-battle', 'bucephalus'], // contains "tell me", but the whole question wins
+  ['tell me a joke', null, 'joke'],
+  ['I would like to know about your horse', null, 'bucephalus'], // contains "i would"
+  ['i am good', null, null],
+  // acknowledgements: the reply asks "anything else?" and the page shows topic buttons
+  ['I see', 'bucephalus', 'acknowledge'],
+  ['That makes sense!', null, 'acknowledge'],
+  ["I didn't know that", null, 'acknowledge'],
+  ['interesting', null, 'acknowledge'],
+  ['i see your point about the horse', null, 'bucephalus'],     // only the whole message counts                                    // not a short answer on its own: could be "how are you?"
+  ['go on', 'favourite-music', 'persepolis'],                   // go / carry / continue → more
+  ['carry on', 'death', 'poisoned'],
+  ['go ahead', 'bucephalus', 'tame-bucephalus'],
+  ['go on', null, null],
+  ['why did you burn the palace', 'favourite-music', 'persepolis'],
+  ['whats the secret', 'bucephalus', 'tame-bucephalus'],
+  ['what were your tactics', 'greatest-battle', 'gaugamela-tactics'],
+  ['was it murder', 'death', 'poisoned'],
+  ['was there a mutiny', 'dreams', 'hyphasis'],
+  ['why', 'dreams', 'hyphasis'],
+  ['i think you cut it', 'gordian-knot', 'which-was-it'],      // "think" dropped, not read as "thank"
+  ['the pin', 'gordian-knot', 'which-was-it'],
+  ['would you buy one', 'phone', 'would-you-use-phone'],
+  ['how old were you', 'bucephalus', 'age'],                    // a new question still wins over the follow-up
 ];
 
 for (const [question, previousId, expected] of tricky) {
@@ -102,6 +170,160 @@ const frontendHistory = [
 ];
 const frontendResult = getPredictedReply('Would you use one?', frontendHistory);
 if (!frontendResult || frontendResult.id !== 'would-you-use-phone') fail('follow-up with frontend { from, text } history did not match');
+
+/**
+ * A frontend-shaped history where the user asked these questions (each answered with a placeholder).
+ * @param {...string} questions The user's earlier questions, oldest first.
+ * @returns {{ from: string, text: string }[]} The history.
+ */
+function asked(...questions) {
+  return questions.flatMap((text) => [{ from: 'user', text }, { from: 'bot', text: '...' }]);
+}
+/** [earlier questions, new message, expected id or null]: the topic survives a couple of unrecognised messages (matching/topic.js). */
+const topicCases = [
+  [['Tell me about your horse', 'hmm interesting'], 'how did you tame it', 'tame-bucephalus'],     // 1 miss
+  [['Tell me about your horse', 'hmm', 'blah'], 'how did you tame it', 'tame-bucephalus'],         // 2 misses
+  [['Tell me about your horse', 'hmm', 'blah', 'zzz'], 'how did you tame it', null],                // too many: forgotten
+  [['Tell me about your horse', 'What is your favourite food?'], 'how did you tame it', null],     // moved on to a new topic
+];
+for (const [earlier, message, expected] of topicCases) {
+  const got = getPredictedReply(message, asked(...earlier));
+  if ((got ? got.id : null) !== expected) fail(`"${message}" after ${JSON.stringify(earlier)} → ${got ? got.id : null} (expected ${expected})`);
+}
+
+// ---- 6. student mode ----
+console.log('6. Student mode: sourced replies, and buttons that lead to more of them');
+const { NOT_RECORDED } = require('../matching/studentMode');
+/** factStatus values a student reply may have. */
+const FACT_STATUSES = ['historical_record', 'uncertain_or_disputed', 'conversation'];
+/**
+ * Checks that every student-mode button leads to a reply with a sourced version, so students never hit a refusal by clicking.
+ * @param {string[]} followUps The buttons.
+ * @param {string} id Id of the reply they appear under.
+ */
+function checkStudentButtons(followUps, id) {
+  for (const followUp of followUps) {
+    const target = matchQuestion(followUp, id);
+    if (!target) fail(`student button "${followUp}" (under ${id}) matches nothing`);
+    else if (!responses[target].student) fail(`student button "${followUp}" (under ${id}) leads to ${target}, which has no student version`);
+  }
+}
+for (const [id, response] of Object.entries(responses)) {
+  const student = response.student;
+  if (!student) continue;
+  const factStatus = student.factStatus || 'historical_record';
+  if (!FACT_STATUSES.includes(factStatus)) fail(`${id}: unknown student factStatus "${factStatus}"`);
+  if (factStatus !== 'conversation' && !(student.sources && student.sources.length)) fail(`${id}: student reply has no sources`);
+  checkStudentButtons(student.followUps || response.followUps, id);
+}
+checkStudentButtons(NOT_RECORDED.followUps, 'not-recorded');
+// Topic buttons on the Welcome page and after repeated misses (client/src/topics.json) must work in both modes.
+checkStudentButtons(require('../../client/src/topics.json'), 'client topics.json');
+const modernTopic = getPredictedReply('What do you think of phones?', [], true);
+if (!modernTopic || modernTopic.factStatus !== 'not_recorded') fail('student mode answered a modern topic instead of declining');
+const horseHistory = [
+  { from: 'user', text: 'Tell me about your horse' },
+  { from: 'bot', text: '...' },
+];
+const sourced = getPredictedReply('How did you tame him?', horseHistory, true);
+if (!sourced || sourced.id !== 'tame-bucephalus' || sourced.sources.length === 0) fail('student follow-up did not come back with sources');
+
+// ---- 7. rich text and embeds ----
+console.log('7. Bold/italic marks are well formed, embeds are valid and never reach student mode');
+/**
+ * Checks **bold** / *italic* marks: every mark is closed, and none spans a sentence end
+ * (index.js splits replies into bubbles at . ! ?, which would cut a mark in two).
+ * @param {string} text Reply or citation.
+ * @param {string} where For the error message.
+ */
+function checkMarks(text, where) {
+  const unmarked = text.replace(/\*\*[^*]+\*\*|\*[^*]+\*/g, '');
+  if (unmarked.includes('*')) fail(`${where}: unclosed or nested * mark`);
+  for (const [run] of text.matchAll(/\*\*[^*]+\*\*|\*[^*]+\*/g)) {
+    if (/[.!?]/.test(run)) fail(`${where}: sentence punctuation inside ${run}`);
+  }
+}
+checkMarks(NOT_RECORDED.reply, 'NOT_RECORDED');
+for (const [id, response] of Object.entries(responses)) {
+  checkMarks(response.reply, id);
+  (response.variants || []).forEach((variant, i) => checkMarks(variant, `${id} variant ${i + 1}`));
+  if (response.more) checkMarks(response.more, `${id} more`);
+  if (response.student) {
+    checkMarks(response.student.reply, `${id} (student)`);
+    for (const source of response.student.sources) checkMarks(source, `${id} source`);
+  }
+  const embed = response.embed;
+  if (!embed) continue;
+  if (!embed.title) fail(`${id}: embed needs a title`);
+  if (embed.kind === 'spotify') {
+    if (!/^[A-Za-z0-9]{22}$/.test(embed.id)) fail(`${id}: Spotify embed needs a 22-character track id (the client plays nothing else)`);
+  } else if (['audio', 'video'].includes(embed.kind)) {
+    if (!String(embed.src).startsWith('https://upload.wikimedia.org/')) fail(`${id}: embed src must be on upload.wikimedia.org (the client plays nothing else)`);
+    if (!embed.credit || !embed.page) fail(`${id}: embed needs credit and page (licence attribution)`);
+  } else {
+    fail(`${id}: embed kind must be audio, video or spotify`);
+  }
+}
+const musicNormal = getPredictedReply('What is your favourite music?');
+const musicStudent = getPredictedReply('What is your favourite music?', [], true);
+if (!musicNormal || !musicNormal.embed) fail('favourite-music lost its embed');
+if (!musicStudent || musicStudent.embed) fail('student mode returned an embed');
+
+// ---- 8. variety ----
+console.log('8. Every reply has several versions, and a repeated question gets a fresh one');
+const { pickVariant } = require('../matching/variety');
+/** Fewest versions (reply + variants) a reply may have, so the chatbot doesn't feel repetitive. */
+const MIN_VERSIONS = 3;
+for (const [id, response] of Object.entries(responses)) {
+  const versions = [response.reply, ...(response.variants || [])];
+  if (versions.length < MIN_VERSIONS) fail(`${id}: only ${versions.length} version(s), needs ${MIN_VERSIONS}`);
+  if (new Set(versions).size !== versions.length) fail(`${id}: two versions are identical`);
+}
+/** Ancient writers that only Student mode may name: playful answers are not a source and shouldn't look like one. */
+const SOURCE_NAMES = /\b(Arrian|Plutarch|Diodorus|Livy|Suetonius|Polybius|Herodotus|Strabo|Curtius)\b/;
+for (const [id, response] of Object.entries(responses)) {
+  for (const version of [response.reply, ...(response.variants || []), response.more || '']) {
+    if (SOURCE_NAMES.test(version)) fail(`${id}: a playful answer names a source (${version.match(SOURCE_NAMES)[0]}); citations are for Student mode only`);
+  }
+}
+const knot = { reply: 'A', variants: ['B', 'C'] };
+const first = () => 0;
+if (pickVariant(knot, [], first).reply !== 'A') fail('pickVariant did not pick the first version with random() = 0');
+const afterA = pickVariant(knot, [{ from: 'bot', text: 'A' }], first).reply;
+if (afterA === 'A') fail('pickVariant repeated a version already said in this chat');
+const allSaid = ['A', 'B', 'C'].map((text) => ({ role: 'assistant', text }));
+if (!pickVariant(knot, allSaid, first).reply) fail('pickVariant gave nothing once every version was used');
+const acknowledged = getPredictedReply('Got it', [], true);
+if (!acknowledged || !acknowledged.offerTopics) fail('acknowledgement lost offerTopics in Student mode');
+// "tell me more": a topic's extra detail, then "that's all"; a follow-up story still wins
+const { NOTHING_MORE } = require('../matching/moreAbout');
+const parentIds = new Set(predictedQuestions.flatMap((entry) => entry.followUpOf || []));
+for (const [id, response] of Object.entries(responses)) {
+  if (response.more && parentIds.has(id)) fail(`${id}: has a follow-up story, so "tell me more" goes there and its \`more\` text is never used`);
+}
+/** [earlier questions, new message, expected id]. */
+const moreCases = [
+  [['Who was Darius?'], 'tell me more', 'darius'],
+  [['Who was Darius?'], 'Can you elaborate?', 'darius'],
+  [['Who was Darius?'], 'go on', 'darius'],
+  [['Hello'], 'tell me more', 'nothing-more'],                             // nothing more written
+  [[], 'tell me more', 'nothing-more'],                                     // no topic yet
+  [['Tell me about your horse'], 'tell me more', 'tame-bucephalus'],       // the story wins
+];
+for (const [earlier, message, expected] of moreCases) {
+  const got = getPredictedReply(message, asked(...earlier));
+  if (!got || got.id !== expected) fail(`"${message}" after ${JSON.stringify(earlier)} → ${got ? got.id : null} (expected ${expected})`);
+}
+const dariusMore = getPredictedReply('tell me more', asked('Who was Darius?'));
+const afterDariusMore = [...asked('Who was Darius?'), { from: 'user', text: 'tell me more' }, { from: 'bot', text: responses.darius.more }];
+const moreAgain = getPredictedReply('keep going', afterDariusMore);
+if (!moreAgain || moreAgain.id !== 'nothing-more') fail('asking for more twice repeated the same extra detail');
+if (!dariusMore || dariusMore.reply !== responses.darius.more) fail('"tell me more" about Darius did not give its more text');
+const studentMore = getPredictedReply('tell me more', asked('Who was Darius?'), true);
+if (!studentMore || studentMore.id !== 'nothing-more' || studentMore.sources.length) fail('Student mode gave unsourced extra detail');
+if (!NOTHING_MORE.offerTopics) fail('NOTHING_MORE should offer topic buttons');
+const greetings = new Set(Array.from({ length: 40 }, () => getPredictedReply('Hello').reply));
+if (greetings.size < 2) fail('asking "Hello" 40 times always gave the same answer');
 
 console.log(problems === 0 ? '\nAll good ✓' : `\n${problems} problem(s) found`);
 process.exit(problems === 0 ? 0 : 1);

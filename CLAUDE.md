@@ -5,6 +5,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 
 - `client/` — React 19 + Vite frontend. Built from a Figma design, then rewritten by hand.
 - `server/` — Express backend (`index.js`, port 3002): `POST /api/chat`, and it serves the built client. It does no page routing: every non-API GET gets `client/dist/index.html`.
+- `POST /api/chat` tries, in order: `dialogue.json` → predicted replies → the AI (`server/llmReply.js`, only when `LLM_API_KEY` holds an Anthropic API key) → the fallback text. The AI gets a short task note, `server/data/persona.md` (who Alexander is and how he talks; edit his voice there) and the chat as labelled `User:` / `Alexander:` lines, and answers as JSON `{ reply, sources, mood, recognisedTopic }`; `recognisedTopic: false` (it couldn't tell what the visitor meant) is sent on as `understood: false`, like the fallback. In Student mode it must cite sources or decline. Any AI error is logged and falls through to the fallback. `node server/tests/tryLlm.js "message" [--student]` prints the exact request (`buildRequest`) for a sample chat and checks it and the reply reading (`readReply`) offline; with `LLM_API_KEY` set it also asks Claude for real.
 
 ## Commands (run from repo root)
 
@@ -16,10 +17,17 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 ## How the client fits together
 
 - All routing is in React: `main.jsx` wraps `App` in `BrowserRouter`, and `App` routes `/` → Welcome and `/chat` → Chat (anything else → `/`). The chat and settings are kept in `sessionStorage` so a reload doesn't lose them.
-- `App.jsx` owns all state: `messages`, `isTyping`, `showSettings`, `animateFrom`, `reduceMotion`, `darkMode`, `lowDetail`. Settings is a full-page sub-menu (`showSettings`) inside either page, with no URL of its own.
+- `App.jsx` owns all state: `messages`, `isTyping`, `showSettings`, `animateFrom`, `reduceMotion`, `darkMode`, `lowDetail`, `readableFont`, `studentMode`. Settings is a full-page sub-menu (`showSettings`) inside either page, with no URL of its own.
 - Asking on Welcome (`startChat`) starts a fresh chat and navigates to `/chat`; a chat ending in a user message means a reply is pending, and one effect in `App` fetches it. `/chat` with no chat redirects to `/`.
 - Every page is wrapped in `TempleLayout` (roof, pillars, steps, bust). It shows the gear only when given `onSettings`.
 - `client/src/chatApi.js` `getReply(messages)` is the single place that calls the backend. It waits at least 1 second so replies don't feel instant, and never throws (errors become a reply).
+- Student mode (Settings switch) is sent to `/api/chat` as `learnerMode`. The server then answers only from the ancient sources and returns `sources` (`{ title }`), shown under the bubble (`ChatMessage` `sources`). Flipping it mid-reply re-asks; the old answer is dropped.
+- Sources are named **only** in Student mode: citations on old messages hide when it is off (`ChatPage`), the line under the message box changes (`Disclaimer.jsx`), and `checkData.js` fails if a playful answer names an ancient writer.
+- Bot text may use `**bold**` and `*italic*` (`RichText.jsx`: React elements, never raw HTML; no nesting). User text is shown as typed. Citations use it too, for work titles (`Arrian, *Anabasis* 2.3`).
+- A reply may carry `embed`, played by `ChatEmbed.jsx` under the bubble. Never sent in Student mode.
+  - `{ kind: 'audio' | 'video', src, title, credit, page }`: only `upload.wikimedia.org` files play (freely licensed, no tracking); `credit` + `page` are the licence attribution, so keep them.
+  - `{ kind: 'spotify', id, title }`: a Spotify track id only; the client builds the `open.spotify.com/embed/track/` URL. Check a new id with `https://open.spotify.com/oembed?url=https://open.spotify.com/track/<id>` first. The Spotify player sets Spotify's own cookies.
+- Topic suggestions: `client/src/topics.json` is the one list of topic questions. Welcome shows 3 at random (picked once per page load), and after every 3 replies in a row that didn't understand (the server's fallback sends `understood: false`), the reply carries 3 random ones as buttons inside it (`suggestTopics.js`, `ChatMessage` `topics`). AI replies count as misses only when the AI says it didn't recognise the topic. A predicted reply with `offerTopics: true` (the `acknowledge` reply to "I see", "got it", "interesting"…) also gets topic buttons. `checkData.js` checks every topic gets an answer in both modes, so only add questions with a Student mode version.
 - Sending is locked while `isTyping`. Back from the chat is also blocked then, so a late reply can't land in a new chat.
 
 ## Conventions (asked for by the team)
@@ -42,6 +50,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 - Chat edge fades are gradient overlays (`.chat__viewport::before/::after`), not `mask-image`. A mask on or around the scrolling list made fast scrolling lag and text drift out of its bubbles in Chrome. Don't put masks or filters on the list or its wrappers.
 - `.chat-message` has `overflow: hidden` (for the grow) **and** `flex-shrink: 0`. Without the latter, bubbles squash instead of the list scrolling.
 - Reduce animations: `App` puts `reduce-motion` on `<html>`, and one CSS rule kills all CSS animations/transitions. JS animations (`el.animate`, smooth scrolling) must check `reduceMotion()` from `components/motion.js`. The setting lasts for the browser tab (`sessionStorage`).
+- Reading-friendly font: `App` puts `readable-font` on `<html>`, which points every font token at `--font-readable` (Atkinson Hyperlegible, loaded in `index.html`). Use the font tokens, never a font name, so new text follows it.
 - Low detail: `App` puts `low-detail` on `<html>`; the Low detail section of `components.css` turns off page-transition blurs, hides the masked bust and stops the theme fade. New expensive effects (big blurs, masks, page-wide transitions) should get an off-switch there.
 - `animateFrom`: messages already shown before opening Settings get `still` so they don't replay their entry animation on return.
 - The temple sun is a separate image from the roof so the roof can stretch without distorting it. It's capped at 8% of the roof width to stay inside the blue triangle.
@@ -59,27 +68,39 @@ Owner: Daniel. Ask them before changing how matching works.
 - Modern topics (cars, music, phones, social media, films, sport, games) are played for laughs.
 - Personal topics (regrets, love, friends, fear) stay serious.
 
-Keep new replies to 1–3 sentences. Questions it doesn't recognise fall through to the normal fallback (later, the AI).
+Keep new replies to 1–3 sentences, and give each new question 3 versions. Questions it doesn't recognise fall through to the normal fallback (later, the AI).
 
 **Files**
 - `data/predictedQuestions.json`: one entry per question.
   - `id`
   - `topicWords`: at least one must appear in the question
   - `examples`: 3–5 ways people ask it
-  - `followUpOf` (optional): this entry only matches straight after one of these ids
-- `data/predictedResponses.json`: `id` → `{ reply, followUps, mood }`.
+  - Examples go through the same short-answer step, so an example `I see` means `acknowledge`.
+  - `followUpOf` (optional): this entry only matches after one of these ids (straight after, or with up to `KEEP_TOPIC_FOR` unrecognised messages in between)
+- `data/predictedResponses.json`: `id` → `{ reply, variants, followUps, mood, student?, embed?, offerTopics?, more? }`. `offerTopics: true` makes the page add random topic buttons (`client/src/topics.json`) inside the reply, in both modes.
+  - `more` (optional): one extra-detail reply given when the visitor says "tell me more" (or "go on", "elaborate"…, the `more` phrases in `shortReplies.json`) right after this topic. Playful mode only, same rules as `reply` (no ancient writers named). Don't add it to an entry whose `followUps` already tell a story ("Shall I tell you how?"): that follow-up wins.
+  - `variants`: other ways to give the same answer. One of `reply` + `variants` is picked at random, skipping ones already said in this chat. Every reply needs at least 3 versions in total, and every version must suit the same `followUps` (if `reply` teases a follow-up story, so must each variant). Student mode has one sourced version, no variants.
+  - Formatting: `**bold**` for the key answer or punchline, `*italic*` for titles (*Iliad*), ancient terms and spoken emphasis; one or two per reply. Never put `.`, `!` or `?` inside a mark: `index.js` splits bubbles at sentence ends.
+  - `student` (Student mode): `{ reply, sources, factStatus?, followUps?, mood? }`. The reply may only say what `sources` record (e.g. `"Arrian, Anabasis 2.3"`); where sources disagree, say so and set `factStatus: "uncertain_or_disputed"`. `"conversation"` (greetings) may have no sources. No `student` block means the sources say nothing on it (phones, cars, advice), and Student mode declines with `NOT_RECORDED` in `matching/studentMode.js`. Never invent a student reply to fill a gap.
   - `mood` is only `composed` or `thoughtful`; these are the values the frontend portrait supports.
   - Every `followUps` item must itself match a predicted question.
 - `data/synonyms.json`, `data/stopWords.json`: word lists used by the matcher.
+- `data/abbreviations.json`: text-speak spelled out before anything else (`wyd` → `what are you doing`, `idk` → `unsure`); `""` drops a filler like `tbh`. Single words only.
+- `data/shortReplies.json`: short answers and what they mean (`please do` → `yes`, `nah I'm good` → `no`, `no idea` → `unsure`, `i see` → `acknowledge`, `go on` → `more`). They count only when they are the **whole** message, and then they are checked first, before any word matching (the biggest match wins). Inside a longer message they mean nothing, so `tell me about your horse` is still the horse question. Put phrases made only of filler words here.
 - `matching/predictedReply.js`: **main file**. It only lists the steps; each step is one function in its own file:
   - `conversation.js`: user questions from `message` + `history`
-  - `textTools.js`: sentence → important words (lower case, drop filler words, cut endings, synonyms)
+  - `topic.js`: remembers the last recognised question through up to `KEEP_TOPIC_FOR` unrecognised messages, so a follow-up still works after a miss
+  - `shortReplies.js`: a whole message that is a short answer becomes its meaning, before word matching
+  - `textTools.js`: sentence → important words (lower case, spell out abbreviations, drop filler words, cut endings, synonyms)
   - `typoTools.js`: word comparison that allows small typos
   - `predictedList.js`: loads the questions file once
   - `candidates.js`: topic check (topic word, OR exactly one of the examples, OR a follow-up in the right place)
   - `scoring.js`: 0–1 similarity score; topic words count double
   - `decision.js`: accept only if score ≥ 0.5 AND clearly ahead of the second best; otherwise return null
   - `responses.js`: looks up the reply
+  - `studentMode.js`: swaps in the `student` version, or the decline
+  - `variety.js`: picks one version at random, avoiding repeats
+  - `moreAbout.js`: "tell me more" with no topic words gives the last topic's `more`. If there is none, it was already said, or Student mode is on, it says that's all for now and offers topic buttons (`NOTHING_MORE`); that one has `preferAi`, so `index.js` lets the AI answer instead when it's on
   - `settings.js`: all tunable numbers
 - `tests/checkData.js`: automatic checks. `tests/tryMatcher.js "question"` shows every step for one question.
 
@@ -90,7 +111,7 @@ Keep new replies to 1–3 sentences. Questions it doesn't recognise fall through
 - It's loaded and called inside `try/catch`, so if it breaks, the chat falls back instead of crashing.
 
 **Rules when working on it**
-- Run `node tests/checkData.js` after ANY change to `data/` or `matching/`. It must print "All good ✓".
+- Run `node tests/checkData.js` after ANY change to `data/` or `matching/`. It must print "All good ✓". It also checks marks, embeds and student-mode sourcing.
 - Adding a question means adding the entry to `predictedQuestions.json` AND the same `id` to `predictedResponses.json`, then running the checks.
 - If a question is ambiguous, make it return null, not a wrong answer. Don't lower `MIN_SCORE` or `MIN_GAP` to force a match; add topic words, examples or synonyms instead.
 - Keep `predictedReply.js` as a list of steps. New logic goes in its own helper file.
