@@ -11,14 +11,27 @@ const Anthropic = require('@anthropic-ai/sdk');
 const MODEL = 'claude-opus-5-5';
 
 /**
- * The AIs a visitor can pick in Settings: the name shown to them and the model asked.
- * The client's dropdown (client/src/aiModels.js) lists the same ids.
+ * The AIs a visitor can pick in Settings: the name shown to them, the model asked, and the smaller, cheaper model
+ * asked instead in Lite mode. The client's dropdown (client/src/aiModels.js) lists the same ids.
  */
 const PROVIDERS = {
-  claude: { label: 'Claude', model: MODEL },
-  chatgpt: { label: 'ChatGPT', model: 'gpt-6.2-sol' },
-  gemini: { label: 'Gemini', model: 'gemini-4-hydrogen' },
+  claude: { label: 'Claude', model: MODEL, liteModel: 'claude-haiku-5-5' },
+  chatgpt: { label: 'ChatGPT', model: 'gpt-6.2-sol', liteModel: 'gpt-6-luna' },
+  gemini: { label: 'Gemini', model: 'gemini-4-hydrogen', liteModel: 'gemini-3.5-flash-lite' },
 };
+
+/** In Lite mode, only this many earlier messages are sent with the new one, so long chats cost less. */
+const LITE_HISTORY = 6;
+
+/**
+ * Which model of an AI answers.
+ * @param {keyof PROVIDERS} provider The AI.
+ * @param {boolean} lite Lite mode: the smaller, cheaper model.
+ * @returns {string} The model id.
+ */
+function modelFor(provider, lite) {
+  return lite ? PROVIDERS[provider].liteModel : PROVIDERS[provider].model;
+}
 
 /** How long to wait for any AI before giving up, so the visitor isn't left watching the typing dots. */
 const TIMEOUT_MS = 30_000;
@@ -97,13 +110,15 @@ ${learnerMode ? STUDENT_RULES : PLAY_RULES}`;
 }
 
 /**
- * The chat as one labelled transcript, ignoring a history that isn't a list.
+ * The chat as one labelled transcript, ignoring a history that isn't a list. Lite mode keeps only the latest messages.
  * @param {string} message The visitor's new message.
  * @param {unknown} history Earlier messages, oldest first.
+ * @param {boolean} [lite=false] Lite mode: send only the last LITE_HISTORY earlier messages.
  * @returns {string} See labelConversation.
  */
-function transcript(message, history) {
-  return labelConversation(message, Array.isArray(history) ? history : []);
+function transcript(message, history, lite = false) {
+  const earlier = Array.isArray(history) ? history : [];
+  return labelConversation(message, lite ? earlier.slice(-LITE_HISTORY) : earlier);
 }
 
 /**
@@ -111,19 +126,20 @@ function transcript(message, history) {
  * @param {string} message The visitor's new message.
  * @param {object[]} [history=[]] Earlier messages, oldest first.
  * @param {boolean} [learnerMode=false] Student mode: sourced answers only, with citations.
+ * @param {boolean} [lite=false] Lite mode: Claude Haiku and a shorter history, to use fewer tokens.
  * @returns {object} Parameters for client.beta.messages.create.
  */
-function buildRequest(message, history = [], learnerMode = false) {
+function buildRequest(message, history = [], learnerMode = false, lite = false) {
   return {
-    model: MODEL,
+    model: modelFor('claude', lite),
     max_tokens: 4000,
     // A short chat reply: low effort keeps it quick.
     output_config: { effort: 'low', format: REPLY_FORMAT },
     // If a safety check declines, the API retries on a fallback model inside the same call.
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
+    // Claude Haiku has no server-side fallback, so Lite mode leaves it out (a refusal falls back on our side instead).
+    ...(!lite && { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }),
     system: systemPrompt(learnerMode),
-    messages: [{ role: 'user', content: transcript(message, history) }],
+    messages: [{ role: 'user', content: transcript(message, history, lite) }],
   };
 }
 
@@ -132,15 +148,16 @@ function buildRequest(message, history = [], learnerMode = false) {
  * @param {string} message The visitor's new message.
  * @param {object[]} [history=[]] Earlier messages, oldest first.
  * @param {boolean} [learnerMode=false] Student mode: sourced answers only, with citations.
+ * @param {boolean} [lite=false] Lite mode: the smaller model and a shorter history.
  * @returns {object} JSON body for POST https://api.openai.com/v1/responses.
  */
-function buildOpenAiRequest(message, history = [], learnerMode = false) {
+function buildOpenAiRequest(message, history = [], learnerMode = false, lite = false) {
   return {
-    model: PROVIDERS.chatgpt.model,
+    model: modelFor('chatgpt', lite),
     max_output_tokens: 4000,
     input: [
       { role: 'system', content: systemPrompt(learnerMode) },
-      { role: 'user', content: transcript(message, history) },
+      { role: 'user', content: transcript(message, history, lite) },
     ],
     text: { format: { type: 'json_schema', name: 'alexander_reply', schema: REPLY_FORMAT.schema, strict: true } },
   };
@@ -151,13 +168,14 @@ function buildOpenAiRequest(message, history = [], learnerMode = false) {
  * @param {string} message The visitor's new message.
  * @param {object[]} [history=[]] Earlier messages, oldest first.
  * @param {boolean} [learnerMode=false] Student mode: sourced answers only, with citations.
+ * @param {boolean} [lite=false] Lite mode: a shorter history (the smaller model is picked in the URL, see getLlmReply).
  * @returns {object} JSON body for POST .../v1beta/models/<model>:generateContent.
  */
-function buildGeminiRequest(message, history = [], learnerMode = false) {
+function buildGeminiRequest(message, history = [], learnerMode = false, lite = false) {
   const { additionalProperties, ...schema } = REPLY_FORMAT.schema; // not every Gemini schema mode accepts it
   return {
     systemInstruction: { parts: [{ text: systemPrompt(learnerMode) }] },
-    contents: [{ role: 'user', parts: [{ text: transcript(message, history) }] }],
+    contents: [{ role: 'user', parts: [{ text: transcript(message, history, lite) }] }],
     generationConfig: { maxOutputTokens: 4000, responseMimeType: 'application/json', responseJsonSchema: schema },
   };
 }
@@ -254,25 +272,26 @@ async function postJson(url, headers, body) {
  * @param {boolean} [learnerMode=false] Student mode: sourced answers only, with citations.
  * @param {{ provider: keyof PROVIDERS, apiKey: string } | null} [visitorAi=null] The AI and key the visitor chose in Settings;
  *   without it, Claude with the server's own LLM_API_KEY.
+ * @param {boolean} [lite=false] Lite mode: the AI's smaller, cheaper model and a shorter history, to use fewer tokens.
  * @returns {Promise<{ reply: string, sources: string[], mood: 'composed' | 'thoughtful', recognisedTopic: boolean }>} See readReply.
  * @throws {Error} If there is no key, or the API fails, refuses, or sends back something unusable (`status` set for API errors).
  */
-async function getLlmReply(message, history = [], learnerMode = false, visitorAi = null) {
+async function getLlmReply(message, history = [], learnerMode = false, visitorAi = null, lite = false) {
   const provider = visitorAi ? visitorAi.provider : 'claude';
   const apiKey = visitorAi ? visitorAi.apiKey : process.env.LLM_API_KEY;
   if (!apiKey) throw new Error('No AI key');
   if (provider === 'chatgpt') {
-    const response = await postJson('https://api.openai.com/v1/responses', { Authorization: `Bearer ${apiKey}` }, buildOpenAiRequest(message, history, learnerMode));
+    const response = await postJson('https://api.openai.com/v1/responses', { Authorization: `Bearer ${apiKey}` }, buildOpenAiRequest(message, history, learnerMode, lite));
     return readOpenAiReply(response, learnerMode);
   }
   if (provider === 'gemini') {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${PROVIDERS.gemini.model}:generateContent`;
-    const response = await postJson(url, { 'x-goog-api-key': apiKey }, buildGeminiRequest(message, history, learnerMode));
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelFor('gemini', lite)}:generateContent`;
+    const response = await postJson(url, { 'x-goog-api-key': apiKey }, buildGeminiRequest(message, history, learnerMode, lite));
     return readGeminiReply(response, learnerMode);
   }
   // Short timeout and one retry, so the visitor isn't left waiting on the typing dots.
   const client = new Anthropic({ apiKey, timeout: TIMEOUT_MS, maxRetries: 1 });
-  const response = await client.beta.messages.create(buildRequest(message, history, learnerMode));
+  const response = await client.beta.messages.create(buildRequest(message, history, learnerMode, lite));
   return readReply(response, learnerMode);
 }
 

@@ -28,11 +28,12 @@
  * @param {boolean} [studentMode=false] Ask for sourced replies only, with citations (sent as `learnerMode`).
  * @param {{ provider: string, apiKey: string } | null} [ai=null] The AI and the visitor's own key from Settings (aiModels.js);
  *   null lets the server use its own AI.
+ * @param {boolean} [lite=false] Lite mode: ask for the AI's smaller, cheaper model (sent as `aiLite`).
  * @returns {Promise<{ text: string, sources: string[], embed: Embed | null, understood: boolean, offerTopics: boolean }>} The reply text,
  *   its citations (empty outside Student mode), any media, whether the question was understood (false for the server's fallback
  *   or when the AI didn't recognise the topic), and whether the reply asks for topic buttons (e.g. after "I see").
  */
-export async function getReply(messages, studentMode = false, ai = null) {
+export async function getReply(messages, studentMode = false, ai = null, lite = false) {
   const history = messages.slice(0, -1);
   const message = messages[messages.length - 1].text;
   // Wait at least this long so a fast reply still feels considered, not instant.
@@ -41,7 +42,7 @@ export async function getReply(messages, studentMode = false, ai = null) {
     const [res] = await Promise.all([fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, history, learnerMode: studentMode, ...(ai && { ai }) }),
+      body: JSON.stringify({ message, history, learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }) }),
     }), minDelay]);
     const data = await res.json();
     if (!res.ok) return { text: data.error || 'Something went wrong. Please try again.', sources: [], embed: null, understood: true, offerTopics: false };

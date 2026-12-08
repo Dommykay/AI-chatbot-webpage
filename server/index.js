@@ -29,7 +29,7 @@ try {
 // Loaded safely like the predicted replies. Used when LLM_API_KEY is set, or when the visitor gave a key in Settings.
 /**
  * Asks the AI for Alexander's reply (see llmReply.js), or null when llmReply.js failed to load.
- * @type {((message: string, history?: object[], learnerMode?: boolean, visitorAi?: VisitorAi | null) => Promise<{ reply: string, sources: string[], mood: string, recognisedTopic: boolean }>) | null}
+ * @type {((message: string, history?: object[], learnerMode?: boolean, visitorAi?: VisitorAi | null, lite?: boolean) => Promise<{ reply: string, sources: string[], mood: string, recognisedTopic: boolean }>) | null}
  */
 let getLlmReply = null;
 /** The AIs a visitor can choose, by id: `{ label, model }` (llmReply.js PROVIDERS). */
@@ -207,8 +207,8 @@ function findDialogueMatch(normalizedMessage, dialogue) {
 }
 /**
  * POST /api/chat: Alexander's reply to a message.
- * Body: `{ message, history?, device?, learnerMode?, ai?, scenario?, moment? }`; only `message` is required. `ai` is the
- * visitor's own `{ provider, apiKey }` from Settings (see readVisitorAi); a key that AI turns down gets an explanation (`keyProblem: true`).
+ * Body: `{ message, history?, device?, learnerMode?, ai?, aiLite?, scenario?, moment? }`; only `message` is required. `ai` is the
+ * visitor's own `{ provider, apiKey }` from Settings (see readVisitorAi), `aiLite: true` asks for its smaller model; a key that AI turns down gets an explanation (`keyProblem: true`).
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
  * from the matching dialogue node, a predicted reply or the fallback.
  * Text may contain **bold** and *italic*; a predicted reply may add `embed` (`{ kind: 'audio' | 'video', src, title, credit, page }` or `{ kind: 'spotify', id, title }`, never with learnerMode). 400 if the message is empty, 500 if the data can't be read.
@@ -225,6 +225,7 @@ app.post('/api/chat', async (req, res) => {
     } = req.body;
     const learnerMode = learnerModeSent === true; // only a real true, so "yes" or "false" can't switch Student mode on
     const visitorAi = readVisitorAi(req.body.ai);
+    const aiLite = req.body.aiLite === true; // Settings' Lite mode: a smaller, cheaper model
     const aiOn = Boolean(getLlmReply) && (SERVER_HAS_AI_KEY || Boolean(visitorAi));
   if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Please enter a message before sending.' });
@@ -306,7 +307,7 @@ app.post('/api/chat', async (req, res) => {
     // Any failure (no network, refusal, bad output) falls through to the fallback below.
     if (aiOn) {
       try {
-        const ai = await getLlmReply(message, history, learnerMode, visitorAi);
+        const ai = await getLlmReply(message, history, learnerMode, visitorAi, aiLite);
         return res.json({
           messages: buildBubbles(ai.reply, device),
           timestamp,

@@ -9,13 +9,14 @@
  * @property {'claude' | 'chatgpt' | 'gemini'} value Id sent to the server as `ai.provider`.
  * @property {string} label Name shown in the dropdown.
  * @property {string} keyHint How that company's keys start, shown as the key field's placeholder.
+ * @property {string} liteLabel The smaller, cheaper model Lite mode uses instead (server/llmReply.js `liteModel`).
  */
 
 /** @type {AiModel[]} Claude first: it's the default, and the AI the site uses with its own key. */
 export const AI_MODELS = [
-  { value: 'claude', label: 'Claude (Anthropic)', keyHint: 'sk-ant-…' },
-  { value: 'chatgpt', label: 'ChatGPT (OpenAI)', keyHint: 'sk-…' },
-  { value: 'gemini', label: 'Gemini (Google)', keyHint: 'AIza…' },
+  { value: 'claude', label: 'Claude (Anthropic)', keyHint: 'sk-ant-…', liteLabel: 'Claude Haiku' },
+  { value: 'chatgpt', label: 'ChatGPT (OpenAI)', keyHint: 'sk-…', liteLabel: 'GPT-6 Luna' },
+  { value: 'gemini', label: 'Gemini (Google)', keyHint: 'AIza…', liteLabel: 'Gemini Flash-Lite' },
 ];
 
 /**

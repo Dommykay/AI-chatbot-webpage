@@ -53,6 +53,15 @@ describe('getReply', () => {
     expect('ai' in JSON.parse(fetch.mock.calls[1][1].body)).toBe(false);
   });
 
+  it('asks for Lite mode only when it is on', async () => {
+    const fetch = answerWith({ messages: ['Hi.'] });
+    vi.stubGlobal('fetch', fetch);
+    await ask(conversation, false, null, true);
+    await ask(conversation, false, null, false);
+    expect(JSON.parse(fetch.mock.calls[0][1].body).aiLite).toBe(true);
+    expect('aiLite' in JSON.parse(fetch.mock.calls[1][1].body)).toBe(false);
+  });
+
   it('joins the bubbles and turns sources into their titles', async () => {
     vi.stubGlobal('fetch', answerWith({
       messages: ['One.', 'Two.'],

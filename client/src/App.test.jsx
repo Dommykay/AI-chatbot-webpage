@@ -221,6 +221,24 @@ describe('Settings', () => {
     expect(getReply.mock.calls[1][2]).toBeNull();
   });
 
+  it('Lite mode: names the smaller model of the AI that will answer, is sent with each question, and is remembered', async () => {
+    openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    expect(screen.getByText(/to use Claude Haiku/)).toBeTruthy(); // no key yet: the site's own Claude answers
+    fireEvent.click(screen.getByRole('button', { name: /AI model/ }));
+    fireEvent.click(screen.getByRole('option', { name: 'Gemini (Google)' }));
+    expect(screen.getByText(/to use Claude Haiku/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('API key'), { target: { value: 'g-key' } });
+    expect(screen.getByText(/to use Gemini Flash-Lite/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('switch', { name: 'Lite mode' }));
+    expect(screen.getByText(/Uses Gemini Flash-Lite and only the last few messages/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    send('Hello');
+    await replyLanded();
+    expect(getReply.mock.calls[0].slice(2)).toEqual([{ provider: 'gemini', apiKey: 'g-key' }, true]);
+    expect(sessionStorage.getItem('aiLite')).toBe('true');
+  });
+
   it('closing Settings keeps the chat', async () => {
     openApp();
     send('Hello');

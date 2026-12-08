@@ -151,7 +151,7 @@ test('an unknown question goes to the AI with the message, history and mode', as
   fakeAi = async () => ({ reply: 'Persia fell to me.', sources: ['Arrian, *Anabasis* 3.15'], mood: 'thoughtful', recognisedTopic: true });
   const history = [{ from: 'user', text: 'Hello' }, { from: 'bot', text: 'Greetings.' }];
   const { data, text } = await chat({ message: 'How did you conquer Persia?', history, learnerMode: true });
-  assert.deepStrictEqual(aiCalls[0], ['How did you conquer Persia?', history, true, null]);
+  assert.deepStrictEqual(aiCalls[0], ['How did you conquer Persia?', history, true, null, false]);
   assert.strictEqual(text, 'Persia fell to me.');
   assert.deepStrictEqual(data.sources, [{ title: 'Arrian, *Anabasis* 3.15' }]);
   assert.strictEqual(data.portraitMood, 'thoughtful');
@@ -163,6 +163,17 @@ test('the AI and key chosen in Settings are passed on to the AI, the key trimmed
   const { text } = await chat({ message: 'blorp glorp', ai: { provider: 'gemini', apiKey: '  my-gemini-key  ' } });
   assert.deepStrictEqual(aiCalls[0][3], { provider: 'gemini', apiKey: 'my-gemini-key' });
   assert.strictEqual(text, 'An AI answer.');
+});
+
+test('Lite mode is passed on only for a real true, with or without a visitor key', async () => {
+  for (const [aiLite, expected] of [[true, true], ['yes', false], [1, false], [undefined, false]]) {
+    aiCalls.length = 0;
+    await chat({ message: 'blorp glorp', aiLite });
+    assert.strictEqual(aiCalls[0][4], expected, String(aiLite));
+  }
+  aiCalls.length = 0;
+  await chat({ message: 'blorp glorp', aiLite: true, ai: { provider: 'chatgpt', apiKey: 'k' } });
+  assert.deepStrictEqual(aiCalls[0].slice(3), [{ provider: 'chatgpt', apiKey: 'k' }, true]);
 });
 
 test("an odd AI choice is ignored, so the server's own AI answers", async () => {
@@ -221,7 +232,7 @@ test('odd inputs (an emoji, only punctuation, only digits) reach the AI as writt
       aiCalls.length = 0;
       const { status, text } = await chat({ message, learnerMode });
       assert.strictEqual(status, 200, message);
-      assert.deepStrictEqual(aiCalls[0], [message, [], learnerMode, null], message);
+      assert.deepStrictEqual(aiCalls[0], [message, [], learnerMode, null, false], message);
       assert.strictEqual(text, 'An AI answer.', message);
     }
   }

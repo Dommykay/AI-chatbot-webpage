@@ -24,6 +24,8 @@ import './components.css';
  * @param {(value: string) => void} props.onAiModelChange Called with the chosen AI.
  * @param {string} props.apiKey The visitor's own key for that AI; empty uses the site's own AI.
  * @param {(value: string) => void} props.onApiKeyChange Called with the key as it is typed.
+ * @param {boolean} props.aiLite Lite mode: a smaller, cheaper model and less of the chat sent, to use fewer tokens.
+ * @param {(value: boolean) => void} props.onAiLiteChange Called with the new value when the switch is flipped.
  * @param {() => void} props.onBack Returns to whichever page opened settings.
  * @returns {JSX.Element}
  */
@@ -44,12 +46,19 @@ export default function SettingsPage({
   onAiModelChange,
   apiKey,
   onApiKeyChange,
+  aiLite,
+  onAiLiteChange,
   onBack,
 }) {
   const chosenAi = findAiModel(aiModel);
   const keyHelp = apiKey
     ? `Your key stays in this tab and is only passed on to ${chosenAi.label} through our server.`
     : 'Optional. Without a key, the site’s own AI answers, if it has one.';
+  // Without a key the site's own AI (Claude) answers, whatever the dropdown says.
+  const answeringAi = apiKey.trim() ? chosenAi : AI_MODELS[0];
+  const liteHelp = aiLite
+    ? `Uses ${answeringAi.liteLabel} and only the last few messages: fewer tokens, shorter memory, simpler answers.`
+    : `Switch on to use ${answeringAi.liteLabel}, a smaller and cheaper model, and send less of the chat.`;
 
   /**
    * Reports the key as it is typed.
@@ -89,6 +98,8 @@ export default function SettingsPage({
             />
           </label>
           <p className="key-field__help" id="api-key-help">{keyHelp}</p>
+          <Switch label="Lite mode" checked={aiLite} onChange={onAiLiteChange} />
+          <p className="key-field__help">{liteHelp}</p>
         </div>
       </section>
     </TempleLayout>

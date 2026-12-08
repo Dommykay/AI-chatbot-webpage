@@ -17,6 +17,7 @@ const TIMESTAMPS_KEY = 'showTimestamps';
 const AI_MODEL_KEY = 'aiModel';
 // The visitor's own API key: kept for this tab only, like everything else here, and gone when it closes.
 const API_KEY_KEY = 'apiKey';
+const AI_LITE_KEY = 'aiLite';
 
 /**
  * Reads the chat saved for this tab.
@@ -85,6 +86,8 @@ export default function App() {
   const [aiModel, setAiModel] = useState(() => sessionStorage.getItem(AI_MODEL_KEY) || 'claude');
   // The visitor's own key for that AI; empty means the site's own AI (if the server has one).
   const [apiKey, setApiKey] = useState(() => sessionStorage.getItem(API_KEY_KEY) || '');
+  // Off to start; asks the AI's smaller, cheaper model and sends less of the chat, to use fewer tokens.
+  const [aiLite, setAiLite] = useState(() => loadSetting(AI_LITE_KEY));
 
   const hasChat = messages.length > 0;
 
@@ -125,6 +128,10 @@ export default function App() {
   }, [apiKey]);
 
   useEffect(() => {
+    sessionStorage.setItem(AI_LITE_KEY, aiLite);
+  }, [aiLite]);
+
+  useEffect(() => {
     sessionStorage.setItem(CHAT_KEY, JSON.stringify(messages));
   }, [messages]);
 
@@ -134,7 +141,7 @@ export default function App() {
     if (!isTyping) return;
     let cancelled = false;
     const ai = apiKey.trim() ? { provider: aiModel, apiKey: apiKey.trim() } : null;
-    getReply(messages, studentMode, ai).then((reply) => {
+    getReply(messages, studentMode, ai, aiLite).then((reply) => {
       if (cancelled) return;
       setMessages((prev) => {
         const { offerTopics: replyAsksForTopics, ...botReply } = reply;
@@ -150,7 +157,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [isTyping, messages, studentMode, aiModel, apiKey]);
+  }, [isTyping, messages, studentMode, aiModel, apiKey, aiLite]);
 
   /**
    * Asks a question from the chat page; the reply effect above fetches the answer.
@@ -227,6 +234,8 @@ export default function App() {
         onAiModelChange={setAiModel}
         apiKey={apiKey}
         onApiKeyChange={setApiKey}
+        aiLite={aiLite}
+        onAiLiteChange={setAiLite}
         onBack={closeSettings}
       />
     );

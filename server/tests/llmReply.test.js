@@ -164,3 +164,40 @@ test('with no visitor key and no server key, there is no AI to ask', async () =>
     if (saved !== undefined) process.env.LLM_API_KEY = saved;
   }
 });
+
+test('Lite mode: each AI asks its smaller model and sends only the latest messages', () => {
+  const long = Array.from({ length: 10 }, (_, i) => ({ from: i % 2 ? 'bot' : 'user', text: `Line ${i}` }));
+  const claude = buildRequest('Who are you?', long, false, true);
+  assert.strictEqual(claude.model, PROVIDERS.claude.liteModel);
+  assert.strictEqual(claude.model, 'claude-haiku-5-5');
+  assert.ok(!('fallbacks' in claude) && !('betas' in claude)); // Haiku has no server-side fallback
+  assert.deepStrictEqual(claude.output_config, buildRequest('Who are you?').output_config);
+  const lines = claude.messages[0].content.split('\n');
+  assert.deepStrictEqual(lines, ['User: Line 4', 'Alexander: Line 5', 'User: Line 6', 'Alexander: Line 7', 'User: Line 8', 'Alexander: Line 9', 'User: Who are you?']);
+
+  assert.strictEqual(buildOpenAiRequest('hi', long, false, true).model, PROVIDERS.chatgpt.liteModel);
+  assert.strictEqual(buildOpenAiRequest('hi', long, false, true).input[1].content, claude.messages[0].content.replace('Who are you?', 'hi'));
+  assert.ok(buildGeminiRequest('hi', long, false, true).contents[0].parts[0].text.startsWith('User: Line 4'));
+
+  // Off: the full model, the fallback, and the whole chat.
+  const full = buildRequest('Who are you?', long);
+  assert.strictEqual(full.model, PROVIDERS.claude.model);
+  assert.strictEqual(full.fallbacks, 'default');
+  assert.ok(full.messages[0].content.startsWith('User: Line 0'));
+});
+
+test('Lite mode picks the smaller Gemini model in the URL', async () => {
+  const realFetch = global.fetch;
+  const urls = [];
+  global.fetch = async (url) => {
+    urls.push(url);
+    return { ok: false, status: 500, text: async () => '' };
+  };
+  try {
+    await assert.rejects(getLlmReply('hi', [], false, { provider: 'gemini', apiKey: 'k' }, true));
+    await assert.rejects(getLlmReply('hi', [], false, { provider: 'chatgpt', apiKey: 'k' }, true));
+  } finally {
+    global.fetch = realFetch;
+  }
+  assert.match(urls[0], new RegExp(`/models/${PROVIDERS.gemini.liteModel}:generateContent$`));
+});
