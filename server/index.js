@@ -319,6 +319,11 @@ app.use((req, res, next) => {
   res.sendFile(path.join(clientDist, 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+// Only listen when started directly (npm start); the tests import the app and listen on a spare port themselves.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = { app, normalizeInput, buildBubbles, findDialogueMatch };

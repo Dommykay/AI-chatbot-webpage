@@ -5,7 +5,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 
 - `client/` — React 19 + Vite frontend. Built from a Figma design, then rewritten by hand.
 - `server/` — Express backend (`index.js`, port 3002): `POST /api/chat`, and it serves the built client. It does no page routing: every non-API GET gets `client/dist/index.html`.
-- `POST /api/chat` tries, in order: `dialogue.json` → predicted replies → the AI (`server/llmReply.js`, only when `LLM_API_KEY` holds an Anthropic API key) → the fallback text. The AI gets a short task note, `server/data/persona.md` (who Alexander is and how he talks; edit his voice there) and the chat as labelled `User:` / `Alexander:` lines, and answers as JSON `{ reply, sources, mood, recognisedTopic }`; `recognisedTopic: false` (it couldn't tell what the visitor meant) is sent on as `understood: false`, like the fallback. In Student mode it must cite sources or decline. Any AI error is logged and falls through to the fallback. `node server/tests/tryLlm.js "message" [--student]` prints the exact request (`buildRequest`) for a sample chat and checks it and the reply reading (`readReply`) offline; with `LLM_API_KEY` set it also asks Claude for real.
+- `POST /api/chat` tries, in order: `dialogue.json` → predicted replies → the AI (`server/llmReply.js`, only when `LLM_API_KEY` holds an Anthropic API key) → the fallback text. The AI gets a short task note, `server/data/persona.md` (who Alexander is and how he talks; edit his voice there) and the chat as labelled `User:` / `Alexander:` lines, and answers as JSON `{ reply, sources, mood, recognisedTopic }`; `recognisedTopic: false` (it couldn't tell what the visitor meant) is sent on as `understood: false`, like the fallback. In Student mode it must cite sources or decline. Any AI error is logged and falls through to the fallback. `node server/tests/tryLlm.js "message" [--student]` prints the exact request (`buildRequest`) for a sample chat; with `LLM_API_KEY` set it also asks Claude for real. The request and the reply reading (`readReply`) are checked offline in `server/tests/llmReply.test.js`.
 - Swearing (`server/profanity.js`, words in `data/profanity.json`; catches disguised spellings like `f*ck`, `sh1t`): swear words are taken out of the message and history before `dialogue.json` and predicted matching, so the question underneath is still found. Outside Student mode Alexander scolds first: the predicted topic's own `rebuke`, a general one from `profanity.json` (`rebukes`) for dialogue replies, or a rebuke on its own (`onlyRebukes`) when nothing else matched. The AI gets the message as written and is told to scold it itself (`PLAY_RULES`); in Student mode it ignores it. Add an innocent word that gets caught to the `INNOCENT` list in `checkData.js` and change the word list, not the code.
 
 ## Commands (run from repo root)
@@ -14,6 +14,13 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 - Build: `npm --prefix client run build`
 - Lint: `npm --prefix client run lint`
 - Server (serves the last build): `npm --prefix server start`. The Vite dev server forwards `/api` to it.
+- Tests: `npm --prefix client test` (Vitest + jsdom + React Testing Library) and `npm --prefix server test` (`checkData.js`, then Node's built-in runner on `server/tests/*.test.js`). Both must pass before a pull request. New features and bug fixes get a test next to the code they touch.
+
+## Tests
+
+- Client: `*.test.js(x)` next to the file they test; `src/test/setup.js` fills in what jsdom lacks (`matchMedia`, `animate`, scrolling, `ResizeObserver`) and clears `sessionStorage` and the `<html>` classes after each test. `App.test.jsx` drives the whole app like a visitor, with `getReply` mocked, so no server is needed.
+- Server: `index.js` exports `app` (and its helpers) and only listens when run directly, so `chatRoute.test.js` can start it on a spare port. It swaps `llmReply.js` for a stand-in through `require.cache`, so the AI path runs without a key. Settings read at load (`USE_PREDICTED_REPLIES`, `LLM_API_KEY`) need their own test file (`chatRouteDefaults.test.js`): each file runs in its own process.
+- `checkData.js` checks the reply data against the real matcher; `matching.test.js` tests each matcher step on its own.
 
 ## How the client fits together
 

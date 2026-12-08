@@ -1,0 +1,207 @@
+/**
+ * @file The whole app, used like a visitor would: Welcome → chat → replies, topic buttons, Settings, and reloads.
+ * The server is replaced by a stand-in getReply, so no backend is needed.
+ */
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import TOPICS from './topics.json';
+import App from './App.jsx';
+import { getReply } from './chatApi.js';
+
+vi.mock('./chatApi.js', () => ({ getReply: vi.fn() }));
+
+/**
+ * A reply as getReply returns it.
+ * @param {object} [overrides] Fields to change.
+ * @returns {object} The reply.
+ */
+const reply = (overrides = {}) => ({ text: 'A royal answer.', sources: [], embed: null, understood: true, offerTopics: false, ...overrides });
+
+/**
+ * Renders the app at a page address.
+ * @param {string} [path='/'] Where to start.
+ */
+function openApp(path = '/') {
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+/**
+ * Types a message and presses Send.
+ * @param {string} text The message.
+ */
+function send(text) {
+  fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: text } });
+  fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+}
+
+/**
+ * Opens Settings, flips a switch, and goes back.
+ * @param {string} label The switch's label.
+ */
+function flipSetting(label) {
+  fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+  fireEvent.click(screen.getByRole('switch', { name: label }));
+  fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+}
+
+/** Waits until Alexander has answered and sending is unlocked again. */
+const replyLanded = () => waitFor(() => expect(screen.getByRole('button', { name: 'Send message' }).disabled).toBe(false));
+
+beforeEach(() => {
+  getReply.mockReset();
+  getReply.mockResolvedValue(reply());
+});
+
+describe('Welcome', () => {
+  it('offers three different topics from topics.json, and asking one starts the chat', async () => {
+    openApp();
+    const topicButtons = screen.getAllByRole('button').filter((button) => TOPICS.some((topic) => button.textContent.includes(topic)));
+    expect(topicButtons).toHaveLength(3);
+    fireEvent.click(topicButtons[0]);
+    await replyLanded();
+    expect(getReply.mock.calls[0][0][0].text).toBe(topicButtons[0].textContent.replace(/^\d/, ''));
+  });
+
+  it('asking a question shows it with its time, then the reply', async () => {
+    openApp();
+    send('Who are you?');
+    expect(screen.getByText('Who are you?')).toBeTruthy();
+    expect(screen.getByRole('status', { name: 'Alexander is typing' })).toBeTruthy();
+    await replyLanded();
+    expect(screen.getByText('A royal answer.')).toBeTruthy();
+    expect(document.querySelectorAll('time')).toHaveLength(2);
+    const [messages, studentMode] = getReply.mock.calls[0];
+    expect(messages).toEqual([{ from: 'user', text: 'Who are you?', sentAt: expect.any(Number) }]);
+    expect(studentMode).toBe(false);
+  });
+});
+
+describe('Chat', () => {
+  it('sends the whole conversation with each new question', async () => {
+    openApp();
+    send('Hello');
+    await replyLanded();
+    send('Tell me about your horse');
+    await replyLanded();
+    const sent = getReply.mock.calls[1][0].map((message) => [message.from, message.text]);
+    expect(sent).toEqual([['user', 'Hello'], ['bot', 'A royal answer.'], ['user', 'Tell me about your horse']]);
+  });
+
+  it('offers topic buttons on the third reply in a row that did not understand, and they ask the topic', async () => {
+    getReply.mockResolvedValue(reply({ text: 'I do not follow.', understood: false }));
+    openApp();
+    send('blorp');
+    await replyLanded();
+    send('glorp');
+    await replyLanded();
+    expect(document.querySelector('.chat-message__topics')).toBeNull();
+    send('zorp');
+    await replyLanded();
+    const offered = within(document.querySelector('.chat-message__topics')).getAllByRole('button');
+    expect(offered).toHaveLength(3);
+    getReply.mockResolvedValue(reply());
+    fireEvent.click(offered[1]);
+    await replyLanded();
+    expect(getReply.mock.calls.at(-1)[0].at(-1).text).toBe(offered[1].textContent.replace(/^\d/, ''));
+  });
+
+  it('offers topic buttons when the reply asks for them', async () => {
+    getReply.mockResolvedValue(reply({ text: 'Anything else?', offerTopics: true }));
+    openApp();
+    send('I see');
+    await replyLanded();
+    expect(within(document.querySelector('.chat-message__topics')).getAllByRole('button')).toHaveLength(3);
+  });
+
+  it('locks sending and the back button while Alexander is typing', async () => {
+    let answer;
+    getReply.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    openApp();
+    send('Hello');
+    expect(screen.getByRole('button', { name: 'Send message' }).disabled).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByText('Hello')).toBeTruthy(); // still in the chat
+    await act(async () => answer(reply()));
+    await replyLanded();
+  });
+
+  it('back starts a new chat once the reply is in', async () => {
+    openApp();
+    send('Hello');
+    await replyLanded();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByText(/The oracle called him/)).toBeTruthy();
+    expect(JSON.parse(sessionStorage.getItem('chat'))).toEqual([]);
+  });
+
+  it('/chat with no chat goes back to Welcome', () => {
+    openApp('/chat');
+    expect(screen.getByText(/The oracle called him/)).toBeTruthy();
+  });
+
+  it('a reload keeps the chat, and a question left unanswered is answered', async () => {
+    sessionStorage.setItem('chat', JSON.stringify([{ from: 'user', text: 'Still waiting?', sentAt: 1 }]));
+    openApp('/chat');
+    expect(screen.getByText('Still waiting?')).toBeTruthy();
+    await replyLanded();
+    expect(getReply).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('A royal answer.')).toBeTruthy();
+  });
+});
+
+describe('Settings', () => {
+  it('Student mode: asks for sourced replies, shows citations, and changes the disclaimer', async () => {
+    getReply.mockResolvedValue(reply({ sources: ['Arrian, *Anabasis* 5.19'] }));
+    openApp();
+    flipSetting('Student mode');
+    expect(screen.getByText(/only what the ancient sources record/)).toBeTruthy();
+    send('Tell me about your horse');
+    await replyLanded();
+    expect(getReply.mock.calls[0][1]).toBe(true);
+    expect(screen.getByText(/^Sources:/)).toBeTruthy();
+    flipSetting('Student mode');
+    expect(screen.queryByText(/^Sources:/)).toBeNull(); // citations only show while Student mode is on
+  });
+
+  it('message times can be hidden and shown again', async () => {
+    openApp();
+    send('Hello');
+    await replyLanded();
+    flipSetting('Show message times');
+    expect(document.querySelector('time')).toBeNull();
+    flipSetting('Show message times');
+    expect(document.querySelectorAll('time')).toHaveLength(2);
+  });
+
+  it('the display switches change the page and are remembered for the tab', () => {
+    openApp();
+    flipSetting('Dark mode');
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    flipSetting('Reduce animations');
+    flipSetting('Low detail');
+    flipSetting('Reading-friendly font');
+    for (const name of ['reduce-motion', 'low-detail', 'readable-font']) expect(document.documentElement.classList.contains(name)).toBe(true);
+    for (const key of ['darkMode', 'reduceMotion', 'lowDetail', 'readableFont']) expect(sessionStorage.getItem(key)).toBe('true');
+  });
+
+  it('starts from the device settings for dark mode and reduce motion', () => {
+    window.matchMedia.mockImplementation((query) => ({ matches: true, media: query }));
+    openApp();
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(document.documentElement.classList.contains('reduce-motion')).toBe(true);
+  });
+
+  it('closing Settings keeps the chat', async () => {
+    openApp();
+    send('Hello');
+    await replyLanded();
+    flipSetting('Dark mode');
+    expect(screen.getByText('Hello')).toBeTruthy();
+    expect(screen.getByText('A royal answer.')).toBeTruthy();
+  });
+});

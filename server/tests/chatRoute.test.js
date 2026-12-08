@@ -1,0 +1,201 @@
+/**
+ * @file POST /api/chat end to end, with predicted replies on and a stand-in for the AI (no key or network needed).
+ * Run with the other tests: npm test (from server/).
+ */
+const test = require('node:test');
+const assert = require('node:assert');
+
+/** What the stand-in AI does next; each test sets it. */
+let fakeAi = async () => ({ reply: 'An AI answer.', sources: [], mood: 'composed', recognisedTopic: true });
+/** Every call the stand-in AI received: [message, history, learnerMode]. */
+const aiCalls = [];
+
+// The server reads these when it loads, so set them first. The stand-in replaces llmReply.js before index.js requires it.
+process.env.USE_PREDICTED_REPLIES = 'true';
+process.env.LLM_API_KEY = 'test-key-never-sent';
+const llmPath = require.resolve('../llmReply');
+require.cache[llmPath] = {
+  id: llmPath,
+  filename: llmPath,
+  loaded: true,
+  exports: {
+    getLlmReply: (...args) => {
+      aiCalls.push(args);
+      return fakeAi(...args);
+    },
+  },
+};
+const { app } = require('../index');
+const responses = require('../data/predictedResponses.json');
+const { onlyRebukes } = require('../data/profanity.json');
+const { NOTHING_MORE } = require('../matching/moreAbout');
+
+let server;
+let base;
+test.before(async () => {
+  server = app.listen(0);
+  await new Promise((resolve) => server.once('listening', resolve));
+  base = `http://localhost:${server.address().port}`;
+});
+test.after(() => server.close());
+test.beforeEach(() => {
+  aiCalls.length = 0;
+  fakeAi = async () => ({ reply: 'An AI answer.', sources: [], mood: 'composed', recognisedTopic: true });
+});
+
+/**
+ * Sends a chat message like the page does.
+ * @param {object} body Request body ({ message, history?, learnerMode?, device? }).
+ * @returns {Promise<{ status: number, data: object, text: string }>} The status, the JSON, and the bubbles joined into one text.
+ */
+async function chat(body) {
+  const res = await fetch(`${base}/api/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const data = await res.json();
+  return { status: res.status, data, text: (data.messages || []).join(' ') };
+}
+
+/**
+ * All written versions of a topic's reply, to check an answer is one of them.
+ * @param {string} id Topic id.
+ * @returns {string[]} reply + variants.
+ */
+const versionsOf = (id) => [responses[id].reply, ...(responses[id].variants || [])];
+
+test('an empty or missing message is refused with 400', async () => {
+  for (const body of [{}, { message: '' }, { message: '   ' }, { message: 42 }]) {
+    const { status, data } = await chat(body);
+    assert.strictEqual(status, 400, JSON.stringify(body));
+    assert.match(data.error, /enter a message/);
+  }
+});
+
+test('a known question gets its predicted reply, in the shape the page expects', async () => {
+  const { status, data, text } = await chat({ message: 'Tell me about your horse' });
+  assert.strictEqual(status, 200);
+  assert.ok(versionsOf('bucephalus').includes(text), text);
+  assert.ok(Array.isArray(data.messages) && data.messages.length > 0);
+  assert.ok(['composed', 'thoughtful'].includes(data.portraitMood));
+  assert.deepStrictEqual(data.suggestedReplies, responses.bucephalus.followUps);
+  assert.deepStrictEqual(data.sources, []);
+  assert.strictEqual(data.offerTopics, false);
+  assert.strictEqual(aiCalls.length, 0, 'the AI is not asked when a predicted reply matched');
+});
+
+test('Student mode gets the sourced version as { title } objects', async () => {
+  const { data, text } = await chat({ message: 'Tell me about your horse', learnerMode: true });
+  assert.strictEqual(text, responses.bucephalus.student.reply);
+  assert.deepStrictEqual(data.sources, responses.bucephalus.student.sources.map((title) => ({ title })));
+});
+
+test('embeds play in playful mode and never reach Student mode', async () => {
+  const playful = await chat({ message: 'Is there a song about you?' });
+  assert.deepStrictEqual(playful.data.embed, responses['songs-about-you'].embed);
+  const student = await chat({ message: 'Is there a song about you?', learnerMode: true });
+  assert.strictEqual(student.data.embed, null);
+});
+
+test('an acknowledgement asks the page for topic buttons', async () => {
+  const { data } = await chat({ message: 'I see' });
+  assert.strictEqual(data.offerTopics, true);
+});
+
+test('a follow-up uses the history', async () => {
+  const history = [{ from: 'user', text: 'Tell me about your horse' }, { from: 'bot', text: responses.bucephalus.reply }];
+  const { text } = await chat({ message: 'how did you tame him', history });
+  assert.ok(versionsOf('tame-bucephalus').includes(text), text);
+});
+
+test('replies are split into shorter bubbles on mobile', async () => {
+  const { data } = await chat({ message: 'Tell me about the siege of Tyre', device: 'mobile' });
+  for (const bubble of data.messages) {
+    const oneSentence = !/[.!?] /.test(bubble);
+    assert.ok(bubble.length <= 130 || oneSentence, `bubble too long for mobile: ${bubble}`);
+  }
+});
+
+test('an unknown question goes to the AI with the message, history and mode', async () => {
+  fakeAi = async () => ({ reply: 'Persia fell to me.', sources: ['Arrian, *Anabasis* 3.15'], mood: 'thoughtful', recognisedTopic: true });
+  const history = [{ from: 'user', text: 'Hello' }, { from: 'bot', text: 'Greetings.' }];
+  const { data, text } = await chat({ message: 'How did you conquer Persia?', history, learnerMode: true });
+  assert.deepStrictEqual(aiCalls[0], ['How did you conquer Persia?', history, true]);
+  assert.strictEqual(text, 'Persia fell to me.');
+  assert.deepStrictEqual(data.sources, [{ title: 'Arrian, *Anabasis* 3.15' }]);
+  assert.strictEqual(data.portraitMood, 'thoughtful');
+  assert.strictEqual(data.understood, true);
+  assert.strictEqual(data.embed, null);
+});
+
+test('the AI saying it did not recognise the topic counts as not understood', async () => {
+  fakeAi = async () => ({ reply: 'I do not follow.', sources: [], mood: 'composed', recognisedTopic: false });
+  const { data } = await chat({ message: 'blorp glorp' });
+  assert.strictEqual(data.understood, false);
+});
+
+test('when the AI fails, the fallback answers and counts as not understood', async () => {
+  fakeAi = async () => {
+    throw new Error('network down');
+  };
+  const { status, data } = await chat({ message: 'blorp glorp' });
+  assert.strictEqual(status, 200);
+  assert.strictEqual(data.understood, false);
+  assert.ok(data.messages.length > 0);
+});
+
+test('"tell me more" with nothing more written lets the AI answer instead of "that is all"', async () => {
+  const { text } = await chat({ message: 'tell me more' });
+  assert.strictEqual(aiCalls.length, 1);
+  assert.strictEqual(text, 'An AI answer.');
+  assert.notStrictEqual(text, NOTHING_MORE.reply);
+});
+
+test('swearing: the topic rebuke comes first, then the answer', async () => {
+  const { text } = await chat({ message: 'what the fuck is your horse called' });
+  assert.ok(text.startsWith(responses.bucephalus.rebuke), text);
+  const answer = text.slice(responses.bucephalus.rebuke.length + 1);
+  assert.ok(versionsOf('bucephalus').includes(answer), answer);
+});
+
+test('swearing in a follow-up still finds the follow-up', async () => {
+  const history = [{ from: 'user', text: 'Tell me about your horse' }, { from: 'bot', text: responses.bucephalus.reply }];
+  const { text } = await chat({ message: 'sure shit', history });
+  assert.ok(text.startsWith(responses['tame-bucephalus'].rebuke), text);
+});
+
+test('swearing in Student mode is not scolded', async () => {
+  const { text } = await chat({ message: 'what the fuck is your horse called', learnerMode: true });
+  assert.strictEqual(text, responses.bucephalus.student.reply);
+});
+
+test('swearing the AI answers is passed on as written, so it can scold it itself', async () => {
+  await chat({ message: 'what the fuck, blorp glorp zibble' });
+  assert.strictEqual(aiCalls[0][0], 'what the fuck, blorp glorp zibble');
+});
+
+test('only swearing, with the AI down: a rebuke on its own, not the usual fallback', async () => {
+  fakeAi = async () => {
+    throw new Error('network down');
+  };
+  const { data, text } = await chat({ message: 'fuck' });
+  assert.ok(onlyRebukes.includes(text), text);
+  assert.strictEqual(data.understood, false);
+});
+
+test('a scolded reply still counts as said, so asking again gets a different version', async () => {
+  const first = await chat({ message: 'what the fuck is your horse called' });
+  const history = [{ from: 'user', text: 'what the fuck is your horse called' }, { from: 'bot', text: first.text }];
+  const again = await chat({ message: 'Tell me about your horse', history });
+  const firstAnswer = first.text.slice(responses.bucephalus.rebuke.length + 1);
+  assert.notStrictEqual(again.text, firstAnswer);
+});
+
+test('the small GET routes answer', async () => {
+  const health = await (await fetch(`${base}/api/health`)).json();
+  assert.strictEqual(health.status, 'ok');
+  assert.strictEqual((await fetch(`${base}/api/sources`)).status, 200);
+  assert.strictEqual((await fetch(`${base}/api/dialogue/start`)).status, 200);
+  assert.strictEqual((await fetch(`${base}/api/nothing-here`)).status, 404, 'unknown API routes 404 rather than getting the page');
+});
