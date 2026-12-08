@@ -12,3 +12,4 @@ export { default as SuggestionButton } from './SuggestionButton.jsx';
 export { default as SettingsPage } from './SettingsPage.jsx';
 export { default as SettingsButton } from './SettingsButton.jsx';
 export { default as Switch } from './Switch.jsx';
+export { default as Dropdown } from './Dropdown.jsx';

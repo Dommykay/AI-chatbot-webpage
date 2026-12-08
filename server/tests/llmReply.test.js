@@ -1,10 +1,12 @@
 /**
- * @file The request sent to Claude and how its answer is read, checked offline (nothing is sent).
+ * @file The requests sent to Claude, ChatGPT and Gemini and how their answers are read, checked offline (nothing is sent).
  * To see the request or ask Claude for real: node tests/tryLlm.js "message" [--student].
  */
 const test = require('node:test');
 const assert = require('node:assert');
-const { buildRequest, readReply, labelConversation } = require('../llmReply');
+const {
+  buildRequest, readReply, labelConversation, buildOpenAiRequest, readOpenAiReply, buildGeminiRequest, readGeminiReply, getLlmReply, PROVIDERS,
+} = require('../llmReply');
 
 /** A short chat as the page sends it ({ from, text }). */
 const HISTORY = [
@@ -71,4 +73,94 @@ test('bad answers are rejected, so the server falls back', () => {
   assert.throws(() => readReply(fake({ ...ANSWER, reply: '' })), /empty reply/);
   assert.throws(() => readReply({ stop_reason: 'end_turn', content: [] }), /no text/);
   assert.throws(() => readReply({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'not json' }] }), SyntaxError);
+});
+
+/** A good answer, as every AI should send it. */
+const GOOD = { reply: 'Hail.', sources: ['Arrian, *Anabasis* 1.1'], mood: 'thoughtful', recognisedTopic: true };
+
+test('ChatGPT and Gemini get the same prompt, chat and reply shape as Claude', () => {
+  const claude = buildRequest('Who are you?', HISTORY, true);
+  const openai = buildOpenAiRequest('Who are you?', HISTORY, true);
+  assert.strictEqual(openai.model, PROVIDERS.chatgpt.model);
+  assert.deepStrictEqual(openai.input, [
+    { role: 'system', content: claude.system },
+    { role: 'user', content: claude.messages[0].content },
+  ]);
+  assert.deepStrictEqual(openai.text.format.schema, claude.output_config.format.schema);
+  assert.strictEqual(openai.text.format.strict, true);
+
+  const gemini = buildGeminiRequest('Who are you?', HISTORY, true);
+  assert.strictEqual(gemini.systemInstruction.parts[0].text, claude.system);
+  assert.strictEqual(gemini.contents[0].parts[0].text, claude.messages[0].content);
+  assert.strictEqual(gemini.generationConfig.responseMimeType, 'application/json');
+  assert.deepStrictEqual(gemini.generationConfig.responseJsonSchema.required, ['reply', 'sources', 'mood', 'recognisedTopic']);
+});
+
+test("reading ChatGPT's answer: text found, stops and refusals rejected", () => {
+  const answer = (content, status = 'completed') => ({ status, output: [{ type: 'reasoning' }, { type: 'message', content }] });
+  assert.deepStrictEqual(readOpenAiReply(answer([{ type: 'output_text', text: JSON.stringify(GOOD) }]), true), GOOD);
+  assert.deepStrictEqual(readOpenAiReply(answer([{ type: 'output_text', text: JSON.stringify(GOOD) }]), false).sources, []);
+  assert.throws(() => readOpenAiReply({ status: 'incomplete', incomplete_details: { reason: 'max_output_tokens' } }), /max_output_tokens/);
+  assert.throws(() => readOpenAiReply(answer([{ type: 'refusal', refusal: 'No.' }])), /refused/);
+  assert.throws(() => readOpenAiReply(answer([])), /no text/);
+});
+
+test("reading Gemini's answer: thoughts skipped, stops rejected", () => {
+  const answer = (parts, finishReason = 'STOP') => ({ candidates: [{ finishReason, content: { parts } }] });
+  const parts = [{ text: 'Thinking about Macedon...', thought: true }, { text: JSON.stringify(GOOD) }];
+  assert.deepStrictEqual(readGeminiReply(answer(parts), true), GOOD);
+  assert.throws(() => readGeminiReply(answer(parts, 'SAFETY')), /SAFETY/);
+  assert.throws(() => readGeminiReply({ candidates: [] }), /no answer/);
+  assert.throws(() => readGeminiReply(answer([{ text: '{"reply": ""}' }])), /empty reply/);
+});
+
+test('an odd mood or non-text sources from any AI are tidied, not passed to the page', () => {
+  const odd = { reply: 'Hail.', sources: ['Arrian', 5, null], mood: 'furious', recognisedTopic: true };
+  const read = readGeminiReply({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(odd) }] } }] }, true);
+  assert.deepStrictEqual(read.sources, ['Arrian']);
+  assert.strictEqual(read.mood, 'composed');
+});
+
+test('ChatGPT and Gemini are called with the visitor key in the right header, and API errors keep their status', async () => {
+  const realFetch = global.fetch;
+  const sent = [];
+  global.fetch = async (url, options) => {
+    sent.push({ url, headers: options.headers });
+    return { ok: false, status: 401, json: async () => ({}) };
+  };
+  try {
+    await assert.rejects(getLlmReply('hi', [], false, { provider: 'chatgpt', apiKey: 'sk-test' }), (err) => err.status === 401);
+    await assert.rejects(getLlmReply('hi', [], false, { provider: 'gemini', apiKey: 'g-test' }), (err) => err.status === 401);
+  } finally {
+    global.fetch = realFetch;
+  }
+  assert.strictEqual(sent[0].url, 'https://api.openai.com/v1/responses');
+  assert.strictEqual(sent[0].headers.Authorization, 'Bearer sk-test');
+  assert.match(sent[1].url, new RegExp(`/models/${PROVIDERS.gemini.model}:generateContent$`));
+  assert.strictEqual(sent[1].headers['x-goog-api-key'], 'g-test');
+  assert.ok(!sent[1].url.includes('g-test')); // the key stays out of the URL (and so out of logs)
+});
+
+test("Gemini's 400 API_KEY_INVALID counts as a rejected key (401), other 400s don't", async () => {
+  const realFetch = global.fetch;
+  let body = '';
+  global.fetch = async () => ({ ok: false, status: 400, text: async () => body });
+  try {
+    body = '{"error":{"code":400,"details":[{"reason":"API_KEY_INVALID"}]}}';
+    await assert.rejects(getLlmReply('hi', [], false, { provider: 'gemini', apiKey: 'bad' }), (err) => err.status === 401);
+    body = '{"error":{"code":400,"message":"Invalid JSON payload"}}';
+    await assert.rejects(getLlmReply('hi', [], false, { provider: 'gemini', apiKey: 'k' }), (err) => err.status === 400);
+  } finally {
+    global.fetch = realFetch;
+  }
+});
+
+test('with no visitor key and no server key, there is no AI to ask', async () => {
+  const saved = process.env.LLM_API_KEY;
+  delete process.env.LLM_API_KEY;
+  try {
+    await assert.rejects(getLlmReply('hi'), /No AI key/);
+  } finally {
+    if (saved !== undefined) process.env.LLM_API_KEY = saved;
+  }
 });

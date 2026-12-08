@@ -26,11 +26,13 @@
  * Waits at least 1 second, and never rejects: errors come back as a reply the user can read.
  * @param {Message[]} messages The conversation, with the new question last.
  * @param {boolean} [studentMode=false] Ask for sourced replies only, with citations (sent as `learnerMode`).
+ * @param {{ provider: string, apiKey: string } | null} [ai=null] The AI and the visitor's own key from Settings (aiModels.js);
+ *   null lets the server use its own AI.
  * @returns {Promise<{ text: string, sources: string[], embed: Embed | null, understood: boolean, offerTopics: boolean }>} The reply text,
  *   its citations (empty outside Student mode), any media, whether the question was understood (false for the server's fallback
  *   or when the AI didn't recognise the topic), and whether the reply asks for topic buttons (e.g. after "I see").
  */
-export async function getReply(messages, studentMode = false) {
+export async function getReply(messages, studentMode = false, ai = null) {
   const history = messages.slice(0, -1);
   const message = messages[messages.length - 1].text;
   // Wait at least this long so a fast reply still feels considered, not instant.
@@ -39,7 +41,7 @@ export async function getReply(messages, studentMode = false) {
     const [res] = await Promise.all([fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, history, learnerMode: studentMode }),
+      body: JSON.stringify({ message, history, learnerMode: studentMode, ...(ai && { ai }) }),
     }), minDelay]);
     const data = await res.json();
     if (!res.ok) return { text: data.error || 'Something went wrong. Please try again.', sources: [], embed: null, understood: true, offerTopics: false };

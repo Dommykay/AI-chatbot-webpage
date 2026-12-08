@@ -1,6 +1,8 @@
 import TempleLayout from './TempleLayout.jsx';
 import BackButton from './BackButton.jsx';
 import Switch from './Switch.jsx';
+import Dropdown from './Dropdown.jsx';
+import { AI_MODELS, findAiModel } from '../aiModels.js';
 import './components.css';
 
 /**
@@ -18,6 +20,10 @@ import './components.css';
  * @param {(value: boolean) => void} props.onStudentModeChange Called with the new value when the switch is flipped.
  * @param {boolean} props.showTimestamps Whether chat bubbles show when they were sent.
  * @param {(value: boolean) => void} props.onShowTimestampsChange Called with the new value when the switch is flipped.
+ * @param {string} props.aiModel Which AI answers questions the written replies don't cover (an AI_MODELS value).
+ * @param {(value: string) => void} props.onAiModelChange Called with the chosen AI.
+ * @param {string} props.apiKey The visitor's own key for that AI; empty uses the site's own AI.
+ * @param {(value: string) => void} props.onApiKeyChange Called with the key as it is typed.
  * @param {() => void} props.onBack Returns to whichever page opened settings.
  * @returns {JSX.Element}
  */
@@ -34,8 +40,25 @@ export default function SettingsPage({
   onStudentModeChange,
   showTimestamps,
   onShowTimestampsChange,
+  aiModel,
+  onAiModelChange,
+  apiKey,
+  onApiKeyChange,
   onBack,
 }) {
+  const chosenAi = findAiModel(aiModel);
+  const keyHelp = apiKey
+    ? `Your key stays in this tab and is only passed on to ${chosenAi.label} through our server.`
+    : 'Optional. Without a key, the site’s own AI answers, if it has one.';
+
+  /**
+   * Reports the key as it is typed.
+   * @param {React.ChangeEvent<HTMLInputElement>} event
+   */
+  function handleKeyChange(event) {
+    onApiKeyChange(event.target.value);
+  }
+
   return (
     <TempleLayout>
       <section className="settings">
@@ -48,6 +71,24 @@ export default function SettingsPage({
           <Switch label="Reading-friendly font" checked={readableFont} onChange={onReadableFontChange} />
           <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} />
           <Switch label="Show message times" checked={showTimestamps} onChange={onShowTimestampsChange} />
+        </div>
+        <h2 className="settings__heading">AI</h2>
+        <div className="settings__list">
+          <Dropdown label="AI model" value={chosenAi.value} options={AI_MODELS} onChange={onAiModelChange} />
+          <label className="key-field">
+            <span className="key-field__label">API key</span>
+            <input
+              className="key-field__input"
+              type="password"
+              value={apiKey}
+              placeholder={chosenAi.keyHint}
+              autoComplete="off"
+              spellCheck={false}
+              aria-describedby="api-key-help"
+              onChange={handleKeyChange}
+            />
+          </label>
+          <p className="key-field__help" id="api-key-help">{keyHelp}</p>
         </div>
       </section>
     </TempleLayout>

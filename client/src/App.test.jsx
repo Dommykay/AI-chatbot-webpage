@@ -196,6 +196,31 @@ describe('Settings', () => {
     expect(document.documentElement.classList.contains('reduce-motion')).toBe(true);
   });
 
+  it('AI model and API key: sent with each question, remembered for the tab, and a blank key sends neither', async () => {
+    openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: /AI model/ }));
+    fireEvent.click(screen.getByRole('option', { name: 'ChatGPT (OpenAI)' }));
+    const keyField = screen.getByLabelText('API key');
+    expect(keyField.type).toBe('password');
+    expect(keyField.placeholder).toBe('sk-…');
+    fireEvent.change(keyField, { target: { value: '  sk-test  ' } });
+    expect(screen.getByText(/only passed on to ChatGPT/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    send('Hello');
+    await replyLanded();
+    expect(getReply.mock.calls[0][2]).toEqual({ provider: 'chatgpt', apiKey: 'sk-test' });
+    expect(sessionStorage.getItem('aiModel')).toBe('chatgpt');
+    expect(sessionStorage.getItem('apiKey')).toBe('  sk-test  ');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.change(screen.getByLabelText('API key'), { target: { value: '   ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    send('Again');
+    await replyLanded();
+    expect(getReply.mock.calls[1][2]).toBeNull();
+  });
+
   it('closing Settings keeps the chat', async () => {
     openApp();
     send('Hello');

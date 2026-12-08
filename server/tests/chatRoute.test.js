@@ -19,6 +19,7 @@ require.cache[llmPath] = {
   filename: llmPath,
   loaded: true,
   exports: {
+    PROVIDERS: require('../llmReply').PROVIDERS,
     getLlmReply: (...args) => {
       aiCalls.push(args);
       return fakeAi(...args);
@@ -150,12 +151,52 @@ test('an unknown question goes to the AI with the message, history and mode', as
   fakeAi = async () => ({ reply: 'Persia fell to me.', sources: ['Arrian, *Anabasis* 3.15'], mood: 'thoughtful', recognisedTopic: true });
   const history = [{ from: 'user', text: 'Hello' }, { from: 'bot', text: 'Greetings.' }];
   const { data, text } = await chat({ message: 'How did you conquer Persia?', history, learnerMode: true });
-  assert.deepStrictEqual(aiCalls[0], ['How did you conquer Persia?', history, true]);
+  assert.deepStrictEqual(aiCalls[0], ['How did you conquer Persia?', history, true, null]);
   assert.strictEqual(text, 'Persia fell to me.');
   assert.deepStrictEqual(data.sources, [{ title: 'Arrian, *Anabasis* 3.15' }]);
   assert.strictEqual(data.portraitMood, 'thoughtful');
   assert.strictEqual(data.understood, true);
   assert.strictEqual(data.embed, null);
+});
+
+test('the AI and key chosen in Settings are passed on to the AI, the key trimmed', async () => {
+  const { text } = await chat({ message: 'blorp glorp', ai: { provider: 'gemini', apiKey: '  my-gemini-key  ' } });
+  assert.deepStrictEqual(aiCalls[0][3], { provider: 'gemini', apiKey: 'my-gemini-key' });
+  assert.strictEqual(text, 'An AI answer.');
+});
+
+test("an odd AI choice is ignored, so the server's own AI answers", async () => {
+  const odd = [
+    { provider: 'skynet', apiKey: 'k' }, { provider: 'chatgpt', apiKey: '' }, { provider: 'chatgpt', apiKey: 'has space' },
+    { provider: 'chatgpt', apiKey: 42 }, { provider: 'toString', apiKey: 'k' }, 'chatgpt', null,
+  ];
+  for (const ai of odd) {
+    aiCalls.length = 0;
+    await chat({ message: 'blorp glorp', ai });
+    assert.strictEqual(aiCalls[0][3], null, JSON.stringify(ai));
+  }
+});
+
+test('a key the chosen AI turns down gets an explanation naming it, not the fallback', async () => {
+  for (const [status, words] of [[401, /ChatGPT did not accept your API key/], [403, /did not accept/], [429, /out of credit/]]) {
+    fakeAi = async () => {
+      throw Object.assign(new Error('LLM API answered ' + status), { status });
+    };
+    const { data, text } = await chat({ message: 'blorp glorp', ai: { provider: 'chatgpt', apiKey: 'sk-bad' } });
+    assert.match(text, words);
+    assert.ok(!text.includes('sk-bad'));
+    assert.strictEqual(data.keyProblem, true);
+    assert.strictEqual(data.understood, true);
+  }
+});
+
+test('other AI failures with a visitor key still get the normal fallback', async () => {
+  fakeAi = async () => {
+    throw Object.assign(new Error('LLM API answered 500'), { status: 500 });
+  };
+  const { data } = await chat({ message: 'blorp glorp', ai: { provider: 'gemini', apiKey: 'k' } });
+  assert.strictEqual(data.understood, false);
+  assert.strictEqual(data.keyProblem, undefined);
 });
 
 test('the AI saying it did not recognise the topic counts as not understood', async () => {
@@ -180,7 +221,7 @@ test('odd inputs (an emoji, only punctuation, only digits) reach the AI as writt
       aiCalls.length = 0;
       const { status, text } = await chat({ message, learnerMode });
       assert.strictEqual(status, 200, message);
-      assert.deepStrictEqual(aiCalls[0], [message, [], learnerMode], message);
+      assert.deepStrictEqual(aiCalls[0], [message, [], learnerMode, null], message);
       assert.strictEqual(text, 'An AI answer.', message);
     }
   }

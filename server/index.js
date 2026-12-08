@@ -25,19 +25,54 @@ try {
   console.error('Predicted replies not loaded:', err.message);
 }
 
-// ---- AI replies (Claude) ----
-// Only when LLM_API_KEY is set; loaded safely like the predicted replies.
+// ---- AI replies (Claude, or the visitor's choice of AI with their own key) ----
+// Loaded safely like the predicted replies. Used when LLM_API_KEY is set, or when the visitor gave a key in Settings.
 /**
- * Asks Claude for Alexander's reply (see llmReply.js), or null when LLM_API_KEY isn't set or llmReply.js failed to load.
- * @type {((message: string, history?: object[], learnerMode?: boolean) => Promise<{ reply: string, sources: string[], mood: string, recognisedTopic: boolean }>) | null}
+ * Asks the AI for Alexander's reply (see llmReply.js), or null when llmReply.js failed to load.
+ * @type {((message: string, history?: object[], learnerMode?: boolean, visitorAi?: VisitorAi | null) => Promise<{ reply: string, sources: string[], mood: string, recognisedTopic: boolean }>) | null}
  */
 let getLlmReply = null;
-if (process.env.LLM_API_KEY) {
-  try {
-    ({ getLlmReply } = require('./llmReply'));
-  } catch (err) {
-    console.error('AI replies not loaded:', err.message);
-  }
+/** The AIs a visitor can choose, by id: `{ label, model }` (llmReply.js PROVIDERS). */
+let aiProviders = {};
+try {
+  ({ getLlmReply, PROVIDERS: aiProviders = { claude: { label: 'Claude' } } } = require('./llmReply'));
+} catch (err) {
+  console.error('AI replies not loaded:', err.message);
+}
+/** Whether the server has its own AI key (read once at startup). */
+const SERVER_HAS_AI_KEY = Boolean(process.env.LLM_API_KEY);
+
+/**
+ * The AI and API key a visitor chose in Settings.
+ * @typedef {object} VisitorAi
+ * @property {string} provider Which AI: a key of llmReply.js PROVIDERS ('claude', 'chatgpt', 'gemini').
+ * @property {string} apiKey The visitor's own key for it. Passed straight to that AI; never stored or logged.
+ */
+
+/**
+ * Checks the `ai` part of a chat request. Anything odd (unknown AI, missing or strange key) counts as no choice,
+ * so the server's own AI (if any) answers instead.
+ * @param {unknown} ai The request's `ai` field.
+ * @returns {VisitorAi | null} The cleaned choice, or null.
+ */
+function readVisitorAi(ai) {
+  if (!ai || typeof ai !== 'object' || !Object.hasOwn(aiProviders, ai.provider)) return null;
+  const apiKey = typeof ai.apiKey === 'string' ? ai.apiKey.trim() : '';
+  if (!apiKey || apiKey.length > 500 || /\s/.test(apiKey)) return null;
+  return { provider: ai.provider, apiKey };
+}
+
+/**
+ * What to tell a visitor whose own API key the AI turned down, or null if the failure wasn't about their key.
+ * @param {Error & { status?: number }} err What getLlmReply threw.
+ * @param {VisitorAi} visitorAi The visitor's choice.
+ * @returns {string | null} A short explanation pointing them to Settings.
+ */
+function visitorKeyProblem(err, visitorAi) {
+  const name = aiProviders[visitorAi.provider].label;
+  if (err.status === 401 || err.status === 403) return `${name} did not accept your API key, so I cannot ask it. Check the key in Settings.`;
+  if (err.status === 429) return `${name} says your API key is out of credit or sending too many messages. Try again later, or check your account.`;
+  return null;
 }
 
 // ---- Swearing ----
@@ -172,7 +207,8 @@ function findDialogueMatch(normalizedMessage, dialogue) {
 }
 /**
  * POST /api/chat: Alexander's reply to a message.
- * Body: `{ message, history?, device?, learnerMode?, scenario?, moment? }`; only `message` is required.
+ * Body: `{ message, history?, device?, learnerMode?, ai?, scenario?, moment? }`; only `message` is required. `ai` is the
+ * visitor's own `{ provider, apiKey }` from Settings (see readVisitorAi); a key that AI turns down gets an explanation (`keyProblem: true`).
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
  * from the matching dialogue node, a predicted reply or the fallback.
  * Text may contain **bold** and *italic*; a predicted reply may add `embed` (`{ kind: 'audio' | 'video', src, title, credit, page }` or `{ kind: 'spotify', id, title }`, never with learnerMode). 400 if the message is empty, 500 if the data can't be read.
@@ -188,6 +224,8 @@ app.post('/api/chat', async (req, res) => {
       moment = null
     } = req.body;
     const learnerMode = learnerModeSent === true; // only a real true, so "yes" or "false" can't switch Student mode on
+    const visitorAi = readVisitorAi(req.body.ai);
+    const aiOn = Boolean(getLlmReply) && (SERVER_HAS_AI_KEY || Boolean(visitorAi));
   if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Please enter a message before sending.' });
     }
@@ -244,7 +282,7 @@ app.post('/api/chat', async (req, res) => {
       }
     }
     // A stand-in like "that's all I'll say on that" gives way to the AI when it's on, since the AI can say more.
-    if (predicted && predicted.preferAi && getLlmReply) predicted = null;
+    if (predicted && predicted.preferAi && aiOn) predicted = null;
 
     if (predicted) {
       return res.json({
@@ -266,9 +304,9 @@ app.post('/api/chat', async (req, res) => {
     // Nothing matched: ask the AI. In Student mode it cites sources and declines anything they don't record.
     // It gets the message as written, swearing included, and scolds it itself (llmReply.js PLAY_RULES).
     // Any failure (no network, refusal, bad output) falls through to the fallback below.
-    if (getLlmReply) {
+    if (aiOn) {
       try {
-        const ai = await getLlmReply(message, history, learnerMode);
+        const ai = await getLlmReply(message, history, learnerMode, visitorAi);
         return res.json({
           messages: buildBubbles(ai.reply, device),
           timestamp,
@@ -284,7 +322,26 @@ app.post('/api/chat', async (req, res) => {
           context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
         });
       } catch (err) {
-        console.error('AI reply failed:', err.message);
+        console.error('AI reply failed:', err.message); // the message never contains the key
+        // The visitor's own key was turned down: say so, rather than the usual "I don't know" fallback.
+        const keyProblem = visitorAi && visitorKeyProblem(err, visitorAi);
+        if (keyProblem) {
+          return res.json({
+            messages: buildBubbles(keyProblem, device),
+            timestamp,
+            portraitMood: 'thoughtful',
+            factStatus: 'uncertain_or_disputed',
+            sourceTraditions: [],
+            pronunciations: [],
+            artifact: null,
+            sources: [],
+            embed: null,
+            understood: true, // not the visitor's question at fault, so no topic buttons
+            keyProblem: true,
+            suggestedReplies: [],
+            context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
+          });
+        }
       }
     }
     const fallbackNode = dialogue.fallback || {};

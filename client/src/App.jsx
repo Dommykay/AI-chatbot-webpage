@@ -14,6 +14,9 @@ const LOW_DETAIL_KEY = 'lowDetail';
 const STUDENT_KEY = 'studentMode';
 const READABLE_FONT_KEY = 'readableFont';
 const TIMESTAMPS_KEY = 'showTimestamps';
+const AI_MODEL_KEY = 'aiModel';
+// The visitor's own API key: kept for this tab only, like everything else here, and gone when it closes.
+const API_KEY_KEY = 'apiKey';
 
 /**
  * Reads the chat saved for this tab.
@@ -78,6 +81,10 @@ export default function App() {
   const [readableFont, setReadableFont] = useState(() => loadSetting(READABLE_FONT_KEY));
   // On to start (unlike the others); hides the sent time under each bubble when off.
   const [showTimestamps, setShowTimestamps] = useState(() => sessionStorage.getItem(TIMESTAMPS_KEY) !== 'false');
+  // Which AI answers what the written replies don't cover (aiModels.js); only used with the visitor's own key.
+  const [aiModel, setAiModel] = useState(() => sessionStorage.getItem(AI_MODEL_KEY) || 'claude');
+  // The visitor's own key for that AI; empty means the site's own AI (if the server has one).
+  const [apiKey, setApiKey] = useState(() => sessionStorage.getItem(API_KEY_KEY) || '');
 
   const hasChat = messages.length > 0;
 
@@ -110,15 +117,24 @@ export default function App() {
   }, [showTimestamps]);
 
   useEffect(() => {
+    sessionStorage.setItem(AI_MODEL_KEY, aiModel);
+  }, [aiModel]);
+
+  useEffect(() => {
+    sessionStorage.setItem(API_KEY_KEY, apiKey);
+  }, [apiKey]);
+
+  useEffect(() => {
     sessionStorage.setItem(CHAT_KEY, JSON.stringify(messages));
   }, [messages]);
 
   // The only place a reply is fetched: runs whenever a question is waiting.
-  // Flipping Student mode while waiting re-asks in the new mode; the cancelled answer is dropped, so only one lands.
+  // Flipping Student mode (or changing the AI) while waiting re-asks; the cancelled answer is dropped, so only one lands.
   useEffect(() => {
     if (!isTyping) return;
     let cancelled = false;
-    getReply(messages, studentMode).then((reply) => {
+    const ai = apiKey.trim() ? { provider: aiModel, apiKey: apiKey.trim() } : null;
+    getReply(messages, studentMode, ai).then((reply) => {
       if (cancelled) return;
       setMessages((prev) => {
         const { offerTopics: replyAsksForTopics, ...botReply } = reply;
@@ -134,7 +150,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [isTyping, messages, studentMode]);
+  }, [isTyping, messages, studentMode, aiModel, apiKey]);
 
   /**
    * Asks a question from the chat page; the reply effect above fetches the answer.
@@ -207,6 +223,10 @@ export default function App() {
         onStudentModeChange={setStudentMode}
         showTimestamps={showTimestamps}
         onShowTimestampsChange={setShowTimestamps}
+        aiModel={aiModel}
+        onAiModelChange={setAiModel}
+        apiKey={apiKey}
+        onApiKeyChange={setApiKey}
         onBack={closeSettings}
       />
     );

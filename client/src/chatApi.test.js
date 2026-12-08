@@ -44,6 +44,15 @@ describe('getReply', () => {
     expect(JSON.parse(options.body)).toEqual({ message: 'Tell me about your horse', history: conversation.slice(0, 2), learnerMode: true });
   });
 
+  it('sends the AI and key chosen in Settings, and leaves them out when there is none', async () => {
+    const fetch = answerWith({ messages: ['Hi.'] });
+    vi.stubGlobal('fetch', fetch);
+    await ask(conversation, false, { provider: 'gemini', apiKey: 'my-key' });
+    await ask(conversation, false);
+    expect(JSON.parse(fetch.mock.calls[0][1].body).ai).toEqual({ provider: 'gemini', apiKey: 'my-key' });
+    expect('ai' in JSON.parse(fetch.mock.calls[1][1].body)).toBe(false);
+  });
+
   it('joins the bubbles and turns sources into their titles', async () => {
     vi.stubGlobal('fetch', answerWith({
       messages: ['One.', 'Two.'],
