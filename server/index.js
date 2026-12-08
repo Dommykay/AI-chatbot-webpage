@@ -40,6 +40,16 @@ if (process.env.LLM_API_KEY) {
   }
 }
 
+// ---- Swearing ----
+// Loaded safely too: if it breaks, nothing counts as swearing and the chat carries on.
+/** Spots swearing so Alexander can scold it (not in Student mode) and the matchers can ignore it. See profanity.js. */
+let profanity = { isProfane: () => false, withoutProfanity: (text) => text, scold: (reply) => reply, onlyRebuke: () => '' };
+try {
+  profanity = require('./profanity');
+} catch (err) {
+  console.error('Profanity check not loaded:', err.message);
+}
+
 const app = express();
 const PORT = 3002;
 app.use(cors());
@@ -176,12 +186,21 @@ app.post('/api/chat', async (req, res) => {
       return res.status(400).json({ error: 'Please enter a message before sending.' });
     }
 
-    const cleanedMessage = normalizeInput(message);
+    // Swearing is scolded in playful mode, and left out of the matching so the question underneath is still found.
+    const swore = profanity.isProfane(message);
+    const scolding = swore && !learnerMode;
+    const matchMessage = profanity.withoutProfanity(message);
+    const matchHistory = Array.isArray(history)
+      ? history.map((entry) => (entry && typeof entry.text === 'string' ? { ...entry, text: profanity.withoutProfanity(entry.text) } : entry))
+      : [];
+    const onlySwearing = !matchMessage; // nothing left to answer, so skip straight to the fallback
+
+    const cleanedMessage = normalizeInput(matchMessage);
     const dialogue = loadJSON('dialogue.json');
     const sources = loadJSON('sources.json');
     const timestamp = new Date().toISOString();
 
-    const matchedNode = findDialogueMatch(cleanedMessage, dialogue);
+    const matchedNode = onlySwearing ? null : findDialogueMatch(cleanedMessage, dialogue);
 
     if (matchedNode) {
       const baseText = Array.isArray(matchedNode.messages)
@@ -189,7 +208,8 @@ app.post('/api/chat', async (req, res) => {
         : matchedNode.text || '';
 
       const followUp = matchedNode.followUpQuestion || 'Would you like to hear more?';
-      const combinedText = `${baseText} ${followUp}`.trim();
+      const answerText = `${baseText} ${followUp}`.trim();
+      const combinedText = scolding ? profanity.scold(answerText) : answerText;
 
       const nodeSources = Array.isArray(matchedNode.sourceIds)
         ? matchedNode.sourceIds.map((id) => sources[id]).filter(Boolean)
@@ -210,9 +230,9 @@ app.post('/api/chat', async (req, res) => {
     }
     // ---- Predicted replies: only used when dialogue.json had no match ----
     let predicted = null;
-    if (USE_PREDICTED_REPLIES && getPredictedReply) {
+    if (USE_PREDICTED_REPLIES && getPredictedReply && !onlySwearing) {
       try {
-        predicted = getPredictedReply(message, history, learnerMode); // learnerMode = the Student mode switch
+        predicted = getPredictedReply(matchMessage, matchHistory, learnerMode); // learnerMode = the Student mode switch
       } catch (err) {
         console.error('Predicted replies failed:', err.message); // carry on to the fallback
       }
@@ -222,7 +242,7 @@ app.post('/api/chat', async (req, res) => {
 
     if (predicted) {
       return res.json({
-        messages: buildBubbles(predicted.reply, device),
+        messages: buildBubbles(scolding ? profanity.scold(predicted.reply, predicted.rebuke) : predicted.reply, device),
         timestamp,
         portraitMood: predicted.mood,
         factStatus: predicted.factStatus || 'uncertain_or_disputed',
@@ -238,6 +258,7 @@ app.post('/api/chat', async (req, res) => {
     }
 
     // Nothing matched: ask the AI. In Student mode it cites sources and declines anything they don't record.
+    // It gets the message as written, swearing included, and scolds it itself (llmReply.js PLAY_RULES).
     // Any failure (no network, refusal, bad output) falls through to the fallback below.
     if (getLlmReply) {
       try {
@@ -261,10 +282,11 @@ app.post('/api/chat', async (req, res) => {
       }
     }
     const fallbackNode = dialogue.fallback || {};
-    const fallbackBody = Array.isArray(fallbackNode.messages)
+    const fallbackText = Array.isArray(fallbackNode.messages)
       ? fallbackNode.messages.join(' ')
       : fallbackNode.text ||
-        "My scribes kept orders and marches, not every rumor—and I won't guess where the ink runs dry."
+        "My scribes kept orders and marches, not every rumor—and I won't guess where the ink runs dry.";
+    const fallbackBody = scolding ? profanity.onlyRebuke() : fallbackText;
     return res.json({
       messages: buildBubbles(fallbackBody, device),
       timestamp,

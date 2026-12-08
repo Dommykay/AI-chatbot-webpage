@@ -248,6 +248,7 @@ for (const [id, response] of Object.entries(responses)) {
   checkMarks(response.reply, id);
   (response.variants || []).forEach((variant, i) => checkMarks(variant, `${id} variant ${i + 1}`));
   if (response.more) checkMarks(response.more, `${id} more`);
+  if (response.rebuke) checkMarks(response.rebuke, `${id} rebuke`);
   if (response.student) {
     checkMarks(response.student.reply, `${id} (student)`);
     for (const source of response.student.sources) checkMarks(source, `${id} source`);
@@ -282,7 +283,7 @@ for (const [id, response] of Object.entries(responses)) {
 /** Ancient writers that only Student mode may name: playful answers are not a source and shouldn't look like one. */
 const SOURCE_NAMES = /\b(Arrian|Plutarch|Diodorus|Livy|Suetonius|Polybius|Herodotus|Strabo|Curtius)\b/;
 for (const [id, response] of Object.entries(responses)) {
-  for (const version of [response.reply, ...(response.variants || []), response.more || '']) {
+  for (const version of [response.reply, ...(response.variants || []), response.more || '', response.rebuke || '']) {
     if (SOURCE_NAMES.test(version)) fail(`${id}: a playful answer names a source (${version.match(SOURCE_NAMES)[0]}); citations are for Student mode only`);
   }
 }
@@ -324,6 +325,30 @@ if (!studentMore || studentMore.id !== 'nothing-more' || studentMore.sources.len
 if (!NOTHING_MORE.offerTopics) fail('NOTHING_MORE should offer topic buttons');
 const greetings = new Set(Array.from({ length: 40 }, () => getPredictedReply('Hello').reply));
 if (greetings.size < 2) fail('asking "Hello" 40 times always gave the same answer');
+
+// ---- 9. swearing ----
+console.log('9. Swearing is spotted (even disguised), innocent words are not, and every rebuke can go in front of a reply');
+const profanity = require('../profanity');
+const profanityList = require('../data/profanity.json');
+const SWEARING = ['what the fuck', 'F*CK this', 'sh1t', '$hit', 'fuuuck', 'you dickhead', 'fking hell', 'a$$', 'wtf', 'bullshit', 's**t', 'f***'];
+const INNOCENT = ['assassin', 'class', 'cocky', 'Dickens', 'pricked my finger', 'the battle was bloody', 'is there a hell', '**hello**', '*it*', 'Scunthorpe', 'assistant', 'cocktail', 'Tell me about Issus', 'Hephaestion', 'I passed my exam'];
+for (const text of SWEARING) if (!profanity.isProfane(text)) fail(`swearing not spotted: "${text}"`);
+for (const text of INNOCENT) if (profanity.isProfane(text)) fail(`innocent message counted as swearing: "${text}"`);
+if (profanity.withoutProfanity('what the f*** is your horse called?') !== 'what the is your horse called?') fail('withoutProfanity did not take out the swear word');
+const swornAt = getPredictedReply(profanity.withoutProfanity('what the fuck is your horse called'));
+if (!swornAt || swornAt.id !== 'bucephalus') fail('a question with swearing taken out no longer found its answer');
+if (!swornAt || !swornAt.rebuke) fail("getPredictedReply lost the topic's rebuke");
+/** A rebuke goes in front of the reply, so it must be a finished sentence (index.js splits bubbles at sentence ends). */
+const ENDS_SENTENCE = /[.!?]$/;
+for (const [id, response] of Object.entries(responses)) {
+  if (response.rebuke && !ENDS_SENTENCE.test(response.rebuke)) fail(`${id}: rebuke must end with . ! or ?`);
+}
+for (const line of [...profanityList.rebukes, ...profanityList.onlyRebukes]) {
+  checkMarks(line, 'profanity.json rebuke');
+  if (!ENDS_SENTENCE.test(line)) fail(`profanity.json rebuke must end with . ! or ?: "${line}"`);
+}
+const withRebuke = Object.values(responses).filter((response) => response.rebuke).length;
+console.log(`   (${withRebuke} of ${Object.keys(responses).length} topics have their own rebuke; the rest get a general one)`);
 
 console.log(problems === 0 ? '\nAll good ✓' : `\n${problems} problem(s) found`);
 process.exit(problems === 0 ? 0 : 1);
