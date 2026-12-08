@@ -63,7 +63,8 @@ function readVisitorAi(ai) {
 }
 
 /**
- * What to tell a visitor whose own API key the AI turned down, or null if the failure wasn't about their key.
+ * What to tell a visitor whose own API key the AI turned down or answered with an error, or null when the AI gave no error
+ * status (network trouble, a refusal, an unusable answer), which gets the usual fallback.
  * @param {Error & { status?: number }} err What getLlmReply threw.
  * @param {VisitorAi} visitorAi The visitor's choice.
  * @returns {string | null} A short explanation pointing them to Settings.
@@ -72,7 +73,9 @@ function visitorKeyProblem(err, visitorAi) {
   const name = aiProviders[visitorAi.provider].label;
   if (err.status === 401 || err.status === 403) return `${name} did not accept your API key, so I cannot ask it. Check the key in Settings.`;
   if (err.status === 429) return `${name} says your API key is out of credit or sending too many messages. Try again later, or check your account.`;
-  return null;
+  // Any other error the AI sent back (e.g. 404: that model isn't open to this key), so the visitor isn't left guessing.
+  if (typeof err.status === 'number') return `${name} sent back an error (${err.status}), so I cannot ask it. Check that your key can use ${name}'s API, or try again later.`;
+  return null; // no answer from the AI at all, or an unusable one: the usual fallback
 }
 
 // ---- Swearing ----

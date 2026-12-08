@@ -201,9 +201,18 @@ test('a key the chosen AI turns down gets an explanation naming it, not the fall
   }
 });
 
-test('other AI failures with a visitor key still get the normal fallback', async () => {
+test('other API errors with a visitor key are named too, so the visitor knows the AI was reached', async () => {
   fakeAi = async () => {
-    throw Object.assign(new Error('LLM API answered 500'), { status: 500 });
+    throw Object.assign(new Error('LLM API answered 404'), { status: 404 });
+  };
+  const { data, text } = await chat({ message: 'blorp glorp', ai: { provider: 'gemini', apiKey: 'k' } });
+  assert.ok(text.startsWith("Gemini sent back an error (404)"), text);
+  assert.strictEqual(data.keyProblem, true);
+});
+
+test('AI failures without an error status (network, unusable answer) still get the normal fallback', async () => {
+  fakeAi = async () => {
+    throw new Error('LLM sent no text');
   };
   const { data } = await chat({ message: 'blorp glorp', ai: { provider: 'gemini', apiKey: 'k' } });
   assert.strictEqual(data.understood, false);
