@@ -66,10 +66,39 @@ async function chat(body) {
 const versionsOf = (id) => [responses[id].reply, ...(responses[id].variants || [])];
 
 test('an empty or missing message is refused with 400', async () => {
-  for (const body of [{}, { message: '' }, { message: '   ' }, { message: 42 }]) {
+  const bodies = [
+    {}, { message: '' }, { message: '   ' }, { message: 42 }, { message: null }, { message: ['hi'] }, { message: { a: 1 } }, { message: true },
+    // The page sends `message`; a body using `text` instead has no message at all.
+    { text: 123 }, { text: null }, { text: '' }, { text: '   ' }, { text: 'hello' },
+  ];
+  for (const body of bodies) {
     const { status, data } = await chat(body);
     assert.strictEqual(status, 400, JSON.stringify(body));
     assert.match(data.error, /enter a message/);
+  }
+  assert.strictEqual(aiCalls.length, 0);
+});
+
+test('a body that is not valid JSON gets a short JSON error, not an HTML page with file paths', async () => {
+  for (const body of ['{bad json', 'null', '"hello"']) {
+    const res = await fetch(`${base}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+    assert.strictEqual(res.status, 400, body);
+    assert.deepStrictEqual(await res.json(), { error: 'The request could not be read.' }, body);
+  }
+});
+
+test('Student mode switches on only for a real true, not for "yes" or "false"', async () => {
+  for (const learnerMode of ['yes', 'false', 1]) {
+    const { text } = await chat({ message: 'Tell me about your horse', learnerMode });
+    assert.ok(versionsOf('bucephalus').includes(text), `${learnerMode}: ${text}`);
+  }
+});
+
+test('a broken history is ignored rather than crashing the reply', async () => {
+  for (const history of ['nope', [null, 5, { from: 'user' }]]) {
+    const { status, text } = await chat({ message: 'Tell me about your horse', history });
+    assert.strictEqual(status, 200);
+    assert.ok(versionsOf('bucephalus').includes(text), text);
   }
 });
 
@@ -143,6 +172,36 @@ test('when the AI fails, the fallback answers and counts as not understood', asy
   assert.strictEqual(status, 200);
   assert.strictEqual(data.understood, false);
   assert.ok(data.messages.length > 0);
+});
+
+test('odd inputs (an emoji, only punctuation, only digits) reach the AI as written, in both modes', async () => {
+  for (const learnerMode of [false, true]) {
+    for (const message of ['🙂', '?!?!?', '1234567890']) {
+      aiCalls.length = 0;
+      const { status, text } = await chat({ message, learnerMode });
+      assert.strictEqual(status, 200, message);
+      assert.deepStrictEqual(aiCalls[0], [message, [], learnerMode], message);
+      assert.strictEqual(text, 'An AI answer.', message);
+    }
+  }
+});
+
+test('odd inputs with the AI down get the fallback, counted as not understood', async () => {
+  fakeAi = async () => {
+    throw new Error('network down');
+  };
+  for (const message of ['🙂', '?!?!?', '1234567890']) {
+    const { status, data } = await chat({ message });
+    assert.strictEqual(status, 200, message);
+    assert.strictEqual(data.understood, false, message);
+    assert.ok(data.messages.length > 0, message);
+  }
+});
+
+test('a repeated greeting is still a greeting', async () => {
+  const { text } = await chat({ message: 'Hello hello hello hello hello hello hello!' });
+  assert.ok(versionsOf('greeting').includes(text), text);
+  assert.strictEqual(aiCalls.length, 0);
 });
 
 test('"tell me more" with nothing more written lets the AI answer instead of "that is all"', async () => {

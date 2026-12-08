@@ -54,6 +54,11 @@ const app = express();
 const PORT = 3002;
 app.use(cors());
 app.use(express.json());
+/** A body that isn't valid JSON (or is too big) gets a short JSON error instead of Express's HTML page, which shows file paths. */
+app.use((err, req, res, next) => {
+  if (!err.type) return next(err); // only body-parser's errors carry a type
+  res.status(err.status || 400).json({ error: 'The request could not be read.' });
+});
 /**
  * Reads and parses a JSON file from server/data. Read on every request, so edits show up without a restart.
  * @param {string} filename File name inside server/data, e.g. 'dialogue.json'.
@@ -178,10 +183,11 @@ app.post('/api/chat', async (req, res) => {
       message,
       history = [],
       device = 'desktop',
-      learnerMode = false,
+      learnerMode: learnerModeSent,
       scenario = null,
       moment = null
     } = req.body;
+    const learnerMode = learnerModeSent === true; // only a real true, so "yes" or "false" can't switch Student mode on
   if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Please enter a message before sending.' });
     }
