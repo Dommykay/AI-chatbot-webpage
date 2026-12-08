@@ -26,3 +26,7 @@ dist-ssr
 # Dominic's files
 /Program guidance/DK Reference
 Rubric.html
+
+# Local start/stop helpers
+/start-servers.cmd
+/stop-servers.cmd
