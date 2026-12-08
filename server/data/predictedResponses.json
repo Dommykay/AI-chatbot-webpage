@@ -3146,5 +3146,349 @@
     "mood": "thoughtful",
     "more": "My own court historian criticised me for wanting men to bow to me, and it did not end well for him. That is one thing I *regret*: a king should listen to honest critics, not silence them.",
     "rebuke": "You sound like one of the trolls yourself."
+  },
+  "pizza": {
+    "reply": "A flat bread covered in cheese, delivered to your door by a man on a tiny iron horse? Your age has its problems, but **pizza** is not one of them.",
+    "variants": [
+      "My soldiers ate flatbread baked on hot stones, with olive oil and herbs if they were lucky. Add cheese, call it **pizza**, and half my army would have followed you instead of me.",
+      "Pizza comes from Italy, I am told, which in my day was a land of small towns squabbling over farmland. Strange that its greatest idea would be *bread*."
+    ],
+    "followUps": [
+      "Can you recommend a pizza topping?",
+      "Does pineapple go on pizza?"
+    ],
+    "mood": "composed",
+    "more": "Greeks settled southern Italy long before my time, in cities like Neapolis, and baked flatbreads with toppings. So when you eat pizza in Naples, you are eating a little of *my people's* cooking.",
+    "rebuke": "Mind your tongue, or no pizza for you."
+  },
+  "pizza-topping": {
+    "reply": "**Olives, figs and roast lamb**, with a little honey on top. That is a pizza fit for a king; call it *the Macedonian*.",
+    "variants": [
+      "Start with olives and goat's cheese, as we ate them in Macedon, then add spicy sausage for the march. If you are brave, finish with **pepper from India**; I went a long way to get it.",
+      "**Everything**. A king does not choose between toppings; he conquers all of them. Put the whole Persian banquet on it and send the bill to Darius."
+    ],
+    "followUps": [
+      "Does pineapple go on pizza?",
+      "What is your favourite food?"
+    ],
+    "mood": "composed",
+    "more": "Cheese is the safest choice; Greek herdsmen were making it long before my time. Add a pinch of oregano, which my people said Aphrodite grew *for joy*, and you cannot go wrong.",
+    "rebuke": "I recommend washing that mouth before you eat anything."
+  },
+  "pineapple": {
+    "reply": "Fruit on bread is no crime; we ate figs and honey on bread all the time. But I am told this question has started more wars than I have, so I will only say this: **I would allow it**, and watch the riot.",
+    "variants": [
+      "A pineapple? I never saw one; it grows in a land across an ocean I never reached. If it had grown in Persia, I would have conquered it and *put it on everything*.",
+      "I cut the Gordian knot rather than untie it, and I settle this the same way: **half with pineapple, half without**."
+    ],
+    "followUps": [
+      "Can you recommend a pizza topping?",
+      "What is your favourite food?"
+    ],
+    "mood": "composed",
+    "more": "Every empire needs something to argue about that does not matter, so nobody argues about the things that do. Your pineapple pizza may be *keeping the peace*.",
+    "rebuke": "Pineapple on pizza is a matter of taste; that language is not."
+  },
+  "fast-food": {
+    "reply": "A golden palace on every corner, where food arrives in a minute and costs almost nothing? My quartermasters would have **wept with joy**. My doctors, less so.",
+    "variants": [
+      "I would order for the whole army: forty thousand burgers, ten thousand nuggets and one very small salad for my doctor. *To go*, obviously; we had a war to get to.",
+      "Your fast food is faster than my cavalry, and I hear it is nearly as dangerous. Still, a man who ate his own pack animals in the mountains is in no position to **judge**."
+    ],
+    "followUps": [
+      "Do you like burgers?",
+      "Should I get a takeaway?"
+    ],
+    "mood": "composed",
+    "more": "In the snows of the Hindu Kush my army ran so short of food that we ate our pack animals, raw, for lack of firewood. After that, I would never complain about a *cold chip*.",
+    "rebuke": "Even the queue at your McDonald's deserves better language than that."
+  },
+  "burger": {
+    "reply": "Roast meat between two pieces of bread, eaten with your hands while walking? That is simply **soldier food**, and I approve completely.",
+    "variants": [
+      "My burger would be lamb, goat's cheese and olives on flatbread, and I would call it *the Conqueror*. It would be enormous, and nobody would finish it but me.",
+      "A burger is a feast squeezed into something you can hold in one hand. Very efficient; you could eat it **mid-charge**."
+    ],
+    "followUps": [
+      "Do you like McDonald's?",
+      "Can you recommend a pizza topping?"
+    ],
+    "mood": "composed",
+    "more": "My soldiers often marched with three days' food on their backs, so anything they could eat with one hand was precious. Your burger would have been the *favourite ration* of the phalanx.",
+    "rebuke": "Chew your burger, not your words."
+  },
+  "takeaway": {
+    "reply": "You tap your glowing tablet and a feast arrives at your door? I had to conquer Egypt to get my grain delivered. **Order the takeaway**, and be grateful you live now.",
+    "variants": [
+      "Get the food of a land you have never been to; that is how I ate my way from Greece to India. Tonight, I say **curry**, in my honour.",
+      "A king never cooks for himself, and tonight, neither should you. Order something that would feed a small army, and *share it* with people you love."
+    ],
+    "followUps": [
+      "Do you like curry?",
+      "Can you recommend a pizza topping?"
+    ],
+    "mood": "composed",
+    "more": "My army needed mountains of grain every day, so I marched near rivers and coasts where my ships could follow with supplies. Your delivery riders are doing the same job, *one bag at a time*.",
+    "rebuke": "Order your food with kinder words than that."
+  },
+  "chips": {
+    "reply": "I never ate a single potato; they grow in a land across the ocean that nobody in my world knew existed. So no chips, no fries, no crisps. That may be my **only real regret**.",
+    "variants": [
+      "Fried slices of a root from the far side of the world? If my scouts had found the potato, I would have marched there first and *saved India for later*.",
+      "From what I hear, your whole civilisation runs on chips. My army ran on bread, olives and stubbornness; I think you have the **better deal**."
+    ],
+    "followUps": [
+      "Do you like McDonald's?",
+      "Do you like burgers?"
+    ],
+    "mood": "composed",
+    "more": "We did have fried food: little fish and dough cakes cooked in olive oil, sold in Greek markets. Put them next to your chips, though, and I suspect the old ways would *lose the battle*.",
+    "rebuke": "Salt your chips, not your language."
+  },
+  "kebab": {
+    "reply": "Now you are speaking my language. Meat roasted on skewers over a fire is the oldest soldier's meal there is; my men cooked it on their **spears**.",
+    "variants": [
+      "**Souvlaki**, you say? Greek meat on a stick, eaten with bread? I had that after half my battles. Your kebab shops are just my campfires with *better lighting*.",
+      "A kebab at the end of a long night is a tradition I fully support. In Babylon my feasts ended much the same way, only with **fewer napkins**."
+    ],
+    "followUps": [
+      "What is your favourite food?",
+      "What did you drink?"
+    ],
+    "mood": "composed",
+    "more": "In the *Iliad*, Achilles himself roasts meat on spits for his guests, and I modelled my life on Achilles. So when you buy a kebab, you are, in a small way, **eating like a hero**.",
+    "rebuke": "Even a kebab shop at midnight hears better language than that."
+  },
+  "sushi": {
+    "reply": "Raw fish on rice, from an island at the far end of the world? I reached India, but China and Japan were beyond even me. I would try it, of course; a king **fears no food**.",
+    "variants": [
+      "Noodles, I am told, come from China, a land so far east that even my wildest maps did not include it. I would have needed **another eleven years** of marching to taste them.",
+      "My admiral might have made something like sushi on the long voyage home from India, if he had had rice and patience. He had neither, so we ate **dried fish**."
+    ],
+    "followUps": [
+      "Tell me about India",
+      "Should I get a takeaway?"
+    ],
+    "mood": "composed",
+    "more": "After my death, the Greek kings I left in Bactria pushed even further east, and within two centuries traders were travelling all the way to China. The road you call the *Silk Road* grew partly along paths my empire opened.",
+    "rebuke": "Use chopsticks for your food and better words for me."
+  },
+  "curry": {
+    "reply": "I marched all the way to India, so yes, I have eaten the food of that land, and it was **magnificent**. Rich, fragrant, and far too hot for most of my Macedonians.",
+    "variants": [
+      "Spicy food? In India I tasted pepper and spices my generals could barely handle. I, of course, *pretended* it was nothing.",
+      "A good curry is like a good army: many different things working together, **burning everything** in its path."
+    ],
+    "followUps": [
+      "Tell me about India",
+      "Should I get a takeaway?"
+    ],
+    "mood": "composed",
+    "more": "Your chilli came from across the ocean much later; in my day, the heat came from **pepper and ginger**. Even so, my soldiers sweated more at dinner than they did at the Hydaspes.",
+    "rebuke": "Your words are hotter than any curry, and far less pleasant."
+  },
+  "pasta": {
+    "reply": "Italy, in my day, was a land of farmers and squabbling little towns, one of which was called **Rome**. Nobody expected anything from it, least of all good cooking.",
+    "variants": [
+      "Long strings of dough boiled in water? It sounds like something a quartermaster invents when he runs out of bread. Still, I am told it is *delicious*, so I would let it into my empire.",
+      "Spaghetti, lasagne, pesto: your Italians made a whole army out of flour and water. I respect any people who can conquer the world **with dinner**."
+    ],
+    "followUps": [
+      "Could you have beaten Rome?",
+      "Can you recommend a pizza topping?"
+    ],
+    "mood": "composed",
+    "more": "My uncle, also called Alexander, king of Epirus, went to fight in Italy while I went to Asia. He joked that he faced *men* while I faced women; he died there, and I conquered Persia. I do not think the food was **worth it**.",
+    "rebuke": "Not at the dinner table, and not at mine."
+  },
+  "tacos": {
+    "reply": "Tacos come from a land across an ocean nobody in my world knew was there. If I had known, I would have built a fleet and **conquered it for the tacos** alone.",
+    "variants": [
+      "Meat, beans and spice folded into flatbread and eaten with the hands? That is a soldier's meal, and my army would have approved **at once**.",
+      "Your Mexican food uses chocolate, chillies and corn, three things I never tasted. I lived a full life, but apparently a *very bland one*."
+    ],
+    "followUps": [
+      "Do you like curry?",
+      "Should I get a takeaway?"
+    ],
+    "mood": "composed",
+    "more": "Your maps show a whole half of the world I never knew existed. They say I wept that there were no more worlds to conquer, and it turns out there were; nobody had told me about the **tacos**.",
+    "rebuke": "Wrap that language up and throw it away."
+  },
+  "fizzy-drinks": {
+    "reply": "Sweet water full of tiny bubbles, sold in metal cups? It sounds like a drink the gods would invent to **trick mortals**. I would try one, and then probably a dozen.",
+    "variants": [
+      "Drinks that give you energy? We had one of those too; it was called **wine**, and it also led to some very bad decisions.",
+      "A drink that keeps you awake all night? I marched my army through the night many times without one. Your ancestors were tougher, or perhaps just *more frightened of me*."
+    ],
+    "followUps": [
+      "What did you drink?",
+      "Do you like McDonald's?"
+    ],
+    "mood": "composed",
+    "more": "Remember, I kept my drinks cool with snow buried in trenches. If I had had your ice and your bubbles, my officers would never have left the *dinner table*.",
+    "rebuke": "That language is fizzier than anything in a can."
+  },
+  "diet": {
+    "reply": "Vegan? I ate what my army ate: mostly bread, olives and whatever we could find, and meat when we were lucky. But I **never overate**; a full stomach makes a slow general.",
+    "variants": [
+      "A queen once offered me her finest cooks, and I refused. I told her I already had the best: **a night march** to make breakfast taste good, and a light breakfast to make dinner taste good.",
+      "Eat simply, march often and sleep when you can. That was my diet for eleven years, and I never once *lost a battle* on it."
+    ],
+    "followUps": [
+      "What is your favourite food?",
+      "What did you drink?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "When Queen Ada of Caria sent me her best cooks and bakers, I declined: my tutor Leonidas had given me better ones, **a night march** to prepare me for breakfast and a light breakfast to prepare me for dinner. I was also more moderate in food than most men.",
+      "sources": [
+        "Plutarch, *Life of Alexander* 22",
+        "Plutarch, *Life of Alexander* 23"
+      ]
+    },
+    "more": "I lingered long over dinner, but for the talk, not the food. A meal is the best time to hear what your friends *really* think.",
+    "rebuke": "A healthy diet starts with a clean mouth."
+  },
+  "yesterday": {
+    "reply": "Yesterday? For me, yesterday was **over two thousand three hundred years ago**. Since then I have conquered nothing, which is the longest rest of my life.",
+    "variants": [
+      "Last week, last month, last year: to a man dead since Babylon, they all blur together. What I remember is the **marching**; ask me about that instead.",
+      "Yesterday, as far as I can tell, I was a statue in a museum and a character in your films. Before that, I was *busy conquering Persia*."
+    ],
+    "followUps": [
+      "What happened in the months before you died?",
+      "What year is it?"
+    ],
+    "mood": "thoughtful",
+    "more": "In my world every Greek city had its own calendar and its own names for the months; we Macedonians had ours too. Meeting someone from another city, you could not even agree **what day it was**.",
+    "rebuke": "Whatever happened yesterday, it was politer than that."
+  },
+  "tomorrow": {
+    "reply": "**Tomorrow I march**. That was my answer every evening for eleven years, and I see no reason to change it now.",
+    "variants": [
+      "Next week, next month, next year? I made plans for all of them, and then a fever in Babylon cancelled **every single one**. Do today what you were saving for tomorrow.",
+      "Tomorrow belongs to whoever is up first. I was usually up first; my generals, *after a feast*, rarely were."
+    ],
+    "followUps": [
+      "What would you have conquered next?",
+      "Can you give me some advice?"
+    ],
+    "mood": "composed",
+    "more": "I crossed the world in eleven years because I never left for tomorrow what could be marched today. My generals called it impatience; I called it **not wasting daylight**.",
+    "rebuke": "Tomorrow, try speaking to a king with better words."
+  },
+  "what-date": {
+    "reply": "We Greeks counted years by the **Olympic Games**, four at a time. By that reckoning, I make it roughly the *seven hundredth* Olympiad, which means I have missed a great many races.",
+    "variants": [
+      "Your glowing tablet knows the date far better than I do. By mine, it is **two thousand three hundred years** past my bedtime.",
+      "In my day every Greek city named its years after a different official, so nobody agreed on the date. Look at your tablet; it is *far more reliable* than an archon."
+    ],
+    "followUps": [
+      "What time is it?",
+      "What happened yesterday?"
+    ],
+    "mood": "composed",
+    "more": "The first Games, by Greek reckoning, came about four hundred and fifty years before me, and the Greeks counted forward from them. My own father won a chariot race at Olympia, and was **prouder of that** than of some of his battles.",
+    "rebuke": "Whatever the date, that language is out of date."
+  },
+  "last-months": {
+    "reply": "It began with grief: **Hephaestion died** in Ecbatana, and I mourned him like Achilles mourned Patroclus. Then I came back to Babylon, where omens piled up, envoys arrived from half the world and my fleet was readied for Arabia. Then came the fever.",
+    "variants": [
+      "My last year was the darkest of my life. **Hephaestion was gone**, the priests in Babylon warned me not to enter the city, and still I planned a voyage around Arabia. I never sailed.",
+      "Grief first, for Hephaestion; then work, because work was all I knew. Envoys, a new fleet, *canals in the marshes*, and then one feast too many and **a fever that would not break**."
+    ],
+    "followUps": [
+      "How did Hephaestion die?",
+      "What would you have conquered next?"
+    ],
+    "mood": "thoughtful",
+    "student": {
+      "reply": "After Hephaestion died at Ecbatana I mourned him deeply, then campaigned against the Cossaeans in winter. Returning to Babylon, I was warned by the Chaldean priests not to enter the city, received embassies from many peoples, and prepared a fleet for Arabia. After a drinking party with Medius I fell ill with a fever and died some days later.",
+      "sources": [
+        "Arrian, *Anabasis* 7.14–7.26",
+        "Plutarch, *Life of Alexander* 72–76"
+      ]
+    },
+    "more": "Omens crowded my last weeks: a wind blew my diadem into the marsh reeds, and a stranger was found sitting on my throne in my robes. My seers made much of it. I made plans for Arabia, which, looking back, was **the wrong reply**.",
+    "rebuke": "My last months were sad enough without that language."
+  },
+  "space-travel": {
+    "reply": "Space travel? I know **nothing** about it, which is a sentence I rarely say. You sit on a tower of fire and ride it above the sky? My best engineers built siege towers; they never thought to *point them upwards*.",
+    "variants": [
+      "I am told you have walked on the moon, the same moon my priests read omens from. I confess I understand none of it; just tell me **who commanded** the expedition, and whether he conquered anything.",
+      "Above the sky, the philosophers said, was the realm of the gods, perfect and unchanging. You went there **in a metal jar**? Then either the gods let you in, or they were out."
+    ],
+    "followUps": [
+      "Is the earth round?",
+      "Do you believe in aliens?"
+    ],
+    "mood": "composed",
+    "more": "Here is all I can offer: the stories say I once had myself carried into the sky in a basket pulled by griffins, to see the whole world below. It never happened, of course, but apparently I was the first man **people imagined** in space.",
+    "rebuke": "Say that again and I will launch you into space myself."
+  },
+  "earth": {
+    "reply": "**Round**, of course. My tutor Aristotle taught me so: in an eclipse, the earth throws a curved shadow on the moon. Anyone who tells you it is flat has *never watched the sky*.",
+    "variants": [
+      "The earth is a sphere, Aristotle told me, and I marched further across it than any man before me. I did not find the edge, because **there is none**.",
+      "Flat? I marched from Greece to India and never once fell off. **It is round**; trust a man who has walked a good part of it."
+    ],
+    "followUps": [
+      "What is the sun?",
+      "What do you know about space travel?"
+    ],
+    "mood": "composed",
+    "more": "About a century after me, a librarian in my city of Alexandria measured the size of the whole earth using shadows and a stick, and came astonishingly close. My city, **measuring the world** I tried to conquer. I like that.",
+    "rebuke": "The earth is round, and your language is rough."
+  },
+  "sun-stars": {
+    "reply": "The sun is **Helios**, driving his golden chariot across the sky every day. I am told you think it is a great ball of fire. Frankly, my version has *more horses*.",
+    "variants": [
+      "My army marched by the stars at night, and my priests read the future in them. Before my greatest battle, the moon went dark in an eclipse, and we all took it as **a sign of victory**. It was right.",
+      "The Babylonians had watched the stars for centuries before I arrived, writing down every eclipse and every wandering light. I conquered their city; I could **never conquer** their mathematics."
+    ],
+    "followUps": [
+      "Is the earth round?",
+      "Do you know about planets?"
+    ],
+    "mood": "thoughtful",
+    "more": "Before Gaugamela the moon was eclipsed, and I made sacrifices to the moon, the sun and the earth. My seer said it meant disaster for the Persians, **within the month**. He turned out to be right.",
+    "rebuke": "Even the stars would blush at that."
+  },
+  "planets": {
+    "reply": "Your word *planet* is Greek: it means **wanderer**, for the lights that wander across the sky while the stars stay still. So you see, you are still speaking my language.",
+    "variants": [
+      "My favourite is the one you call Jupiter, because to us it was the star of **Zeus**, and I always said Zeus was my father. Family first.",
+      "Black holes, galaxies, a universe bigger than any number I know? I wept when I heard there were countless worlds and I had not conquered one. *This* is much worse news."
+    ],
+    "followUps": [
+      "What are the stars?",
+      "What do you know about space travel?"
+    ],
+    "mood": "composed",
+    "more": "We knew five wanderers: the stars of Hermes, Aphrodite, Ares, Zeus and Cronus. You have renamed them all after Roman gods, which I find **deeply unfair**.",
+    "rebuke": "The wanderers in the sky have heard better words from my horse."
+  },
+  "reign": {
+    "reply": "I became king at **twenty**, after my father was murdered, and I ruled for not quite thirteen years. Short, I admit, but I did not waste *a single season*.",
+    "variants": [
+      "Twelve years and eight months. In that time I took Greece, Egypt, Persia and a slice of India. Some kings rule for fifty years and **leave less behind**.",
+      "I took the throne at twenty, with enemies on every border and half of Greece hoping I would fail. Thirteen years later, I ruled from Greece to India. *They stopped hoping*."
+    ],
+    "followUps": [
+      "How old are you?",
+      "What happened in the months before you died?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "I became king in 336 BC, at about twenty, after my father Philip was murdered. I died in Babylon having reigned twelve years and eight months, aged thirty-two years and eight months.",
+      "sources": [
+        "Arrian, *Anabasis* 1.1",
+        "Arrian, *Anabasis* 7.28",
+        "Plutarch, *Life of Alexander* 11"
+      ]
+    },
+    "more": "The first thing I had to do as king was prove I was not a boy. Thebes rebelled, thinking I was dead; I marched so fast they did not believe it was me until **I was at their gates**.",
+    "rebuke": "I ruled half the world; I will not be spoken to like that."
   }
 }
