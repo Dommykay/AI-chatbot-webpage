@@ -164,5 +164,14 @@
   "beaches": "beach",
   "oceans": "ocean",
   "boats": "boat",
-  "ships": "ship"
+  "ships": "ship",
+  "renown": "famous",
+  "notable": "famous",
+  "famed": "famous",
+  "remembered": "remember",
+  "beliefs": "belief",
+  "values": "value",
+  "principles": "principle",
+  "inspires": "inspire",
+  "inspo": "inspiration"
 }

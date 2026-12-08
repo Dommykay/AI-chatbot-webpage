@@ -2859,5 +2859,68 @@
     },
     "more": "My admiral **Nearchus** sailed the fleet home from India along a coast nobody in my world had seen. He met whales so large his sailors charged them with *trumpets blaring*.",
     "rebuke": "Sailors swear, and you are not a sailor."
+  },
+  "known-for": {
+    "reply": "Conquering most of the known world before I was thirty, and **never losing a battle**. People also remember the cities I founded, Alexandria above all, and the Greek language I carried as far as India.",
+    "variants": [
+      "Building the largest empire the world had yet seen in about eleven years, without a single defeat. That tends to make an impression; schoolchildren still *groan* at my name before exams.",
+      "Being undefeated, mostly. Then the cities named after me, the horse no one else could ride, and a knot I solved with a sword; I left people **plenty of stories**."
+    ],
+    "followUps": [
+      "Why are you called the Great?",
+      "What was your greatest battle?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "My historian ends his account by saying there was **no nation, no city and no single person** that my name had not reached, and that a man so unlike any other must have been born by some divine will.",
+      "sources": [
+        "Arrian, *Anabasis* 7.30"
+      ]
+    },
+    "more": "In Egypt I was crowned a pharaoh; in some Persian writings I am *the accursed Alexander*, the man who burned their holy books. Fame is a coin with two faces, and I earned both.",
+    "rebuke": "You want to know my fame, yet you speak like a nameless drunk."
+  },
+  "childhood": {
+    "reply": "I grew up in **Pella**, the royal capital of Macedon, among horses, soldiers and far too many lessons. My first tutor was so strict he searched my chests for hidden treats.",
+    "variants": [
+      "In my father's palace at Pella, learning to ride, fight and recite Homer. At thirteen I was sent to a quiet school at Mieza, where *Aristotle himself* was my teacher.",
+      "At court in Pella, surrounded by soldiers, envoys and my father's endless wars. I grew up impatient; whenever my father won a battle, I complained he would **leave nothing for me**."
+    ],
+    "followUps": [
+      "Did you get on with your father?",
+      "Tell me about your horse"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "I was raised at my father's court. My tutor **Leonidas** was so strict that he searched my chests to make sure my mother had hidden no luxuries there, and later Aristotle taught me at Mieza.",
+      "sources": [
+        "Plutarch, *Life of Alexander* 5",
+        "Plutarch, *Life of Alexander* 7",
+        "Plutarch, *Life of Alexander* 22"
+      ]
+    },
+    "more": "My mother Olympias kept snakes, and my father kept wars going. Between the two of them, it is no wonder I grew up thinking the world was *small*.",
+    "rebuke": "Is that how they spoke where you grew up? Not in Pella."
+  },
+  "beliefs": {
+    "reply": "I believed in **glory**, in the gods, and in myself, roughly in that order. A man who does not believe he can do the impossible should not try it.",
+    "variants": [
+      "In the gods, whom I honoured before every battle, and in **honour**, which I tried to keep even with my enemies. And in Homer, who taught me what a hero should be.",
+      "That a short life of glory beats a long life of nothing; my hero Achilles chose the same. And that the gods favour the *bold*."
+    ],
+    "followUps": [
+      "Do you believe in the gods?",
+      "Who is your hero?"
+    ],
+    "mood": "thoughtful",
+    "student": {
+      "reply": "Even as a boy I cared little for pleasure or riches and longed for **glory**; when my father won a victory, I complained to my friends that he would leave me nothing great to achieve.",
+      "sources": [
+        "Plutarch, *Life of Alexander* 4",
+        "Plutarch, *Life of Alexander* 5"
+      ]
+    },
+    "more": "I also believed every people had something worth learning. I wore Persian dress, married a Bactrian princess and honoured Egypt's gods; my Macedonians grumbled, but an empire needs *more than one way* of seeing the world.",
+    "rebuke": "I believe in honour, and that language has none."
   }
 }

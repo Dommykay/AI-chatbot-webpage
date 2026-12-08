@@ -260,7 +260,7 @@
     ],
     "examples": [
       "Would you be famous today?",
-      "Are you famous?",
+      "How famous would you be now?",
       "Would you be a celebrity?"
     ]
   },
@@ -1067,7 +1067,8 @@
     "examples": [
       "Do you believe in the gods?",
       "Did you pray to Zeus?",
-      "Did you visit an oracle?"
+      "Did you visit an oracle?",
+      "What was your religion?"
     ]
   },
   {
@@ -1105,12 +1106,21 @@
     "topicWords": [
       "hero",
       "achilles",
-      "idol"
+      "idol",
+      "inspire",
+      "inspired",
+      "inspiration",
+      "inspiring",
+      "role"
     ],
     "examples": [
       "Who is your hero?",
       "Who did you look up to?",
-      "Tell me about Achilles"
+      "Tell me about Achilles",
+      "What inspired you?",
+      "Who inspired you?",
+      "Who was your inspiration?",
+      "Who was your role model?"
     ]
   },
   {
@@ -2187,6 +2197,61 @@
       "Have you been to the sea?",
       "Do you like the ocean?",
       "Did you go underwater?"
+    ]
+  },
+  {
+    "id": "known-for",
+    "topicWords": [
+      "known",
+      "famous",
+      "renowned",
+      "remember"
+    ],
+    "examples": [
+      "What are you best known for?",
+      "Why are you famous?",
+      "What are you known for?",
+      "What are you remembered for?",
+      "What made you famous?",
+      "What are you most famous for?",
+      "What is your claim to fame?",
+      "Are you famous?"
+    ]
+  },
+  {
+    "id": "childhood",
+    "topicWords": [
+      "grow",
+      "grew",
+      "childhood",
+      "raised",
+      "boyhood",
+      "youth",
+      "upbringing"
+    ],
+    "examples": [
+      "Where did you grow up?",
+      "What was your childhood like?",
+      "Where were you raised?",
+      "What were you like as a boy?",
+      "What was it like growing up?",
+      "What were you like as a kid?",
+      "Where did you live as a child?"
+    ]
+  },
+  {
+    "id": "beliefs",
+    "topicWords": [
+      "believe",
+      "belief",
+      "value",
+      "principle"
+    ],
+    "examples": [
+      "What did you believe in?",
+      "What were your beliefs?",
+      "What did you value most?",
+      "What do you believe in?"
     ]
   }
 ]

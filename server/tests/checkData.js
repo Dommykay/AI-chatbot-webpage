@@ -82,6 +82,19 @@ const tricky = [
   ['is there a movie about you', null, 'movies'],
   ['do you listen to rap', null, 'favourite-music'],
   ['How did you conquer Persia?', null, null],                  // not predicted → AI
+  // questions that used to fall through to the fallback
+  ['What are you best known for?', null, 'known-for'],
+  ['What are you best knwon for?', null, 'known-for'],          // typo on purpose
+  ['Why are you famous?', null, 'known-for'],
+  ['Would you be famous today?', null, 'famous-today'],
+  ['Where did you grow up?', null, 'childhood'],
+  ['what were you like as a kid', null, 'childhood'],
+  ['Did you have children?', null, 'children'],
+  ['What inspired you?', null, 'hero'],
+  ['who was your role model', null, 'hero'],
+  ['What did you believe in?', null, 'beliefs'],
+  ['Do you believe in the gods?', null, 'gods'],
+  ['Do you believe in aliens?', null, 'aliens'],
   ['What is your favourite colour?', null, 'favourite-colour'],
   ['What is your favourite number?', null, null],               // not predicted → AI
   ['What did you do?', null, null],                             // only filler words
