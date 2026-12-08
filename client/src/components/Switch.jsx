@@ -6,21 +6,23 @@ import './components.css';
  * @param {string} props.label Text shown beside the switch.
  * @param {boolean} props.checked Whether the switch is on.
  * @param {(value: boolean) => void} props.onChange Called with the new value when clicked.
+ * @param {string} [props.hint] What the setting does, shown on hover (and read out by screen readers) when the label alone isn't clear.
  * @returns {JSX.Element}
  */
-export default function Switch({ label, checked, onChange }) {
+export default function Switch({ label, checked, onChange, hint }) {
   /** Reports the opposite of the current value. */
   function toggle() {
     onChange(!checked);
   }
 
   return (
-    <label className="switch">
+    <label className="switch" title={hint}>
       <span className="switch__label">{label}</span>
       <button
         type="button"
         role="switch"
         aria-checked={checked}
+        aria-description={hint}
         className="switch__track"
         onClick={toggle}
       >

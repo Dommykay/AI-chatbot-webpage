@@ -33,6 +33,9 @@ export default function MessageInput({ onSend, disabled = false, placeholder = '
     setText('');
   }
 
+  // The send button is only a pigeon, so hovering it says what it does, and why it's locked while Alexander replies.
+  const sendHint = disabled ? 'Wait for Alexander to finish replying' : 'Send message';
+
   return (
     <form className="message-input" onSubmit={handleSubmit}>
       <input
@@ -42,7 +45,13 @@ export default function MessageInput({ onSend, disabled = false, placeholder = '
         placeholder={placeholder}
         aria-label="Message"
       />
-      <button type="submit" className="message-input__send" aria-label="Send message" disabled={disabled}>
+      <button
+        type="submit"
+        className="message-input__send"
+        aria-label="Send message"
+        title={sendHint}
+        disabled={disabled}
+      >
         <img src={pigeonImg} alt="" />
       </button>
     </form>
