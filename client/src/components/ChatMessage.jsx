@@ -17,6 +17,7 @@ import './components.css';
  * @param {import('../chatApi.js').Embed | null} [props.embed=null] Audio or video shown under a bot reply.
  * @param {string[]} [props.topics=[]] Topic questions offered as buttons inside a bot reply.
  * @param {(question: string) => void} [props.onTopic] Called with the topic question the user picks.
+ * @param {number} [props.sentAt] When the message was sent (ms since 1970), shown as a time at the bottom; none if missing.
  * @param {string} [props.children] The message text; bot text may use **bold** and *italic*.
  * @returns {JSX.Element}
  */
@@ -29,6 +30,7 @@ export default function ChatMessage({
   embed = null,
   topics = [],
   onTopic,
+  sentAt,
   children,
 }) {
   const ref = useRef(null);
@@ -77,6 +79,9 @@ export default function ChatMessage({
   const hasSources = sources.length > 0;
   const hasTopics = topics.length > 0 && Boolean(onTopic);
   const sourcesText = `Sources: ${sources.join('; ')}`;
+  const sentDate = sentAt ? new Date(sentAt) : null;
+  // The visitor's own clock and format (e.g. 14:05 or 2:05 PM).
+  const sentTime = sentDate && sentDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   // Only Alexander's replies are formatted; what the user typed is shown exactly as typed.
   const body = from === 'bot' ? <RichText text={children} /> : children;
 
@@ -98,6 +103,11 @@ export default function ChatMessage({
         <p className="chat-message__sources">
           <RichText text={sourcesText} />
         </p>
+      )}
+      {sentDate && (
+        <time className="chat-message__time" dateTime={sentDate.toISOString()}>
+          {sentTime}
+        </time>
       )}
     </div>
   );

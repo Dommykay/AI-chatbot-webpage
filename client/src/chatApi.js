@@ -7,6 +7,7 @@
  * @property {Embed | null} [embed] Audio or video shown under a bot reply (never in Student mode).
  * @property {boolean} [understood] False on a bot reply that didn't understand the question (the server's fallback).
  * @property {string[]} [topics] Topic questions offered as buttons inside a bot reply, after several misses in a row.
+ * @property {number} [sentAt] When it was sent (ms since 1970), shown under the bubble. Missing on chats saved before timestamps.
  */
 
 /**

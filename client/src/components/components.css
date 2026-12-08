@@ -443,6 +443,15 @@
   color: inherit;
 }
 
+/* When the message was sent, bottom right of every bubble */
+.chat-message__time {
+  display: block;
+  margin-top: 4px;
+  text-align: right;
+  font: 11px/14px var(--font-ui);
+  opacity: 0.7; /* fainter than the text in both bubble colours, without a colour of its own */
+}
+
 /* Student mode citations under a bot reply */
 .chat-message .chat-message__sources {
   margin-top: 6px;

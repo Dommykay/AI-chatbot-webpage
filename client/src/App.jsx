@@ -115,7 +115,7 @@ export default function App() {
       if (cancelled) return;
       setMessages((prev) => {
         const { offerTopics: replyAsksForTopics, ...botReply } = reply;
-        const botMessage = { from: 'bot', ...botReply };
+        const botMessage = { from: 'bot', ...botReply, sentAt: Date.now() };
         // Random topics as buttons: when the reply asks for them ("Anything else?"), or after every few misses in a row.
         const misses = missStreak([...prev, botMessage]);
         const lostTheThread = misses > 0 && misses % MISSES_BEFORE_TOPICS === 0;
@@ -135,7 +135,7 @@ export default function App() {
    */
   function ask(text) {
     if (isTyping) return; // one question at a time
-    setMessages([...messages, { from: 'user', text }]);
+    setMessages([...messages, { from: 'user', text, sentAt: Date.now() }]);
     setIsTyping(true);
   }
 
@@ -146,7 +146,7 @@ export default function App() {
   function startChat(text) {
     if (isTyping) return; // a late reply from an old chat would land in this one
     withPageTransition(() => {
-      setMessages([{ from: 'user', text }]);
+      setMessages([{ from: 'user', text, sentAt: Date.now() }]);
       setAnimateFrom(0);
       setIsTyping(true);
       navigate('/chat');
