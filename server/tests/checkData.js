@@ -63,7 +63,7 @@ const tricky = [
   ['how r u doing', null, 'how-are-you'],                      // text speak
   ['whats ur fav song', null, 'favourite-song'],                // slang + synonym (the sub-question, not general music)
   ['what music did you have back then', null, 'favourite-music'], // general question → general answer
-  ['do u know what tiktok is', null, 'social-media'],
+  ['do u know what tiktok is', null, 'tiktok'],
   ['I feel so tired and lazy', null, 'advice'],
   ['what do you think about smartphones', null, 'phone'],       // synonym + plural
   ['Would you use one?', 'phone', 'would-you-use-phone'],       // follow-up in context
@@ -95,6 +95,27 @@ const tricky = [
   ['What did you believe in?', null, 'beliefs'],
   ['Do you believe in the gods?', null, 'gods'],
   ['Do you believe in aliens?', null, 'aliens'],
+  // social media: one topic per platform
+  ['What do you think of TikTok?', null, 'tiktok'],
+  ['what do you think about tik tok', null, 'tiktok'],
+  ['do u have ig', null, 'instagram'],
+  ['would u be a youtuber', null, 'youtube'],
+  ['yes', 'youtube', 'youtube-channel'],
+  ['would you tweet', null, 'twitter'],
+  ['Do you like sweets?', null, 'dessert'],                     // not twitter: tweet is one letter from sweet
+  ['would you keep a snap streak', null, 'snapchat'],
+  ['do you use fb', null, 'facebook'],
+  ['what do you think of reddit', null, 'reddit'],
+  ['are you on discord', null, 'discord'],
+  ['would you be a streamer', null, 'twitch'],
+  ['can i dm you', null, 'messaging'],
+  ['would you go viral', null, 'go-viral'],
+  ['what would your username be', null, 'username'],
+  ['would you be an influencer', null, 'influencer'],
+  ['how would you deal with haters', null, 'haters'],
+  ['am i addicted to my phone', null, 'screen-time'],
+  ['how many followers would you have', null, 'social-media'],
+  ['yt or tiktok', null, null],                                  // two platforms: ambiguous
   ['What is your favourite colour?', null, 'favourite-colour'],
   ['What is your favourite number?', null, null],               // not predicted → AI
   ['What did you do?', null, null],                             // only filler words

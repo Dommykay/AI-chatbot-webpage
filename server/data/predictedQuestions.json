@@ -235,20 +235,18 @@
   {
     "id": "social-media",
     "topicWords": [
-      "instagram",
-      "tiktok",
+      "social",
+      "media",
       "follower",
-      "influencer",
-      "youtube",
-      "twitter",
-      "snapchat",
-      "viral",
-      "post"
+      "online",
+      "account",
+      "profile"
     ],
     "examples": [
-      "Would you be on Instagram?",
-      "Do you have TikTok?",
-      "How many followers would you have?"
+      "What do you think of social media?",
+      "Would you be on social media?",
+      "How many followers would you have?",
+      "Would you have an account?"
     ]
   },
   {
@@ -2252,6 +2250,266 @@
       "What were your beliefs?",
       "What did you value most?",
       "What do you believe in?"
+    ]
+  },
+  {
+    "id": "tiktok",
+    "topicWords": [
+      "tiktok",
+      "tik",
+      "tok",
+      "tiktoker",
+      "fyp",
+      "trend"
+    ],
+    "examples": [
+      "What do you think of TikTok?",
+      "Do you have TikTok?",
+      "What would your TikTok be about?",
+      "Do you know any TikTok trends?",
+      "Would you be a TikToker?",
+      "What do you think of tik tok?",
+      "Are you on the FYP?"
+    ]
+  },
+  {
+    "id": "instagram",
+    "topicWords": [
+      "instagram",
+      "ig",
+      "reel",
+      "reels"
+    ],
+    "examples": [
+      "What do you think of Instagram?",
+      "Would you be on Instagram?",
+      "What would you post on Instagram?",
+      "Do you use Instagram?",
+      "Would you post reels?",
+      "Do you have IG?"
+    ]
+  },
+  {
+    "id": "youtube",
+    "topicWords": [
+      "youtube",
+      "youtuber",
+      "vlog",
+      "vlogger",
+      "subscriber",
+      "subscribe",
+      "yt"
+    ],
+    "examples": [
+      "What do you think of YouTube?",
+      "Do you watch YouTube?",
+      "Would you be a YouTuber?",
+      "Would you have a YouTube channel?",
+      "Would you vlog?",
+      "Do you watch YT?"
+    ]
+  },
+  {
+    "id": "youtube-channel",
+    "topicWords": [
+      "channel",
+      "name",
+      "called",
+      "more",
+      "yes"
+    ],
+    "examples": [
+      "What would your channel be called?",
+      "What is the channel name?",
+      "Yes, what would you call it?",
+      "Yes, tell me more about the channel"
+    ],
+    "followUpOf": [
+      "youtube"
+    ]
+  },
+  {
+    "id": "twitter",
+    "topicWords": [
+      "twitter",
+      "x"
+    ],
+    "examples": [
+      "What do you think of Twitter?",
+      "Are you on Twitter?",
+      "Would you tweet?",
+      "Are you on X?"
+    ]
+  },
+  {
+    "id": "snapchat",
+    "topicWords": [
+      "snapchat",
+      "snap",
+      "streak",
+      "snapstreak"
+    ],
+    "examples": [
+      "Do you have Snapchat?",
+      "What do you think of Snapchat?",
+      "Would you keep a Snapchat streak?"
+    ]
+  },
+  {
+    "id": "facebook",
+    "topicWords": [
+      "facebook",
+      "fb"
+    ],
+    "examples": [
+      "What do you think of Facebook?",
+      "Are you on Facebook?",
+      "Do you use Facebook?",
+      "Do you use FB?"
+    ]
+  },
+  {
+    "id": "reddit",
+    "topicWords": [
+      "reddit",
+      "subreddit",
+      "redditor",
+      "upvote",
+      "downvote"
+    ],
+    "examples": [
+      "What do you think of Reddit?",
+      "Do you use Reddit?",
+      "Are you on Reddit?"
+    ]
+  },
+  {
+    "id": "discord",
+    "topicWords": [
+      "discord"
+    ],
+    "examples": [
+      "Do you use Discord?",
+      "What do you think of Discord?",
+      "Would you have a Discord server?"
+    ]
+  },
+  {
+    "id": "twitch",
+    "topicWords": [
+      "twitch",
+      "stream",
+      "streamer",
+      "streaming",
+      "livestream"
+    ],
+    "examples": [
+      "Would you stream on Twitch?",
+      "What do you think of Twitch?",
+      "Would you be a streamer?",
+      "Do you watch streamers?"
+    ]
+  },
+  {
+    "id": "messaging",
+    "topicWords": [
+      "whatsapp",
+      "texting",
+      "text",
+      "dm",
+      "groupchat",
+      "imessage",
+      "messaging"
+    ],
+    "examples": [
+      "Do you use WhatsApp?",
+      "Can I DM you?",
+      "Would you text me back?",
+      "Who would be in your group chat?"
+    ]
+  },
+  {
+    "id": "go-viral",
+    "topicWords": [
+      "viral",
+      "trending"
+    ],
+    "examples": [
+      "Would you go viral?",
+      "What would make you go viral?",
+      "Have you ever gone viral?",
+      "Would you be trending?"
+    ]
+  },
+  {
+    "id": "username",
+    "topicWords": [
+      "username",
+      "handle",
+      "gamertag",
+      "usernames"
+    ],
+    "examples": [
+      "What would your username be?",
+      "What's your username?",
+      "What would your Instagram handle be?",
+      "What would your gamertag be?"
+    ]
+  },
+  {
+    "id": "influencer",
+    "topicWords": [
+      "influencer",
+      "sponsor",
+      "sponsorship",
+      "sponsored",
+      "brand",
+      "collab"
+    ],
+    "examples": [
+      "Would you be an influencer?",
+      "Would you do sponsorships?",
+      "Are you an influencer?",
+      "Would you do a brand deal?"
+    ]
+  },
+  {
+    "id": "screen-time",
+    "topicWords": [
+      "scroll",
+      "scrolling",
+      "doomscroll",
+      "doomscrolling",
+      "addicted",
+      "addiction",
+      "screentime"
+    ],
+    "examples": [
+      "Is social media bad for you?",
+      "I spend too much time scrolling",
+      "Am I addicted to my phone?",
+      "How do I stop doomscrolling?"
+    ]
+  },
+  {
+    "id": "haters",
+    "topicWords": [
+      "hater",
+      "haters",
+      "troll",
+      "trolls",
+      "cancel",
+      "cancelled",
+      "canceled",
+      "criticism",
+      "critic",
+      "critics"
+    ],
+    "examples": [
+      "How would you deal with haters?",
+      "Would you get cancelled?",
+      "What would you do about trolls?",
+      "How do you handle criticism?"
     ]
   }
 ]
