@@ -30,3 +30,6 @@ Rubric.html
 # Local start/stop helpers
 /start-servers.cmd
 /stop-servers.cmd
+
+# Secrets: API keys for the server (see server/.env.example)
+.env

@@ -13,6 +13,7 @@ const aiCalls = [];
 // The server reads these when it loads, so set them first. The stand-in replaces llmReply.js before index.js requires it.
 process.env.USE_PREDICTED_REPLIES = 'true';
 process.env.LLM_API_KEY = 'test-key-never-sent';
+process.env.GEMINI_API_KEY = 'test-gemini-key-never-sent';
 const llmPath = require.resolve('../llmReply');
 require.cache[llmPath] = {
   id: llmPath,
@@ -174,6 +175,30 @@ test('Lite mode is passed on only for a real true, with or without a visitor key
   aiCalls.length = 0;
   await chat({ message: 'blorp glorp', aiLite: true, ai: { provider: 'chatgpt', apiKey: 'k' } });
   assert.deepStrictEqual(aiCalls[0].slice(3), [{ provider: 'chatgpt', apiKey: 'k' }, true]);
+});
+
+test("the site's own keys: listed by name only, and used when the visitor picks one", async () => {
+  const res = await fetch(`${base}/api/ai`);
+  const text = await res.text();
+  assert.deepStrictEqual(JSON.parse(text), { builtIn: ['claude', 'gemini'] });
+  assert.ok(!text.includes('never-sent')); // the keys themselves stay on the server
+
+  await chat({ message: 'blorp glorp', ai: { provider: 'gemini', builtIn: true } });
+  assert.deepStrictEqual(aiCalls[0][3], { provider: 'gemini', apiKey: 'test-gemini-key-never-sent', builtIn: true });
+
+  aiCalls.length = 0;
+  await chat({ message: 'blorp glorp', ai: { provider: 'chatgpt', builtIn: true } }); // the site has no ChatGPT key
+  assert.strictEqual(aiCalls[0][3], null);
+});
+
+test("a problem with the site's key says so, and points to the visitor's own key instead", async () => {
+  fakeAi = async () => {
+    throw Object.assign(new Error('LLM API answered 429'), { status: 429 });
+  };
+  const { text } = await chat({ message: 'blorp glorp', ai: { provider: 'gemini', builtIn: true } });
+  assert.match(text, /Gemini says the site's API key is out of credit/);
+  assert.match(text, /Turn off "Use the site's key"/);
+  assert.ok(!text.includes('never-sent'));
 });
 
 test("an odd AI choice is ignored, so the server's own AI answers", async () => {

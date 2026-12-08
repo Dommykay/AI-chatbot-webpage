@@ -1,6 +1,6 @@
 /** @file getReply: what it sends to the server, what it returns, and that it never throws. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getReply } from './chatApi.js';
+import { getBuiltInAis, getReply } from './chatApi.js';
 
 /**
  * A fake fetch answering with the given JSON.
@@ -15,6 +15,28 @@ const conversation = [
   { from: 'bot', text: 'Greetings.', sentAt: 2 },
   { from: 'user', text: 'Tell me about your horse', sentAt: 3 },
 ];
+
+describe('getBuiltInAis', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('lists the AIs the site has a key for', async () => {
+    const fetch = answerWith({ builtIn: ['gemini'] });
+    vi.stubGlobal('fetch', fetch);
+    expect(await getBuiltInAis()).toEqual(['gemini']);
+    expect(fetch.mock.calls[0][0]).toBe('/api/ai');
+  });
+
+  it('gives an empty list on an error or an odd answer, and never throws', async () => {
+    vi.stubGlobal('fetch', answerWith({ builtIn: 'gemini' }));
+    expect(await getBuiltInAis()).toEqual([]);
+    vi.stubGlobal('fetch', answerWith({}, false));
+    expect(await getBuiltInAis()).toEqual([]);
+    vi.stubGlobal('fetch', vi.fn(async () => {
+      throw new TypeError('Failed to fetch');
+    }));
+    expect(await getBuiltInAis()).toEqual([]);
+  });
+});
 
 describe('getReply', () => {
   beforeEach(() => vi.useFakeTimers());

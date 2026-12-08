@@ -43,20 +43,33 @@ try {
 const SERVER_HAS_AI_KEY = Boolean(process.env.LLM_API_KEY);
 
 /**
+ * The site's own key for each AI that has one, from server/.env (see .env.example), read once at startup.
+ * Visitors can choose to use these ("Use the site's key" in Settings); the keys themselves never leave the server.
+ */
+const SERVER_KEYS = { claude: process.env.LLM_API_KEY, gemini: process.env.GEMINI_API_KEY };
+/** Which AIs the site has a key for, so Settings can offer them. */
+const BUILT_IN_AIS = Object.keys(SERVER_KEYS).filter((provider) => SERVER_KEYS[provider] && Object.hasOwn(aiProviders, provider));
+
+/**
  * The AI and API key a visitor chose in Settings.
  * @typedef {object} VisitorAi
  * @property {string} provider Which AI: a key of llmReply.js PROVIDERS ('claude', 'chatgpt', 'gemini').
- * @property {string} apiKey The visitor's own key for it. Passed straight to that AI; never stored or logged.
+ * @property {string} apiKey The key to use: the visitor's own, or the site's (builtIn). Passed straight to that AI; never stored or logged.
+ * @property {boolean} [builtIn] True when the visitor chose the site's own key for that AI.
  */
 
 /**
- * Checks the `ai` part of a chat request. Anything odd (unknown AI, missing or strange key) counts as no choice,
+ * Checks the `ai` part of a chat request: `{ provider, apiKey }` (the visitor's key) or `{ provider, builtIn: true }`
+ * (the site's key for that AI). Anything odd (unknown AI, missing or strange key, no site key for it) counts as no choice,
  * so the server's own AI (if any) answers instead.
  * @param {unknown} ai The request's `ai` field.
  * @returns {VisitorAi | null} The cleaned choice, or null.
  */
 function readVisitorAi(ai) {
   if (!ai || typeof ai !== 'object' || !Object.hasOwn(aiProviders, ai.provider)) return null;
+  if (ai.builtIn === true) {
+    return BUILT_IN_AIS.includes(ai.provider) ? { provider: ai.provider, apiKey: SERVER_KEYS[ai.provider], builtIn: true } : null;
+  }
   const apiKey = typeof ai.apiKey === 'string' ? ai.apiKey.trim() : '';
   if (!apiKey || apiKey.length > 500 || /\s/.test(apiKey)) return null;
   return { provider: ai.provider, apiKey };
@@ -71,10 +84,13 @@ function readVisitorAi(ai) {
  */
 function visitorKeyProblem(err, visitorAi) {
   const name = aiProviders[visitorAi.provider].label;
-  if (err.status === 401 || err.status === 403) return `${name} did not accept your API key, so I cannot ask it. Check the key in Settings.`;
-  if (err.status === 429) return `${name} says your API key is out of credit or sending too many messages. Try again later, or check your account.`;
+  // The site's key can't be fixed from Settings, only switched off.
+  const whose = visitorAi.builtIn ? "the site's" : 'your';
+  const whatToDo = visitorAi.builtIn ? "Turn off \"Use the site's key\" in Settings and use your own, or try again later." : null;
+  if (err.status === 401 || err.status === 403) return `${name} did not accept ${whose} API key, so I cannot ask it. ${whatToDo || 'Check the key in Settings.'}`;
+  if (err.status === 429) return `${name} says ${whose} API key is out of credit or sending too many messages. ${whatToDo || 'Try again later, or check your account.'}`;
   // Any other error the AI sent back (e.g. 404: that model isn't open to this key), so the visitor isn't left guessing.
-  if (typeof err.status === 'number') return `${name} sent back an error (${err.status}), so I cannot ask it. Check that your key can use ${name}'s API, or try again later.`;
+  if (typeof err.status === 'number') return `${name} sent back an error (${err.status}), so I cannot ask it. ${whatToDo || `Check that your key can use ${name}'s API, or try again later.`}`;
   return null; // no answer from the AI at all, or an unusable one: the usual fallback
 }
 
@@ -108,6 +124,11 @@ function loadJSON(filename) {
   const rawData = fs.readFileSync(filePath, 'utf-8'); 
   return JSON.parse(rawData);
 }
+/** GET /api/ai: which AIs the site has its own key for (`{ builtIn: ['gemini', ...] }`), so Settings can offer them. Never the keys. */
+app.get('/api/ai', (req, res) => {
+  res.json({ builtIn: BUILT_IN_AIS });
+});
+
 /** GET /api/health: tells you the server is up. Responds `{ status, message }`. */
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Alexander chatbot backend is up and running' });

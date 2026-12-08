@@ -1,12 +1,16 @@
+import { useRef } from 'react';
 import TempleLayout from './TempleLayout.jsx';
 import BackButton from './BackButton.jsx';
 import Switch from './Switch.jsx';
 import Dropdown from './Dropdown.jsx';
+import SettingsGroup from './SettingsGroup.jsx';
+import useOverflow from './useOverflow.js';
 import { AI_MODELS, findAiModel } from '../aiModels.js';
 import './components.css';
 
 /**
- * Settings screen, shown as a full page over Welcome or Chat. Setting values live in App.
+ * Settings screen, shown as a full page over Welcome or Chat, in titled groups: Appearance, Accessibility, Chat and AI.
+ * Setting values live in App.
  * @param {object} props
  * @param {boolean} props.reduceMotion Whether animations are switched off.
  * @param {(value: boolean) => void} props.onReduceMotionChange Called with the new value when the switch is flipped.
@@ -26,6 +30,9 @@ import './components.css';
  * @param {(value: string) => void} props.onApiKeyChange Called with the key as it is typed.
  * @param {boolean} props.aiLite Lite mode: a smaller, cheaper model and less of the chat sent, to use fewer tokens.
  * @param {(value: boolean) => void} props.onAiLiteChange Called with the new value when the switch is flipped.
+ * @param {string[]} [props.builtInAis=[]] AIs the site has its own key for (GET /api/ai); only those offer "Use the site's key".
+ * @param {boolean} [props.useSiteKey=false] Whether to use the site's key for the chosen AI instead of the visitor's.
+ * @param {(value: boolean) => void} [props.onUseSiteKeyChange] Called with the new value when the switch is flipped.
  * @param {() => void} props.onBack Returns to whichever page opened settings.
  * @returns {JSX.Element}
  */
@@ -48,14 +55,26 @@ export default function SettingsPage({
   onApiKeyChange,
   aiLite,
   onAiLiteChange,
+  builtInAis = [],
+  useSiteKey = false,
+  onUseSiteKeyChange,
   onBack,
 }) {
+  const groupsRef = useRef(null);
+  // Only the groups scroll, under the title, so the bust behind them stays put; both edges fade while they overflow.
+  const [overflows, updateOverflow] = useOverflow(groupsRef);
+  const viewportClass = overflows ? 'settings__viewport settings__viewport--overflowing' : 'settings__viewport';
   const chosenAi = findAiModel(aiModel);
   const keyHelp = apiKey
     ? `Your key stays in this tab and is only passed on to ${chosenAi.label} through our server.`
     : 'Optional. Without a key, the site’s own AI answers, if it has one.';
-  // Without a key the site's own AI (Claude) answers, whatever the dropdown says.
-  const answeringAi = apiKey.trim() ? chosenAi : AI_MODELS[0];
+  const siteHasKey = builtInAis.includes(chosenAi.value);
+  const usingSiteKey = siteHasKey && useSiteKey;
+  const siteKeyHelp = usingSiteKey
+    ? `Answers come from ${chosenAi.label} on the site's own key, so you don't need one.`
+    : `The site has its own ${chosenAi.label} key you can use instead of yours.`;
+  // Without any key the site's own AI (Claude) answers, whatever the dropdown says.
+  const answeringAi = usingSiteKey || apiKey.trim() ? chosenAi : AI_MODELS[0];
   const liteHelp = aiLite
     ? `Uses ${answeringAi.liteLabel} and only the last few messages: fewer tokens, shorter memory, simpler answers.`
     : `Switch on to use ${answeringAi.liteLabel}, a smaller and cheaper model, and send less of the chat.`;
@@ -73,33 +92,46 @@ export default function SettingsPage({
       <section className="settings">
         <BackButton onClick={onBack} />
         <h1 className="settings__title">Settings</h1>
-        <div className="settings__list">
-          <Switch label="Dark mode" checked={darkMode} onChange={onDarkModeChange} />
-          <Switch label="Reduce animations" checked={reduceMotion} onChange={onReduceMotionChange} />
-          <Switch label="Low detail" checked={lowDetail} onChange={onLowDetailChange} />
-          <Switch label="Reading-friendly font" checked={readableFont} onChange={onReadableFontChange} />
-          <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} />
-          <Switch label="Show message times" checked={showTimestamps} onChange={onShowTimestampsChange} />
-        </div>
-        <h2 className="settings__heading">AI</h2>
-        <div className="settings__list">
-          <Dropdown label="AI model" value={chosenAi.value} options={AI_MODELS} onChange={onAiModelChange} />
-          <label className="key-field">
-            <span className="key-field__label">API key</span>
-            <input
-              className="key-field__input"
-              type="password"
-              value={apiKey}
-              placeholder={chosenAi.keyHint}
-              autoComplete="off"
-              spellCheck={false}
-              aria-describedby="api-key-help"
-              onChange={handleKeyChange}
-            />
-          </label>
-          <p className="key-field__help" id="api-key-help">{keyHelp}</p>
-          <Switch label="Lite mode" checked={aiLite} onChange={onAiLiteChange} />
-          <p className="key-field__help">{liteHelp}</p>
+        <div className={viewportClass}>
+          <div className="settings__groups" ref={groupsRef} onScroll={updateOverflow}>
+            <SettingsGroup title="Appearance">
+              <Switch label="Dark mode" checked={darkMode} onChange={onDarkModeChange} />
+              <Switch label="Low detail" checked={lowDetail} onChange={onLowDetailChange} />
+            </SettingsGroup>
+            <SettingsGroup title="Accessibility">
+              <Switch label="Reduce animations" checked={reduceMotion} onChange={onReduceMotionChange} />
+              <Switch label="Reading-friendly font" checked={readableFont} onChange={onReadableFontChange} />
+            </SettingsGroup>
+            <SettingsGroup title="Chat">
+              <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} />
+              <Switch label="Show message times" checked={showTimestamps} onChange={onShowTimestampsChange} />
+            </SettingsGroup>
+            <SettingsGroup title="AI">
+              <Dropdown label="AI model" value={chosenAi.value} options={AI_MODELS} onChange={onAiModelChange} />
+              {siteHasKey && <Switch label="Use the site's key" checked={useSiteKey} onChange={onUseSiteKeyChange} />}
+              {siteHasKey && <p className="key-field__help">{siteKeyHelp}</p>}
+              {!usingSiteKey && (
+                <>
+                  <label className="key-field">
+                    <span className="key-field__label">API key</span>
+                    <input
+                      className="key-field__input"
+                      type="password"
+                      value={apiKey}
+                      placeholder={chosenAi.keyHint}
+                      autoComplete="off"
+                      spellCheck={false}
+                      aria-describedby="api-key-help"
+                      onChange={handleKeyChange}
+                    />
+                  </label>
+                  <p className="key-field__help" id="api-key-help">{keyHelp}</p>
+                </>
+              )}
+              <Switch label="Lite mode" checked={aiLite} onChange={onAiLiteChange} />
+              <p className="key-field__help">{liteHelp}</p>
+            </SettingsGroup>
+          </div>
         </div>
       </section>
     </TempleLayout>

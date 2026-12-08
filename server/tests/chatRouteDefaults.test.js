@@ -7,6 +7,7 @@ const assert = require('node:assert');
 
 delete process.env.USE_PREDICTED_REPLIES;
 delete process.env.LLM_API_KEY;
+delete process.env.GEMINI_API_KEY;
 const { app } = require('../index');
 const { onlyRebukes } = require('../data/profanity.json');
 
@@ -28,6 +29,11 @@ async function chat(body) {
   const res = await fetch(`${base}/api/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   return res.json();
 }
+
+test('with no keys in the environment, the site offers no built-in AI', async () => {
+  const res = await fetch(`${base}/api/ai`);
+  assert.deepStrictEqual(await res.json(), { builtIn: [] });
+});
 
 test('with predicted replies off, even a known question gets the fallback', async () => {
   const data = await chat({ message: 'Tell me about your horse' });

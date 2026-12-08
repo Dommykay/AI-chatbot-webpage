@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Navigate, Route, Routes, useNavigate } from 'react-router';
 import { ChatPage, SettingsPage, WelcomePage } from './components';
-import { getReply } from './chatApi.js';
+import { getBuiltInAis, getReply } from './chatApi.js';
 import { reduceMotion } from './components/motion.js';
 import { MISSES_BEFORE_TOPICS, missStreak, pickTopics } from './suggestTopics.js';
 
@@ -18,6 +18,7 @@ const AI_MODEL_KEY = 'aiModel';
 // The visitor's own API key: kept for this tab only, like everything else here, and gone when it closes.
 const API_KEY_KEY = 'apiKey';
 const AI_LITE_KEY = 'aiLite';
+const SITE_KEY_KEY = 'useSiteKey';
 
 /**
  * Reads the chat saved for this tab.
@@ -88,6 +89,9 @@ export default function App() {
   const [apiKey, setApiKey] = useState(() => sessionStorage.getItem(API_KEY_KEY) || '');
   // Off to start; asks the AI's smaller, cheaper model and sends less of the chat, to use fewer tokens.
   const [aiLite, setAiLite] = useState(() => loadSetting(AI_LITE_KEY));
+  // Which AIs the server has its own key for (asked once on load), and whether to use that key instead of the visitor's.
+  const [builtInAis, setBuiltInAis] = useState([]);
+  const [useSiteKey, setUseSiteKey] = useState(() => loadSetting(SITE_KEY_KEY));
 
   const hasChat = messages.length > 0;
 
@@ -132,6 +136,14 @@ export default function App() {
   }, [aiLite]);
 
   useEffect(() => {
+    sessionStorage.setItem(SITE_KEY_KEY, useSiteKey);
+  }, [useSiteKey]);
+
+  useEffect(() => {
+    getBuiltInAis().then(setBuiltInAis);
+  }, []);
+
+  useEffect(() => {
     sessionStorage.setItem(CHAT_KEY, JSON.stringify(messages));
   }, [messages]);
 
@@ -140,7 +152,11 @@ export default function App() {
   useEffect(() => {
     if (!isTyping) return;
     let cancelled = false;
-    const ai = apiKey.trim() ? { provider: aiModel, apiKey: apiKey.trim() } : null;
+    // The site's key when chosen and the site has one for this AI; otherwise the visitor's own key, if any.
+    const siteKeyOn = useSiteKey && builtInAis.includes(aiModel);
+    const ownKey = apiKey.trim();
+    const ownAi = ownKey ? { provider: aiModel, apiKey: ownKey } : null;
+    const ai = siteKeyOn ? { provider: aiModel, builtIn: true } : ownAi;
     getReply(messages, studentMode, ai, aiLite).then((reply) => {
       if (cancelled) return;
       setMessages((prev) => {
@@ -157,7 +173,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [isTyping, messages, studentMode, aiModel, apiKey, aiLite]);
+  }, [isTyping, messages, studentMode, aiModel, apiKey, aiLite, useSiteKey, builtInAis]);
 
   /**
    * Asks a question from the chat page; the reply effect above fetches the answer.
@@ -236,6 +252,9 @@ export default function App() {
         onApiKeyChange={setApiKey}
         aiLite={aiLite}
         onAiLiteChange={setAiLite}
+        builtInAis={builtInAis}
+        useSiteKey={useSiteKey}
+        onUseSiteKeyChange={setUseSiteKey}
         onBack={closeSettings}
       />
     );

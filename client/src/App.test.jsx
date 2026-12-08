@@ -7,9 +7,9 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { MemoryRouter } from 'react-router';
 import TOPICS from './topics.json';
 import App from './App.jsx';
-import { getReply } from './chatApi.js';
+import { getBuiltInAis, getReply } from './chatApi.js';
 
-vi.mock('./chatApi.js', () => ({ getReply: vi.fn() }));
+vi.mock('./chatApi.js', () => ({ getReply: vi.fn(), getBuiltInAis: vi.fn() }));
 
 /**
  * A reply as getReply returns it.
@@ -55,6 +55,8 @@ const replyLanded = () => waitFor(() => expect(screen.getByRole('button', { name
 beforeEach(() => {
   getReply.mockReset();
   getReply.mockResolvedValue(reply());
+  getBuiltInAis.mockReset();
+  getBuiltInAis.mockResolvedValue([]);
 });
 
 describe('Welcome', () => {
@@ -237,6 +239,36 @@ describe('Settings', () => {
     await replyLanded();
     expect(getReply.mock.calls[0].slice(2)).toEqual([{ provider: 'gemini', apiKey: 'g-key' }, true]);
     expect(sessionStorage.getItem('aiLite')).toBe('true');
+  });
+
+  it("the site's key: offered only for AIs the site has a key for, sent instead of the visitor's key, and remembered", async () => {
+    getBuiltInAis.mockResolvedValue(['gemini']);
+    openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    await waitFor(() => expect(getBuiltInAis).toHaveBeenCalled());
+    expect(screen.queryByRole('switch', { name: "Use the site's key" })).toBeNull(); // Claude is chosen
+    fireEvent.click(screen.getByRole('button', { name: /AI model/ }));
+    fireEvent.click(screen.getByRole('option', { name: 'Gemini (Google)' }));
+    fireEvent.change(screen.getByLabelText('API key'), { target: { value: 'g-key' } });
+    fireEvent.click(await screen.findByRole('switch', { name: "Use the site's key" }));
+    expect(screen.queryByLabelText('API key')).toBeNull();
+    expect(screen.getByText(/to use Gemini Flash-Lite/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    send('Hello');
+    await replyLanded();
+    expect(getReply.mock.calls[0][2]).toEqual({ provider: 'gemini', builtIn: true });
+    expect(sessionStorage.getItem('useSiteKey')).toBe('true');
+  });
+
+  it('groups the settings under titled sections', () => {
+    openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    const groups = { Appearance: ['Dark mode', 'Low detail'], Accessibility: ['Reduce animations', 'Reading-friendly font'], Chat: ['Student mode', 'Show message times'], AI: ['Lite mode'] };
+    for (const [title, switches] of Object.entries(groups)) {
+      const region = screen.getByRole('region', { name: title });
+      expect(within(region).getAllByRole('switch').map((el) => el.closest('label').textContent)).toEqual(switches);
+    }
+    expect(within(screen.getByRole('region', { name: 'AI' })).getByLabelText('API key')).toBeTruthy();
   });
 
   it('closing Settings keeps the chat', async () => {

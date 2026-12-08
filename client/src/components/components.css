@@ -304,7 +304,9 @@
   margin-bottom: 16px; /* space between the bottom fade and the message box */
 }
 .chat__viewport::before,
-.chat__viewport::after {
+.chat__viewport::after,
+.settings__viewport::before,
+.settings__viewport::after {
   content: '';
   position: absolute;
   left: 0;
@@ -315,7 +317,8 @@
   opacity: 0;
   transition: opacity var(--theme-fade);
 }
-.chat__viewport::before {
+.chat__viewport::before,
+.settings__viewport::before {
   top: 0;
   background: linear-gradient(var(--color-marble), transparent);
 }
@@ -327,7 +330,9 @@
   background: linear-gradient(transparent, var(--color-marble) 48px);
 }
 .chat__viewport--overflowing::before,
-.chat__viewport--overflowing::after {
+.chat__viewport--overflowing::after,
+.settings__viewport--overflowing::before,
+.settings__viewport--overflowing::after {
   opacity: 1;
 }
 
@@ -591,12 +596,34 @@
 
 .settings {
   flex: 1;
+  min-height: 0; /* only the groups scroll, so the bust behind them stays put */
   display: flex;
   flex-direction: column;
 }
 
+/* Holds the scrolling groups and draws the same edge fades as the chat (the shared rules in
+   ChatPage + ChatMessage), shown while the groups don't fit (SettingsPage adds --overflowing). */
+.settings__viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.settings__viewport::after {
+  bottom: 0;
+  background: linear-gradient(transparent, var(--color-marble));
+}
+
+.settings__groups {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 0 32px; /* room so the first and last cards clear the fades once scrolled to the ends */
+}
+
 .settings__title {
-  margin: 20px 0 24px;
+  margin: 20px 0 8px;
   font: 400 clamp(28px, 4vw, 36px) / 1.1 var(--font-display);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -620,9 +647,13 @@
   }
 }
 
-/* A second group of settings (AI) under its own small heading */
+/* Settings come in titled groups (SettingsGroup): a small heading over each card */
+.settings__group {
+  margin-top: 20px;
+}
+
 .settings__heading {
-  margin: 24px 0 12px;
+  margin: 0 0 12px;
   font: 400 20px / 1.1 var(--font-display);
   letter-spacing: 0.04em;
   text-transform: uppercase;
