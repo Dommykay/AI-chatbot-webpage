@@ -13,6 +13,7 @@ const DARK_KEY = 'darkMode';
 const LOW_DETAIL_KEY = 'lowDetail';
 const STUDENT_KEY = 'studentMode';
 const READABLE_FONT_KEY = 'readableFont';
+const TIMESTAMPS_KEY = 'showTimestamps';
 
 /**
  * Reads the chat saved for this tab.
@@ -75,6 +76,8 @@ export default function App() {
   const [studentMode, setStudentMode] = useState(() => loadSetting(STUDENT_KEY));
   // Off to start; the class swaps the decorative fonts for one that is easier to read (e.g. for dyslexia or low vision).
   const [readableFont, setReadableFont] = useState(() => loadSetting(READABLE_FONT_KEY));
+  // On to start (unlike the others); hides the sent time under each bubble when off.
+  const [showTimestamps, setShowTimestamps] = useState(() => sessionStorage.getItem(TIMESTAMPS_KEY) !== 'false');
 
   const hasChat = messages.length > 0;
 
@@ -101,6 +104,10 @@ export default function App() {
   useEffect(() => {
     sessionStorage.setItem(STUDENT_KEY, studentMode);
   }, [studentMode]);
+
+  useEffect(() => {
+    sessionStorage.setItem(TIMESTAMPS_KEY, showTimestamps);
+  }, [showTimestamps]);
 
   useEffect(() => {
     sessionStorage.setItem(CHAT_KEY, JSON.stringify(messages));
@@ -198,6 +205,8 @@ export default function App() {
         onReadableFontChange={setReadableFont}
         studentMode={studentMode}
         onStudentModeChange={setStudentMode}
+        showTimestamps={showTimestamps}
+        onShowTimestampsChange={setShowTimestamps}
         onBack={closeSettings}
       />
     );
@@ -214,6 +223,7 @@ export default function App() {
       onBack={startNewChat}
       onSettings={openSettings}
       studentMode={studentMode}
+      showTimestamps={showTimestamps}
     />
   ) : (
     <Navigate to="/" replace />

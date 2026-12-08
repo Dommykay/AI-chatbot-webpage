@@ -16,6 +16,8 @@ import './components.css';
  * @param {(value: boolean) => void} props.onReadableFontChange Called with the new value when the switch is flipped.
  * @param {boolean} props.studentMode Whether replies stick to the ancient sources and show citations.
  * @param {(value: boolean) => void} props.onStudentModeChange Called with the new value when the switch is flipped.
+ * @param {boolean} props.showTimestamps Whether chat bubbles show when they were sent.
+ * @param {(value: boolean) => void} props.onShowTimestampsChange Called with the new value when the switch is flipped.
  * @param {() => void} props.onBack Returns to whichever page opened settings.
  * @returns {JSX.Element}
  */
@@ -30,6 +32,8 @@ export default function SettingsPage({
   onReadableFontChange,
   studentMode,
   onStudentModeChange,
+  showTimestamps,
+  onShowTimestampsChange,
   onBack,
 }) {
   return (
@@ -43,6 +47,7 @@ export default function SettingsPage({
           <Switch label="Low detail" checked={lowDetail} onChange={onLowDetailChange} />
           <Switch label="Reading-friendly font" checked={readableFont} onChange={onReadableFontChange} />
           <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} />
+          <Switch label="Show message times" checked={showTimestamps} onChange={onShowTimestampsChange} />
         </div>
       </section>
     </TempleLayout>

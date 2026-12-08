@@ -17,6 +17,7 @@ import './components.css';
  * @param {() => void} props.onBack Called by the back button (starts a new chat).
  * @param {() => void} props.onSettings Called by the gear button.
  * @param {boolean} [props.studentMode=false] Whether Student mode is on. Citations only show while it is.
+ * @param {boolean} [props.showTimestamps=true] Whether each bubble shows when it was sent.
  * @returns {JSX.Element}
  */
 export default function ChatPage({
@@ -27,6 +28,7 @@ export default function ChatPage({
   onBack,
   onSettings,
   studentMode = false,
+  showTimestamps = true,
 }) {
   const listRef = useRef(null);
   const hasScrolled = useRef(false);
@@ -41,6 +43,7 @@ export default function ChatPage({
     ...message,
     still: i < animateFrom,
     sources: studentMode ? message.sources : [],
+    sentAt: showTimestamps ? message.sentAt : undefined,
   }));
 
   // Glide to the newest message whenever one is added or the typing bubble appears.

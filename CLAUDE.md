@@ -17,7 +17,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 ## How the client fits together
 
 - All routing is in React: `main.jsx` wraps `App` in `BrowserRouter`, and `App` routes `/` → Welcome and `/chat` → Chat (anything else → `/`). The chat and settings are kept in `sessionStorage` so a reload doesn't lose them.
-- `App.jsx` owns all state: `messages`, `isTyping`, `showSettings`, `animateFrom`, `reduceMotion`, `darkMode`, `lowDetail`, `readableFont`, `studentMode`. Settings is a full-page sub-menu (`showSettings`) inside either page, with no URL of its own.
+- `App.jsx` owns all state: `messages`, `isTyping`, `showSettings`, `animateFrom`, `reduceMotion`, `darkMode`, `lowDetail`, `readableFont`, `studentMode`, `showTimestamps` (sent time under each bubble; on to start). Settings is a full-page sub-menu (`showSettings`) inside either page, with no URL of its own.
 - Asking on Welcome (`startChat`) starts a fresh chat and navigates to `/chat`; a chat ending in a user message means a reply is pending, and one effect in `App` fetches it. `/chat` with no chat redirects to `/`.
 - Every page is wrapped in `TempleLayout` (roof, pillars, steps, bust). It shows the gear only when given `onSettings`.
 - `client/src/chatApi.js` `getReply(messages)` is the single place that calls the backend. It waits at least 1 second so replies don't feel instant, and never throws (errors become a reply).
