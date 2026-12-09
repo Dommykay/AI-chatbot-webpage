@@ -104,14 +104,19 @@ export default function SettingsPage({
           <div className="settings__groups" ref={groupsRef} onScroll={updateOverflow}>
             <SettingsGroup title="Appearance">
               <Switch label="Dark mode" checked={darkMode} onChange={onDarkModeChange} />
-              <Switch label="Low detail" checked={lowDetail} onChange={onLowDetailChange} />
+              <Switch label="Low detail" checked={lowDetail} onChange={onLowDetailChange} hint={LOW_DETAIL_HINT} />
             </SettingsGroup>
             <SettingsGroup title="Accessibility">
               <Switch label="Reduce animations" checked={reduceMotion} onChange={onReduceMotionChange} />
-              <Switch label="Reading-friendly font" checked={readableFont} onChange={onReadableFontChange} />
+              <Switch
+                label="Reading-friendly font"
+                checked={readableFont}
+                onChange={onReadableFontChange}
+                hint={READABLE_FONT_HINT}
+              />
             </SettingsGroup>
             <SettingsGroup title="Chat">
-              <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} />
+              <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} hint={STUDENT_MODE_HINT} />
               <Switch label="Show message times" checked={showTimestamps} onChange={onShowTimestampsChange} />
             </SettingsGroup>
             <SettingsGroup title="AI">
