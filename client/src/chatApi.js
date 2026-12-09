@@ -7,6 +7,7 @@
  * @property {Embed | null} [embed] Audio or video shown under a bot reply (never in Student mode).
  * @property {boolean} [understood] False on a bot reply that didn't understand the question (the server's fallback).
  * @property {string[]} [topics] Topic questions offered as buttons inside a bot reply, after several misses in a row.
+ * @property {number} [sentAt] When it was sent (ms since 1970), shown under the bubble. Missing on chats saved before timestamps.
  */
 
 /**
@@ -21,15 +22,33 @@
  */
 
 /**
+ * Which AIs the site has its own key for (GET /api/ai), so Settings can offer "Use the site's key". Never rejects.
+ * @returns {Promise<string[]>} AI ids such as `['gemini']` (see aiModels.js); empty if the server can't say.
+ */
+export async function getBuiltInAis() {
+  try {
+    const res = await fetch('/api/ai');
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data.builtIn) ? data.builtIn : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
  * Get Alexander's reply to the conversation so far from the backend (POST /api/chat).
  * Waits at least 1 second, and never rejects: errors come back as a reply the user can read.
  * @param {Message[]} messages The conversation, with the new question last.
  * @param {boolean} [studentMode=false] Ask for sourced replies only, with citations (sent as `learnerMode`).
+ * @param {{ provider: string, apiKey?: string, builtIn?: boolean } | null} [ai=null] The AI chosen in Settings (aiModels.js) with
+ *   the visitor's own key, or `builtIn: true` for the site's key for it; null lets the server use its own AI.
+ * @param {boolean} [lite=false] Lite mode: ask for the AI's smaller, cheaper model (sent as `aiLite`).
  * @returns {Promise<{ text: string, sources: string[], embed: Embed | null, understood: boolean, offerTopics: boolean }>} The reply text,
  *   its citations (empty outside Student mode), any media, whether the question was understood (false for the server's fallback
  *   or when the AI didn't recognise the topic), and whether the reply asks for topic buttons (e.g. after "I see").
  */
-export async function getReply(messages, studentMode = false) {
+export async function getReply(messages, studentMode = false, ai = null, lite = false) {
   const history = messages.slice(0, -1);
   const message = messages[messages.length - 1].text;
   // Wait at least this long so a fast reply still feels considered, not instant.
@@ -38,7 +57,7 @@ export async function getReply(messages, studentMode = false) {
     const [res] = await Promise.all([fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, history, learnerMode: studentMode }),
+      body: JSON.stringify({ message, history, learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }) }),
     }), minDelay]);
     const data = await res.json();
     if (!res.ok) return { text: data.error || 'Something went wrong. Please try again.', sources: [], embed: null, understood: true, offerTopics: false };

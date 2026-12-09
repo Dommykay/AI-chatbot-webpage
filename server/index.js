@@ -25,25 +25,117 @@ try {
   console.error('Predicted replies not loaded:', err.message);
 }
 
-// ---- AI replies (Claude) ----
-// Only when LLM_API_KEY is set; loaded safely like the predicted replies.
+// ---- AI replies (Claude, or the visitor's choice of AI with their own key) ----
+// Loaded safely like the predicted replies. Used when LLM_API_KEY is set, or when the visitor gave a key in Settings.
 /**
- * Asks Claude for Alexander's reply (see llmReply.js), or null when LLM_API_KEY isn't set or llmReply.js failed to load.
- * @type {((message: string, history?: object[], learnerMode?: boolean) => Promise<{ reply: string, sources: string[], mood: string, recognisedTopic: boolean }>) | null}
+ * Asks the AI for Alexander's reply (see llmReply.js), or null when llmReply.js failed to load.
+ * @type {((message: string, history?: object[], learnerMode?: boolean, visitorAi?: VisitorAi | null, lite?: boolean) => Promise<{ reply: string, sources: string[], mood: string, recognisedTopic: boolean }>) | null}
  */
 let getLlmReply = null;
-if (process.env.LLM_API_KEY) {
-  try {
-    ({ getLlmReply } = require('./llmReply'));
-  } catch (err) {
-    console.error('AI replies not loaded:', err.message);
+/** The AIs a visitor can choose, by id: `{ label, model }` (llmReply.js PROVIDERS). */
+let aiProviders = {};
+try {
+  ({ getLlmReply, PROVIDERS: aiProviders = { claude: { label: 'Claude' } } } = require('./llmReply'));
+} catch (err) {
+  console.error('AI replies not loaded:', err.message);
+}
+/** Whether the server has its own AI key (read once at startup). */
+const SERVER_HAS_AI_KEY = Boolean(process.env.LLM_API_KEY);
+
+/**
+ * The site's own key for each AI that has one, from server/.env (see .env.example), read once at startup.
+ * Visitors can choose to use these ("Use the site's key" in Settings); the keys themselves never leave the server.
+ */
+const SERVER_KEYS = { claude: process.env.LLM_API_KEY, gemini: process.env.GEMINI_API_KEY };
+/** Which AIs the site has a key for, so Settings can offer them. */
+const BUILT_IN_AIS = Object.keys(SERVER_KEYS).filter((provider) => SERVER_KEYS[provider] && Object.hasOwn(aiProviders, provider));
+
+/** How often one visitor may ask an AI on the site's key, so nobody can run through its quota. */
+const SITE_KEY_GAP_MS = 5000;
+/** What Alexander says when a visitor asks the site's AI again too soon. */
+const SITE_KEY_WAIT = "The site's key answers one question every 5 seconds. Wait a moment, then ask again.";
+/** When each visitor (by IP) last asked an AI on the site's key. In memory: resets when the server restarts. */
+const siteKeyLastUse = new Map();
+
+/**
+ * Whether this visitor asked an AI on the site's key less than SITE_KEY_GAP_MS ago; if not, records this ask.
+ * shortcut: per-IP and in memory, so visitors behind one network share the limit and it doesn't span servers; use a shared store if that matters.
+ * @param {string} visitor The visitor's IP.
+ * @param {number} [now=Date.now()] The time of this ask (ms).
+ * @returns {boolean} True if they must wait.
+ */
+function siteKeyTooSoon(visitor, now = Date.now()) {
+  if (now - (siteKeyLastUse.get(visitor) ?? -Infinity) < SITE_KEY_GAP_MS) return true;
+  if (siteKeyLastUse.size > 10000) {
+    for (const [ip, at] of siteKeyLastUse) if (now - at >= SITE_KEY_GAP_MS) siteKeyLastUse.delete(ip);
   }
+  siteKeyLastUse.set(visitor, now);
+  return false;
+}
+
+/**
+ * The AI and API key a visitor chose in Settings.
+ * @typedef {object} VisitorAi
+ * @property {string} provider Which AI: a key of llmReply.js PROVIDERS ('claude', 'chatgpt', 'gemini').
+ * @property {string} apiKey The key to use: the visitor's own, or the site's (builtIn). Passed straight to that AI; never stored or logged.
+ * @property {boolean} [builtIn] True when the visitor chose the site's own key for that AI.
+ */
+
+/**
+ * Checks the `ai` part of a chat request: `{ provider, apiKey }` (the visitor's key) or `{ provider, builtIn: true }`
+ * (the site's key for that AI). Anything odd (unknown AI, missing or strange key, no site key for it) counts as no choice,
+ * so the server's own AI (if any) answers instead.
+ * @param {unknown} ai The request's `ai` field.
+ * @returns {VisitorAi | null} The cleaned choice, or null.
+ */
+function readVisitorAi(ai) {
+  if (!ai || typeof ai !== 'object' || !Object.hasOwn(aiProviders, ai.provider)) return null;
+  if (ai.builtIn === true) {
+    return BUILT_IN_AIS.includes(ai.provider) ? { provider: ai.provider, apiKey: SERVER_KEYS[ai.provider], builtIn: true } : null;
+  }
+  const apiKey = typeof ai.apiKey === 'string' ? ai.apiKey.trim() : '';
+  if (!apiKey || apiKey.length > 500 || /\s/.test(apiKey)) return null;
+  return { provider: ai.provider, apiKey };
+}
+
+/**
+ * What to tell a visitor whose own API key the AI turned down or answered with an error, or null when the AI gave no error
+ * status (network trouble, a refusal, an unusable answer), which gets the usual fallback.
+ * @param {Error & { status?: number }} err What getLlmReply threw.
+ * @param {VisitorAi} visitorAi The visitor's choice.
+ * @returns {string | null} A short explanation pointing them to Settings.
+ */
+function visitorKeyProblem(err, visitorAi) {
+  const name = aiProviders[visitorAi.provider].label;
+  // The site's key can't be fixed from Settings, only switched off.
+  const whose = visitorAi.builtIn ? "the site's" : 'your';
+  const whatToDo = visitorAi.builtIn ? "Turn off \"Use the site's key\" in Settings and use your own, or try again later." : null;
+  if (err.status === 401 || err.status === 403) return `${name} did not accept ${whose} API key, so I cannot ask it. ${whatToDo || 'Check the key in Settings.'}`;
+  if (err.status === 429) return `${name} says ${whose} API key is out of credit or sending too many messages. ${whatToDo || 'Try again later, or check your account.'}`;
+  // Any other error the AI sent back (e.g. 404: that model isn't open to this key), so the visitor isn't left guessing.
+  if (typeof err.status === 'number') return `${name} sent back an error (${err.status}), so I cannot ask it. ${whatToDo || `Check that your key can use ${name}'s API, or try again later.`}`;
+  return null; // no answer from the AI at all, or an unusable one: the usual fallback
+}
+
+// ---- Swearing ----
+// Loaded safely too: if it breaks, nothing counts as swearing and the chat carries on.
+/** Spots swearing so Alexander can scold it (not in Student mode) and the matchers can ignore it. See profanity.js. */
+let profanity = { isProfane: () => false, withoutProfanity: (text) => text, scold: (reply) => reply, onlyRebuke: () => '' };
+try {
+  profanity = require('./profanity');
+} catch (err) {
+  console.error('Profanity check not loaded:', err.message);
 }
 
 const app = express();
 const PORT = 3002;
 app.use(cors());
 app.use(express.json());
+/** A body that isn't valid JSON (or is too big) gets a short JSON error instead of Express's HTML page, which shows file paths. */
+app.use((err, req, res, next) => {
+  if (!err.type) return next(err); // only body-parser's errors carry a type
+  res.status(err.status || 400).json({ error: 'The request could not be read.' });
+});
 /**
  * Reads and parses a JSON file from server/data. Read on every request, so edits show up without a restart.
  * @param {string} filename File name inside server/data, e.g. 'dialogue.json'.
@@ -55,6 +147,11 @@ function loadJSON(filename) {
   const rawData = fs.readFileSync(filePath, 'utf-8'); 
   return JSON.parse(rawData);
 }
+/** GET /api/ai: which AIs the site has its own key for (`{ builtIn: ['gemini', ...] }`), so Settings can offer them. Never the keys. */
+app.get('/api/ai', (req, res) => {
+  res.json({ builtIn: BUILT_IN_AIS });
+});
+
 /** GET /api/health: tells you the server is up. Responds `{ status, message }`. */
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Alexander chatbot backend is up and running' });
@@ -157,7 +254,8 @@ function findDialogueMatch(normalizedMessage, dialogue) {
 }
 /**
  * POST /api/chat: Alexander's reply to a message.
- * Body: `{ message, history?, device?, learnerMode?, scenario?, moment? }`; only `message` is required.
+ * Body: `{ message, history?, device?, learnerMode?, ai?, aiLite?, scenario?, moment? }`; only `message` is required. `ai` is the
+ * visitor's own `{ provider, apiKey }` from Settings (see readVisitorAi), `aiLite: true` asks for its smaller model; a key that AI turns down gets an explanation (`keyProblem: true`).
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
  * from the matching dialogue node, a predicted reply or the fallback.
  * Text may contain **bold** and *italic*; a predicted reply may add `embed` (`{ kind: 'audio' | 'video', src, title, credit, page }` or `{ kind: 'spotify', id, title }`, never with learnerMode). 400 if the message is empty, 500 if the data can't be read.
@@ -168,20 +266,33 @@ app.post('/api/chat', async (req, res) => {
       message,
       history = [],
       device = 'desktop',
-      learnerMode = false,
+      learnerMode: learnerModeSent,
       scenario = null,
       moment = null
     } = req.body;
+    const learnerMode = learnerModeSent === true; // only a real true, so "yes" or "false" can't switch Student mode on
+    const visitorAi = readVisitorAi(req.body.ai);
+    const aiLite = req.body.aiLite === true; // Settings' Lite mode: a smaller, cheaper model
+    const aiOn = Boolean(getLlmReply) && (SERVER_HAS_AI_KEY || Boolean(visitorAi));
   if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Please enter a message before sending.' });
     }
 
-    const cleanedMessage = normalizeInput(message);
+    // Swearing is scolded in playful mode, and left out of the matching so the question underneath is still found.
+    const swore = profanity.isProfane(message);
+    const scolding = swore && !learnerMode;
+    const matchMessage = profanity.withoutProfanity(message);
+    const matchHistory = Array.isArray(history)
+      ? history.map((entry) => (entry && typeof entry.text === 'string' ? { ...entry, text: profanity.withoutProfanity(entry.text) } : entry))
+      : [];
+    const onlySwearing = !matchMessage; // nothing left to answer, so skip straight to the fallback
+
+    const cleanedMessage = normalizeInput(matchMessage);
     const dialogue = loadJSON('dialogue.json');
     const sources = loadJSON('sources.json');
     const timestamp = new Date().toISOString();
 
-    const matchedNode = findDialogueMatch(cleanedMessage, dialogue);
+    const matchedNode = onlySwearing ? null : findDialogueMatch(cleanedMessage, dialogue);
 
     if (matchedNode) {
       const baseText = Array.isArray(matchedNode.messages)
@@ -189,7 +300,8 @@ app.post('/api/chat', async (req, res) => {
         : matchedNode.text || '';
 
       const followUp = matchedNode.followUpQuestion || 'Would you like to hear more?';
-      const combinedText = `${baseText} ${followUp}`.trim();
+      const answerText = `${baseText} ${followUp}`.trim();
+      const combinedText = scolding ? profanity.scold(answerText) : answerText;
 
       const nodeSources = Array.isArray(matchedNode.sourceIds)
         ? matchedNode.sourceIds.map((id) => sources[id]).filter(Boolean)
@@ -210,19 +322,19 @@ app.post('/api/chat', async (req, res) => {
     }
     // ---- Predicted replies: only used when dialogue.json had no match ----
     let predicted = null;
-    if (USE_PREDICTED_REPLIES && getPredictedReply) {
+    if (USE_PREDICTED_REPLIES && getPredictedReply && !onlySwearing) {
       try {
-        predicted = getPredictedReply(message, history, learnerMode); // learnerMode = the Student mode switch
+        predicted = getPredictedReply(matchMessage, matchHistory, learnerMode); // learnerMode = the Student mode switch
       } catch (err) {
         console.error('Predicted replies failed:', err.message); // carry on to the fallback
       }
     }
     // A stand-in like "that's all I'll say on that" gives way to the AI when it's on, since the AI can say more.
-    if (predicted && predicted.preferAi && getLlmReply) predicted = null;
+    if (predicted && predicted.preferAi && aiOn) predicted = null;
 
     if (predicted) {
       return res.json({
-        messages: buildBubbles(predicted.reply, device),
+        messages: buildBubbles(scolding ? profanity.scold(predicted.reply, predicted.rebuke) : predicted.reply, device),
         timestamp,
         portraitMood: predicted.mood,
         factStatus: predicted.factStatus || 'uncertain_or_disputed',
@@ -238,10 +350,15 @@ app.post('/api/chat', async (req, res) => {
     }
 
     // Nothing matched: ask the AI. In Student mode it cites sources and declines anything they don't record.
+    // It gets the message as written, swearing included, and scolds it itself (llmReply.js PLAY_RULES).
     // Any failure (no network, refusal, bad output) falls through to the fallback below.
-    if (getLlmReply) {
-      try {
-        const ai = await getLlmReply(message, history, learnerMode);
+    if (aiOn) {
+      // A notice in place of the AI's answer: asking the site's AI too soon, or a key the AI turned down.
+      let notice = null;
+      let isKeyProblem = false;
+      if (visitorAi?.builtIn && siteKeyTooSoon(req.ip)) notice = SITE_KEY_WAIT;
+      else try {
+        const ai = await getLlmReply(message, history, learnerMode, visitorAi, aiLite);
         return res.json({
           messages: buildBubbles(ai.reply, device),
           timestamp,
@@ -257,14 +374,35 @@ app.post('/api/chat', async (req, res) => {
           context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
         });
       } catch (err) {
-        console.error('AI reply failed:', err.message);
+        console.error('AI reply failed:', err.message); // the message never contains the key
+        // The visitor's own key was turned down: say so, rather than the usual "I don't know" fallback.
+        notice = visitorAi && visitorKeyProblem(err, visitorAi);
+        isKeyProblem = Boolean(notice);
+      }
+      if (notice) {
+        return res.json({
+          messages: buildBubbles(notice, device),
+          timestamp,
+          portraitMood: 'thoughtful',
+          factStatus: 'uncertain_or_disputed',
+          sourceTraditions: [],
+          pronunciations: [],
+          artifact: null,
+          sources: [],
+          embed: null,
+          understood: true, // not the visitor's question at fault, so no topic buttons
+          ...(isKeyProblem && { keyProblem: true }),
+          suggestedReplies: [],
+          context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
+        });
       }
     }
     const fallbackNode = dialogue.fallback || {};
-    const fallbackBody = Array.isArray(fallbackNode.messages)
+    const fallbackText = Array.isArray(fallbackNode.messages)
       ? fallbackNode.messages.join(' ')
       : fallbackNode.text ||
-        "My scribes kept orders and marches, not every rumor—and I won't guess where the ink runs dry."
+        "My scribes kept orders and marches, not every rumor—and I won't guess where the ink runs dry.";
+    const fallbackBody = scolding ? profanity.onlyRebuke() : fallbackText;
     return res.json({
       messages: buildBubbles(fallbackBody, device),
       timestamp,
@@ -297,6 +435,11 @@ app.use((req, res, next) => {
   res.sendFile(path.join(clientDist, 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+// Only listen when started directly (npm start); the tests import the app and listen on a spare port themselves.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = { app, normalizeInput, buildBubbles, findDialogueMatch, siteKeyTooSoon, siteKeyLastUse };

@@ -34,7 +34,8 @@ function saidBefore(history) {
 function pickVariant(response, history, random = Math.random) {
   const versions = [response.reply, ...(response.variants || [])];
   const said = saidBefore(history);
-  const fresh = versions.filter((version) => !said.includes(squash(version)));
+  // Inside, not equal: a reply may have been said with something in front of it (a rebuke for swearing).
+  const fresh = versions.filter((version) => !said.some((text) => text.includes(squash(version))));
   const pool = fresh.length > 0 ? fresh : versions;
   const reply = pool[Math.floor(random() * pool.length)];
   return { ...response, reply };

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Navigate, Route, Routes, useNavigate } from 'react-router';
 import { ChatPage, SettingsPage, WelcomePage } from './components';
-import { getReply } from './chatApi.js';
+import { getBuiltInAis, getReply } from './chatApi.js';
 import { reduceMotion } from './components/motion.js';
 import { MISSES_BEFORE_TOPICS, missStreak, pickTopics } from './suggestTopics.js';
 
@@ -13,6 +13,12 @@ const DARK_KEY = 'darkMode';
 const LOW_DETAIL_KEY = 'lowDetail';
 const STUDENT_KEY = 'studentMode';
 const READABLE_FONT_KEY = 'readableFont';
+const TIMESTAMPS_KEY = 'showTimestamps';
+const AI_MODEL_KEY = 'aiModel';
+// The visitor's own API key: kept for this tab only, like everything else here, and gone when it closes.
+const API_KEY_KEY = 'apiKey';
+const AI_LITE_KEY = 'aiLite';
+const SITE_KEY_KEY = 'useSiteKey';
 
 /**
  * Reads the chat saved for this tab.
@@ -75,6 +81,17 @@ export default function App() {
   const [studentMode, setStudentMode] = useState(() => loadSetting(STUDENT_KEY));
   // Off to start; the class swaps the decorative fonts for one that is easier to read (e.g. for dyslexia or low vision).
   const [readableFont, setReadableFont] = useState(() => loadSetting(READABLE_FONT_KEY));
+  // On to start (unlike the others); hides the sent time under each bubble when off.
+  const [showTimestamps, setShowTimestamps] = useState(() => sessionStorage.getItem(TIMESTAMPS_KEY) !== 'false');
+  // Which AI answers what the written replies don't cover (aiModels.js); only used with the visitor's own key.
+  const [aiModel, setAiModel] = useState(() => sessionStorage.getItem(AI_MODEL_KEY) || 'claude');
+  // The visitor's own key for that AI; empty means the site's own AI (if the server has one).
+  const [apiKey, setApiKey] = useState(() => sessionStorage.getItem(API_KEY_KEY) || '');
+  // Off to start; asks the AI's smaller, cheaper model and sends less of the chat, to use fewer tokens.
+  const [aiLite, setAiLite] = useState(() => loadSetting(AI_LITE_KEY));
+  // Which AIs the server has its own key for (asked once on load), and whether to use that key instead of the visitor's.
+  const [builtInAis, setBuiltInAis] = useState([]);
+  const [useSiteKey, setUseSiteKey] = useState(() => loadSetting(SITE_KEY_KEY));
 
   const hasChat = messages.length > 0;
 
@@ -103,19 +120,48 @@ export default function App() {
   }, [studentMode]);
 
   useEffect(() => {
+    sessionStorage.setItem(TIMESTAMPS_KEY, showTimestamps);
+  }, [showTimestamps]);
+
+  useEffect(() => {
+    sessionStorage.setItem(AI_MODEL_KEY, aiModel);
+  }, [aiModel]);
+
+  useEffect(() => {
+    sessionStorage.setItem(API_KEY_KEY, apiKey);
+  }, [apiKey]);
+
+  useEffect(() => {
+    sessionStorage.setItem(AI_LITE_KEY, aiLite);
+  }, [aiLite]);
+
+  useEffect(() => {
+    sessionStorage.setItem(SITE_KEY_KEY, useSiteKey);
+  }, [useSiteKey]);
+
+  useEffect(() => {
+    getBuiltInAis().then(setBuiltInAis);
+  }, []);
+
+  useEffect(() => {
     sessionStorage.setItem(CHAT_KEY, JSON.stringify(messages));
   }, [messages]);
 
   // The only place a reply is fetched: runs whenever a question is waiting.
-  // Flipping Student mode while waiting re-asks in the new mode; the cancelled answer is dropped, so only one lands.
+  // Flipping Student mode (or changing the AI) while waiting re-asks; the cancelled answer is dropped, so only one lands.
   useEffect(() => {
     if (!isTyping) return;
     let cancelled = false;
-    getReply(messages, studentMode).then((reply) => {
+    // The site's key when chosen and the site has one for this AI; otherwise the visitor's own key, if any.
+    const siteKeyOn = useSiteKey && builtInAis.includes(aiModel);
+    const ownKey = apiKey.trim();
+    const ownAi = ownKey ? { provider: aiModel, apiKey: ownKey } : null;
+    const ai = siteKeyOn ? { provider: aiModel, builtIn: true } : ownAi;
+    getReply(messages, studentMode, ai, aiLite).then((reply) => {
       if (cancelled) return;
       setMessages((prev) => {
         const { offerTopics: replyAsksForTopics, ...botReply } = reply;
-        const botMessage = { from: 'bot', ...botReply };
+        const botMessage = { from: 'bot', ...botReply, sentAt: Date.now() };
         // Random topics as buttons: when the reply asks for them ("Anything else?"), or after every few misses in a row.
         const misses = missStreak([...prev, botMessage]);
         const lostTheThread = misses > 0 && misses % MISSES_BEFORE_TOPICS === 0;
@@ -127,7 +173,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [isTyping, messages, studentMode]);
+  }, [isTyping, messages, studentMode, aiModel, apiKey, aiLite, useSiteKey, builtInAis]);
 
   /**
    * Asks a question from the chat page; the reply effect above fetches the answer.
@@ -135,7 +181,7 @@ export default function App() {
    */
   function ask(text) {
     if (isTyping) return; // one question at a time
-    setMessages([...messages, { from: 'user', text }]);
+    setMessages([...messages, { from: 'user', text, sentAt: Date.now() }]);
     setIsTyping(true);
   }
 
@@ -146,7 +192,7 @@ export default function App() {
   function startChat(text) {
     if (isTyping) return; // a late reply from an old chat would land in this one
     withPageTransition(() => {
-      setMessages([{ from: 'user', text }]);
+      setMessages([{ from: 'user', text, sentAt: Date.now() }]);
       setAnimateFrom(0);
       setIsTyping(true);
       navigate('/chat');
@@ -198,6 +244,17 @@ export default function App() {
         onReadableFontChange={setReadableFont}
         studentMode={studentMode}
         onStudentModeChange={setStudentMode}
+        showTimestamps={showTimestamps}
+        onShowTimestampsChange={setShowTimestamps}
+        aiModel={aiModel}
+        onAiModelChange={setAiModel}
+        apiKey={apiKey}
+        onApiKeyChange={setApiKey}
+        aiLite={aiLite}
+        onAiLiteChange={setAiLite}
+        builtInAis={builtInAis}
+        useSiteKey={useSiteKey}
+        onUseSiteKeyChange={setUseSiteKey}
         onBack={closeSettings}
       />
     );
@@ -214,6 +271,7 @@ export default function App() {
       onBack={startNewChat}
       onSettings={openSettings}
       studentMode={studentMode}
+      showTimestamps={showTimestamps}
     />
   ) : (
     <Navigate to="/" replace />

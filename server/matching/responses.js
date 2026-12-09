@@ -24,6 +24,7 @@ function getResponse(id) {
     student: response.student || null, // sourced version for student mode (see studentMode.js)
     embed: response.embed || null, // audio/video player shown under the reply, never in student mode
     more: response.more || null, // extra detail for "tell me more" (see moreAbout.js)
+    rebuke: response.rebuke || null, // said first when the visitor swears (playful mode only; see ../profanity.js)
     offerTopics: response.offerTopics === true, // the page shows random topic buttons inside this reply
   };
 }

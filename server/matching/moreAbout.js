@@ -52,7 +52,7 @@ function moreAbout(topicId, history, studentMode) {
   if (studentMode) return NOTHING_MORE_STUDENT;
   const response = topicId ? getResponse(topicId) : null;
   if (!response || !response.more) return NOTHING_MORE;
-  if (saidBefore(history).includes(squash(response.more))) return NOTHING_MORE;
+  if (saidBefore(history).some((text) => text.includes(squash(response.more)))) return NOTHING_MORE; // maybe after a rebuke
   return { ...response, reply: response.more, embed: null }; // the player was already shown with the first answer
 }
 

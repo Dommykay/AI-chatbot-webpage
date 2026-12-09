@@ -32,7 +32,10 @@
 .message-input__send,
 .suggestion-button,
 .settings__list,
-.switch__track {
+.switch__track,
+.dropdown__button,
+.dropdown__list,
+.key-field__input {
   --edge: var(--color-stone-edge);
   border-style: solid;
   border-top-color: color-mix(in srgb, var(--edge) calc(var(--stroke-top) * 100%), transparent);
@@ -301,7 +304,9 @@
   margin-bottom: 16px; /* space between the bottom fade and the message box */
 }
 .chat__viewport::before,
-.chat__viewport::after {
+.chat__viewport::after,
+.settings__viewport::before,
+.settings__viewport::after {
   content: '';
   position: absolute;
   left: 0;
@@ -312,7 +317,8 @@
   opacity: 0;
   transition: opacity var(--theme-fade);
 }
-.chat__viewport::before {
+.chat__viewport::before,
+.settings__viewport::before {
   top: 0;
   background: linear-gradient(var(--color-marble), transparent);
 }
@@ -324,7 +330,9 @@
   background: linear-gradient(transparent, var(--color-marble) 48px);
 }
 .chat__viewport--overflowing::before,
-.chat__viewport--overflowing::after {
+.chat__viewport--overflowing::after,
+.settings__viewport--overflowing::before,
+.settings__viewport--overflowing::after {
   opacity: 1;
 }
 
@@ -441,6 +449,15 @@
 }
 .chat-embed__caption a {
   color: inherit;
+}
+
+/* When the message was sent, bottom right of every bubble */
+.chat-message__time {
+  display: block;
+  margin-top: 4px;
+  text-align: right;
+  font: 11px/14px var(--font-ui);
+  opacity: 0.7; /* fainter than the text in both bubble colours, without a colour of its own */
 }
 
 /* Student mode citations under a bot reply */
@@ -579,12 +596,34 @@
 
 .settings {
   flex: 1;
+  min-height: 0; /* only the groups scroll, so the bust behind them stays put */
   display: flex;
   flex-direction: column;
 }
 
+/* Holds the scrolling groups and draws the same edge fades as the chat (the shared rules in
+   ChatPage + ChatMessage), shown while the groups don't fit (SettingsPage adds --overflowing). */
+.settings__viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.settings__viewport::after {
+  bottom: 0;
+  background: linear-gradient(transparent, var(--color-marble));
+}
+
+.settings__groups {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 0 32px; /* room so the first and last cards clear the fades once scrolled to the ends */
+}
+
 .settings__title {
-  margin: 20px 0 24px;
+  margin: 20px 0 8px;
   font: 400 clamp(28px, 4vw, 36px) / 1.1 var(--font-display);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -606,6 +645,115 @@
   .settings__list {
     margin: 0 10px;
   }
+}
+
+/* Settings come in titled groups (SettingsGroup): a small heading over each card */
+.settings__group {
+  margin-top: 20px;
+}
+
+.settings__heading {
+  margin: 0 0 12px;
+  font: 400 20px / 1.1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+/* ============================================================
+   Dropdown + API key field (Settings, AI group)
+   Laid out like a Switch row: label on the left, control on the right.
+   ============================================================ */
+.dropdown,
+.key-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font: 500 17px var(--font-body);
+}
+
+.dropdown__control {
+  position: relative;
+  width: min(240px, 100%);
+}
+
+.dropdown__button,
+.key-field__input {
+  width: min(240px, 100%);
+  height: 38px;
+  padding: 0 12px;
+  background: var(--color-marble);
+  color: var(--color-ink);
+  border-width: 1px 0;
+  border-radius: var(--radius);
+  font: 500 16px var(--font-body);
+}
+
+.dropdown__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+}
+
+.dropdown__arrow {
+  width: 18px;
+  height: 18px;
+  filter: var(--icon-filter);
+  transition: transform 0.2s ease;
+}
+.dropdown--open .dropdown__arrow {
+  transform: rotate(180deg);
+}
+
+.dropdown__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--color-card);
+  border-width: 1px 0;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px var(--color-shadow);
+  outline: none;
+}
+
+.dropdown__option {
+  padding: 8px 10px;
+  border-radius: calc(var(--radius) - 4px);
+  font: 500 16px var(--font-body);
+  cursor: pointer;
+}
+.dropdown__option--active {
+  background: var(--color-stone);
+}
+.dropdown__option[aria-selected='true'] {
+  font-weight: 700;
+}
+
+.dropdown__button:focus-visible,
+.key-field__input:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+.key-field__input::placeholder {
+  color: var(--color-muted);
+}
+
+.key-field__help {
+  margin: -8px 0 0;
+  color: var(--color-muted);
+  font: 13px/18px var(--font-ui);
 }
 
 /* ============================================================

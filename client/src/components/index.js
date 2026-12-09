@@ -10,5 +10,7 @@ export { default as Disclaimer } from './Disclaimer.jsx';
 export { default as MessageInput } from './MessageInput.jsx';
 export { default as SuggestionButton } from './SuggestionButton.jsx';
 export { default as SettingsPage } from './SettingsPage.jsx';
+export { default as SettingsGroup } from './SettingsGroup.jsx';
 export { default as SettingsButton } from './SettingsButton.jsx';
 export { default as Switch } from './Switch.jsx';
+export { default as Dropdown } from './Dropdown.jsx';

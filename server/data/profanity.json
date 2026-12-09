@@ -1,0 +1,17 @@
+{
+  "roots": ["fuck", "fuk", "fck", "fk", "shit", "sht", "bitch", "bastard", "cunt", "wank", "twat", "piss", "crap", "bollock", "arse", "ass", "dick", "slut", "whore", "damn", "goddamn", "motherfuck", "bullshit", "horseshit", "dumbass", "jackass", "dipshit"],
+  "exact": ["prick", "pricks", "cock", "cocks", "asshole", "assholes", "arsehole", "arseholes", "wtf", "stfu", "omfg", "fml", "ffs", "af", "bs", "mf", "mofo", "fucc", "phuck", "feck"],
+  "rebukes": [
+    "Such language, in front of a king! Mind your tongue.",
+    "I have heard sailors in Tyre speak more politely. Watch your words.",
+    "Is that how you speak to the king of Asia? Choose better words.",
+    "My soldiers were fined for less. Speak with some dignity.",
+    "Aristotle taught me that a foul tongue reveals a weak mind. Do better."
+  ],
+  "onlyRebukes": [
+    "Such language, in front of a king! Ask me something worthy of my time, and ask it politely.",
+    "I have crossed deserts and mountains, and still I had to hear that. Try again, with better words.",
+    "Mind your tongue. A king answers questions, not curses.",
+    "My mother would have had you thrown to her snakes for that. What did you actually want to ask?"
+  ]
+}

@@ -153,15 +153,13 @@
       "dinner",
       "lunch",
       "breakfast",
-      "pizza",
-      "burger",
       "cook"
     ],
     "examples": [
       "What is your favourite food?",
       "What do you like to eat?",
       "Are you hungry?",
-      "Do you like pizza?"
+      "What did you eat?"
     ]
   },
   {
@@ -235,20 +233,18 @@
   {
     "id": "social-media",
     "topicWords": [
-      "instagram",
-      "tiktok",
+      "social",
+      "media",
       "follower",
-      "influencer",
-      "youtube",
-      "twitter",
-      "snapchat",
-      "viral",
-      "post"
+      "online",
+      "account",
+      "profile"
     ],
     "examples": [
-      "Would you be on Instagram?",
-      "Do you have TikTok?",
-      "How many followers would you have?"
+      "What do you think of social media?",
+      "Would you be on social media?",
+      "How many followers would you have?",
+      "Would you have an account?"
     ]
   },
   {
@@ -260,7 +256,7 @@
     ],
     "examples": [
       "Would you be famous today?",
-      "Are you famous?",
+      "How famous would you be now?",
       "Would you be a celebrity?"
     ]
   },
@@ -514,7 +510,8 @@
     "examples": [
       "Any advice for my crush?",
       "How do I talk to my crush?",
-      "I have a crush"
+      "I have a crush",
+      "Would you go on a date?"
     ]
   },
   {
@@ -1067,7 +1064,8 @@
     "examples": [
       "Do you believe in the gods?",
       "Did you pray to Zeus?",
-      "Did you visit an oracle?"
+      "Did you visit an oracle?",
+      "What was your religion?"
     ]
   },
   {
@@ -1105,12 +1103,21 @@
     "topicWords": [
       "hero",
       "achilles",
-      "idol"
+      "idol",
+      "inspire",
+      "inspired",
+      "inspiration",
+      "inspiring",
+      "role"
     ],
     "examples": [
       "Who is your hero?",
       "Who did you look up to?",
-      "Tell me about Achilles"
+      "Tell me about Achilles",
+      "What inspired you?",
+      "Who inspired you?",
+      "Who was your inspiration?",
+      "Who was your role model?"
     ]
   },
   {
@@ -1148,18 +1155,12 @@
     "id": "space",
     "topicWords": [
       "space",
-      "moon",
-      "star",
-      "planet",
-      "rocket",
-      "astronaut",
-      "mars",
-      "universe"
+      "moon"
     ],
     "examples": [
       "What do you think of space?",
       "Would you go to the moon?",
-      "Have you heard of rockets?"
+      "Do you like the moon?"
     ]
   },
   {
@@ -2073,7 +2074,8 @@
       "Do you like ice cream?",
       "What is your favourite dessert?",
       "Do you like chocolate?",
-      "Do you like sweets?"
+      "Do you like sweets?",
+      "Do you like cake?"
     ]
   },
   {
@@ -2187,6 +2189,713 @@
       "Have you been to the sea?",
       "Do you like the ocean?",
       "Did you go underwater?"
+    ]
+  },
+  {
+    "id": "known-for",
+    "topicWords": [
+      "known",
+      "famous",
+      "renowned",
+      "remember"
+    ],
+    "examples": [
+      "What are you best known for?",
+      "Why are you famous?",
+      "What are you known for?",
+      "What are you remembered for?",
+      "What made you famous?",
+      "What are you most famous for?",
+      "What is your claim to fame?",
+      "Are you famous?"
+    ]
+  },
+  {
+    "id": "childhood",
+    "topicWords": [
+      "grow",
+      "grew",
+      "childhood",
+      "raised",
+      "boyhood",
+      "youth",
+      "upbringing"
+    ],
+    "examples": [
+      "Where did you grow up?",
+      "What was your childhood like?",
+      "Where were you raised?",
+      "What were you like as a boy?",
+      "What was it like growing up?",
+      "What were you like as a kid?",
+      "Where did you live as a child?"
+    ]
+  },
+  {
+    "id": "beliefs",
+    "topicWords": [
+      "believe",
+      "belief",
+      "value",
+      "principle"
+    ],
+    "examples": [
+      "What did you believe in?",
+      "What were your beliefs?",
+      "What did you value most?",
+      "What do you believe in?"
+    ]
+  },
+  {
+    "id": "tiktok",
+    "topicWords": [
+      "tiktok",
+      "tik",
+      "tok",
+      "tiktoker",
+      "fyp",
+      "trend"
+    ],
+    "examples": [
+      "What do you think of TikTok?",
+      "Do you have TikTok?",
+      "What would your TikTok be about?",
+      "Do you know any TikTok trends?",
+      "Would you be a TikToker?",
+      "What do you think of tik tok?",
+      "Are you on the FYP?"
+    ]
+  },
+  {
+    "id": "instagram",
+    "topicWords": [
+      "instagram",
+      "ig",
+      "reel",
+      "reels"
+    ],
+    "examples": [
+      "What do you think of Instagram?",
+      "Would you be on Instagram?",
+      "What would you post on Instagram?",
+      "Do you use Instagram?",
+      "Would you post reels?",
+      "Do you have IG?"
+    ]
+  },
+  {
+    "id": "youtube",
+    "topicWords": [
+      "youtube",
+      "youtuber",
+      "vlog",
+      "vlogger",
+      "subscriber",
+      "subscribe",
+      "yt"
+    ],
+    "examples": [
+      "What do you think of YouTube?",
+      "Do you watch YouTube?",
+      "Would you be a YouTuber?",
+      "Would you have a YouTube channel?",
+      "Would you vlog?",
+      "Do you watch YT?"
+    ]
+  },
+  {
+    "id": "youtube-channel",
+    "topicWords": [
+      "channel",
+      "name",
+      "called",
+      "more",
+      "yes"
+    ],
+    "examples": [
+      "What would your channel be called?",
+      "What is the channel name?",
+      "Yes, what would you call it?",
+      "Yes, tell me more about the channel"
+    ],
+    "followUpOf": [
+      "youtube"
+    ]
+  },
+  {
+    "id": "twitter",
+    "topicWords": [
+      "twitter",
+      "x"
+    ],
+    "examples": [
+      "What do you think of Twitter?",
+      "Are you on Twitter?",
+      "Would you tweet?",
+      "Are you on X?"
+    ]
+  },
+  {
+    "id": "snapchat",
+    "topicWords": [
+      "snapchat",
+      "snap",
+      "streak",
+      "snapstreak"
+    ],
+    "examples": [
+      "Do you have Snapchat?",
+      "What do you think of Snapchat?",
+      "Would you keep a Snapchat streak?"
+    ]
+  },
+  {
+    "id": "facebook",
+    "topicWords": [
+      "facebook",
+      "fb"
+    ],
+    "examples": [
+      "What do you think of Facebook?",
+      "Are you on Facebook?",
+      "Do you use Facebook?",
+      "Do you use FB?"
+    ]
+  },
+  {
+    "id": "reddit",
+    "topicWords": [
+      "reddit",
+      "subreddit",
+      "redditor",
+      "upvote",
+      "downvote"
+    ],
+    "examples": [
+      "What do you think of Reddit?",
+      "Do you use Reddit?",
+      "Are you on Reddit?"
+    ]
+  },
+  {
+    "id": "discord",
+    "topicWords": [
+      "discord"
+    ],
+    "examples": [
+      "Do you use Discord?",
+      "What do you think of Discord?",
+      "Would you have a Discord server?"
+    ]
+  },
+  {
+    "id": "twitch",
+    "topicWords": [
+      "twitch",
+      "stream",
+      "streamer",
+      "streaming",
+      "livestream"
+    ],
+    "examples": [
+      "Would you stream on Twitch?",
+      "What do you think of Twitch?",
+      "Would you be a streamer?",
+      "Do you watch streamers?"
+    ]
+  },
+  {
+    "id": "messaging",
+    "topicWords": [
+      "whatsapp",
+      "texting",
+      "text",
+      "dm",
+      "groupchat",
+      "imessage",
+      "messaging"
+    ],
+    "examples": [
+      "Do you use WhatsApp?",
+      "Can I DM you?",
+      "Would you text me back?",
+      "Who would be in your group chat?"
+    ]
+  },
+  {
+    "id": "go-viral",
+    "topicWords": [
+      "viral",
+      "trending"
+    ],
+    "examples": [
+      "Would you go viral?",
+      "What would make you go viral?",
+      "Have you ever gone viral?",
+      "Would you be trending?"
+    ]
+  },
+  {
+    "id": "username",
+    "topicWords": [
+      "username",
+      "handle",
+      "gamertag",
+      "usernames"
+    ],
+    "examples": [
+      "What would your username be?",
+      "What's your username?",
+      "What would your Instagram handle be?",
+      "What would your gamertag be?"
+    ]
+  },
+  {
+    "id": "influencer",
+    "topicWords": [
+      "influencer",
+      "sponsor",
+      "sponsorship",
+      "sponsored",
+      "brand",
+      "collab"
+    ],
+    "examples": [
+      "Would you be an influencer?",
+      "Would you do sponsorships?",
+      "Are you an influencer?",
+      "Would you do a brand deal?"
+    ]
+  },
+  {
+    "id": "screen-time",
+    "topicWords": [
+      "scroll",
+      "scrolling",
+      "doomscroll",
+      "doomscrolling",
+      "addicted",
+      "addiction",
+      "screentime"
+    ],
+    "examples": [
+      "Is social media bad for you?",
+      "I spend too much time scrolling",
+      "Am I addicted to my phone?",
+      "How do I stop doomscrolling?"
+    ]
+  },
+  {
+    "id": "haters",
+    "topicWords": [
+      "hater",
+      "haters",
+      "troll",
+      "trolls",
+      "cancel",
+      "cancelled",
+      "canceled",
+      "criticism",
+      "critic",
+      "critics"
+    ],
+    "examples": [
+      "How would you deal with haters?",
+      "Would you get cancelled?",
+      "What would you do about trolls?",
+      "How do you handle criticism?"
+    ]
+  },
+  {
+    "id": "pizza",
+    "topicWords": [
+      "pizza"
+    ],
+    "examples": [
+      "Do you like pizza?",
+      "What do you think of pizza?",
+      "Have you ever had pizza?",
+      "Would you eat pizza?"
+    ]
+  },
+  {
+    "id": "pizza-topping",
+    "topicWords": [
+      "topping"
+    ],
+    "examples": [
+      "Can you recommend a pizza topping?",
+      "What pizza toppings do you like?",
+      "What should I put on my pizza?",
+      "What is the best pizza topping?",
+      "What is your favourite pizza?"
+    ]
+  },
+  {
+    "id": "pineapple",
+    "topicWords": [
+      "pineapple"
+    ],
+    "examples": [
+      "Does pineapple go on pizza?",
+      "Pineapple on pizza?",
+      "Do you like pineapple pizza?",
+      "Is pineapple on pizza okay?"
+    ]
+  },
+  {
+    "id": "fast-food",
+    "topicWords": [
+      "mcdonalds",
+      "mcdonald",
+      "kfc",
+      "nandos",
+      "wendys",
+      "fastfood",
+      "nugget",
+      "mcflurry",
+      "subway",
+      "mac",
+      "whopper"
+    ],
+    "examples": [
+      "Do you like McDonald's?",
+      "What do you think of fast food?",
+      "Have you had a Big Mac?",
+      "Do you like KFC?",
+      "What would you order at McDonald's?",
+      "Do you like chicken nuggets?",
+      "Do you like Subway?"
+    ]
+  },
+  {
+    "id": "burger",
+    "topicWords": [
+      "burger",
+      "cheeseburger",
+      "hamburger"
+    ],
+    "examples": [
+      "Do you like burgers?",
+      "What is your favourite burger?",
+      "Have you ever had a burger?",
+      "Would you eat a cheeseburger?"
+    ]
+  },
+  {
+    "id": "takeaway",
+    "topicWords": [
+      "takeaway",
+      "takeout",
+      "delivery",
+      "uber"
+    ],
+    "examples": [
+      "Should I get a takeaway?",
+      "What takeaway should I get?",
+      "What do you think of food delivery?",
+      "What should I have for dinner?",
+      "Should I order food?",
+      "Do you like Uber Eats?"
+    ]
+  },
+  {
+    "id": "chips",
+    "topicWords": [
+      "chips",
+      "potato"
+    ],
+    "examples": [
+      "Do you like chips?",
+      "Do you like fries?",
+      "Do you like crisps?",
+      "Have you ever eaten a potato?"
+    ]
+  },
+  {
+    "id": "kebab",
+    "topicWords": [
+      "kebab",
+      "gyro",
+      "gyros",
+      "souvlaki",
+      "doner",
+      "shawarma",
+      "skewer"
+    ],
+    "examples": [
+      "Do you like kebabs?",
+      "Have you had gyros?",
+      "Do you like souvlaki?",
+      "What do you think of doner kebabs?"
+    ]
+  },
+  {
+    "id": "sushi",
+    "topicWords": [
+      "sushi",
+      "ramen",
+      "noodle",
+      "japanese",
+      "chinese",
+      "dumpling"
+    ],
+    "examples": [
+      "Have you tried sushi?",
+      "Do you like noodles?",
+      "Do you like Chinese food?",
+      "Do you like ramen?",
+      "Do you like Japanese food?"
+    ]
+  },
+  {
+    "id": "curry",
+    "topicWords": [
+      "curry",
+      "spicy",
+      "spice",
+      "chilli",
+      "tikka",
+      "masala"
+    ],
+    "examples": [
+      "Do you like curry?",
+      "Do you like spicy food?",
+      "Do you like Indian food?",
+      "What is your favourite curry?"
+    ]
+  },
+  {
+    "id": "pasta",
+    "topicWords": [
+      "pasta",
+      "spaghetti",
+      "lasagne",
+      "lasagna",
+      "italian",
+      "macaroni",
+      "pesto"
+    ],
+    "examples": [
+      "Do you like pasta?",
+      "Do you like Italian food?",
+      "Do you like spaghetti?",
+      "What is your favourite pasta?"
+    ]
+  },
+  {
+    "id": "tacos",
+    "topicWords": [
+      "taco",
+      "burrito",
+      "mexican",
+      "nachos",
+      "quesadilla"
+    ],
+    "examples": [
+      "Do you like tacos?",
+      "Do you like Mexican food?",
+      "Have you had a burrito?",
+      "Do you like nachos?"
+    ]
+  },
+  {
+    "id": "fizzy-drinks",
+    "topicWords": [
+      "coke",
+      "cola",
+      "soda",
+      "fizzy",
+      "pepsi",
+      "sprite",
+      "lemonade",
+      "energy",
+      "redbull",
+      "fanta"
+    ],
+    "examples": [
+      "Do you like Coke?",
+      "What do you think of energy drinks?",
+      "Do you like fizzy drinks?",
+      "Do you drink soda?"
+    ]
+  },
+  {
+    "id": "diet",
+    "topicWords": [
+      "diet",
+      "healthy",
+      "vegan",
+      "vegetarian",
+      "veggie",
+      "protein",
+      "calories"
+    ],
+    "examples": [
+      "Are you vegan?",
+      "Are you a vegetarian?",
+      "Do you eat healthy?",
+      "What was your diet like?",
+      "How do I eat healthy?"
+    ]
+  },
+  {
+    "id": "yesterday",
+    "topicWords": [
+      "yesterday",
+      "ago",
+      "week",
+      "month",
+      "year"
+    ],
+    "examples": [
+      "What happened yesterday?",
+      "What did you do yesterday?",
+      "What happened last year?",
+      "What did you do last week?",
+      "What happened last month?"
+    ]
+  },
+  {
+    "id": "tomorrow",
+    "topicWords": [
+      "tomorrow",
+      "week",
+      "month",
+      "year",
+      "tonight",
+      "weekend"
+    ],
+    "examples": [
+      "What will you do tomorrow?",
+      "What are you doing tomorrow?",
+      "What are your plans for next month?",
+      "What will you do next year?",
+      "What are you doing this weekend?"
+    ]
+  },
+  {
+    "id": "what-date",
+    "topicWords": [
+      "date",
+      "calendar",
+      "year"
+    ],
+    "examples": [
+      "What year is it?",
+      "What day is it?",
+      "What is the date today?",
+      "What is the date?",
+      "What day is it today?"
+    ]
+  },
+  {
+    "id": "last-months",
+    "topicWords": [
+      "month",
+      "final",
+      "leading"
+    ],
+    "examples": [
+      "What happened in the months leading up to your death?",
+      "What happened in the months before you died?",
+      "What happened before you died?",
+      "What were your final days like?",
+      "What did you do in your last year?",
+      "What happened in your final year?"
+    ]
+  },
+  {
+    "id": "space-travel",
+    "topicWords": [
+      "space",
+      "rocket",
+      "astronaut",
+      "spaceship",
+      "nasa",
+      "orbit",
+      "landing"
+    ],
+    "examples": [
+      "What do you know about space travel?",
+      "What do you think of rockets?",
+      "Would you go to space?",
+      "What do you think of astronauts?",
+      "What about the moon landing?"
+    ]
+  },
+  {
+    "id": "earth",
+    "topicWords": [
+      "earth",
+      "globe",
+      "flat"
+    ],
+    "examples": [
+      "Is the earth round?",
+      "Is the earth flat?",
+      "What is the earth?",
+      "How big is the earth?",
+      "What shape is the earth?"
+    ]
+  },
+  {
+    "id": "sun-stars",
+    "topicWords": [
+      "sun",
+      "star",
+      "sky",
+      "eclipse",
+      "comet",
+      "constellation",
+      "astronomy"
+    ],
+    "examples": [
+      "What is the sun?",
+      "What are the stars?",
+      "Did you look at the stars?",
+      "Do you know about astronomy?",
+      "Did you watch the sky?",
+      "Did you ever see an eclipse?"
+    ]
+  },
+  {
+    "id": "planets",
+    "topicWords": [
+      "planetary",
+      "mars",
+      "jupiter",
+      "venus",
+      "saturn",
+      "mercury",
+      "pluto",
+      "galaxy",
+      "universe",
+      "hole"
+    ],
+    "examples": [
+      "Do you know about planets?",
+      "What is your favourite planet?",
+      "What about Mars?",
+      "What is a black hole?",
+      "What is the universe?"
+    ]
+  },
+  {
+    "id": "reign",
+    "topicWords": [
+      "rule",
+      "ruled",
+      "reign",
+      "king",
+      "throne"
+    ],
+    "examples": [
+      "How long did you rule?",
+      "How long were you king?",
+      "When did you become king?",
+      "How many years did you rule?",
+      "How long was your reign?"
     ]
   }
 ]

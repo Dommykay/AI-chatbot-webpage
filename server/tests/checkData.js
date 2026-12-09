@@ -63,7 +63,7 @@ const tricky = [
   ['how r u doing', null, 'how-are-you'],                      // text speak
   ['whats ur fav song', null, 'favourite-song'],                // slang + synonym (the sub-question, not general music)
   ['what music did you have back then', null, 'favourite-music'], // general question → general answer
-  ['do u know what tiktok is', null, 'social-media'],
+  ['do u know what tiktok is', null, 'tiktok'],
   ['I feel so tired and lazy', null, 'advice'],
   ['what do you think about smartphones', null, 'phone'],       // synonym + plural
   ['Would you use one?', 'phone', 'would-you-use-phone'],       // follow-up in context
@@ -82,6 +82,81 @@ const tricky = [
   ['is there a movie about you', null, 'movies'],
   ['do you listen to rap', null, 'favourite-music'],
   ['How did you conquer Persia?', null, null],                  // not predicted → AI
+  // questions that used to fall through to the fallback
+  ['What are you best known for?', null, 'known-for'],
+  ['What are you best knwon for?', null, 'known-for'],          // typo on purpose
+  ['Why are you famous?', null, 'known-for'],
+  ['Would you be famous today?', null, 'famous-today'],
+  ['Where did you grow up?', null, 'childhood'],
+  ['what were you like as a kid', null, 'childhood'],
+  ['Did you have children?', null, 'children'],
+  ['What inspired you?', null, 'hero'],
+  ['who was your role model', null, 'hero'],
+  ['What did you believe in?', null, 'beliefs'],
+  ['Do you believe in the gods?', null, 'gods'],
+  ['Do you believe in aliens?', null, 'aliens'],
+  // social media: one topic per platform
+  ['What do you think of TikTok?', null, 'tiktok'],
+  ['what do you think about tik tok', null, 'tiktok'],
+  ['do u have ig', null, 'instagram'],
+  ['would u be a youtuber', null, 'youtube'],
+  ['yes', 'youtube', 'youtube-channel'],
+  ['would you tweet', null, 'twitter'],
+  ['Do you like sweets?', null, 'dessert'],                     // not twitter: tweet is one letter from sweet
+  ['would you keep a snap streak', null, 'snapchat'],
+  ['do you use fb', null, 'facebook'],
+  ['what do you think of reddit', null, 'reddit'],
+  ['are you on discord', null, 'discord'],
+  ['would you be a streamer', null, 'twitch'],
+  ['can i dm you', null, 'messaging'],
+  ['would you go viral', null, 'go-viral'],
+  ['what would your username be', null, 'username'],
+  ['would you be an influencer', null, 'influencer'],
+  ['how would you deal with haters', null, 'haters'],
+  ['am i addicted to my phone', null, 'screen-time'],
+  ['how many followers would you have', null, 'social-media'],
+  ['yt or tiktok', null, null],                                  // two platforms: ambiguous
+  ['Can you recommend a pizza topping?', null, 'pizza-topping'],
+  ['do you like pizza', null, 'pizza'],
+  ['pineapple on pizza?', null, 'pineapple'],
+  ['do you like mcdonalds', null, 'fast-food'],
+  ['have you been to maccies', null, 'fast-food'],
+  ['would you eat a big mac', null, 'fast-food'],
+  ['do you like burgers', null, 'burger'],
+  ['what takeaway should i get', null, 'takeaway'],
+  ['what should i have for dinner', null, 'takeaway'],
+  ['in what order did you conquer', null, null],
+  ['do you like fries', null, 'chips'],
+  ['have you had souvlaki', null, 'kebab'],
+  ['do you like noodles', null, 'sushi'],
+  ['do you like spicy food', null, 'curry'],
+  ['do you like mexican food', null, 'tacos'],
+  ['do you like energy drinks', null, 'fizzy-drinks'],
+  ['are you vegan', null, 'diet'],
+  ['do you like cake', null, 'dessert'],
+  ['what is your favourite food', null, 'favourite-food'],
+  ['do you like wine', null, 'favourite-drink'],
+  ['What happened yesterday?', null, 'yesterday'],
+  ['what happened last year', null, 'yesterday'],
+  ['what will you do tomorrow', null, 'tomorrow'],
+  ['what are your plans for next month', null, 'tomorrow'],
+  ['what year is it', null, 'what-date'],
+  ['What happened in the months leading up to your death?', null, 'last-months'],
+  ['what happened in the month leading up to your death', null, 'last-months'],
+  ['how did you die', null, 'death'],
+  ['how many years did you rule', null, 'reign'],
+  ['how old were you when you became king', null, 'age'],
+  ['what was your last battle', null, 'greatest-battle'],
+  ['what are you doing today', null, 'how-are-you'],
+  ['What do you know about space travel?', null, 'space-travel'],
+  ['do you know about planets', null, 'planets'],
+  ['what is your favourite planet', null, 'planets'],
+  ['do you like planes', null, 'planes'],
+  ['is the earth flat', null, 'earth'],
+  ['what is the sun', null, 'sun-stars'],
+  ['whats your star sign', null, 'star-sign'],
+  ['do you like the moon', null, 'space'],
+  ['do aliens exist', null, 'aliens'],
   ['What is your favourite colour?', null, 'favourite-colour'],
   ['What is your favourite number?', null, null],               // not predicted → AI
   ['What did you do?', null, null],                             // only filler words
@@ -248,6 +323,7 @@ for (const [id, response] of Object.entries(responses)) {
   checkMarks(response.reply, id);
   (response.variants || []).forEach((variant, i) => checkMarks(variant, `${id} variant ${i + 1}`));
   if (response.more) checkMarks(response.more, `${id} more`);
+  if (response.rebuke) checkMarks(response.rebuke, `${id} rebuke`);
   if (response.student) {
     checkMarks(response.student.reply, `${id} (student)`);
     for (const source of response.student.sources) checkMarks(source, `${id} source`);
@@ -282,7 +358,7 @@ for (const [id, response] of Object.entries(responses)) {
 /** Ancient writers that only Student mode may name: playful answers are not a source and shouldn't look like one. */
 const SOURCE_NAMES = /\b(Arrian|Plutarch|Diodorus|Livy|Suetonius|Polybius|Herodotus|Strabo|Curtius)\b/;
 for (const [id, response] of Object.entries(responses)) {
-  for (const version of [response.reply, ...(response.variants || []), response.more || '']) {
+  for (const version of [response.reply, ...(response.variants || []), response.more || '', response.rebuke || '']) {
     if (SOURCE_NAMES.test(version)) fail(`${id}: a playful answer names a source (${version.match(SOURCE_NAMES)[0]}); citations are for Student mode only`);
   }
 }
@@ -324,6 +400,30 @@ if (!studentMore || studentMore.id !== 'nothing-more' || studentMore.sources.len
 if (!NOTHING_MORE.offerTopics) fail('NOTHING_MORE should offer topic buttons');
 const greetings = new Set(Array.from({ length: 40 }, () => getPredictedReply('Hello').reply));
 if (greetings.size < 2) fail('asking "Hello" 40 times always gave the same answer');
+
+// ---- 9. swearing ----
+console.log('9. Swearing is spotted (even disguised), innocent words are not, and every rebuke can go in front of a reply');
+const profanity = require('../profanity');
+const profanityList = require('../data/profanity.json');
+const SWEARING = ['what the fuck', 'F*CK this', 'sh1t', '$hit', 'fuuuck', 'you dickhead', 'fking hell', 'a$$', 'wtf', 'bullshit', 's**t', 'f***'];
+const INNOCENT = ['assassin', 'class', 'cocky', 'Dickens', 'pricked my finger', 'the battle was bloody', 'is there a hell', '**hello**', '*it*', 'Scunthorpe', 'assistant', 'cocktail', 'Tell me about Issus', 'Hephaestion', 'I passed my exam'];
+for (const text of SWEARING) if (!profanity.isProfane(text)) fail(`swearing not spotted: "${text}"`);
+for (const text of INNOCENT) if (profanity.isProfane(text)) fail(`innocent message counted as swearing: "${text}"`);
+if (profanity.withoutProfanity('what the f*** is your horse called?') !== 'what the is your horse called?') fail('withoutProfanity did not take out the swear word');
+const swornAt = getPredictedReply(profanity.withoutProfanity('what the fuck is your horse called'));
+if (!swornAt || swornAt.id !== 'bucephalus') fail('a question with swearing taken out no longer found its answer');
+if (!swornAt || !swornAt.rebuke) fail("getPredictedReply lost the topic's rebuke");
+/** A rebuke goes in front of the reply, so it must be a finished sentence (index.js splits bubbles at sentence ends). */
+const ENDS_SENTENCE = /[.!?]$/;
+for (const [id, response] of Object.entries(responses)) {
+  if (response.rebuke && !ENDS_SENTENCE.test(response.rebuke)) fail(`${id}: rebuke must end with . ! or ?`);
+}
+for (const line of [...profanityList.rebukes, ...profanityList.onlyRebukes]) {
+  checkMarks(line, 'profanity.json rebuke');
+  if (!ENDS_SENTENCE.test(line)) fail(`profanity.json rebuke must end with . ! or ?: "${line}"`);
+}
+const withRebuke = Object.values(responses).filter((response) => response.rebuke).length;
+console.log(`   (${withRebuke} of ${Object.keys(responses).length} topics have their own rebuke; the rest get a general one)`);
 
 console.log(problems === 0 ? '\nAll good ✓' : `\n${problems} problem(s) found`);
 process.exit(problems === 0 ? 0 : 1);

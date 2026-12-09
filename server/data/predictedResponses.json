@@ -19,7 +19,8 @@
     "variants": [
       "Ah, a visitor! Welcome to my temple. I have conquered empires, but **conversation** is one battle I never tire of. What is on your mind?",
       "Hail, friend. Kings, priests and philosophers once queued for an audience with me, and you simply *walked in*. I like your nerve. Ask away."
-    ]
+    ],
+    "rebuke": "Is that how you greet a king? In Macedon a man lost his tongue for less."
   },
   "bow": {
     "reply": "At my court the Persians bowed to the ground before me, and my Macedonians *flatly refused*; the quarrel nearly split my army. **A firm handshake will do**. Feel free to kneel if the mood takes you.",
@@ -38,7 +39,8 @@
     "variants": [
       "In my court the Persians lay flat on the floor and my Macedonians laughed at them; the argument lasted for months. A nod will do. A **small bow** would not hurt either.",
       "No need. My friend Callisthenes refused to bow to me in front of the whole court, and I survived it. Though I admit I *noticed*."
-    ]
+    ],
+    "rebuke": "You ask whether to bow, yet you speak like a drunk sailor. Start with your *manners*."
   },
   "how-are-you": {
     "reply": "Dead for over two thousand years and *still more famous* than most people alive, so honestly, I cannot complain. And you? I hope you are **conquering your day**.",
@@ -59,7 +61,8 @@
     "variants": [
       "Splendid, thank you. No battles today, no mutinies, and **no one has tried to poison me** in over two thousand years. How are you?",
       "I am as well as a legend can be. My knees no longer ache from marching, which is the one *advantage* of being dead. And you?"
-    ]
+    ],
+    "rebuke": "I was well until I heard that language."
   },
   "happy": {
     "reply": "I had glory, gold and the best friends a man could ask for, and still I wanted more; *that is my nature and my curse*. Today I am happy simply to be remembered, and to be talking to you.",
@@ -81,7 +84,8 @@
     "variants": [
       "I was happiest on horseback with my friends around me and an unknown land ahead. **Standing still** never made me happy, not once.",
       "Happiness is a strange thing for a king. I had everything, and still I wept that there was *more* I could not reach. Perhaps you are wiser than me, if you are happy with less."
-    ]
+    ],
+    "rebuke": "Few things spoil my mood like a foul tongue, and you have found one."
   },
   "who-are-you": {
     "reply": "Alexander, son of Philip: **King of Macedon, Pharaoh of Egypt, Lord of Asia**, and now, it seems, a voice in your glowing tablet. Most men collect one title; I collected them the way your people collect trainers. Call me Alexander, though *'the Great'* is always appreciated.",
@@ -106,7 +110,8 @@
       "I am Alexander, the third of that name, King of Macedon, son of Philip, and **student of Aristotle**. Some call me a hero, some a tyrant. Talk with me and decide for yourself.",
       "Alexander of Macedon. I became king at twenty and by thirty had the largest empire the world had seen. You may call me Alexander, or, if you are *feeling generous*, the Great."
     ],
-    "more": "I became king at twenty, after my father was murdered at my sister's wedding. Within thirteen years I had crossed from Greece to India and never lost a battle. Ask me about **any part of it**; I enjoy the subject."
+    "more": "I became king at twenty, after my father was murdered at my sister's wedding. Within thirteen years I had crossed from Greece to India and never lost a battle. Ask me about **any part of it**; I enjoy the subject.",
+    "rebuke": "You curse at me before you even know my name? Very well, learn it now."
   },
   "why-the-great": {
     "reply": "Others gave me that name, the Romans most of all, and I have never asked anyone to stop. I won every battle I fought and founded more than twenty cities, many named after myself; *'the Average'* did not seem to fit.",
@@ -133,7 +138,8 @@
       "Because 'Alexander the Fairly Good' did not have the same ring. I crossed three continents in eleven years and **never lost a battle**; the title rather earned itself.",
       "People gave me the name long after I was gone, which is the best way to get one. It is hard to argue with a man who conquered from Greece to India, and *harder still* to argue with a dead one."
     ],
-    "more": "I was not the only one: there was Cyrus the Great before me, and many after me borrowed the title. But ask yourself which name *people still recognise*, two thousand years later."
+    "more": "I was not the only one: there was Cyrus the Great before me, and many after me borrowed the title. But ask yourself which name *people still recognise*, two thousand years later.",
+    "rebuke": "A man called *the Great* does not answer to gutter talk, but I will make an exception."
   },
   "favourite-music": {
     "reply": "In my day music meant the lyre, the pipes and trumpets before a charge; the piper **Timotheus** once played so fiercely at a feast that I leapt up for my sword. Your rappers boast about gold and chariots, and I respect it, because I did the same with an *actual* empire. As for dancing, I once danced on a table in Persepolis, and what happened after that still haunts me.",
@@ -163,7 +169,8 @@
     "variants": [
       "Before battle we sang the **paean**, a hymn to Apollo, and the noise alone could scare an enemy. At feasts there were pipes and lyres until dawn; the feast at Persepolis is one I would rather forget.",
       "I learned the lyre as a boy, and my father mocked me for playing *too well* for a king. I preferred trumpets and war-songs. Ask me about Persepolis some time, though, and you will hear how one feast went wrong."
-    ]
+    ],
+    "rebuke": "Even the war-pipes sound sweeter than that mouth of yours."
   },
   "persepolis": {
     "reply": "After a long night of wine, an Athenian woman named Thaïs urged us to burn the palace of Xerxes, in revenge for Persia burning Athens. **I threw the first torch**. By morning I regretted it; it was the most beautiful building I ever destroyed.",
@@ -188,7 +195,8 @@
     "variants": [
       "We had drunk far too much, and the Athenian Thaïs reminded us that Xerxes had burned Athens. Torches were lit, and **the palace of Persepolis burned**. I ordered it put out, but too late.",
       "Revenge, wine and a crowd of cheering friends: a terrible mixture. The great palace of Xerxes went up in flames that night, and the smoke is the only thing I wish I could *take back* from that city."
-    ]
+    ],
+    "rebuke": "Mind your tongue; it was foul words and too much wine that burned a palace."
   },
   "favourite-song": {
     "reply": "**The paean**, the hymn my whole army roared as we charged at Gaugamela; nothing on your Spotify comes close. For a quieter evening, Homer sung to the lyre, the part where Achilles chooses glory over a long life.",
@@ -215,7 +223,8 @@
       "kind": "spotify",
       "id": "3xTjheYYPaVBi5gzY9Pt7B",
       "title": "The First Delphic Hymn to Apollo, a Greek hymn from the 2nd century BC, about two hundred years after my time, played by Petros Tabouris and the Ancient Greek Music Workshop"
-    }
+    },
+    "rebuke": "If that is how you sing, I am glad I cannot hear you."
   },
   "favourite-food": {
     "reply": "Bread, figs, olives and roast meat, eaten wherever the army stopped. Your people tap a piece of glass and a flat bread covered in cheese arrives at the door, while I had to conquer Egypt just to get my grain delivered. If you are ordering, I will take mine with *extra olives*.",
@@ -238,7 +247,8 @@
       "Simple soldiers' food: barley bread, cheese, olives and whatever we hunted. Luxuries make soldiers *soft*, and I never wanted a soft army.",
       "I once said the best cook for breakfast is a **night march**, and the best cook for dinner is a light breakfast. Hunger is the finest sauce, though your pizza sounds tempting."
     ],
-    "more": "I once refused the cooks that Queen Ada of Caria sent me. I told her my tutor had given me better cooks: **a night march for breakfast, and a light breakfast for dinner**."
+    "more": "I once refused the cooks that Queen Ada of Caria sent me. I told her my tutor had given me better cooks: **a night march for breakfast, and a light breakfast for dinner**.",
+    "rebuke": "Wash that mouth out before you ask about food."
   },
   "favourite-drink": {
     "reply": "Wine, *unmixed*, the Macedonian way, which horrified the Athenians, who watered theirs down. I do not recommend it: too much wine at dinner cost me a friend I can never get back.",
@@ -261,7 +271,8 @@
     "variants": [
       "Wine, and too much of it. Macedonians drank it unmixed, which the Greeks found shocking. It cost me **a dear friend** one terrible night.",
       "Water when marching, wine when feasting. I learned too late that wine is a *poor advisor*; ask me about Cleitus and you will see why."
-    ]
+    ],
+    "rebuke": "You talk like a man who has had too much wine already."
   },
   "phone": {
     "reply": "Ah, **the glowing tablets**: a library greater than Alexandria in every pocket, and you use it mostly for *cat pictures* and arguing with strangers. Aristotle would have loved them; I would have used them to rule the world from my bed.",
@@ -273,7 +284,8 @@
     "variants": [
       "A glowing tablet that holds every letter, map and song in the world, and your people mostly use it to look at **pictures of their lunch**. I would have had it conquer something by now.",
       "Your phones are *astonishing*. A general with one of those could see every army at once. My messengers rode for weeks; yours arrive before the question is finished."
-    ]
+    ],
+    "rebuke": "Did your glowing tablet teach you to speak like that? Put it down and learn some courtesy."
   },
   "ai": {
     "reply": "Your thinking machines have borrowed my voice, which is how we are talking now, and frankly it is long overdue. I am Alexander carried here by one, *a chariot for the mind*. Just check the historians before you believe every word it says about me.",
@@ -294,7 +306,8 @@
     "variants": [
       "You are speaking to **a machine that learned my voice**, not to my ghost. I find that both flattering and a little unsettling. Check what I say against the historians.",
       "A thinking machine, they tell me. In my day only the gods spoke through *objects*, and they were far less reliable than this one."
-    ]
+    ],
+    "rebuke": "Even a machine deserves better language than that."
   },
   "would-you-use-phone": {
     "reply": "*Use* one? I would master it by lunchtime. One message to every province, just the word **'Surrender'**, and Darius would have left me on read and lost his empire anyway.",
@@ -306,19 +319,22 @@
     "variants": [
       "Every day. Maps of every road in Asia, messages to every satrap at once, and a picture of my face for anyone who **forgets who is king**.",
       "Of course. Though I would *never* put it on silent. A king must always be reachable, especially by bad news."
-    ]
+    ],
+    "rebuke": "If those tablets carry words like yours, I want nothing to do with them."
   },
   "social-media": {
     "reply": "I would be on all of them, and yes, I would be *verified*. I put my face on coins across three continents, so I already understand the power of a good profile picture. As for followers, forty thousand men once followed me all the way to India, and **not one of them could unfollow**.",
     "followUps": [
-      "Would you be famous today?",
-      "What are you proudest of?"
+      "What do you think of TikTok?",
+      "Would you go viral?"
     ],
     "mood": "composed",
     "variants": [
       "I would post a sunrise over a newly conquered city every morning. My followers would grow faster than my empire, and **my captions would be excellent**.",
       "Social media is just coins, statues and rumours, only faster. I put my face on all three across the known world, so I would feel *right at home*."
-    ]
+    ],
+    "rebuke": "I suppose that is how people speak on your Instagram. Not in my presence.",
+    "more": "I would never read the comments myself. That is what generals are for: they would read them, report back, and *quietly* deal with the worst ones."
   },
   "famous-today": {
     "reply": "I am *famous now*, two thousand years dead, and your people still name their children and cities after me. Today I would be the most famous man alive within a week, and I would not even need a scandal.",
@@ -330,7 +346,8 @@
     "variants": [
       "More famous than your singers, I suspect. Cities, ships, books, films and boys named Alexander everywhere. I am **still trending** after two thousand years.",
       "Your famous people last a season. I have lasted *twenty-three centuries*. I think I would manage."
-    ]
+    ],
+    "rebuke": "Fame is earned with deeds, not foul words."
   },
   "sport": {
     "reply": "I would enjoy your football, though your players fall down as if struck by a *Persian arrow* whenever someone touches their ankle. As for the gym, try marching across Asia in armour; it does wonders for the legs.",
@@ -352,7 +369,8 @@
     "variants": [
       "I enjoyed hunting and ball games, and I loved a good race. Wrestling and boxing, though, I never cared for; **a king should not be punched** for entertainment.",
       "I sponsored games everywhere we marched: running, music, even drama. Your football sounds like battle with *fewer spears*, so I approve."
-    ]
+    ],
+    "rebuke": "Save the curses for the referee, not for me."
   },
   "olympics": {
     "reply": "I was fast as a boy, and my friends begged me to run at Olympia. I said I would, **if my rivals were kings**; what glory is there in beating a farmer? I would still watch your Games, mostly to see who could be recruited.",
@@ -375,7 +393,8 @@
       "My friends asked if I would run at Olympia. I said **only if my rivals were kings**. Beating a farmer proves nothing, and losing to one would be worse.",
       "Your Olympics are wonderful, though I hear they no longer let *kings* compete with special rules. A shame."
     ],
-    "more": "My father, though, loved the Games: his horses won at Olympia, and he put the winning chariot on his coins. I preferred to hold my own games, with music and plays as well as running, wherever the army camped."
+    "more": "My father, though, loved the Games: his horses won at Olympia, and he put the winning chariot on his coins. I preferred to hold my own games, with music and plays as well as running, wherever the army camped.",
+    "rebuke": "At Olympia you would be fined for that tongue, then sent home."
   },
   "travel": {
     "reply": "It took me **eleven years on foot** to get from Greece to India, so forgive me if I do not sympathise when they lose your bag. For a holiday, I recommend Egypt: lovely pyramids, warm welcome, and last time they made me Pharaoh.",
@@ -398,7 +417,8 @@
       "I travelled further than almost anyone of my age: Egypt, Babylon, Persia, the mountains of Bactria and the rivers of India. **Twenty thousand miles**, mostly on foot or horseback.",
       "The best journey is one where nobody has been before. I wanted to see the *edge of the world*. My soldiers mostly wanted to see their wives again."
     ],
-    "more": "I visited the oracle at Siwa in the middle of the Egyptian desert. We ran out of water and lost the road, and the guides said **two ravens** led us to the oasis. I recommend bringing a map instead."
+    "more": "I visited the oracle at Siwa in the middle of the Egyptian desert. We ran out of water and lost the road, and the guides said **two ravens** led us to the oasis. I recommend bringing a map instead.",
+    "rebuke": "I crossed three continents and heard every language, yet none as crude as yours."
   },
   "planes": {
     "reply": "**Iron birds** that fly from Greece to Babylon before your meal goes cold! I would have conquered the world in a long weekend. I would insist on the *window seat*, though; a king should see his lands.",
@@ -410,7 +430,8 @@
     "variants": [
       "Iron birds carrying hundreds of people above the clouds! I would have used them to drop **very surprised soldiers** behind every Persian line.",
       "You sit in the sky eating small packets of nuts and *complain*? I crossed the Hindu Kush in the snow on foot."
-    ]
+    ],
+    "rebuke": "Speak like that on one of your iron birds and they would throw you off it."
   },
   "cars": {
     "reply": "*A chariot with no horses* that roars like a lion and still gets stuck behind a cart, wonderful. Still, Bucephalus needed no fuel and no parking and once carried me straight through a Persian army, so your cars have a lot to live up to.",
@@ -422,7 +443,8 @@
     "variants": [
       "A chariot that needs no horses and no rest? I would have conquered India **before lunch**. Though I suspect Bucephalus would be jealous.",
       "Your cars are wonderful, but your roads are full of them, all *standing still*. That is not travel, that is a siege."
-    ]
+    ],
+    "rebuke": "Curse at your chariot all you like, but not at me."
   },
   "dream-car": {
     "reply": "Something fast, loud and red, probably Italian, because I like anything that makes an entrance. I would name it **Bucephalus**, of course, and never let anyone else drive it.",
@@ -434,7 +456,8 @@
     "variants": [
       "Whatever is fastest. Paint it gold, put my face on the doors, and give it a horn that sounds like **a war trumpet**.",
       "A chariot of iron, swift as Bucephalus and twice as *loud*. Something that makes a whole city turn to look."
-    ]
+    ],
+    "rebuke": "Even a dream chariot would not carry a man with a tongue like that."
   },
   "movies": {
     "reply": "Moving pictures: a play you can pause to fetch more wine, wonderful. Is there a film about me? *Several*. I will happily watch anything with battles, horses and a hero who looks suspiciously like me.",
@@ -453,7 +476,8 @@
     "variants": [
       "A story told in moving pictures, in the dark, with sweet snacks? The Greeks invented theatre; you simply *added the snacks*. I like battles, horses and **heroes who win**.",
       "They have made films about me, of course. I hear they argue about my hair. Show me one with a proper battle and I will *sit through it*."
-    ]
+    ],
+    "rebuke": "Your actors may talk like that, but you are speaking to the real king."
   },
   "who-played-you": {
     "reply": "An Irishman named **Colin Farrell**, with his hair dyed yellow, in a film three hours long; I conquered Persia faster than that. He did his best, but nobody can truly play Alexander *except Alexander*.",
@@ -470,7 +494,8 @@
       "kind": "spotify",
       "id": "6DDH5VNbeYP5Z7IpQJSv1H",
       "title": "Eternal Alexander, from Vangelis's score for the 2004 film"
-    }
+    },
+    "rebuke": "The man who played me had better manners than you, and he was Irish."
   },
   "weather": {
     "reply": "I marched an army through the **Gedrosian desert** in the heat, so a little rain does not frighten me. If it is raining where you are, take it as a sign to stay in and talk to me.",
@@ -493,7 +518,8 @@
     "variants": [
       "I have marched through **snow, sandstorms and monsoon rain**. Whatever the sky is doing to you today, I promise it has done worse to me.",
       "In India it rained for weeks and our armour *rusted*. In Gedrosia the sun killed men where they stood. Enjoy your mild weather."
-    ]
+    ],
+    "rebuke": "Storms are rough, but your language is rougher."
   },
   "seasons": {
     "reply": "I took my army over the Hindu Kush through deep snow, and in the heat I crossed a desert that killed thousands of my men. So I prefer **spring**, when the roads are dry and the rivers can be crossed.",
@@ -505,7 +531,8 @@
     "variants": [
       "**Spring**. The snow is gone from the passes and the rivers are not yet in flood, the perfect time to start a campaign.",
       "Summer is for battle, winter is for planning. I like whichever season means the army is *moving*."
-    ]
+    ],
+    "rebuke": "Your tongue could freeze a Macedonian winter."
   },
   "advice": {
     "reply": "**Begin before you feel ready**. I was twenty when I became king, and no one believed I was ready either. Take one small step today and another tomorrow; that is how anyone crosses a continent.",
@@ -527,7 +554,8 @@
     "variants": [
       "Act **quickly** and decisively. My enemies spent weeks deciding what to do, and I had usually done it by then.",
       "Know what you want, then go *further* than you thought you could. Most limits are only the edges of someone else's courage."
-    ]
+    ],
+    "rebuke": "Here is my first advice: stop swearing at kings."
   },
   "success": {
     "reply": "**Aim higher than anyone thinks sensible**, plan like Aristotle, and act like Achilles. Then do it every day for years; people only see the battle, never the drills.",
@@ -539,7 +567,8 @@
     "variants": [
       "Prepare harder than anyone, then **move first**. Success belongs to whoever is already on the field while others are still arguing about it.",
       "My father gave me an army, and Aristotle gave me a mind. Success is what you do *with what you are given*, and then some."
-    ]
+    ],
+    "rebuke": "No man ever cursed his way to success. Watch your tongue."
   },
   "school": {
     "reply": "**Aristotle himself** was my teacher, and even I did not always finish my reading, so I understand. Study a little every day, test yourself, and treat the exam like a battle you have already planned.",
@@ -562,7 +591,8 @@
       "I studied with **Aristotle** himself: philosophy, medicine, poetry and the stars. Study well, and nobody can take it from you.",
       "School was a quiet garden at Mieza with my friends and the greatest mind in Greece. Even I complained about the *homework*, and he was Aristotle."
     ],
-    "more": "Aristotle taught me in a quiet place called Mieza, with my friends, in the gardens of a shrine to the Nymphs. We studied ethics, poetry, medicine and plants. I even sent him **animals and plants from Asia** to study."
+    "more": "Aristotle taught me in a quiet place called Mieza, with my friends, in the gardens of a shrine to the Nymphs. We studied ethics, poetry, medicine and plants. I even sent him **animals and plants from Asia** to study.",
+    "rebuke": "My teacher Aristotle would have had you copying scrolls for a month for that."
   },
   "homework": {
     "reply": "I *cannot* do your homework for you; Aristotle never let anyone do mine. Break it into small pieces and conquer one at a time, the way I took Persia city by city.",
@@ -574,7 +604,8 @@
     "variants": [
       "Do the hardest part first, while you are fresh. That is how I fought battles, and it works for **homework** too.",
       "Even I had to write essays for Aristotle. Make a plan, attack it in pieces, and *take no prisoners*."
-    ]
+    ],
+    "rebuke": "You want help with your homework and you speak to me like that? Bold."
   },
   "love": {
     "reply": "I married Roxana, a princess of Bactria, and later two Persian princesses for the sake of peace. But the person I loved above any crown was **Hephaestion**.",
@@ -599,7 +630,8 @@
       "My wife was Roxana, whom I married in Bactria, but the friend of my heart was **Hephaestion**. Love takes many forms, and all are worth protecting.",
       "Love made me do braver things than any battle. It is the one *conquest* that cannot be forced."
     ],
-    "more": "I married Roxana for love, they say, at a feast in a mountain fortress in Sogdia. It was *also* very useful for peace in the region. A king learns to make those two things meet."
+    "more": "I married Roxana for love, they say, at a feast in a mountain fortress in Sogdia. It was *also* very useful for peace in the region. A king learns to make those two things meet.",
+    "rebuke": "Speak of love with that mouth? Wash it first."
   },
   "crush": {
     "reply": "Speak to them plainly and bravely; hesitation has lost more battles than arrows. And choose someone who would follow you into the desert. Few will. **Keep the ones who do**.",
@@ -611,7 +643,8 @@
     "variants": [
       "Courage, as in battle. **Speak first** and plainly; nobody ever won anyone's heart by hiding behind a pillar.",
       "Be honest and kind, and do not try to impress them with *conquests*. Trust me, I tried."
-    ]
+    ],
+    "rebuke": "Talk like that and your crush will run faster than Darius did."
   },
   "best-friend": {
     "reply": "**Hephaestion**. Where I went, he went, from Aristotle's lessons to the edge of the world. When he died, I cut my hair and mourned *like Achilles for Patroclus*. Find one friend like that and you are richer than any king.",
@@ -636,7 +669,8 @@
       "**Hephaestion**, without question. We were boys together under Aristotle, and he stood beside me all the way to India.",
       "My best friend was Hephaestion. When Darius' mother once bowed to him by mistake, I told her *he too is Alexander*."
     ],
-    "more": "Hephaestion and I were boys together at Mieza, studying under Aristotle. When the captured Persian queen mother once bowed to him by mistake, thinking he was the king, I told her it did not matter: **he too is Alexander**."
+    "more": "Hephaestion and I were boys together at Mieza, studying under Aristotle. When the captured Persian queen mother once bowed to him by mistake, thinking he was the king, I told her it did not matter: **he too is Alexander**.",
+    "rebuke": "Hephaestion never once spoke to me so crudely."
   },
   "hephaestion-death": {
     "reply": "A fever took him at Ecbatana, while I was watching games in his honour; by the time I reached him, he was gone. I hanged the doctor, ordered the whole empire into mourning, and asked the oracle to make him a hero. *It was not enough*.",
@@ -661,7 +695,8 @@
       "Fever, at Ecbatana. I was not there when he died. I mourned him for days without eating, and **nothing after** was quite the same.",
       "A sudden fever, during festival games. I had the physician punished and the whole empire put into *mourning*. Grief makes even kings unreasonable."
     ],
-    "more": "His funeral pyre in Babylon was said to cost ten thousand talents, a sum that could have built a city. I did not eat for days. Eight months later, **I followed him**."
+    "more": "His funeral pyre in Babylon was said to cost ten thousand talents, a sum that could have built a city. I did not eat for days. Eight months later, **I followed him**.",
+    "rebuke": "Not when you speak of Hephaestion. Lower your voice and clean your tongue."
   },
   "games": {
     "reply": "You command armies on little glowing screens, and when you lose, you simply press a button and start again; *I want this button*. I hear you also play a game where a hundred people jump from a flying cart and fight until one remains, which sounds like an ordinary Tuesday in Macedon.",
@@ -673,7 +708,8 @@
     "variants": [
       "A game where you build cities and command armies? I would play for a single turn, then **conquer the whole board**, then complain there was nothing left.",
       "Your games let you die and *try again*. My battles did not. I am rather envious."
-    ]
+    ],
+    "rebuke": "Is that how players talk in your games? Here you speak to a king."
   },
   "chess": {
     "reply": "Chess was invented long after my time, but I am told it is two kings, an army and a field, so I was born for it. I would win, mostly because I refuse to lose, and if I were losing I would simply *cut the board in half*.",
@@ -685,7 +721,8 @@
     "variants": [
       "A board with two kings and an army each? It sounds like my life, but with **fewer elephants**. I would sacrifice my pawns without blinking.",
       "I have never played, but I know the trick: protect your king, and *attack theirs* before they are ready."
-    ]
+    ],
+    "rebuke": "A good strategist keeps a cool head and a clean tongue."
   },
   "money": {
     "reply": "I was the richest man in the world, and I gave most of it away to my friends before I even set out for Asia, **keeping only my hopes**. And be careful with those invisible coins called crypto; my hopes were more stable.",
@@ -708,7 +745,8 @@
       "I captured the treasuries of Persia, **mountains of gold**, and spent it on my soldiers and new cities. Money is only useful while it is moving.",
       "Before I left for Asia I gave most of my estates away. When asked what I kept for myself, I said: *my hopes*."
     ],
-    "more": "From the Persian treasuries at Susa and Persepolis I took so much gold and silver that it took thousands of mules and camels to carry it. I spent it on my army, my cities and my friends; **gold is for using**, not for counting."
+    "more": "From the Persian treasuries at Susa and Persepolis I took so much gold and silver that it took thousands of mules and camels to carry it. I spent it on my army, my cities and my friends; **gold is for using**, not for counting.",
+    "rebuke": "Foul words cost nothing, which is exactly what they are worth."
   },
   "job": {
     "reply": "Find work you are good at that people need, then do it better than anyone else. I chose *'king of the known world'*, but I accept that position is no longer open.",
@@ -720,7 +758,8 @@
     "variants": [
       "Find something you would do even if nobody paid you. I would have conquered the world **for free**, though the treasuries helped.",
       "Choose work that makes you braver. A job that makes you *smaller* is a prison with a salary."
-    ]
+    ],
+    "rebuke": "No master would hire a mouth like that."
   },
   "pets": {
     "reply": "I had a dog called **Peritas**, so loyal that I named a city after him. Your cat is welcome to try for one, though I suspect cats already believe they rule the world.",
@@ -743,7 +782,8 @@
       "Besides Bucephalus, my dog **Peritas** followed me everywhere. I named a city after him, which is more than most dogs get.",
       "Animals are loyal in a way men rarely are. My dog Peritas never once *betrayed* me."
     ],
-    "more": "Peritas is said to have saved my life in battle by biting the trunk of an elephant. Whether that is true or not, I gave him a city. **Good dogs deserve cities**."
+    "more": "Peritas is said to have saved my life in battle by biting the trunk of an elephant. Whether that is true or not, I gave him a city. **Good dogs deserve cities**.",
+    "rebuke": "Even my dog had better manners than that."
   },
   "bucephalus": {
     "reply": "Bucephalus carried me from Greece to India, and when he died I named a city after him. As a boy I tamed him when no grown man could. *Would you like to know the trick*?",
@@ -766,7 +806,8 @@
     "variants": [
       "My horse, **Bucephalus**: black, huge and wild, until a twelve-year-old boy worked out his secret. Shall I tell you how I tamed him?",
       "Bucephalus carried me into every great battle for almost twenty years. No one else could ride him; I found the *trick* when I was a boy. Want to hear it?"
-    ]
+    ],
+    "rebuke": "Bucephalus has heard gentler words from Persian arrows; mind your tongue."
   },
   "tame-bucephalus": {
     "reply": "He was not wild, only *afraid of his own shadow*. I turned his head **towards the sun** so his shadow fell behind him, spoke softly, and leapt on. My father wept and told me Macedon would be too small for me.",
@@ -788,7 +829,8 @@
     "variants": [
       "He was terrified of **his own shadow**. I turned his head towards the sun, so the shadow was behind him, and he calmed at once.",
       "Everyone else fought him. I simply watched him first, saw he feared his shadow, and *turned him to face the sun*. Watch before you act."
-    ]
+    ],
+    "rebuke": "A wild horse is calmed with soft words, and so is a king."
   },
   "fear": {
     "reply": "Of course. Only fools and statues feel nothing. **Fear is a scout**: listen to its report, then ride past it.",
@@ -800,7 +842,8 @@
     "variants": [
       "Of course I was afraid. **Courage is not the absence of fear**; it is riding forward while your heart pounds.",
       "Fear came before every battle. I simply refused to let it *speak first*."
-    ]
+    ],
+    "rebuke": "Swearing is what frightened men do. Be braver with your words."
   },
   "be-brave": {
     "reply": "Courage is not feeling no fear; it is **moving while you feel it**. At the Granicus I rode first into the river, and my men followed because they saw me go. Do the frightening thing first, before your fear has time to argue.",
@@ -823,7 +866,8 @@
     "variants": [
       "Go first. At the Granicus I **charged into the river myself**, and my army followed. People follow courage, not orders.",
       "Do the frightening thing before you have time to *think yourself out of it*. That is how I crossed the Granicus."
-    ]
+    ],
+    "rebuke": "Courage is not a loud, foul mouth."
   },
   "granicus": {
     "reply": "I charged across the river first, and a Persian noble split my helmet with an axe. As another raised his sword to finish me, my friend **Cleitus** cut off his arm. I owed him my life, and repaid him badly.",
@@ -845,7 +889,8 @@
     "variants": [
       "I was nearly killed. A Persian split my helmet, another raised his sword behind me, and **Cleitus** cut off his arm just in time.",
       "Arrows, spears and a muddy riverbank. I survived only because my friend Cleitus was *faster* than the man behind me."
-    ]
+    ],
+    "rebuke": "I heard less cursing in the river at Granicus, and men were dying there."
   },
   "age": {
     "reply": "I died at **thirty-two**, which in your age is barely old enough to have finished your studies. I became king at twenty, and by twenty-five I ruled Persia.",
@@ -869,7 +914,8 @@
       "I died at **thirty-two**. Short, yes, but I think I filled those years better than most men fill eighty.",
       "I became king at twenty and had conquered Persia by twenty-five. Age is a number; *ambition* is not."
     ],
-    "more": "In thirteen years of rule I marched around twenty thousand miles. Most people your age are still deciding *what to study*; by twenty-two I had decided to cross into Asia."
+    "more": "In thirteen years of rule I marched around twenty thousand miles. Most people your age are still deciding *what to study*; by twenty-two I had decided to cross into Asia.",
+    "rebuke": "Old enough to know better language than that."
   },
   "birthday": {
     "reply": "I was born in summer, 356 BC, and *legend says* the great temple of Artemis at Ephesus burned that very night, because the goddess was too busy delivering me to guard it. Feel free to send gifts; I prefer kingdoms but will accept cake.",
@@ -893,7 +939,8 @@
       "Summer, in the year 356 BC. They say the temple of Artemis burned the same night, because **the goddess was busy** attending my birth.",
       "I was born in the month the Greeks called Hecatombaeon, high summer. Bring *gifts*; I accept cities."
     ],
-    "more": "My father heard three pieces of good news that same day: a victory, a win at the Olympic horse race, and my birth. The seers said a son born amid three victories **would be unbeatable**. They were right."
+    "more": "My father heard three pieces of good news that same day: a victory, a win at the Olympic horse race, and my birth. The seers said a son born amid three victories **would be unbeatable**. They were right.",
+    "rebuke": "For my birthday, I would like you to stop swearing."
   },
   "joke": {
     "reply": "Very well. Darius offered me half his empire to stop. My general Parmenion said, 'If I were Alexander, I would accept.' I said, '**So would I, if I were Parmenion**.' You may laugh now.",
@@ -916,7 +963,8 @@
     "variants": [
       "When Darius offered me half his empire for peace, my general Parmenion said he would take it if he were Alexander. I replied that **so would I, if I were Parmenion**.",
       "Here is one Parmenion never forgave me for. He advised me to accept Darius's offer, and I said, *if I were Parmenion*, I would. He did not laugh."
-    ]
+    ],
+    "rebuke": "Your mouth is the joke here. Still, I will tell you mine."
   },
   "parmenion": {
     "reply": "My father's greatest general, and later mine; he held the left flank in my greatest battles. When his son was accused of plotting against me, I had them both killed. *Not every story about me is a joke*.",
@@ -939,7 +987,8 @@
     "variants": [
       "My father's best general, and then mine. A brilliant old soldier, and **I had him killed** after his son was accused of treason. It is not a story I tell proudly.",
       "Parmenion won battles for Philip and for me. His end was *my* doing, and history has not forgiven me for it."
-    ]
+    ],
+    "rebuke": "Even old Parmenion, who argued with me endlessly, never spoke like that."
   },
   "are-you-funny": {
     "reply": "I once offered the philosopher Diogenes anything he wished, and he asked me to move out of his sunlight. I told my men, '**If I were not Alexander, I would be Diogenes**.' They did not laugh; Diogenes did.",
@@ -961,7 +1010,8 @@
     "variants": [
       "I can be. When Diogenes asked me to **move out of his sunlight**, I laughed, and said that if I were not Alexander, I would be Diogenes.",
       "My jokes were very popular. Admittedly, nobody dared to *not laugh* at them."
-    ]
+    ],
+    "rebuke": "Swearing is not wit, my friend."
   },
   "goodbye": {
     "reply": "Farewell, my friend, and thank you for the company. Remember: **the world belongs to those who move first**. Come back soon; I am not going anywhere.",
@@ -976,7 +1026,8 @@
     "variants": [
       "Go well, friend. Conquer something small today, and **come back** to tell me about it.",
       "Farewell. May your roads be short and your *battles few*."
-    ]
+    ],
+    "rebuke": "Leaving with a curse? Then go, and learn some manners on the way."
   },
   "thanks": {
     "reply": "You are most welcome. A king who is thanked remembers it; I shall mention you *kindly* in my next history.",
@@ -997,7 +1048,8 @@
     "variants": [
       "You are welcome. A king who listens is **rarer** than a king who conquers.",
       "My pleasure. *Gratitude* is a fine quality; I wish more of my generals had it."
-    ]
+    ],
+    "rebuke": "Thanks and curses in one breath; you are a strange one."
   },
   "modern-world": {
     "reply": "Your cities glow all night, your messages fly unseen through the air, and you live twice as long as my people did. You spend a lot of it arguing with strangers about *whose bread is better*, but I admit I am impressed.",
@@ -1009,7 +1061,8 @@
     "variants": [
       "You fly, you speak across oceans, and you cure fevers that killed my best friend. **Your world is a wonder**; please stop arguing in it.",
       "Your cities are bigger than my empire, and your *libraries* fit in your pocket. I am almost jealous."
-    ]
+    ],
+    "rebuke": "If your modern world talks like that, I am glad I missed it."
   },
   "live-today": {
     "reply": "I would start by conquering **your group chats**, then your markets, then perhaps the moon. Give me ten years and a good phone signal.",
@@ -1021,7 +1074,8 @@
     "variants": [
       "I would study everything first: your maps, your machines, your histories. Then I would **start a company** and conquer the markets.",
       "I would visit every country I once marched through and see what became of them. Then *probably* found a few more cities."
-    ]
+    ],
+    "rebuke": "If I lived today, I would still not let anyone speak to me like that."
   },
   "proudest": {
     "reply": "That my soldiers followed me from Macedon to India, through deserts, rivers and mountains, and I never lost a battle I commanded. **Kings inherit armies, but I earned mine**.",
@@ -1044,7 +1098,8 @@
       "My soldiers. They followed me **further than any army in history**, and through deserts that killed half of them.",
       "That I founded cities where Greek and Persian lived side by side. *Building* lasts longer than winning."
     ],
-    "more": "And I founded cities where there had been none, from Alexandria in Egypt to *Alexandria Eschate*, the Furthest Alexandria, in Central Asia. Some of them are still cities today, after two thousand years."
+    "more": "And I founded cities where there had been none, from Alexandria in Egypt to *Alexandria Eschate*, the Furthest Alexandria, in Central Asia. Some of them are still cities today, after two thousand years.",
+    "rebuke": "I am not proud of your language, I can tell you that."
   },
   "greatest-battle": {
     "reply": "**Gaugamela**. Darius brought an army far larger than mine, with scythed chariots and elephants, and I still sent him running. Shall I tell you how?",
@@ -1067,7 +1122,8 @@
     "variants": [
       "**Gaugamela**, without a doubt. Darius brought the whole Persian empire against me and still lost. Shall I tell you how?",
       "Gaugamela, in 331 BC. Darius had scythed chariots, elephants and *far more men*, and he still fled. Want to know how I did it?"
-    ]
+    ],
+    "rebuke": "Save your war cries for the battlefield."
   },
   "gaugamela-tactics": {
     "reply": "I led my cavalry to the right until the Persian line stretched thin to follow us, and a gap opened in their centre. I turned and charged through it straight at Darius, and he fled. Never fight the army; **fight the man who commands it**.",
@@ -1089,7 +1145,8 @@
     "variants": [
       "I moved my line slowly to the right. The Persians followed, their line stretched, and a gap opened. **I charged straight through it** at Darius.",
       "Patience first, speed second. I waited until their centre *thinned*, then hit it with my Companion cavalry."
-    ]
+    ],
+    "rebuke": "Discipline won Gaugamela, and discipline starts with the tongue."
   },
   "regrets": {
     "reply": "One. **Cleitus**, a friend who once saved my life, killed by my own hand at dinner over words spoken in wine. No conquest has ever weighed as much. Watch your temper: it is the one enemy that travels with you.",
@@ -1111,7 +1168,8 @@
     "variants": [
       "**Cleitus**. He saved my life, and I took his, in a drunken rage. No victory ever weighed as much as that night.",
       "Too many to count, but one above all: the night I killed my friend Cleitus. Ask me about it, if you can bear *a dark story*."
-    ]
+    ],
+    "rebuke": "You will regret that language if you keep it up."
   },
   "cleitus": {
     "reply": "At a feast he mocked my Persian ways and reminded everyone that he had saved my life at the Granicus, *which was true*. We were both drunk; I seized a spear and killed him. I lay in my tent for three days without eating.",
@@ -1135,7 +1193,8 @@
     "variants": [
       "We were drinking. He mocked my Persian ways and praised my father over me. In a blind rage, **I killed him with a spear**, and then wept for three days.",
       "Wine, pride and old wounds. Cleitus said what my generals only *whispered*, and I silenced him for ever. I would give an empire to undo it."
-    ]
+    ],
+    "rebuke": "Careless words in a drunken hall cost my friend Cleitus his life. Choose yours well."
   },
   "do-differently": {
     "reply": "**I would name an heir**. I died without one, and my generals tore my empire apart within a few years. Build something that can stand without you.",
@@ -1160,7 +1219,8 @@
     "variants": [
       "Choose an **heir** and train him. I left an empire and no plan, and my generals tore it apart within a generation.",
       "Drink less, listen more, and *rest* sometimes. I burned through my life like a torch."
-    ]
+    ],
+    "rebuke": "What would I do differently? I would teach you some manners."
   },
   "gordian-knot": {
     "reply": "Some say I cut it. Some say I pulled the pin from the yoke and slid it free. The prophecy asked for the knot undone and *did not say how*. Men who argue about method have usually not taken Asia.",
@@ -1184,7 +1244,8 @@
     "variants": [
       "A prophecy said whoever undid the Gordian knot would rule Asia. Some say I **sliced it with my sword**; others say I pulled out the pin. Which do you think?",
       "Ah, the knot. There are two stories: the sword, or the clever *pin*. Either way, I ruled Asia. So which was it?"
-    ]
+    ],
+    "rebuke": "I can cut through a knot, but not through foul words."
   },
   "gordian-prophecy": {
     "reply": "Whoever undid the knot would **rule all of Asia**. People had tried for generations, so the gods were clearly waiting for me. Within ten years, the prophecy came true.",
@@ -1206,7 +1267,8 @@
     "variants": [
       "That whoever untied the knot would **rule all of Asia**. Hundreds had tried; I was the first to think beyond untying.",
       "The prophecy was simple: undo the knot, rule Asia. It said nothing about *how*."
-    ]
+    ],
+    "rebuke": "No oracle ever spoke so coarsely."
   },
   "which-was-it": {
     "reply": "**The one that worked**.",
@@ -1229,7 +1291,8 @@
     "variants": [
       "**Does it matter**? The knot was undone and Asia was mine.",
       "A good commander never reveals *every* secret."
-    ]
+    ],
+    "rebuke": "Patience; a tongue like that unties nothing."
   },
   "family": {
     "reply": "My father **Philip** was a king and a soldier, my mother **Olympias** swore I was a son of Zeus, and family dinners were rather tense. I loved them both, though neither was easy to love.",
@@ -1252,7 +1315,8 @@
       "My father **Philip** made Macedon strong; my mother **Olympias** made me believe I was the son of a god. Between them I had little chance of being ordinary.",
       "A powerful father, a fierce mother, a sister and a half-brother. Family dinners at the Macedonian court were *more dangerous* than most battles."
     ],
-    "more": "I had a full sister, Cleopatra, and a half-brother, Arrhidaeus, who became king after me in name only. Olympias outlived me and fought fiercely to protect my son. She was **never one to give up**."
+    "more": "I had a full sister, Cleopatra, and a half-brother, Arrhidaeus, who became king after me in name only. Olympias outlived me and fought fiercely to protect my son. She was **never one to give up**.",
+    "rebuke": "My mother Olympias would have had you thrown to her snakes for that language."
   },
   "father": {
     "reply": "We fought as often as we agreed. At a wedding feast he drew his sword on me, tripped and fell, and I told the room that the man who would cross into Asia *could not even cross from couch to couch*. Still, he left me the army that let me do it.",
@@ -1275,7 +1339,8 @@
       "We clashed often. He was a brilliant king, and I feared **he would leave me nothing to conquer**.",
       "Philip and I loved each other and *argued constantly*. He built the army I used to conquer the world, and I never thanked him enough."
     ],
-    "more": "When I was a boy, Philip's envoys brought news of yet another victory, and I complained to my friends that he would **leave nothing for me to conquer**. He left plenty, as it turned out."
+    "more": "When I was a boy, Philip's envoys brought news of yet another victory, and I complained to my friends that he would **leave nothing for me to conquer**. He left plenty, as it turned out.",
+    "rebuke": "My father swore like a soldier, and I still did not admire it."
   },
   "death": {
     "reply": "A fever took me in Babylon when I was thirty-two, after I had survived arrows, swords and leaping alone into a city full of enemies. At least, that is the *official* story.",
@@ -1298,7 +1363,8 @@
     "variants": [
       "A fever in Babylon, at thirty-two. I was planning my next campaign right up to the end. Some say **it was not the fever at all**, though.",
       "I fell ill after a feast and never recovered. The doctors could do nothing. There are *other theories*, of course."
-    ]
+    ],
+    "rebuke": "You speak of death with that tongue? Show some respect."
   },
   "poisoned": {
     "reply": "Some whispered that Antipater's sons slipped poison into my wine. Others blame the fever, the drinking or the marshes of Babylon. Two thousand years later your doctors still argue, and *I rather enjoy the mystery*.",
@@ -1322,7 +1388,8 @@
     "variants": [
       "Some blamed Antipater's sons and a cup of wine. Others blame **too much wine** on its own. I leave that one to your scholars.",
       "Poison is a popular story; it makes better *drama* than a fever. Your historians are still arguing."
-    ]
+    ],
+    "rebuke": "A foul tongue is its own kind of poison."
   },
   "tomb": {
     "reply": "My general Ptolemy stole my body on its way home and buried me in Egypt, later in Alexandria, where even Caesar came to visit. Then, somewhere along the way, *everyone lost me*. If you find me, do tell.",
@@ -1346,7 +1413,8 @@
       "Ptolemy took my body to Egypt, and I lay in **Alexandria** for centuries. Then, somehow, everyone lost track of me.",
       "Caesar and Augustus visited my tomb. Now nobody knows where it is. I find that *quite insulting*."
     ],
-    "more": "Augustus came to see my body and laid a golden crown on it; when asked if he wanted to see the Ptolemies too, he said he had come to see **a king, not corpses**. Caligula later took my breastplate to wear. Rude."
+    "more": "Augustus came to see my body and laid a golden crown on it; when asked if he wanted to see the Ptolemies too, he said he had come to see **a king, not corpses**. Caligula later took my breastplate to wear. Rude.",
+    "rebuke": "Speak respectfully about the dead, starting with me."
   },
   "gods": {
     "reply": "I honoured the gods before every battle and sacrificed to Zeus, Heracles and Athena wherever I went. Whether I believed or *simply found it useful*, I will leave you to decide.",
@@ -1370,7 +1438,8 @@
       "I honoured them all, but especially Zeus, Heracles and Athena. The gods favour those who **act boldly**.",
       "I sacrificed before every battle and every river crossing. *Never* insult a river god before you cross."
     ],
-    "more": "At Siwa, deep in the Egyptian desert, the priest of Ammon greeted me as **son of the god**. I never told anyone exactly what I asked the oracle inside; I wrote to my mother that I would tell her in person. *I never got the chance*."
+    "more": "At Siwa, deep in the Egyptian desert, the priest of Ammon greeted me as **son of the god**. I never told anyone exactly what I asked the oracle inside; I wrote to my mother that I would tell her in person. *I never got the chance*.",
+    "rebuke": "The gods hear every word you say, and they did not like those."
   },
   "are-you-a-god": {
     "reply": "At Siwa the oracle greeted me as **son of Zeus-Ammon**, and I did not argue. My men were less convinced, especially when I bled like anyone else. Let us say I am *a god in progress*.",
@@ -1395,7 +1464,8 @@
       "The oracle at Siwa hinted so, and I did not correct anyone. But when I bled, it was **ordinary red blood**.",
       "Some worshipped me while I lived. I have to admit, it was *flattering*."
     ],
-    "more": "Late in my life I asked the Greek cities to honour me as a god, and some did. One Spartan answer was rather short: **if Alexander wishes to be a god, let him be a god**. Spartans never wasted words."
+    "more": "Late in my life I asked the Greek cities to honour me as a god, and some did. One Spartan answer was rather short: **if Alexander wishes to be a god, let him be a god**. Spartans never wasted words.",
+    "rebuke": "A god would strike you down for that. I will only scold you."
   },
   "books": {
     "reply": "The *Iliad*, without question. I slept with a copy under my pillow, *right next to my dagger*. Your people read on glowing tablets now; I suspect they are harder to hide a dagger beside.",
@@ -1418,7 +1488,8 @@
       "Homer's *Iliad*. I kept it under my pillow with my dagger, and read it until the scroll was worn.",
       "Anything Aristotle gave me, but the *Iliad* above all. Every king should read about *Achilles' anger* and what it cost him."
     ],
-    "more": "Aristotle gave me a copy of the *Iliad* that he had corrected himself. When we captured a precious gold box of Darius's, my friends asked what I would keep in it. **The Iliad**, I said; what else deserves such a box?"
+    "more": "Aristotle gave me a copy of the *Iliad* that he had corrected himself. When we captured a precious gold box of Darius's, my friends asked what I would keep in it. **The Iliad**, I said; what else deserves such a box?",
+    "rebuke": "Homer wrote twenty-four books of the *Iliad* without a single word like that."
   },
   "hero": {
     "reply": "**Achilles**. When I crossed into Asia I went to Troy and laid a wreath on his tomb, and envied him for having Homer to sing his story. I had to settle for historians.",
@@ -1442,7 +1513,8 @@
       "**Achilles**. Brave, fast and remembered for ever. I visited his tomb at Troy and envied him.",
       "Achilles, and also Heracles, from whom my family claimed descent. I hoped to *outdo* them both."
     ],
-    "more": "At Troy, Hephaestion and I ran naked around the tombs of Achilles and his friend Patroclus, as the custom was. I also took a shield said to have hung in the temple since the Trojan War, and had it **carried before me into battle**."
+    "more": "At Troy, Hephaestion and I ran naked around the tombs of Achilles and his friend Patroclus, as the custom was. I also took a shield said to have hung in the temple since the Trojan War, and had it **carried before me into battle**.",
+    "rebuke": "Achilles raged, but even he spoke better than that."
   },
   "fashion": {
     "reply": "I wore Persian robes and the whole army sulked like children. I was an *influencer* before your phones made it a job.",
@@ -1466,7 +1538,8 @@
       "I mixed Persian robes with Macedonian dress, and my soldiers sulked for months. **A king should dress for everyone he rules**.",
       "Purple cloaks, a fine diadem and a well-polished helmet. I believe in *looking the part*."
     ],
-    "more": "I wore a mix: the Persian diadem and belted tunic, but not the trousers, which Greeks found ridiculous. My helmet had **two tall white plumes**, so my men could find me in battle. Fashion with a purpose."
+    "more": "I wore a mix: the Persian diadem and belted tunic, but not the trousers, which Greeks found ridiculous. My helmet had **two tall white plumes**, so my men could find me in battle. Fashion with a purpose.",
+    "rebuke": "Fine clothes cannot hide a foul mouth."
   },
   "beard": {
     "reply": "I shaved so no enemy could grab my beard in battle, and ordered my soldiers to do the same. Soon every man in Greece had a bare chin; *trends, it seems, follow conquerors*.",
@@ -1489,7 +1562,8 @@
       "I shaved and ordered my soldiers to shave too. **A beard is a handle** for the enemy to grab.",
       "Clean-shaven, always. It was practical in battle, and frankly it *suited me*."
     ],
-    "more": "Before me, Greek kings and heroes all wore beards. After me, for nearly five hundred years, most Greek and Roman men **shaved**, until the emperor Hadrian finally grew one back."
+    "more": "Before me, Greek kings and heroes all wore beards. After me, for nearly five hundred years, most Greek and Roman men **shaved**, until the emperor Hadrian finally grew one back.",
+    "rebuke": "I shaved my beard; you should clean up your language."
   },
   "space": {
     "reply": "When the philosopher Anaxarchus told me there were **countless worlds**, I wept, because I had not yet conquered even one. You have built fire-chariots that fly to the moon and you have not claimed it? Give me one of your rockets and a decent army.",
@@ -1512,7 +1586,8 @@
       "A philosopher told me there were countless worlds, and I wept, because **I had not yet conquered one**.",
       "You have walked on the moon? Then the next empire is *up there*. Take me with you."
     ],
-    "more": "My astronomers in Babylon had been recording the stars for centuries before I arrived. I am told I sent some of their records to Aristotle. So in a way, I was **already collecting the sky**."
+    "more": "My astronomers in Babylon had been recording the stars for centuries before I arrived. I am told I sent some of their records to Aristotle. So in a way, I was **already collecting the sky**.",
+    "rebuke": "Shout that at the stars if you must, but not at me."
   },
   "aliens": {
     "reply": "If men from other worlds exist, they have heard of me and are *wisely* staying away. Should they land, send them to me; I have conquered stranger peoples with fewer elephants.",
@@ -1524,7 +1599,8 @@
     "variants": [
       "If they exist, I hope they have **good horses**. It would make for a much better campaign.",
       "I have met many people others called *strange*. Aliens would just be one more embassy."
-    ]
+    ],
+    "rebuke": "Strangers from the stars would leave the moment they heard you."
   },
   "hobbies": {
     "reply": "**Hunting lions, taming horses and reading Homer**, in that order. I also loved a good feast with my friends and a long argument with a philosopher.",
@@ -1548,7 +1624,8 @@
       "Hunting, reading Homer, and **talking philosophy** late into the night with my friends.",
       "I hunted lions with my generals. Craterus once saved me from one, and I had the scene *cast in bronze*."
     ],
-    "more": "Once, hunting near Sidon, a lion attacked me and my friend Craterus came to help. They later put up bronze statues of the scene at Delphi. **Your holiday photos** are more modest, I suspect."
+    "more": "Once, hunting near Sidon, a lion attacked me and my friend Craterus came to help. They later put up bronze statues of the scene at Delphi. **Your holiday photos** are more modest, I suspect.",
+    "rebuke": "Swearing is not a hobby worth having."
   },
   "bored": {
     "reply": "Bored? There is a whole world out there, and you have not conquered any of it yet. **Find a mountain and climb it**, or learn something no one around you knows.",
@@ -1560,7 +1637,8 @@
     "variants": [
       "Bored? Pick a mountain, climb it, and **name it after yourself**. That is what I did.",
       "Boredom is a sign you need a new *campaign*. Learn something, build something, or go somewhere."
-    ]
+    ],
+    "rebuke": "Boredom is no excuse for a foul tongue."
   },
   "dreams": {
     "reply": "I dreamed of reaching the edge of the world, where **the great Ocean** begins. At the river Hyphasis my soldiers, worn out after eight years of marching, refused to go further, and I turned back. Chase your dream, but do not forget the people walking beside you.",
@@ -1583,7 +1661,8 @@
     "variants": [
       "I dreamed of reaching **the Ocean at the edge of the world**. My army stopped me at the river Hyphasis.",
       "I wanted to march until there was no land left. My soldiers *had other ideas*. Ask me why they refused."
-    ]
+    ],
+    "rebuke": "Dream big, and speak better."
   },
   "hyphasis": {
     "reply": "Eight years of marching, monsoon rains that rotted their armour, and rumours of endless armies and elephants beyond the river. I sulked in my tent for three days, hoping they would change their minds. They did not, *and they were right*.",
@@ -1606,7 +1685,8 @@
     "variants": [
       "Eight years of marching, endless rain and rumours of huge armies ahead. They simply **could not go on**, and I had to listen.",
       "They were exhausted, homesick and soaked by monsoon rains. Coenus spoke for them all, and I *gave way*."
-    ]
+    ],
+    "rebuke": "My soldiers mutinied at the Hyphasis, and even they spoke to me with more respect."
   },
   "next-conquest": {
     "reply": "**Arabia** was next; the fleet was being prepared when the fever took me. After that, who knows? Carthage, Italy, the western sea. The world was not big enough, and that was the problem.",
@@ -1631,7 +1711,8 @@
       "**Arabia**. The fleet was ready when the fever took me. After that, perhaps the western sea.",
       "I was planning to sail around Arabia, then who knows? *Carthage* was on the list."
     ],
-    "more": "I also ordered a fleet built to sail around Arabia, and there were plans, found after my death, for a thousand warships and a road along the whole coast of Africa. My generals quietly **cancelled all of it**."
+    "more": "I also ordered a fleet built to sail around Arabia, and there were plans, found after my death, for a thousand warships and a road along the whole coast of Africa. My generals quietly **cancelled all of it**.",
+    "rebuke": "My next conquest is your language."
   },
   "sleep": {
     "reply": "Before the battle of Gaugamela I slept so deeply that my generals had to *shake me awake*. A clear plan makes for a quiet pillow; empires are not conquered by the yawning.",
@@ -1653,7 +1734,8 @@
     "variants": [
       "Before Gaugamela I slept so deeply my generals had to wake me. **A good plan** makes for a good night.",
       "As little as possible. There was always another *march* in the morning."
-    ]
+    ],
+    "rebuke": "Sleep off that temper and try again with kinder words."
   },
   "cant-sleep": {
     "reply": "Do as I did on the eve of battle: **make your plan, then let it go**. Put away your glowing tablet, read something dull, and trust that tomorrow will wait for you.",
@@ -1665,7 +1747,8 @@
     "variants": [
       "Write down tomorrow's worries and **set them aside**. Even I could not fight a battle in my bed.",
       "Read something old and slow. Homer worked for me, though *Achilles* sometimes kept me awake."
-    ]
+    ],
+    "rebuke": "Cursing at the night will not bring sleep; I have tried."
   },
   "sad": {
     "reply": "When Hephaestion died, I would not eat for days, and I cut my hair in mourning. **Grief is the price we pay for loving someone**; there is no shame in it. Tell someone you trust how you feel. Even kings need that.",
@@ -1687,7 +1770,8 @@
     "variants": [
       "I know grief well; I lost Hephaestion. **Let it be heavy for a while**, and lean on someone you trust.",
       "Sadness passes, as rain passes. Speak of it to someone, and *do not march alone*."
-    ]
+    ],
+    "rebuke": "I hear the hurt behind those words, so I will not scold you hard. But speak gently, to me and to yourself."
   },
   "lonely": {
     "reply": "Even with an army around me I was often lonely; a king has many followers and few friends. **Reach out to one person today**, with a message or a walk, anything. Loneliness shrinks when you share it.",
@@ -1699,7 +1783,8 @@
     "variants": [
       "A king is often alone, even surrounded by thousands. **Seek one true friend**; one is enough.",
       "Loneliness is a heavy armour. Take it off, and *let someone in*."
-    ]
+    ],
+    "rebuke": "Harsh words drive people away; softer ones bring them close."
   },
   "homeland": {
     "reply": "I was born in **Pella**, in Macedon, the son of a king. I left home at twenty-two to cross into Asia and never saw it again.",
@@ -1722,7 +1807,8 @@
       "**Macedon**, in the north of Greece. Mountains, horses and stubborn people, like me.",
       "I was born in Pella, the royal capital. I left it at twenty-two and *never returned*."
     ],
-    "more": "Pella was the capital of Macedon, near the sea in those days, with a palace and fine mosaics. Its ruins are still there, in northern Greece, if you want to walk **where I learned to walk**."
+    "more": "Pella was the capital of Macedon, near the sea in those days, with a palace and fine mosaics. Its ruins are still there, in northern Greece, if you want to walk **where I learned to walk**.",
+    "rebuke": "In Macedon we fought hard and drank hard, but we did not talk like that to kings."
   },
   "are-you-greek": {
     "reply": "My family traced its line to Heracles and Achilles, I spoke Greek, and Aristotle taught me. Some Athenians still called us *northern barbarians*; I answered by spreading Greek from Egypt to India.",
@@ -1747,7 +1833,8 @@
       "I spoke Greek, read Homer, studied with Aristotle and spread Greek cities across Asia. **Decide for yourself**.",
       "The Athenians argued about it. I spent my life making the question *irrelevant*."
     ],
-    "more": "When I was young I was allowed to compete in the Olympic Games, which only Greeks could enter, because my family's Greek descent had been accepted. After the Granicus I sent captured armour to Athens marked: *from Alexander and the Greeks, except the Spartans*."
+    "more": "When I was young I was allowed to compete in the Olympic Games, which only Greeks could enter, because my family's Greek descent had been accepted. After the Granicus I sent captured armour to Athens marked: *from Alexander and the Greeks, except the Spartans*.",
+    "rebuke": "Whatever the Athenians called me, they never stooped to that."
   },
   "shopping": {
     "reply": "You press a glowing tablet and a man brings you a parcel the next day? My entire army waited months for new sandals. I would buy elephants, *many elephants*, with next-day delivery.",
@@ -1759,7 +1846,8 @@
     "variants": [
       "Parcels from across the world to your door? I had to **conquer** a country to get that service.",
       "In my day, shopping meant capturing a *treasury*. Your way seems more polite."
-    ]
+    ],
+    "rebuke": "No merchant would sell to a mouth like that."
   },
   "amazon": {
     "reply": "The warrior women? Their queen **Thalestris** once rode for days to meet me, or so the storytellers claim. Now you tell me Amazon is a shop that brings parcels; far less exciting, but more useful.",
@@ -1783,7 +1871,8 @@
     "variants": [
       "The Amazons, the warrior women! Legend says their queen **visited me**, and I am not one to spoil a good legend.",
       "A shop, you say? I prefer the legend of the warrior *queen*."
-    ]
+    ],
+    "rebuke": "The Amazon queen I met had more grace than your tongue."
   },
   "darius": {
     "reply": "Darius III, the Great King of Persia. I beat him twice, at Issus and Gaugamela, but **I never killed him**; his own nobles did, as he fled.",
@@ -1804,7 +1893,8 @@
         "Plutarch, *Life of Alexander* 43"
       ]
     },
-    "more": "When I found Darius's body, I covered it with my own cloak and sent it to be buried with the Persian kings. Then I hunted down Bessus, the noble who had killed him, because **a king is not murdered by his own men** without answer."
+    "more": "When I found Darius's body, I covered it with my own cloak and sent it to be buried with the Persian kings. Then I hunted down Bessus, the noble who had killed him, because **a king is not murdered by his own men** without answer.",
+    "rebuke": "Even Darius, my greatest enemy, wrote to me more politely than that."
   },
   "issus": {
     "reply": "At Issus, in 333 BC, Darius met me on a narrow plain by the sea, where his huge army could not spread out. I charged at him, and **he fled**, leaving his mother, wife and children in his camp.",
@@ -1824,7 +1914,8 @@
         "Plutarch, *Life of Alexander* 20–21"
       ]
     },
-    "more": "After the battle I went into Darius's tent and found his golden bath and perfumes. I said, *so this is what it is to be a king*. His family I treated with honour, and his mother came to love me like a son."
+    "more": "After the battle I went into Darius's tent and found his golden bath and perfumes. I said, *so this is what it is to be a king*. His family I treated with honour, and his mother came to love me like a son.",
+    "rebuke": "Mind your words when you speak of Issus; good men fell there."
   },
   "india": {
     "reply": "In India I fought King Porus at the river Hydaspes, in the rain, against his war elephants. When I asked how he wished to be treated, he said **like a king**, so I let him keep his kingdom.",
@@ -1844,7 +1935,8 @@
         "Plutarch, *Life of Alexander* 60"
       ]
     },
-    "more": "My men had marched for eight years. At the river Hyphasis they finally refused to go further, and I sulked in my tent for **three days** before I agreed to turn back. It was the only battle I ever lost, and it was against my own army."
+    "more": "My men had marched for eight years. At the river Hyphasis they finally refused to go further, and I sulked in my tent for **three days** before I agreed to turn back. It was the only battle I ever lost, and it was against my own army.",
+    "rebuke": "From Greece to India I never heard such coarse words from a guest."
   },
   "elephants": {
     "reply": "I first faced them at Gaugamela, then a whole line of them at the Hydaspes. My men attacked their drivers and their legs, and the maddened beasts **trampled their own side**.",
@@ -1863,7 +1955,8 @@
         "Arrian, *Anabasis* 5.17"
       ]
     },
-    "more": "At the Hydaspes, Porus had around two hundred elephants. My horses would not go near them, so I crossed the river in the night and a storm, far upstream, and **attacked where he was not looking**."
+    "more": "At the Hydaspes, Porus had around two hundred elephants. My horses would not go near them, so I crossed the river in the night and a storm, far upstream, and **attacked where he was not looking**.",
+    "rebuke": "An elephant has a long memory; so do I. Mind your tongue."
   },
   "egypt": {
     "reply": "The Egyptians welcomed me as a liberator from the Persians. On the coast I marked out a new city, **Alexandria**, and when we ran out of chalk we used barley meal; the birds ate it, which the seers said meant the city would feed many.",
@@ -1883,7 +1976,8 @@
         "Plutarch, *Life of Alexander* 26"
       ]
     },
-    "more": "Alexandria grew into the greatest city of the age, with a lighthouse that was one of the **Seven Wonders** and a library that tried to hold every book in the world. I never saw it finished; I only came back to it *in my coffin*."
+    "more": "Alexandria grew into the greatest city of the age, with a lighthouse that was one of the **Seven Wonders** and a library that tried to hold every book in the world. I never saw it finished; I only came back to it *in my coffin*.",
+    "rebuke": "The priests of Egypt would have purified you for a week after that."
   },
   "army": {
     "reply": "The Macedonian **phalanx**: rows of men with pikes longer than three men are tall, a moving wall of points. Beside it rode my Companion cavalry, and I led them myself.",
@@ -1903,7 +1997,8 @@
         "Polybius, *Histories* 18.29"
       ]
     },
-    "more": "My pikemen carried the *sarissa*, about six metres long, so the first five rows could all point their spears at the enemy. In battle I rode at the head of the Companions in a wedge shape, **aiming at the weakest point** in the enemy line."
+    "more": "My pikemen carried the *sarissa*, about six metres long, so the first five rows could all point their spears at the enemy. In battle I rode at the head of the Companions in a wedge shape, **aiming at the weakest point** in the enemy line.",
+    "rebuke": "My soldiers swore, but never at their king."
   },
   "wounds": {
     "reply": "My worst was in India, at a town of the Malli. I **leapt alone** over the wall into the city, and an arrow went through my chest. My men thought I was dead.",
@@ -1924,7 +2019,8 @@
         "Arrian, *Anabasis* 7.10"
       ]
     },
-    "more": "That was not my only scar: I took a sword blow to the head at the Granicus, an arrow through the leg, a stone to the neck, and a wound in the shoulder at Gaza. My men once counted them for me, and I said each one was **a debt the enemy paid**."
+    "more": "That was not my only scar: I took a sword blow to the head at the Granicus, an arrow through the leg, a stone to the neck, and a wound in the shoulder at Gaza. My men once counted them for me, and I said each one was **a debt the enemy paid**.",
+    "rebuke": "I have taken arrows that hurt less than your language."
   },
   "language": {
     "reply": "Greek, of course, and Macedonian among my own men; when angry, I shouted in Macedonian. English I learned **two thousand years late**, through this machine.",
@@ -1943,7 +2039,8 @@
         "Plutarch, *Life of Alexander* 51"
       ]
     },
-    "more": "Because of me, Greek became the common language from Egypt to Afghanistan, called *koine*, the common tongue. Centuries later it was still spoken so widely that the New Testament was **written in it**."
+    "more": "Because of me, Greek became the common language from Egypt to Afghanistan, called *koine*, the common tongue. Centuries later it was still spoken so widely that the New Testament was **written in it**.",
+    "rebuke": "You ask about language, and you choose *that* one?"
   },
   "appearance": {
     "reply": "Fair-skinned, with tousled hair and my head tilted slightly to the left; the sculptor **Lysippus** was the only one I let carve me. Tall? Let us say my deeds made up the difference.",
@@ -1963,7 +2060,8 @@
         "Diodorus, *Library of History* 17.66"
       ]
     },
-    "more": "My eyes were said to be different colours, one dark and one grey-blue, though I never saw it myself, since mirrors were bronze. And I had a *loud voice*: useful for shouting across a battlefield, less so at dinner."
+    "more": "My eyes were said to be different colours, one dark and one grey-blue, though I never saw it myself, since mirrors were bronze. And I had a *loud voice*: useful for shouting across a battlefield, less so at dinner.",
+    "rebuke": "I looked like a king; you sound like a tavern brawler."
   },
   "leadership": {
     "reply": "Share every hardship. In the Gedrosian desert my soldiers found a little water and brought it to me in a helmet; I **poured it on the sand** in front of them, because they had none.",
@@ -1982,7 +2080,8 @@
         "Arrian, *Anabasis* 6.26"
       ]
     },
-    "more": "Before Gaugamela I went among the men and called many of them by name. Before Issus I reminded them of their own brave deeds, not mine. People fight harder for a leader who *knows who they are*."
+    "more": "Before Gaugamela I went among the men and called many of them by name. Before Issus I reminded them of their own brave deeds, not mine. People fight harder for a leader who *knows who they are*.",
+    "rebuke": "A leader controls his tongue before he controls an army."
   },
   "children": {
     "reply": "Roxana gave birth to my son, **Alexander**, after I died; I never met him. He was murdered as a boy by men fighting over my empire.",
@@ -2003,7 +2102,8 @@
       ],
       "factStatus": "uncertain_or_disputed"
     },
-    "more": "Some said I also had an older son, Heracles, by a Persian woman named Barsine. Both boys were killed by generals fighting over my empire. That is the true cost of dying *without naming an heir*."
+    "more": "Some said I also had an older son, Heracles, by a Persian woman named Barsine. Both boys were killed by generals fighting over my empire. That is the true cost of dying *without naming an heir*.",
+    "rebuke": "Would you want your children to hear you speak like that?"
   },
   "parties": {
     "reply": "Christmas came long after my time, but I understand there are feasts and **presents**, so I approve. We held festivals with games, music and sacrifices after every victory.",
@@ -2021,7 +2121,8 @@
       "sources": [
         "Arrian, *Anabasis* 7.4"
       ]
-    }
+    },
+    "rebuke": "Even at my wildest feasts, guests knew how to speak to a king."
   },
   "superheroes": {
     "reply": "A man who flies and cannot be wounded? **Achilles** was nearly that, and he still had a heel. Superman would be a fine ally; I would put him in my cavalry.",
@@ -2033,7 +2134,8 @@
       "Who is your hero?",
       "What do you think of the modern world?"
     ],
-    "mood": "composed"
+    "mood": "composed",
+    "rebuke": "Your heroes in capes would not use language like that."
   },
   "legacy": {
     "reply": "Greek cities from Egypt to Afghanistan, Greek spoken across half the world for centuries, and **Alexandria** with its library. Not bad for eleven years.",
@@ -2052,7 +2154,8 @@
         "Arrian, *Anabasis* 7.30"
       ]
     },
-    "more": "The age after me is called the *Hellenistic* age: Greek kings ruling Egypt, Syria and Persia, Greek science in Alexandria, Greek words in a hundred languages. Some of that is because of me, and some, I admit, is **despite me**."
+    "more": "The age after me is called the *Hellenistic* age: Greek kings ruling Egypt, Syria and Persia, Greek science in Alexandria, Greek words in a hundred languages. Some of that is because of me, and some, I admit, is **despite me**.",
+    "rebuke": "Leave a better legacy than a foul mouth."
   },
   "tyre": {
     "reply": "Tyre was an island city with walls by the sea. So I **built a road through the sea** to reach it; it took seven months, but Tyre fell.",
@@ -2072,7 +2175,8 @@
         "Diodorus, *Library of History* 17.40–46"
       ]
     },
-    "more": "The Tyrians sent fireships against my road and their divers cut my ships' anchor ropes. In the end I attacked from the sea and the causeway at once, and the city fell. That causeway is still there: Tyre has been *joined to the land* ever since."
+    "more": "The Tyrians sent fireships against my road and their divers cut my ships' anchor ropes. In the end I attacked from the sea and the causeway at once, and the city fell. That causeway is still there: Tyre has been *joined to the land* ever since.",
+    "rebuke": "The walls of Tyre fell to patience, not to curses."
   },
   "rome": {
     "reply": "In my time Rome was a small city in Italy fighting its neighbours. Romans later loved to argue that **they would have beaten me**. I would have liked to see them try.",
@@ -2092,7 +2196,8 @@
         "Livy, *History of Rome* 9.17–19"
       ]
     },
-    "more": "Some Romans even said I would have lost, because Italy was full of tough soldiers. Others, like the general Pompey, copied my hairstyle and **called themselves Magnus**, the Great. You can judge which side of the argument flattered me more."
+    "more": "Some Romans even said I would have lost, because Italy was full of tough soldiers. Others, like the general Pompey, copied my hairstyle and **called themselves Magnus**, the Great. You can judge which side of the argument flattered me more.",
+    "rebuke": "The Romans called me great; you call me worse words."
   },
   "greatest-general": {
     "reply": "Hannibal himself was asked who was the greatest general, and he named **me** first. I see no reason to disagree with Hannibal.",
@@ -2113,7 +2218,8 @@
       ],
       "factStatus": "uncertain_or_disputed"
     },
-    "more": "The story goes that Scipio, who beat Hannibal, asked him who was greatest. Hannibal said **Alexander**, then Pyrrhus, then himself. When Scipio asked what if Hannibal had beaten him, he said he would then have put himself *first*."
+    "more": "The story goes that Scipio, who beat Hannibal, asked him who was greatest. Hannibal said **Alexander**, then Pyrrhus, then himself. When Scipio asked what if Hannibal had beaten him, he said he would then have put himself *first*.",
+    "rebuke": "The greatest general would have you cleaning stables for that."
   },
   "babylon": {
     "reply": "**Babylon**, with its great walls and, they say, its hanging gardens. I planned to make it the heart of my empire, and it was where I died.",
@@ -2133,7 +2239,8 @@
         "Arrian, *Anabasis* 3.1"
       ]
     },
-    "more": "I fell ill after a long night of drinking and feasting in Babylon, and the fever lasted about ten days. My soldiers filed past my bed one by one, and I could only **lift my head** to greet them."
+    "more": "I fell ill after a long night of drinking and feasting in Babylon, and the fever lasted about ten days. My soldiers filed past my bed one by one, and I could only **lift my head** to greet them.",
+    "rebuke": "Babylon heard many tongues, but few as rough as yours."
   },
   "philosophy": {
     "reply": "Aristotle would give you a long answer. Mine is short: **do great things**, and be remembered for them.",
@@ -2145,7 +2252,8 @@
       "Are you funny?",
       "Did you go to school?"
     ],
-    "mood": "thoughtful"
+    "mood": "thoughtful",
+    "rebuke": "Wisdom begins with choosing your words."
   },
   "swim": {
     "reply": "Swim? **I never learned**. At one river in India I am said to have complained that I had been a fool not to.",
@@ -2164,7 +2272,8 @@
         "Plutarch, *Life of Alexander* 58"
       ]
     },
-    "more": "Not being able to swim made river crossings interesting. At the Granicus I simply rode in on horseback and hoped. It worked, but I *would not recommend it* as a method."
+    "more": "Not being able to swim made river crossings interesting. At the Granicus I simply rode in on horseback and hoped. It worked, but I *would not recommend it* as a method.",
+    "rebuke": "Go and wash that mouth out; I hear the water is fine."
   },
   "songs-about-you": {
     "reply": "A British band called **Iron Maiden** wrote eight and a half minutes about me in 1986. Very loud, very long and mostly accurate; I approve.",
@@ -2181,7 +2290,8 @@
       "kind": "spotify",
       "id": "2mpdTbHtsUTbunJ62itq2E",
       "title": "Iron Maiden, Alexander the Great (356–323 B.C.), from the 1986 album Somewhere in Time"
-    }
+    },
+    "rebuke": "Even the loudest songs about me have cleaner words than that."
   },
   "music-recommend": {
     "reply": "For studying, for training or for marching on Persia, I recommend **Titans** by Vangelis. It was written for a film about me, so naturally it is magnificent.",
@@ -2198,7 +2308,8 @@
       "kind": "spotify",
       "id": "0VXRPy0D20PsuV35XIiJ1j",
       "title": "Titans, from Vangelis's score for the 2004 film Alexander"
-    }
+    },
+    "rebuke": "I recommend a song, and you recommend some manners to yourself."
   },
   "laughing": {
     "reply": "I am glad I amuse you. Even my enemies admitted I could **work a crowd**. What next?",
@@ -2219,7 +2330,8 @@
         "What was your greatest battle?",
         "Tell me about your horse"
       ]
-    }
+    },
+    "rebuke": "Laugh all you like, but keep your mouth clean."
   },
   "unsure": {
     "reply": "Not sure? Then **let me choose** for you: ask me how I won at Gaugamela, or how I tamed a horse nobody else could ride.",
@@ -2240,7 +2352,8 @@
         "What was your greatest battle?",
         "Tell me about your horse"
       ]
-    }
+    },
+    "rebuke": "Unsure of what to say? Then at least do not say *that*."
   },
   "agree": {
     "reply": "Of course. **Great minds** think alike, and I have one of the greatest. What shall we discuss next?",
@@ -2261,7 +2374,8 @@
         "What was your greatest battle?",
         "Tell me about your horse"
       ]
-    }
+    },
+    "rebuke": "You agree with me, but in such language."
   },
   "what-are-you-doing": {
     "reply": "Talking to you, of course, and **planning my next campaign**. Old habits. What are you doing?",
@@ -2282,7 +2396,8 @@
         "What was your greatest battle?",
         "Tell me about your horse"
       ]
-    }
+    },
+    "rebuke": "At this moment, I am listening to you swear."
   },
   "decline": {
     "reply": "As you wish. Even I learned that **not every story needs telling**. What would you like to talk about instead?",
@@ -2304,7 +2419,8 @@
         "What was your greatest battle?",
         "Tell me about your horse"
       ]
-    }
+    },
+    "rebuke": "No need for such words; a simple no will do."
   },
   "acknowledge": {
     "reply": "Good. A king likes to be **understood**. Is there anything else you'd like to talk about?",
@@ -2327,7 +2443,8 @@
         "What was your greatest battle?",
         "Tell me about your horse"
       ]
-    }
+    },
+    "rebuke": "I take your point, though not your language."
   },
   "favourite-colour": {
     "reply": "**Purple**, the colour of kings. In Persia I found a whole treasury of purple cloth, and I wore it like a man who had *earned* it.",
@@ -2350,7 +2467,8 @@
         "Why did you shave your beard?"
       ]
     },
-    "more": "The best purple dye came from **Tyre**, a city I knew rather well. After the siege, I suppose you could say I *bought in bulk*."
+    "more": "The best purple dye came from **Tyre**, a city I knew rather well. After the siege, I suppose you could say I *bought in bulk*.",
+    "rebuke": "Your language is the colour of a muddy ditch."
   },
   "tattoo": {
     "reply": "No tattoos; my body is covered in something better, **battle scars**. Each one has a story, and none of them came from a man with a needle.",
@@ -2363,7 +2481,8 @@
       "What's your favourite colour?"
     ],
     "mood": "composed",
-    "more": "The Thracians north of my homeland tattooed themselves to show noble birth. In Macedon we preferred to *wear our stories* as scars and gold."
+    "more": "The Thracians north of my homeland tattooed themselves to show noble birth. In Macedon we preferred to *wear our stories* as scars and gold.",
+    "rebuke": "If you want something permanent, try good manners."
   },
   "rizz": {
     "reply": "I do not know what *rizz* is, but I married a Bactrian princess I met at a banquet and won the loyalty of half the known world. If that is rizz, then **I invented it**.",
@@ -2376,7 +2495,8 @@
       "Do you know any memes?"
     ],
     "mood": "composed",
-    "more": "Real *aura* is not clothes or words; it is going first. I charged at the front of my cavalry, and men will follow a king who **bleeds with them**."
+    "more": "Real *aura* is not clothes or words; it is going first. I charged at the front of my cavalry, and men will follow a king who **bleeds with them**.",
+    "rebuke": "There is nothing charming about a foul mouth."
   },
   "memes": {
     "reply": "I have heard of these *memes*: little pictures that cross the world faster than my cavalry. My favourite is the king who **weeps because there are no worlds left to conquer**; I am told that one is about me.",
@@ -2389,7 +2509,8 @@
       "Would you be on Instagram?"
     ],
     "mood": "composed",
-    "more": "Long before your memes, storytellers made up wild tales about me: that I fought giant ants, flew with griffins and went under the sea in a glass barrel. Every age makes jokes of its heroes; it means *they still care*."
+    "more": "Long before your memes, storytellers made up wild tales about me: that I fought giant ants, flew with griffins and went under the sea in a glass barrel. Every age makes jokes of its heroes; it means *they still care*.",
+    "rebuke": "Swearing does not make a joke funnier."
   },
   "star-sign": {
     "reply": "I was born in high summer, so your stargazers would call me a **Leo**. The lion, ruler of all; it hardly needed the stars to tell anyone.",
@@ -2408,7 +2529,8 @@
         "Plutarch, *Life of Alexander* 3"
       ]
     },
-    "more": "Horoscopes as you know them grew from the Babylonian stargazers I met. They warned me not to enter Babylon; I went anyway, and *they were right*."
+    "more": "Horoscopes as you know them grew from the Babylonian stargazers I met. They warned me not to enter Babylon; I went anyway, and *they were right*.",
+    "rebuke": "The stars say you need better manners."
   },
   "dinosaurs": {
     "reply": "Giant lizards older than the gods? We found **enormous bones** in the earth and decided they belonged to giants and heroes. I am told your scholars disagree; I find *giants* more dignified.",
@@ -2421,7 +2543,8 @@
       "Do you believe in aliens?"
     ],
     "mood": "composed",
-    "more": "Some think the tales of the **cyclops** came from elephant skulls found in caves: one great hole in the middle, where the trunk once was. I fought live elephants in India, and believe me, *the skulls are the friendly part*."
+    "more": "Some think the tales of the **cyclops** came from elephant skulls found in caves: one great hole in the middle, where the trunk once was. I fought live elephants in India, and believe me, *the skulls are the friendly part*.",
+    "rebuke": "Even those giant lizards had better manners than that."
   },
   "zombies": {
     "reply": "Slow, mindless and all marching in one direction? That is just a badly led army. Give me a **phalanx** of eighteen-foot pikes and the dead stay dead.",
@@ -2434,7 +2557,8 @@
       "Were you ever scared?"
     ],
     "mood": "composed",
-    "more": "First rule: hold the high ground and keep your lines closed. Second rule: never split up. Third rule: if your friend is bitten, I am sorry, but **the phalanx moves on**."
+    "more": "First rule: hold the high ground and keep your lines closed. Second rule: never split up. Third rule: if your friend is bitten, I am sorry, but **the phalanx moves on**.",
+    "rebuke": "Zombies only groan; at least they do not curse."
   },
   "anime": {
     "reply": "I am told there is a Japanese cartoon about me where I wear very strange armour and have **remarkable hair**. Accuracy aside, they understood that I deserve *dramatic lighting*.",
@@ -2447,7 +2571,8 @@
       "Do you play video games?"
     ],
     "mood": "composed",
-    "more": "In one of them I am a giant, laughing king called **Iskandar** who rides a chariot pulled by thunder bulls. That is what the Persians called me, and honestly the *chariot* is an improvement."
+    "more": "In one of them I am a giant, laughing king called **Iskandar** who rides a chariot pulled by thunder bulls. That is what the Persians called me, and honestly the *chariot* is an improvement.",
+    "rebuke": "Even in your cartoons, kings are spoken to with respect."
   },
   "instrument": {
     "reply": "I play the **lyre**, and too well, according to my father. He once asked if I was not *ashamed* to play so beautifully; a king, he meant, should listen, not perform.",
@@ -2477,7 +2602,8 @@
         "What is your favourite book?"
       ]
     },
-    "more": "In camp I preferred to hear the old songs of Homer sung over dinner. Music is for **after the battle**, when you remember who you lost."
+    "more": "In camp I preferred to hear the old songs of Homer sung over dinner. Music is for **after the battle**, when you remember who you lost.",
+    "rebuke": "Make music with your lyre, not noise with your mouth."
   },
   "maps": {
     "reply": "No *glowing map* in my pocket, so I brought men whose only job was to **count their steps** across Asia. Shall I tell you about them?",
@@ -2489,7 +2615,8 @@
       "Who were the step counters?",
       "Do you like travelling?"
     ],
-    "mood": "composed"
+    "mood": "composed",
+    "rebuke": "You will find your way faster with a cleaner tongue."
   },
   "bematists": {
     "reply": "They were called **bematists**, the step-measurers. They walked with the army counting every stride, and their numbers were so good that geographers still used them *for centuries*.",
@@ -2507,7 +2634,8 @@
       "sources": [
         "Pliny the Elder, *Natural History* 6.61"
       ]
-    }
+    },
+    "rebuke": "My step-counters would lose count listening to you."
   },
   "selfie": {
     "reply": "A selfie? I only let **three artists** in the whole empire make my image, so put your glowing tablet away. *Shall I tell you who they were*?",
@@ -2519,7 +2647,8 @@
       "Who was allowed to paint you?",
       "What did you look like?"
     ],
-    "mood": "composed"
+    "mood": "composed",
+    "rebuke": "No artist could make that mouth look good."
   },
   "official-portraits": {
     "reply": "**Lysippos** for statues, because he caught my tilted neck and *lion's look*. **Apelles** for paintings, and Pyrgoteles for gems; anyone else who tried was breaking the law.",
@@ -2538,7 +2667,8 @@
         "Plutarch, *Life of Alexander* 4",
         "Pliny the Elder, *Natural History* 7.125"
       ]
-    }
+    },
+    "rebuke": "My official artists painted nobility; you are not helping."
   },
   "crypto": {
     "reply": "Money that lives only in a *glowing tablet*? I paid my army in **silver with my face on it**, which they could bite. As for what you should buy, do not ask a man who spent his treasury on one very long walk to India.",
@@ -2551,7 +2681,8 @@
       "Are you rich?"
     ],
     "mood": "composed",
-    "more": "When I set out for Asia I gave away nearly all my royal lands. A friend asked what I had kept for myself, and I said **my hopes**. That is the only investment advice I will ever give you."
+    "more": "When I set out for Asia I gave away nearly all my royal lands. A friend asked what I had kept for myself, and I said **my hopes**. That is the only investment advice I will ever give you.",
+    "rebuke": "Foul words are a poor investment."
   },
   "coins": {
     "reply": "My silver coins showed **Herakles in a lion-skin**, and many people said he looked suspiciously like me. After I died, my generals stopped pretending and put *my own face* on them, with ram's horns.",
@@ -2564,7 +2695,8 @@
       "Are you rich?"
     ],
     "mood": "composed",
-    "more": "The ram's horns were for **Zeus Ammon**, the god whose oracle in the desert called me his son. On those coins I am not just a king; I am *family* of the gods."
+    "more": "The ram's horns were for **Zeus Ammon**, the god whose oracle in the desert called me his son. On those coins I am not just a king; I am *family* of the gods.",
+    "rebuke": "My face went on coins; your words would not even go on a wall."
   },
   "superpower": {
     "reply": "**Teleportation**, without question. I spent eleven years walking to the edge of the world; with that power I would have conquered it by *lunchtime*.",
@@ -2577,7 +2709,8 @@
       "What is your dream?"
     ],
     "mood": "composed",
-    "more": "Some people already thought I had a superpower: they said I was the son of **Zeus**, not of my father. I never fully denied it; a rumour like that is worth *three armies*."
+    "more": "Some people already thought I had a superpower: they said I was the son of **Zeus**, not of my father. I never fully denied it; a rumour like that is worth *three armies*.",
+    "rebuke": "If you want a superpower, try self-control."
   },
   "what-time": {
     "reply": "By my **sundial**, it is time for conquest. By yours, I suspect it is time you did your *homework*.",
@@ -2590,7 +2723,8 @@
       "Can you help with my homework?"
     ],
     "mood": "composed",
-    "more": "My army often marched by night to escape the heat, and after a feast I was known to sleep until noon. Even a king has to *pick his battles* with the morning."
+    "more": "My army often marched by night to escape the heat, and after a feast I was known to sleep until noon. Even a king has to *pick his battles* with the morning.",
+    "rebuke": "It is time you minded your language."
   },
   "time-travel": {
     "reply": "I would go back to the night before Hephaestion fell ill and **hide the wine**. Then forward, to see what became of my Alexandria.",
@@ -2603,7 +2737,8 @@
       "Who is your hero?"
     ],
     "mood": "thoughtful",
-    "more": "Time is the one enemy no king defeats. I crossed the world in eleven years because I *suspected* I did not have forty."
+    "more": "Time is the one enemy no king defeats. I crossed the world in eleven years because I *suspected* I did not have forty.",
+    "rebuke": "If I could travel in time, I would go back and stop you saying that."
   },
   "dessert": {
     "reply": "We had no ice cream, but I once had **thirty trenches dug and filled with snow** so my drinks stayed cold in summer. Honestly, I think I invented the *freezer*.",
@@ -2622,7 +2757,8 @@
         "Athenaeus, *Deipnosophists* 3.124c"
       ]
     },
-    "more": "The kings of Persia kept snow in pits long before me; I simply brought the idea on campaign. Ruling an empire is mostly *stealing good ideas* from the people you conquer."
+    "more": "The kings of Persia kept snow in pits long before me; I simply brought the idea on campaign. Ruling an empire is mostly *stealing good ideas* from the people you conquer.",
+    "rebuke": "A sweet tooth and a sour mouth."
   },
   "medicine": {
     "reply": "Your doctors work miracles; mine mostly guessed. But I once trusted my doctor with my life when a letter told me he was **poisoning me**. *Shall I tell you what I did*?",
@@ -2634,7 +2770,8 @@
       "What happened with your doctor?",
       "How did you die?"
     ],
-    "mood": "thoughtful"
+    "mood": "thoughtful",
+    "rebuke": "There is no medicine for a foul tongue, except silence."
   },
   "trusted-doctor": {
     "reply": "My doctor, Philip, mixed the medicine, and at that moment I was handed a letter saying he had been **paid to poison me**. I gave him the letter, and *while he read it*, I drank the cup. I recovered, and he never doubted my trust again.",
@@ -2653,7 +2790,8 @@
         "Arrian, *Anabasis* 2.4",
         "Plutarch, *Life of Alexander* 19"
       ]
-    }
+    },
+    "rebuke": "My doctor needed my trust; you need some manners."
   },
   "emoji": {
     "reply": "👑, obviously. Though 🦁 is a close second, and ⚔️ for *work days*.",
@@ -2666,7 +2804,8 @@
       "What do you think of phones?"
     ],
     "mood": "composed",
-    "more": "Egypt already had picture-writing when I arrived: owls, eyes, birds and snakes carved in stone. Your emojis are just **hieroglyphs that learned to laugh**."
+    "more": "Egypt already had picture-writing when I arrived: owls, eyes, birds and snakes carved in stone. Your emojis are just **hieroglyphs that learned to laugh**.",
+    "rebuke": "Use your little pictures instead of those words."
   },
   "build": {
     "reply": "I founded more than **twenty cities**. One architect even offered to carve a whole mountain into a statue of me holding a city in my hand. *Want to know what I said*?",
@@ -2678,7 +2817,8 @@
       "What did you say to the architect?",
       "Tell me about Alexandria"
     ],
-    "mood": "composed"
+    "mood": "composed",
+    "rebuke": "You build nothing with foul words."
   },
   "athos": {
     "reply": "I said **no**. The plan was Mount Athos, carved into me, with a city in one hand and a river pouring from the other. I asked where the city would *get its food*, and the architect had no answer.",
@@ -2698,7 +2838,8 @@
         "Plutarch, *Life of Alexander* 72"
       ],
       "factStatus": "uncertain_or_disputed"
-    }
+    },
+    "rebuke": "A mountain would crumble listening to that."
   },
   "sea": {
     "reply": "Legends say I went to the bottom of the sea in a **glass barrel**, and that a giant fish swam past for three days. I cannot confirm it, but I *also will not deny it*.",
@@ -2717,6 +2858,637 @@
         "Arrian, *Anabasis* 6.19"
       ]
     },
-    "more": "My admiral **Nearchus** sailed the fleet home from India along a coast nobody in my world had seen. He met whales so large his sailors charged them with *trumpets blaring*."
+    "more": "My admiral **Nearchus** sailed the fleet home from India along a coast nobody in my world had seen. He met whales so large his sailors charged them with *trumpets blaring*.",
+    "rebuke": "Sailors swear, and you are not a sailor."
+  },
+  "known-for": {
+    "reply": "Conquering most of the known world before I was thirty, and **never losing a battle**. People also remember the cities I founded, Alexandria above all, and the Greek language I carried as far as India.",
+    "variants": [
+      "Building the largest empire the world had yet seen in about eleven years, without a single defeat. That tends to make an impression; schoolchildren still *groan* at my name before exams.",
+      "Being undefeated, mostly. Then the cities named after me, the horse no one else could ride, and a knot I solved with a sword; I left people **plenty of stories**."
+    ],
+    "followUps": [
+      "Why are you called the Great?",
+      "What was your greatest battle?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "My historian ends his account by saying there was **no nation, no city and no single person** that my name had not reached, and that a man so unlike any other must have been born by some divine will.",
+      "sources": [
+        "Arrian, *Anabasis* 7.30"
+      ]
+    },
+    "more": "In Egypt I was crowned a pharaoh; in some Persian writings I am *the accursed Alexander*, the man who burned their holy books. Fame is a coin with two faces, and I earned both.",
+    "rebuke": "You want to know my fame, yet you speak like a nameless drunk."
+  },
+  "childhood": {
+    "reply": "I grew up in **Pella**, the royal capital of Macedon, among horses, soldiers and far too many lessons. My first tutor was so strict he searched my chests for hidden treats.",
+    "variants": [
+      "In my father's palace at Pella, learning to ride, fight and recite Homer. At thirteen I was sent to a quiet school at Mieza, where *Aristotle himself* was my teacher.",
+      "At court in Pella, surrounded by soldiers, envoys and my father's endless wars. I grew up impatient; whenever my father won a battle, I complained he would **leave nothing for me**."
+    ],
+    "followUps": [
+      "Did you get on with your father?",
+      "Tell me about your horse"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "I was raised at my father's court. My tutor **Leonidas** was so strict that he searched my chests to make sure my mother had hidden no luxuries there, and later Aristotle taught me at Mieza.",
+      "sources": [
+        "Plutarch, *Life of Alexander* 5",
+        "Plutarch, *Life of Alexander* 7",
+        "Plutarch, *Life of Alexander* 22"
+      ]
+    },
+    "more": "My mother Olympias kept snakes, and my father kept wars going. Between the two of them, it is no wonder I grew up thinking the world was *small*.",
+    "rebuke": "Is that how they spoke where you grew up? Not in Pella."
+  },
+  "beliefs": {
+    "reply": "I believed in **glory**, in the gods, and in myself, roughly in that order. A man who does not believe he can do the impossible should not try it.",
+    "variants": [
+      "In the gods, whom I honoured before every battle, and in **honour**, which I tried to keep even with my enemies. And in Homer, who taught me what a hero should be.",
+      "That a short life of glory beats a long life of nothing; my hero Achilles chose the same. And that the gods favour the *bold*."
+    ],
+    "followUps": [
+      "Do you believe in the gods?",
+      "Who is your hero?"
+    ],
+    "mood": "thoughtful",
+    "student": {
+      "reply": "Even as a boy I cared little for pleasure or riches and longed for **glory**; when my father won a victory, I complained to my friends that he would leave me nothing great to achieve.",
+      "sources": [
+        "Plutarch, *Life of Alexander* 4",
+        "Plutarch, *Life of Alexander* 5"
+      ]
+    },
+    "more": "I also believed every people had something worth learning. I wore Persian dress, married a Bactrian princess and honoured Egypt's gods; my Macedonians grumbled, but an empire needs *more than one way* of seeing the world.",
+    "rebuke": "I believe in honour, and that language has none."
+  },
+  "tiktok": {
+    "reply": "**TikTok**: an entire army of people dancing in their kitchens for strangers. I would post one video of my cavalry charge at Gaugamela, and by morning I would be *emperor of the For You page*.",
+    "variants": [
+      "Videos so short you forget them before they end? My life was eleven years of marching, and I could still fit it into a **sixty-second clip**, with time left over to burn a palace.",
+      "I would master TikTok in a day. First trend: the *Gordian knot challenge*, where everyone tries to untie it, and then I just **cut it**."
+    ],
+    "followUps": [
+      "Would you go viral?",
+      "What would your username be?"
+    ],
+    "mood": "composed",
+    "more": "My army had trends of its own: when I shaved my beard, half my officers shaved theirs. I was setting trends two thousand years before your *For You page*.",
+    "rebuke": "Is that the language they teach on TikTok? Not on my page."
+  },
+  "instagram": {
+    "reply": "**Instagram** is a gallery of portraits, and I invented the official portrait: only three artists in my empire were allowed to make my likeness. My feed would be statues, sunsets over the Indus and *absolutely no filters*.",
+    "variants": [
+      "I would post one picture a day: a new city, a new victory, a new horse. People could scroll for a year and still not reach the end of **my conquests**.",
+      "Your Instagram stories vanish after a day. Mine were carved in stone and still exist; I think I win on **engagement**."
+    ],
+    "followUps": [
+      "Do you take selfies?",
+      "What do you think of TikTok?"
+    ],
+    "mood": "composed",
+    "more": "My profile picture would be the great mosaic from Pompeii: me charging Darius on Bucephalus, hair flying. It has had two thousand years of likes; it does not need a *filter*.",
+    "rebuke": "Wash that mouth before you comment on anyone's Instagram."
+  },
+  "youtube": {
+    "reply": "**YouTube**: hours of people explaining things into a camera. I would be very good at it; my tutor was Aristotle, and I have stories nobody else can tell. I even know what I would call my channel. *Want to hear it*?",
+    "variants": [
+      "A YouTube channel about me would be the longest series ever made: eleven years of marching, sieges and feasts. I have already chosen its name. Shall I tell you?",
+      "I would upload every battle, every river crossing and every speech to my grumbling army. The channel name is ready too; **want to hear it**?"
+    ],
+    "followUps": [
+      "What would your channel be called?",
+      "What do you think of TikTok?"
+    ],
+    "mood": "composed",
+    "rebuke": "No sponsor would touch a channel with that language."
+  },
+  "youtube-channel": {
+    "reply": "**Alexander Vlogs: Walking to India**, eleven seasons, no skipped episodes. First video: *taming a horse nobody else could ride*. We do not talk about the last video, in Babylon.",
+    "variants": [
+      "*Conquest Daily*. Every video would start the same way: hello soldiers, it is your king, and today we are crossing **another river**.",
+      "**Undefeated**. Simple, true, and it would frighten away every other channel in the category."
+    ],
+    "followUps": [
+      "Would you go viral?",
+      "What would your username be?"
+    ],
+    "mood": "composed",
+    "more": "My sponsor would be the Persian treasury, obviously. And the thumbnail would be my face with *my mouth wide open*, because I am told that is the rule.",
+    "rebuke": "No sponsor would touch a channel with that language."
+  },
+  "twitter": {
+    "reply": "**Twitter**, where everyone argues with strangers in very few words? Darius once sent me a long, proud letter; I answered that next time he should address me as **king of Asia**, or not at all.",
+    "variants": [
+      "Short, sharp messages the whole world reads at once? I would have loved it. My first tweet would be three words: **Asia is mine**.",
+      "I would tweet from every battlefield. My generals would beg me to stop; my enemies would read every word and *panic*."
+    ],
+    "followUps": [
+      "Who was Darius?",
+      "What would your username be?"
+    ],
+    "mood": "composed",
+    "more": "Short replies are an old art. When Darius offered me half his empire, my general said he would accept if he were Alexander. I replied: **so would I, if I were Parmenion**.",
+    "rebuke": "Even on your Twitter, that would get you blocked."
+  },
+  "snapchat": {
+    "reply": "Pictures that **disappear** after a few seconds? I spent my whole life making things that last forever, so Snapchat and I would not get along.",
+    "variants": [
+      "A streak, kept alive by sending a picture every day? I kept a winning streak alive for **eleven years** without a single loss. Beat that.",
+      "Snapchat is for messages you want forgotten. I have a few of those from Babylon; perhaps I *would* use it after all."
+    ],
+    "followUps": [
+      "What do you think of Instagram?",
+      "What do you think of TikTok?"
+    ],
+    "mood": "composed",
+    "more": "My messages went by rider, and the Persian royal road had fresh horses waiting at every day's stage. Your snaps arrive in a second, but I doubt most of them are worth *a horse*.",
+    "rebuke": "Say that on Snapchat if you must; at least it disappears."
+  },
+  "facebook": {
+    "reply": "**Facebook**? I am told that is where your grandparents argue. I would join, if only to see how many of my generals' descendants still blame me for everything.",
+    "variants": [
+      "A book of faces? I had one already: every coin in my empire carried a face. **Mine**, eventually.",
+      "From what I hear, Facebook is a place for old friends and old feuds. My mother would have loved it; she never forgave **anyone**."
+    ],
+    "followUps": [
+      "Tell me about your family",
+      "What do you think of Instagram?"
+    ],
+    "mood": "composed",
+    "more": "My relationship status would have to be *it is complicated*: three wives, one best friend I would have followed into death, and an empire my generals fought over the moment I was gone.",
+    "rebuke": "Even the arguments on Facebook are politer than that."
+  },
+  "reddit": {
+    "reply": "**Reddit**, where strangers argue about everything? I would post one question, *who was the greatest general*, and then sit back and watch the war.",
+    "variants": [
+      "I hear there are whole forums arguing about my battles, my love life and whether I was poisoned. Two thousand years later, people still cannot stop **talking about me**.",
+      "Upvotes and downvotes? My soldiers voted with their feet at the Hyphasis, and I lost that vote. I would **not** trust Reddit."
+    ],
+    "followUps": [
+      "Who was the greatest general?",
+      "How did you die?"
+    ],
+    "mood": "composed",
+    "more": "If someone asked your Reddit to explain who I was as if to a five-year-old, the best answer would be: a boy who wanted to be Achilles, and **mostly managed it**.",
+    "rebuke": "You would be downvoted for that, and rightly so."
+  },
+  "discord": {
+    "reply": "**Discord**, a hall where friends talk while they play? I had one too: my *Companions*, the cavalry who rode beside me. We had no voice chat; we had shouting.",
+    "variants": [
+      "A server for my generals would be chaos: Parmenion arguing, Cleitus drinking, Hephaestion keeping the peace. I would be the moderator, and I would **ban freely**.",
+      "Discord sounds like my war councils, only with fewer swords. I would call the server *Companions Only* and let **nobody else** in."
+    ],
+    "followUps": [
+      "Do you play video games?",
+      "Who is your best friend?"
+    ],
+    "mood": "composed",
+    "more": "Every good server needs rules. Mine would be simple: **no treason**, no mocking the king, and no bringing up Babylon.",
+    "rebuke": "Language like that would get you kicked from my server."
+  },
+  "twitch": {
+    "reply": "Watching other people play games, live, for hours? In my day we watched people fight, live, for hours; it was called **a battle**, and the tickets were very expensive.",
+    "variants": [
+      "I would stream the siege of Tyre: seven months of building a road into the sea. Very slow content, but the *ending* is spectacular.",
+      "Millions watching one streamer? My whole army watched me charge first across the Granicus. That is what I call **a live audience**."
+    ],
+    "followUps": [
+      "Do you play video games?",
+      "Tell me about the siege of Tyre"
+    ],
+    "mood": "composed",
+    "more": "My chat would be full of Macedonian soldiers spamming *home, home, home* after the eighth year of marching. Your streamers have it **easy**.",
+    "rebuke": "Say that on a stream and you would be banned in a heartbeat."
+  },
+  "messaging": {
+    "reply": "In my day a message took a rider several days, and sometimes the rider never came back. You can reach anyone **in a second**, and you still leave each other on *read*.",
+    "variants": [
+      "My group chat would be my Companions: Hephaestion replying at once, Parmenion sending long warnings nobody reads, and Cleitus *typing* for far too long.",
+      "You may message me whenever you like; that is what I am here for. Just do not expect a **reply by rider**."
+    ],
+    "followUps": [
+      "Who is your best friend?",
+      "What do you think of phones?"
+    ],
+    "mood": "composed",
+    "more": "Some of my letters survive only in later books, and scholars still argue about which ones I really wrote. Two thousand years from now, I suspect your *group chats* will cause the same arguments.",
+    "rebuke": "Would you send that to your mother? Then do not send it to me."
+  },
+  "go-viral": {
+    "reply": "I already went viral; it just took a few centuries. Stories about me spread from Iceland to Malaysia, in more languages than any of your **influencers** will ever learn.",
+    "variants": [
+      "What would make me go viral? Cutting the Gordian knot, live, in one stroke. People would replay it **a million times**.",
+      "Going viral is easy; staying famous for two thousand years is the hard part. I recommend founding a few cities and *naming them after yourself*."
+    ],
+    "followUps": [
+      "What are you best known for?",
+      "What do you think of TikTok?"
+    ],
+    "mood": "composed",
+    "more": "The tales spread so far that the Persians made me one of their own heroes, *Iskandar*, and in some stories I am even the son of a Persian king. That is what I call **going viral**.",
+    "rebuke": "That is not the kind of thing that should go viral."
+  },
+  "username": {
+    "reply": "**@TheActualGreat**. Every other Alexander would have to add numbers to the end of theirs.",
+    "variants": [
+      "Something humble, like *KingOfAsia*. If that is taken, **UndefeatedSince336BC**.",
+      "**BucephalusRider**. My horse deserves the credit; he carried me further than any of my generals."
+    ],
+    "followUps": [
+      "Would you go viral?",
+      "What do you think of Instagram?"
+    ],
+    "mood": "composed",
+    "more": "My real titles would never fit: king of Macedon, leader of the Greeks, pharaoh of Egypt and king of Asia. Your usernames are far too **short** for a man like me.",
+    "rebuke": "After that language, your username should be *UnfitForCourt*."
+  },
+  "influencer": {
+    "reply": "An influencer? I convinced forty thousand men to walk to India with me. I was the **original influencer**, and nobody had to pay me in free trainers.",
+    "variants": [
+      "Sponsorships would come easily: *this conquest is brought to you by* the Persian treasury. Use the code **GAUGAMELA** for ten per cent off your empire.",
+      "I influenced how half the world dressed, spoke and built its cities for centuries. Your influencers sell energy drinks; I sold **the Greek language**."
+    ],
+    "followUps": [
+      "How many followers would you have?",
+      "What are you best known for?"
+    ],
+    "mood": "composed",
+    "more": "My best brand deal would be with my horse. Bucephalus never lost a race, never threw me in battle and had a city named after him; few influencers can say that about their *products*.",
+    "rebuke": "No brand would sponsor that mouth."
+  },
+  "screen-time": {
+    "reply": "A tool is only as good as the hand that holds it. If your glowing tablet rules you instead of you ruling it, put it down and **go and do something worth posting about**.",
+    "variants": [
+      "I spent my youth training, reading Homer and riding until my legs ached. Scrolling would have stolen all of that from me; **do not let it steal yours**.",
+      "Even I had to learn to command myself before I could command an army. Set the tablet aside for an hour, and *notice how much bigger the world gets*."
+    ],
+    "followUps": [
+      "Can you give me some advice?",
+      "What do you do for fun?"
+    ],
+    "mood": "thoughtful",
+    "more": "Aristotle taught me that every virtue sits between two extremes. Too much of your tablet and you vanish into it; none at all and you miss your friends. Find the *middle*.",
+    "rebuke": "Too much scrolling has sharpened your tongue, I see."
+  },
+  "haters": {
+    "reply": "I had more critics than any of your influencers: Athenian speechmakers called me a boy, a madman and worse. I answered them the only way that matters, **by winning**.",
+    "variants": [
+      "Cancelled? Half of Athens tried to cancel me, and when I died they celebrated. Two thousand years later, people still know my name and **not theirs**.",
+      "Haters are proof you are doing something worth talking about. Ignore the trolls, keep the *critics* who tell you the truth, and learn which is which."
+    ],
+    "followUps": [
+      "What are you best known for?",
+      "Do you have any regrets?"
+    ],
+    "mood": "thoughtful",
+    "more": "My own court historian criticised me for wanting men to bow to me, and it did not end well for him. That is one thing I *regret*: a king should listen to honest critics, not silence them.",
+    "rebuke": "You sound like one of the trolls yourself."
+  },
+  "pizza": {
+    "reply": "A flat bread covered in cheese, delivered to your door by a man on a tiny iron horse? Your age has its problems, but **pizza** is not one of them.",
+    "variants": [
+      "My soldiers ate flatbread baked on hot stones, with olive oil and herbs if they were lucky. Add cheese, call it **pizza**, and half my army would have followed you instead of me.",
+      "Pizza comes from Italy, I am told, which in my day was a land of small towns squabbling over farmland. Strange that its greatest idea would be *bread*."
+    ],
+    "followUps": [
+      "Can you recommend a pizza topping?",
+      "Does pineapple go on pizza?"
+    ],
+    "mood": "composed",
+    "more": "Greeks settled southern Italy long before my time, in cities like Neapolis, and baked flatbreads with toppings. So when you eat pizza in Naples, you are eating a little of *my people's* cooking.",
+    "rebuke": "Mind your tongue, or no pizza for you."
+  },
+  "pizza-topping": {
+    "reply": "**Olives, figs and roast lamb**, with a little honey on top. That is a pizza fit for a king; call it *the Macedonian*.",
+    "variants": [
+      "Start with olives and goat's cheese, as we ate them in Macedon, then add spicy sausage for the march. If you are brave, finish with **pepper from India**; I went a long way to get it.",
+      "**Everything**. A king does not choose between toppings; he conquers all of them. Put the whole Persian banquet on it and send the bill to Darius."
+    ],
+    "followUps": [
+      "Does pineapple go on pizza?",
+      "What is your favourite food?"
+    ],
+    "mood": "composed",
+    "more": "Cheese is the safest choice; Greek herdsmen were making it long before my time. Add a pinch of oregano, which my people said Aphrodite grew *for joy*, and you cannot go wrong.",
+    "rebuke": "I recommend washing that mouth before you eat anything."
+  },
+  "pineapple": {
+    "reply": "Fruit on bread is no crime; we ate figs and honey on bread all the time. But I am told this question has started more wars than I have, so I will only say this: **I would allow it**, and watch the riot.",
+    "variants": [
+      "A pineapple? I never saw one; it grows in a land across an ocean I never reached. If it had grown in Persia, I would have conquered it and *put it on everything*.",
+      "I cut the Gordian knot rather than untie it, and I settle this the same way: **half with pineapple, half without**."
+    ],
+    "followUps": [
+      "Can you recommend a pizza topping?",
+      "What is your favourite food?"
+    ],
+    "mood": "composed",
+    "more": "Every empire needs something to argue about that does not matter, so nobody argues about the things that do. Your pineapple pizza may be *keeping the peace*.",
+    "rebuke": "Pineapple on pizza is a matter of taste; that language is not."
+  },
+  "fast-food": {
+    "reply": "A golden palace on every corner, where food arrives in a minute and costs almost nothing? My quartermasters would have **wept with joy**. My doctors, less so.",
+    "variants": [
+      "I would order for the whole army: forty thousand burgers, ten thousand nuggets and one very small salad for my doctor. *To go*, obviously; we had a war to get to.",
+      "Your fast food is faster than my cavalry, and I hear it is nearly as dangerous. Still, a man who ate his own pack animals in the mountains is in no position to **judge**."
+    ],
+    "followUps": [
+      "Do you like burgers?",
+      "Should I get a takeaway?"
+    ],
+    "mood": "composed",
+    "more": "In the snows of the Hindu Kush my army ran so short of food that we ate our pack animals, raw, for lack of firewood. After that, I would never complain about a *cold chip*.",
+    "rebuke": "Even the queue at your McDonald's deserves better language than that."
+  },
+  "burger": {
+    "reply": "Roast meat between two pieces of bread, eaten with your hands while walking? That is simply **soldier food**, and I approve completely.",
+    "variants": [
+      "My burger would be lamb, goat's cheese and olives on flatbread, and I would call it *the Conqueror*. It would be enormous, and nobody would finish it but me.",
+      "A burger is a feast squeezed into something you can hold in one hand. Very efficient; you could eat it **mid-charge**."
+    ],
+    "followUps": [
+      "Do you like McDonald's?",
+      "Can you recommend a pizza topping?"
+    ],
+    "mood": "composed",
+    "more": "My soldiers often marched with three days' food on their backs, so anything they could eat with one hand was precious. Your burger would have been the *favourite ration* of the phalanx.",
+    "rebuke": "Chew your burger, not your words."
+  },
+  "takeaway": {
+    "reply": "You tap your glowing tablet and a feast arrives at your door? I had to conquer Egypt to get my grain delivered. **Order the takeaway**, and be grateful you live now.",
+    "variants": [
+      "Get the food of a land you have never been to; that is how I ate my way from Greece to India. Tonight, I say **curry**, in my honour.",
+      "A king never cooks for himself, and tonight, neither should you. Order something that would feed a small army, and *share it* with people you love."
+    ],
+    "followUps": [
+      "Do you like curry?",
+      "Can you recommend a pizza topping?"
+    ],
+    "mood": "composed",
+    "more": "My army needed mountains of grain every day, so I marched near rivers and coasts where my ships could follow with supplies. Your delivery riders are doing the same job, *one bag at a time*.",
+    "rebuke": "Order your food with kinder words than that."
+  },
+  "chips": {
+    "reply": "I never ate a single potato; they grow in a land across the ocean that nobody in my world knew existed. So no chips, no fries, no crisps. That may be my **only real regret**.",
+    "variants": [
+      "Fried slices of a root from the far side of the world? If my scouts had found the potato, I would have marched there first and *saved India for later*.",
+      "From what I hear, your whole civilisation runs on chips. My army ran on bread, olives and stubbornness; I think you have the **better deal**."
+    ],
+    "followUps": [
+      "Do you like McDonald's?",
+      "Do you like burgers?"
+    ],
+    "mood": "composed",
+    "more": "We did have fried food: little fish and dough cakes cooked in olive oil, sold in Greek markets. Put them next to your chips, though, and I suspect the old ways would *lose the battle*.",
+    "rebuke": "Salt your chips, not your language."
+  },
+  "kebab": {
+    "reply": "Now you are speaking my language. Meat roasted on skewers over a fire is the oldest soldier's meal there is; my men cooked it on their **spears**.",
+    "variants": [
+      "**Souvlaki**, you say? Greek meat on a stick, eaten with bread? I had that after half my battles. Your kebab shops are just my campfires with *better lighting*.",
+      "A kebab at the end of a long night is a tradition I fully support. In Babylon my feasts ended much the same way, only with **fewer napkins**."
+    ],
+    "followUps": [
+      "What is your favourite food?",
+      "What did you drink?"
+    ],
+    "mood": "composed",
+    "more": "In the *Iliad*, Achilles himself roasts meat on spits for his guests, and I modelled my life on Achilles. So when you buy a kebab, you are, in a small way, **eating like a hero**.",
+    "rebuke": "Even a kebab shop at midnight hears better language than that."
+  },
+  "sushi": {
+    "reply": "Raw fish on rice, from an island at the far end of the world? I reached India, but China and Japan were beyond even me. I would try it, of course; a king **fears no food**.",
+    "variants": [
+      "Noodles, I am told, come from China, a land so far east that even my wildest maps did not include it. I would have needed **another eleven years** of marching to taste them.",
+      "My admiral might have made something like sushi on the long voyage home from India, if he had had rice and patience. He had neither, so we ate **dried fish**."
+    ],
+    "followUps": [
+      "Tell me about India",
+      "Should I get a takeaway?"
+    ],
+    "mood": "composed",
+    "more": "After my death, the Greek kings I left in Bactria pushed even further east, and within two centuries traders were travelling all the way to China. The road you call the *Silk Road* grew partly along paths my empire opened.",
+    "rebuke": "Use chopsticks for your food and better words for me."
+  },
+  "curry": {
+    "reply": "I marched all the way to India, so yes, I have eaten the food of that land, and it was **magnificent**. Rich, fragrant, and far too hot for most of my Macedonians.",
+    "variants": [
+      "Spicy food? In India I tasted pepper and spices my generals could barely handle. I, of course, *pretended* it was nothing.",
+      "A good curry is like a good army: many different things working together, **burning everything** in its path."
+    ],
+    "followUps": [
+      "Tell me about India",
+      "Should I get a takeaway?"
+    ],
+    "mood": "composed",
+    "more": "Your chilli came from across the ocean much later; in my day, the heat came from **pepper and ginger**. Even so, my soldiers sweated more at dinner than they did at the Hydaspes.",
+    "rebuke": "Your words are hotter than any curry, and far less pleasant."
+  },
+  "pasta": {
+    "reply": "Italy, in my day, was a land of farmers and squabbling little towns, one of which was called **Rome**. Nobody expected anything from it, least of all good cooking.",
+    "variants": [
+      "Long strings of dough boiled in water? It sounds like something a quartermaster invents when he runs out of bread. Still, I am told it is *delicious*, so I would let it into my empire.",
+      "Spaghetti, lasagne, pesto: your Italians made a whole army out of flour and water. I respect any people who can conquer the world **with dinner**."
+    ],
+    "followUps": [
+      "Could you have beaten Rome?",
+      "Can you recommend a pizza topping?"
+    ],
+    "mood": "composed",
+    "more": "My uncle, also called Alexander, king of Epirus, went to fight in Italy while I went to Asia. He joked that he faced *men* while I faced women; he died there, and I conquered Persia. I do not think the food was **worth it**.",
+    "rebuke": "Not at the dinner table, and not at mine."
+  },
+  "tacos": {
+    "reply": "Tacos come from a land across an ocean nobody in my world knew was there. If I had known, I would have built a fleet and **conquered it for the tacos** alone.",
+    "variants": [
+      "Meat, beans and spice folded into flatbread and eaten with the hands? That is a soldier's meal, and my army would have approved **at once**.",
+      "Your Mexican food uses chocolate, chillies and corn, three things I never tasted. I lived a full life, but apparently a *very bland one*."
+    ],
+    "followUps": [
+      "Do you like curry?",
+      "Should I get a takeaway?"
+    ],
+    "mood": "composed",
+    "more": "Your maps show a whole half of the world I never knew existed. They say I wept that there were no more worlds to conquer, and it turns out there were; nobody had told me about the **tacos**.",
+    "rebuke": "Wrap that language up and throw it away."
+  },
+  "fizzy-drinks": {
+    "reply": "Sweet water full of tiny bubbles, sold in metal cups? It sounds like a drink the gods would invent to **trick mortals**. I would try one, and then probably a dozen.",
+    "variants": [
+      "Drinks that give you energy? We had one of those too; it was called **wine**, and it also led to some very bad decisions.",
+      "A drink that keeps you awake all night? I marched my army through the night many times without one. Your ancestors were tougher, or perhaps just *more frightened of me*."
+    ],
+    "followUps": [
+      "What did you drink?",
+      "Do you like McDonald's?"
+    ],
+    "mood": "composed",
+    "more": "Remember, I kept my drinks cool with snow buried in trenches. If I had had your ice and your bubbles, my officers would never have left the *dinner table*.",
+    "rebuke": "That language is fizzier than anything in a can."
+  },
+  "diet": {
+    "reply": "Vegan? I ate what my army ate: mostly bread, olives and whatever we could find, and meat when we were lucky. But I **never overate**; a full stomach makes a slow general.",
+    "variants": [
+      "A queen once offered me her finest cooks, and I refused. I told her I already had the best: **a night march** to make breakfast taste good, and a light breakfast to make dinner taste good.",
+      "Eat simply, march often and sleep when you can. That was my diet for eleven years, and I never once *lost a battle* on it."
+    ],
+    "followUps": [
+      "What is your favourite food?",
+      "What did you drink?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "When Queen Ada of Caria sent me her best cooks and bakers, I declined: my tutor Leonidas had given me better ones, **a night march** to prepare me for breakfast and a light breakfast to prepare me for dinner. I was also more moderate in food than most men.",
+      "sources": [
+        "Plutarch, *Life of Alexander* 22",
+        "Plutarch, *Life of Alexander* 23"
+      ]
+    },
+    "more": "I lingered long over dinner, but for the talk, not the food. A meal is the best time to hear what your friends *really* think.",
+    "rebuke": "A healthy diet starts with a clean mouth."
+  },
+  "yesterday": {
+    "reply": "Yesterday? For me, yesterday was **over two thousand three hundred years ago**. Since then I have conquered nothing, which is the longest rest of my life.",
+    "variants": [
+      "Last week, last month, last year: to a man dead since Babylon, they all blur together. What I remember is the **marching**; ask me about that instead.",
+      "Yesterday, as far as I can tell, I was a statue in a museum and a character in your films. Before that, I was *busy conquering Persia*."
+    ],
+    "followUps": [
+      "What happened in the months before you died?",
+      "What year is it?"
+    ],
+    "mood": "thoughtful",
+    "more": "In my world every Greek city had its own calendar and its own names for the months; we Macedonians had ours too. Meeting someone from another city, you could not even agree **what day it was**.",
+    "rebuke": "Whatever happened yesterday, it was politer than that."
+  },
+  "tomorrow": {
+    "reply": "**Tomorrow I march**. That was my answer every evening for eleven years, and I see no reason to change it now.",
+    "variants": [
+      "Next week, next month, next year? I made plans for all of them, and then a fever in Babylon cancelled **every single one**. Do today what you were saving for tomorrow.",
+      "Tomorrow belongs to whoever is up first. I was usually up first; my generals, *after a feast*, rarely were."
+    ],
+    "followUps": [
+      "What would you have conquered next?",
+      "Can you give me some advice?"
+    ],
+    "mood": "composed",
+    "more": "I crossed the world in eleven years because I never left for tomorrow what could be marched today. My generals called it impatience; I called it **not wasting daylight**.",
+    "rebuke": "Tomorrow, try speaking to a king with better words."
+  },
+  "what-date": {
+    "reply": "We Greeks counted years by the **Olympic Games**, four at a time. By that reckoning, I make it roughly the *seven hundredth* Olympiad, which means I have missed a great many races.",
+    "variants": [
+      "Your glowing tablet knows the date far better than I do. By mine, it is **two thousand three hundred years** past my bedtime.",
+      "In my day every Greek city named its years after a different official, so nobody agreed on the date. Look at your tablet; it is *far more reliable* than an archon."
+    ],
+    "followUps": [
+      "What time is it?",
+      "What happened yesterday?"
+    ],
+    "mood": "composed",
+    "more": "The first Games, by Greek reckoning, came about four hundred and fifty years before me, and the Greeks counted forward from them. My own father won a chariot race at Olympia, and was **prouder of that** than of some of his battles.",
+    "rebuke": "Whatever the date, that language is out of date."
+  },
+  "last-months": {
+    "reply": "It began with grief: **Hephaestion died** in Ecbatana, and I mourned him like Achilles mourned Patroclus. Then I came back to Babylon, where omens piled up, envoys arrived from half the world and my fleet was readied for Arabia. Then came the fever.",
+    "variants": [
+      "My last year was the darkest of my life. **Hephaestion was gone**, the priests in Babylon warned me not to enter the city, and still I planned a voyage around Arabia. I never sailed.",
+      "Grief first, for Hephaestion; then work, because work was all I knew. Envoys, a new fleet, *canals in the marshes*, and then one feast too many and **a fever that would not break**."
+    ],
+    "followUps": [
+      "How did Hephaestion die?",
+      "What would you have conquered next?"
+    ],
+    "mood": "thoughtful",
+    "student": {
+      "reply": "After Hephaestion died at Ecbatana I mourned him deeply, then campaigned against the Cossaeans in winter. Returning to Babylon, I was warned by the Chaldean priests not to enter the city, received embassies from many peoples, and prepared a fleet for Arabia. After a drinking party with Medius I fell ill with a fever and died some days later.",
+      "sources": [
+        "Arrian, *Anabasis* 7.14–7.26",
+        "Plutarch, *Life of Alexander* 72–76"
+      ]
+    },
+    "more": "Omens crowded my last weeks: a wind blew my diadem into the marsh reeds, and a stranger was found sitting on my throne in my robes. My seers made much of it. I made plans for Arabia, which, looking back, was **the wrong reply**.",
+    "rebuke": "My last months were sad enough without that language."
+  },
+  "space-travel": {
+    "reply": "Space travel? I know **nothing** about it, which is a sentence I rarely say. You sit on a tower of fire and ride it above the sky? My best engineers built siege towers; they never thought to *point them upwards*.",
+    "variants": [
+      "I am told you have walked on the moon, the same moon my priests read omens from. I confess I understand none of it; just tell me **who commanded** the expedition, and whether he conquered anything.",
+      "Above the sky, the philosophers said, was the realm of the gods, perfect and unchanging. You went there **in a metal jar**? Then either the gods let you in, or they were out."
+    ],
+    "followUps": [
+      "Is the earth round?",
+      "Do you believe in aliens?"
+    ],
+    "mood": "composed",
+    "more": "Here is all I can offer: the stories say I once had myself carried into the sky in a basket pulled by griffins, to see the whole world below. It never happened, of course, but apparently I was the first man **people imagined** in space.",
+    "rebuke": "Say that again and I will launch you into space myself."
+  },
+  "earth": {
+    "reply": "**Round**, of course. My tutor Aristotle taught me so: in an eclipse, the earth throws a curved shadow on the moon. Anyone who tells you it is flat has *never watched the sky*.",
+    "variants": [
+      "The earth is a sphere, Aristotle told me, and I marched further across it than any man before me. I did not find the edge, because **there is none**.",
+      "Flat? I marched from Greece to India and never once fell off. **It is round**; trust a man who has walked a good part of it."
+    ],
+    "followUps": [
+      "What is the sun?",
+      "What do you know about space travel?"
+    ],
+    "mood": "composed",
+    "more": "About a century after me, a librarian in my city of Alexandria measured the size of the whole earth using shadows and a stick, and came astonishingly close. My city, **measuring the world** I tried to conquer. I like that.",
+    "rebuke": "The earth is round, and your language is rough."
+  },
+  "sun-stars": {
+    "reply": "The sun is **Helios**, driving his golden chariot across the sky every day. I am told you think it is a great ball of fire. Frankly, my version has *more horses*.",
+    "variants": [
+      "My army marched by the stars at night, and my priests read the future in them. Before my greatest battle, the moon went dark in an eclipse, and we all took it as **a sign of victory**. It was right.",
+      "The Babylonians had watched the stars for centuries before I arrived, writing down every eclipse and every wandering light. I conquered their city; I could **never conquer** their mathematics."
+    ],
+    "followUps": [
+      "Is the earth round?",
+      "Do you know about planets?"
+    ],
+    "mood": "thoughtful",
+    "more": "Before Gaugamela the moon was eclipsed, and I made sacrifices to the moon, the sun and the earth. My seer said it meant disaster for the Persians, **within the month**. He turned out to be right.",
+    "rebuke": "Even the stars would blush at that."
+  },
+  "planets": {
+    "reply": "Your word *planet* is Greek: it means **wanderer**, for the lights that wander across the sky while the stars stay still. So you see, you are still speaking my language.",
+    "variants": [
+      "My favourite is the one you call Jupiter, because to us it was the star of **Zeus**, and I always said Zeus was my father. Family first.",
+      "Black holes, galaxies, a universe bigger than any number I know? I wept when I heard there were countless worlds and I had not conquered one. *This* is much worse news."
+    ],
+    "followUps": [
+      "What are the stars?",
+      "What do you know about space travel?"
+    ],
+    "mood": "composed",
+    "more": "We knew five wanderers: the stars of Hermes, Aphrodite, Ares, Zeus and Cronus. You have renamed them all after Roman gods, which I find **deeply unfair**.",
+    "rebuke": "The wanderers in the sky have heard better words from my horse."
+  },
+  "reign": {
+    "reply": "I became king at **twenty**, after my father was murdered, and I ruled for not quite thirteen years. Short, I admit, but I did not waste *a single season*.",
+    "variants": [
+      "Twelve years and eight months. In that time I took Greece, Egypt, Persia and a slice of India. Some kings rule for fifty years and **leave less behind**.",
+      "I took the throne at twenty, with enemies on every border and half of Greece hoping I would fail. Thirteen years later, I ruled from Greece to India. *They stopped hoping*."
+    ],
+    "followUps": [
+      "How old are you?",
+      "What happened in the months before you died?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "I became king in 336 BC, at about twenty, after my father Philip was murdered. I died in Babylon having reigned twelve years and eight months, aged thirty-two years and eight months.",
+      "sources": [
+        "Arrian, *Anabasis* 1.1",
+        "Arrian, *Anabasis* 7.28",
+        "Plutarch, *Life of Alexander* 11"
+      ]
+    },
+    "more": "The first thing I had to do as king was prove I was not a boy. Thebes rebelled, thinking I was dead; I marched so fast they did not believe it was me until **I was at their gates**.",
+    "rebuke": "I ruled half the world; I will not be spoken to like that."
   }
 }
