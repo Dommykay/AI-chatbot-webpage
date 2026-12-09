@@ -8,6 +8,14 @@ import useOverflow from './useOverflow.js';
 import { AI_MODELS, findAiModel } from '../aiModels.js';
 import './components.css';
 
+// Hover text for the settings whose names don't explain themselves. Dark mode and Reduce animations need none.
+/** What Low detail turns off, so people know it's a speed option, not a picture-quality one. */
+const LOW_DETAIL_HINT = 'Turns off background effects (blurs, the bust picture and colour fades) so the page runs faster on older devices';
+/** Which font Reading-friendly font switches to. */
+const READABLE_FONT_HINT = 'Uses a plain font designed to be easy to read, instead of the decorative ones';
+/** What changes in Student mode. */
+const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded, with the sources listed under each reply';
+
 /**
  * Settings screen, shown as a full page over Welcome or Chat, in titled groups: Appearance, Accessibility, Chat and AI.
  * Setting values live in App.

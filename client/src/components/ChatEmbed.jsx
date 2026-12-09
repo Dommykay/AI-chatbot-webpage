@@ -4,6 +4,8 @@ import './components.css';
 const ALLOWED_MEDIA = 'https://upload.wikimedia.org/';
 /** A Spotify track id. Only the id comes from the server; the player URL is built here, so no other page can be framed. */
 const SPOTIFY_ID = /^[A-Za-z0-9]{22}$/;
+/** Hover text for the credit link: it shows only the author's name, and it leaves the page in a new tab. */
+const CREDIT_HINT = 'Who made this and its licence, on Wikimedia Commons (opens in a new tab)';
 
 /**
  * Player under a bot reply: Wikimedia audio or video with its licence credit, or a Spotify track.
@@ -37,7 +39,7 @@ export default function ChatEmbed({ embed }) {
       <figcaption className="chat-embed__caption">
         {embed.title}.{' '}
         {hasCredit && (
-          <a href={embed.page} target="_blank" rel="noreferrer">
+          <a href={embed.page} target="_blank" rel="noreferrer" title={CREDIT_HINT}>
             {embed.credit}
           </a>
         )}
