@@ -67,11 +67,15 @@ export default function ChatPage({
   }
 
   const viewportClass = overflows ? 'chat__viewport chat__viewport--overflowing' : 'chat__viewport';
+  // "Back" here throws the chat away, and does nothing while a reply is coming, so hovering it says which.
+  const backHint = isTyping
+    ? 'Wait for Alexander to finish replying before starting a new chat'
+    : 'Start a new chat (this conversation will be cleared)';
 
   return (
     <TempleLayout onSettings={onSettings}>
       <section className="chat">
-        <BackButton onClick={onBack} />
+        <BackButton onClick={onBack} hint={backHint} />
 
         <div className={viewportClass}>
           <div className="chat__messages" ref={listRef} onScroll={updateOverflow}>
