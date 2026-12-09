@@ -27,7 +27,7 @@ require.cache[llmPath] = {
     },
   },
 };
-const { app } = require('../index');
+const { app, siteKeyTooSoon, siteKeyLastUse } = require('../index');
 const responses = require('../data/predictedResponses.json');
 const { onlyRebukes } = require('../data/profanity.json');
 const { NOTHING_MORE } = require('../matching/moreAbout');
@@ -42,6 +42,7 @@ test.before(async () => {
 test.after(() => server.close());
 test.beforeEach(() => {
   aiCalls.length = 0;
+  siteKeyLastUse.clear(); // every test starts with the site's key free
   fakeAi = async () => ({ reply: 'An AI answer.', sources: [], mood: 'composed', recognisedTopic: true });
 });
 
@@ -199,6 +200,24 @@ test("a problem with the site's key says so, and points to the visitor's own key
   assert.match(text, /Gemini says the site's API key is out of credit/);
   assert.match(text, /Turn off "Use the site's key"/);
   assert.ok(!text.includes('never-sent'));
+});
+
+test("the site's key answers one AI question per visitor every 5 seconds", async () => {
+  const siteGemini = { provider: 'gemini', builtIn: true };
+  await chat({ message: 'Hello', ai: siteGemini }); // a predicted reply: no AI asked, so it doesn't count
+  await chat({ message: 'blorp glorp', ai: siteGemini });
+  const { data, text } = await chat({ message: 'blorp glorp', ai: siteGemini });
+  assert.strictEqual(aiCalls.length, 1);
+  assert.match(text, /one question every 5 seconds/);
+  assert.ok(!data.keyProblem);
+
+  await chat({ message: 'blorp glorp', ai: { provider: 'gemini', apiKey: 'my-own-key' } }); // the visitor's own key isn't limited
+  assert.strictEqual(aiCalls.length, 2);
+
+  assert.strictEqual(siteKeyTooSoon('1.2.3.4', 0), false);
+  assert.strictEqual(siteKeyTooSoon('1.2.3.4', 4999), true);
+  assert.strictEqual(siteKeyTooSoon('5.6.7.8', 4999), false); // each visitor has their own limit
+  assert.strictEqual(siteKeyTooSoon('1.2.3.4', 5000), false);
 });
 
 test("an odd AI choice is ignored, so the server's own AI answers", async () => {

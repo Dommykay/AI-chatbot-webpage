@@ -50,6 +50,29 @@ const SERVER_KEYS = { claude: process.env.LLM_API_KEY, gemini: process.env.GEMIN
 /** Which AIs the site has a key for, so Settings can offer them. */
 const BUILT_IN_AIS = Object.keys(SERVER_KEYS).filter((provider) => SERVER_KEYS[provider] && Object.hasOwn(aiProviders, provider));
 
+/** How often one visitor may ask an AI on the site's key, so nobody can run through its quota. */
+const SITE_KEY_GAP_MS = 5000;
+/** What Alexander says when a visitor asks the site's AI again too soon. */
+const SITE_KEY_WAIT = "The site's key answers one question every 5 seconds. Wait a moment, then ask again.";
+/** When each visitor (by IP) last asked an AI on the site's key. In memory: resets when the server restarts. */
+const siteKeyLastUse = new Map();
+
+/**
+ * Whether this visitor asked an AI on the site's key less than SITE_KEY_GAP_MS ago; if not, records this ask.
+ * shortcut: per-IP and in memory, so visitors behind one network share the limit and it doesn't span servers; use a shared store if that matters.
+ * @param {string} visitor The visitor's IP.
+ * @param {number} [now=Date.now()] The time of this ask (ms).
+ * @returns {boolean} True if they must wait.
+ */
+function siteKeyTooSoon(visitor, now = Date.now()) {
+  if (now - (siteKeyLastUse.get(visitor) ?? -Infinity) < SITE_KEY_GAP_MS) return true;
+  if (siteKeyLastUse.size > 10000) {
+    for (const [ip, at] of siteKeyLastUse) if (now - at >= SITE_KEY_GAP_MS) siteKeyLastUse.delete(ip);
+  }
+  siteKeyLastUse.set(visitor, now);
+  return false;
+}
+
 /**
  * The AI and API key a visitor chose in Settings.
  * @typedef {object} VisitorAi
@@ -330,7 +353,11 @@ app.post('/api/chat', async (req, res) => {
     // It gets the message as written, swearing included, and scolds it itself (llmReply.js PLAY_RULES).
     // Any failure (no network, refusal, bad output) falls through to the fallback below.
     if (aiOn) {
-      try {
+      // A notice in place of the AI's answer: asking the site's AI too soon, or a key the AI turned down.
+      let notice = null;
+      let isKeyProblem = false;
+      if (visitorAi?.builtIn && siteKeyTooSoon(req.ip)) notice = SITE_KEY_WAIT;
+      else try {
         const ai = await getLlmReply(message, history, learnerMode, visitorAi, aiLite);
         return res.json({
           messages: buildBubbles(ai.reply, device),
@@ -349,24 +376,25 @@ app.post('/api/chat', async (req, res) => {
       } catch (err) {
         console.error('AI reply failed:', err.message); // the message never contains the key
         // The visitor's own key was turned down: say so, rather than the usual "I don't know" fallback.
-        const keyProblem = visitorAi && visitorKeyProblem(err, visitorAi);
-        if (keyProblem) {
-          return res.json({
-            messages: buildBubbles(keyProblem, device),
-            timestamp,
-            portraitMood: 'thoughtful',
-            factStatus: 'uncertain_or_disputed',
-            sourceTraditions: [],
-            pronunciations: [],
-            artifact: null,
-            sources: [],
-            embed: null,
-            understood: true, // not the visitor's question at fault, so no topic buttons
-            keyProblem: true,
-            suggestedReplies: [],
-            context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
-          });
-        }
+        notice = visitorAi && visitorKeyProblem(err, visitorAi);
+        isKeyProblem = Boolean(notice);
+      }
+      if (notice) {
+        return res.json({
+          messages: buildBubbles(notice, device),
+          timestamp,
+          portraitMood: 'thoughtful',
+          factStatus: 'uncertain_or_disputed',
+          sourceTraditions: [],
+          pronunciations: [],
+          artifact: null,
+          sources: [],
+          embed: null,
+          understood: true, // not the visitor's question at fault, so no topic buttons
+          ...(isKeyProblem && { keyProblem: true }),
+          suggestedReplies: [],
+          context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
+        });
       }
     }
     const fallbackNode = dialogue.fallback || {};
@@ -414,4 +442,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, normalizeInput, buildBubbles, findDialogueMatch };
+module.exports = { app, normalizeInput, buildBubbles, findDialogueMatch, siteKeyTooSoon, siteKeyLastUse };
