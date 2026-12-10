@@ -64,7 +64,54 @@ function withPageTransition(update) {
     update();
     return;
   }
-  document.startViewTransition(() => flushSync(update));
+  const start = () => document.startViewTransition(() => flushSync(update));
+  // A phone keyboard sliding away mid-transition leaves a white strip that the new page fades in over, so close it
+  // first and start once it's gone.
+  if (!onScreenKeyboardOpen()) {
+    start();
+    return;
+  }
+  document.activeElement?.blur();
+  waitForKeyboardToClose(start);
+}
+
+/** How long to wait for a phone keyboard to finish closing before changing page anyway. */
+const KEYBOARD_CLOSE_MS = 400;
+
+/** How much shorter than the window the visible area must be to count as a keyboard covering it (CSS pixels). */
+const KEYBOARD_MIN_PX = 100;
+
+/**
+ * Whether a touch-screen keyboard is probably open: a text field has focus on a touch device (pressing Enter), or the
+ * visible area is much shorter than the window (Chrome on Android; tapping Send moves focus off the field first).
+ * @returns {boolean}
+ */
+function onScreenKeyboardOpen() {
+  const viewport = window.visualViewport;
+  const covered = viewport ? window.innerHeight - viewport.height * viewport.scale : 0; // scale: not fooled by zoom
+  const typing = document.activeElement?.matches('input, textarea') && window.matchMedia('(pointer: coarse)').matches;
+  return Boolean(typing) || covered > KEYBOARD_MIN_PX;
+}
+
+/**
+ * Runs `then` once the screen has stopped changing size after the keyboard was told to close (or after
+ * KEYBOARD_CLOSE_MS, if the screen never changes, e.g. no keyboard was really showing).
+ * @param {() => void} then What to do next.
+ */
+function waitForKeyboardToClose(then) {
+  const viewport = window.visualViewport;
+  let settle = setTimeout(done, KEYBOARD_CLOSE_MS);
+  /** Waits a little longer each time the screen resizes, so the keyboard's slide has fully finished. */
+  function resized() {
+    clearTimeout(settle);
+    settle = setTimeout(done, 100);
+  }
+  /** Stops listening and moves on. */
+  function done() {
+    viewport?.removeEventListener('resize', resized);
+    then();
+  }
+  viewport?.addEventListener('resize', resized);
 }
 
 /**

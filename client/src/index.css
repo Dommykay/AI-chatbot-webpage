@@ -6,6 +6,12 @@
   box-sizing: border-box;
 }
 
+/* The page's own colour, under the temple: what the browser shows in any gap (e.g. where a phone keyboard just closed
+   during a page change), so a gap is never white in dark mode. */
+html {
+  background-color: var(--color-marble);
+}
+
 body {
   margin: 0;
   -webkit-font-smoothing: antialiased;

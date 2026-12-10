@@ -85,6 +85,50 @@ describe('Welcome', () => {
   });
 });
 
+describe('Phone keyboard', () => {
+  it('tapping Send while the keyboard covers the screen closes it before the page changes', async () => {
+    const listeners = new Set();
+    window.visualViewport = {
+      height: window.innerHeight - 300, // the keyboard
+      scale: 1,
+      addEventListener: (type, fn) => listeners.add(fn),
+      removeEventListener: (type, fn) => listeners.delete(fn),
+    };
+    document.startViewTransition = vi.fn((change) => change());
+    try {
+      openApp();
+      send('Hello'); // the button, not Enter: focus isn't in the box
+      expect(document.startViewTransition).not.toHaveBeenCalled();
+      window.visualViewport.height = window.innerHeight; // keyboard gone
+      listeners.forEach((fn) => fn());
+      await waitFor(() => expect(document.startViewTransition).toHaveBeenCalledTimes(1));
+      expect(listeners.size).toBe(0);
+    } finally {
+      delete window.visualViewport;
+      delete document.startViewTransition;
+    }
+  });
+
+  it('pressing Enter in the box on a touch screen closes the keyboard before the page changes', async () => {
+    const coarse = window.matchMedia;
+    window.matchMedia = vi.fn((query) => ({ ...coarse(query), matches: query === '(pointer: coarse)' }));
+    document.startViewTransition = vi.fn((change) => change());
+    try {
+      openApp();
+      const box = screen.getByRole('textbox', { name: 'Message' });
+      box.focus();
+      send('Hello');
+      expect(document.activeElement).not.toBe(box); // keyboard told to close
+      expect(document.startViewTransition).not.toHaveBeenCalled(); // and the page waits for it
+      await waitFor(() => expect(document.startViewTransition).toHaveBeenCalledTimes(1));
+      expect(await screen.findByText('Hello')).toBeTruthy();
+    } finally {
+      window.matchMedia = coarse;
+      delete document.startViewTransition;
+    }
+  });
+});
+
 describe('Chat', () => {
   it('sends the whole conversation with each new question', async () => {
     openApp();
