@@ -78,6 +78,17 @@ export async function getSiteFeatures() {
   }
 }
 
+/** Phone-sized screens (the same breakpoint as components.css), where the server keeps each bubble shorter. */
+const PHONE_QUERY = '(max-width: 699px)';
+
+/**
+ * Which kind of screen the visitor has, so the server can size the reply's bubbles to it.
+ * @returns {'mobile' | 'desktop'}
+ */
+export function deviceType() {
+  return window.matchMedia(PHONE_QUERY).matches ? 'mobile' : 'desktop';
+}
+
 /**
  * Get Alexander's reply to the conversation so far from the backend (POST /api/chat).
  * Waits at least 1 second, and never rejects: errors come back as a reply the user can read.
@@ -102,7 +113,7 @@ export async function getReply(messages, studentMode = false, ai = null, lite = 
     const [res] = await Promise.all([fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, history, learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }), ...(debug && { debug: true }) }),
+      body: JSON.stringify({ message, history, device: deviceType(), learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }), ...(debug && { debug: true }) }),
     }), minDelay]);
     const data = await res.json();
     /** Where the reply came from, plus timing and status (Debug mode only). */

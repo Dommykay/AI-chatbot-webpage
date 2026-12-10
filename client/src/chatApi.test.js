@@ -70,6 +70,18 @@ describe('getReply', () => {
     return pending;
   }
 
+  it('says whether the screen is phone-sized, so the server keeps bubbles short there', async () => {
+    const fetch = answerWith({ messages: ['Hi.'] });
+    vi.stubGlobal('fetch', fetch);
+    await ask(conversation);
+    expect(JSON.parse(fetch.mock.calls[0][1].body).device).toBe('desktop');
+    const deviceSetting = window.matchMedia;
+    window.matchMedia = (query) => ({ matches: query === '(max-width: 699px)', media: query });
+    await ask(conversation);
+    window.matchMedia = deviceSetting;
+    expect(JSON.parse(fetch.mock.calls[1][1].body).device).toBe('mobile');
+  });
+
   it('Debug mode: asks the server where the reply came from and times it; otherwise neither', async () => {
     const fetch = answerWith({ messages: ['Hi.'], debug: { origin: 'predicted', detail: 'greeting', steps: ['dialogue.json: no match'], serverMs: 3 } });
     vi.stubGlobal('fetch', fetch);
@@ -97,7 +109,7 @@ describe('getReply', () => {
     const [url, options] = fetch.mock.calls[0];
     expect(url).toBe('/api/chat');
     expect(options.method).toBe('POST');
-    expect(JSON.parse(options.body)).toEqual({ message: 'Tell me about your horse', history: conversation.slice(0, 2), learnerMode: true });
+    expect(JSON.parse(options.body)).toEqual({ message: 'Tell me about your horse', history: conversation.slice(0, 2), device: 'desktop', learnerMode: true });
   });
 
   it('sends the AI and key chosen in Settings, and leaves them out when there is none', async () => {
