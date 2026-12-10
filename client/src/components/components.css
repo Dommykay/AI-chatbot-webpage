@@ -304,6 +304,14 @@
   padding-bottom: 24px;
 }
 
+/* A topic offered after the chat sits quiet for a while, just above the message box */
+.chat__nudge {
+  display: flex;
+  justify-content: center;
+  margin: 0 50px 12px;
+  animation: fade-in 0.4s ease-out;
+}
+
 /* Which moment in his life Alexander speaks from (Settings → Chat), above the chat */
 .chat__moment {
   margin: 0 50px;

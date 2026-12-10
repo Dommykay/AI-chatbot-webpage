@@ -1,8 +1,8 @@
 /** @file ChatPage: new replies are announced to screen readers once, as plain text. */
 import { describe, expect, it, vi } from 'vitest';
-import { render } from '@testing-library/react';
+import { act, fireEvent, render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import ChatPage from './ChatPage.jsx';
+import ChatPage, { IDLE_MS } from './ChatPage.jsx';
 
 const chat = [
   { from: 'user', text: 'Hello', sentAt: 1 },
@@ -45,5 +45,23 @@ describe('ChatPage', () => {
     expect(bubbles[1].querySelector('.chat-message__author')).toBeNull();
     expect(bubbles[0].querySelector('.reply-actions')).toBeNull();
     expect(bubbles[1].querySelector('.reply-actions')).not.toBeNull();
+  });
+
+  it('offers one topic by the box after a quiet spell, sent only when pressed', () => {
+    vi.useFakeTimers();
+    const onSend = vi.fn();
+    render(
+      <MemoryRouter>
+        <ChatPage messages={chat} isTyping={false} onSend={onSend} onBack={vi.fn()} onSettings={vi.fn()} />
+      </MemoryRouter>,
+    );
+    act(() => vi.advanceTimersByTime(IDLE_MS - 1000));
+    expect(document.querySelector('.chat__nudge')).toBeNull();
+    act(() => vi.advanceTimersByTime(1000));
+    expect(onSend).not.toHaveBeenCalled();
+    const button = document.querySelector('.chat__nudge button');
+    fireEvent.click(button);
+    expect(onSend).toHaveBeenCalledWith(expect.stringMatching(/\S/));
+    vi.useRealTimers();
   });
 });

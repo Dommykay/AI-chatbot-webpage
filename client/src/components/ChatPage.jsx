@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import TempleLayout from './TempleLayout.jsx';
 import BackButton from './BackButton.jsx';
 import ChatMessage from './ChatMessage.jsx';
@@ -9,7 +9,12 @@ import useOverflow from './useOverflow.js';
 import { plainText } from './plainText.js';
 import { firstMentions } from '../pronunciations.js';
 import MOMENTS from '../moments.json';
+import { pickTopics } from '../suggestTopics.js';
+import SuggestionButton from './SuggestionButton.jsx';
 import './components.css';
+
+/** How long the chat must sit quiet before a topic button is offered by the message box. */
+export const IDLE_MS = 3 * 60 * 1000;
 
 /**
  * Conversation screen: back button, scrolling message list and message box.
@@ -45,6 +50,8 @@ export default function ChatPage({
   debugMode = false,
 }) {
   const listRef = useRef(null);
+  // A topic offered after the chat sits quiet, and how many messages there were then: it hides once the chat moves on.
+  const [idleTopic, setIdleTopic] = useState(null);
   const hasScrolled = useRef(false);
   // Whether the chat is too long to fit, so the list scrolls; both edges then fade, and stay faded
   // while scrolling (switching each edge on and off as you scroll flickered on small screens).
@@ -108,6 +115,13 @@ export default function ChatPage({
     return () => cancelAnimationFrame(frame);
   }, [messages.length, isTyping]);
 
+  // After a quiet spell, offer one topic by the box. Never sent by itself, and nothing moves or makes a sound.
+  useEffect(() => {
+    if (isTyping) return undefined;
+    const timer = setTimeout(() => setIdleTopic({ topic: pickTopics(1)[0], at: messages.length }), IDLE_MS);
+    return () => clearTimeout(timer);
+  }, [messages.length, isTyping]);
+
   // useOverflow re-checks when the list changes size (window resized, settings closed). A chat growing long
   // enough to scroll is caught through onScroll, since the glide to the new message scrolls it.
 
@@ -115,6 +129,8 @@ export default function ChatPage({
   const latest = messages.at(-1);
   const newReply = latest?.from === 'bot' && messages.length > animateFrom;
   const announcement = newReply ? `Alexander says: ${plainText(latest.text)}` : '';
+
+  const showIdleTopic = idleTopic && idleTopic.at === messages.length && !isTyping;
 
   // Which moment Alexander is speaking from, if not his whole life.
   const momentLabel = moment === 'any' ? '' : MOMENTS.find((entry) => entry.id === moment)?.label;
@@ -161,6 +177,14 @@ export default function ChatPage({
         </div>
 
         <p className="visually-hidden" aria-live="polite">{announcement}</p>
+
+        {showIdleTopic && (
+          <div className="chat__nudge">
+            <SuggestionButton number="?" onClick={() => onSend(idleTopic.topic)}>
+              {idleTopic.topic}
+            </SuggestionButton>
+          </div>
+        )}
 
         <MessageInput key={draft.version} onSend={onSend} disabled={isTyping} initialText={draft.text} />
         <Disclaimer studentMode={studentMode} />
