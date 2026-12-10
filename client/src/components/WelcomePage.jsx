@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import TempleLayout from './TempleLayout.jsx';
 import ObjectCard from './ObjectCard.jsx';
@@ -6,14 +6,12 @@ import { MUSEUM_OBJECTS, findObject } from '../museumObjects.js';
 import MessageInput from './MessageInput.jsx';
 import SuggestionButton from './SuggestionButton.jsx';
 import Disclaimer from './Disclaimer.jsx';
+import { reduceMotion } from './motion.js';
 import { pickTopics } from '../suggestTopics.js';
 import './components.css';
 
 /** Starter questions offered as buttons: picked at random once per page load, so they stay put while you move around the site. @type {string[]} */
 const SUGGESTIONS = pickTopics();
-
-/** One plain line saying what to do, and that it's free and safe, for visitors unsure what the page is. */
-const HELP = 'Free, no sign-up, nothing to break. Type a question and press Send.';
 
 /** A few sentences on who Alexander was, for visitors who arrive knowing nothing about him. */
 const BIO =
@@ -22,7 +20,7 @@ const BIO =
   'He died in Babylon at 32, ruling one of the largest empires the world had seen.';
 
 /**
- * Landing screen: title, a plain line on what to do, message box, starter questions, a short bio, and museum objects to
+ * Landing screen: title, message box, starter questions, a short bio, and museum objects to
  * start from. With ?object=<id> in the address (e.g. from a museum QR code), that object replaces the starter questions.
  * @param {object} props
  * @param {(question: string, objectId?: string) => void} props.onAsk Called by the message box and each starter question,
@@ -34,16 +32,44 @@ const BIO =
  */
 export default function WelcomePage({ onAsk, onSettings, studentMode = false, draft = { text: '', version: 0 } }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  // Whether the museum objects list is open; its pictures only load once it is.
-  const [showObjects, setShowObjects] = useState(false);
+  // Which panel is open below the two buttons: 'bio', 'objects' or none. Object pictures only load once theirs is.
+  const [openPanel, setOpenPanel] = useState(null);
+  // What the panel shows: the open one, or the last one while it closes, so it can slide away instead of vanishing.
+  const [shownPanel, setShownPanel] = useState(null);
+  const panelId = useId();
+  const panelRef = useRef(null);
+  // The panel's height just before switching straight from one open panel to the other, to glide from.
+  const switchFromHeight = useRef(null);
+
+  // Switching between open panels changes the content, not the open/closed state, so the CSS transition can't
+  // run: glide the height from the old content's to the new one's here, and fade the new content in like an opening.
+  useLayoutEffect(() => {
+    const from = switchFromHeight.current;
+    switchFromHeight.current = null;
+    if (from === null || reduceMotion()) return;
+    const panel = panelRef.current;
+    const to = panel.offsetHeight;
+    const timing = { duration: 350, easing: 'ease' };
+    panel.animate([{ height: `${from}px` }, { height: `${to}px` }], timing);
+    panel.firstElementChild.animate(
+      [{ opacity: 0, transform: 'translateY(-16px)' }, { opacity: 1, transform: 'none' }],
+      timing,
+    );
+  }, [shownPanel]);
   const chosenObject = findObject(searchParams.get('object'));
+  const bioOpen = openPanel === 'bio';
+  const objectsOpen = openPanel === 'objects';
+  const panelClass = openPanel ? 'welcome__panel welcome__panel--open' : 'welcome__panel';
 
   /**
-   * Keeps the objects list's open state in step with the <details> element.
-   * @param {import('react').SyntheticEvent<HTMLDetailsElement>} event
+   * Opens a panel below the buttons (closing the other), or closes it if it's already open.
+   * @param {'bio' | 'objects'} panel Which one.
    */
-  function handleObjectsToggle(event) {
-    setShowObjects(event.currentTarget.open);
+  function togglePanel(panel) {
+    const closing = openPanel === panel;
+    if (openPanel && !closing) switchFromHeight.current = panelRef.current.offsetHeight;
+    setOpenPanel(closing ? null : panel);
+    if (!closing) setShownPanel(panel);
   }
 
   /**
@@ -73,7 +99,6 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false, dr
         </h1>
         <p className="welcome__subtitle">Bring a question and see whether she was right.</p>
 
-        <p className="welcome__help">{HELP}</p>
         <MessageInput key={draft.version} onSend={onAsk} initialText={draft.text} />
 
         {chosenObject ? (
@@ -99,23 +124,41 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false, dr
         )}
 
         <div className="welcome__more">
-          <details className="welcome__bio">
-            <summary>Who was Alexander?</summary>
-            <p>{BIO}</p>
-          </details>
-          <details className="welcome__bio" onToggle={handleObjectsToggle}>
-            <summary>Start from a museum object</summary>
-            {showObjects && (
+          <button
+            type="button"
+            className="welcome__toggle"
+            aria-expanded={bioOpen}
+            aria-controls={panelId}
+            onClick={() => togglePanel('bio')}
+          >
+            Who was Alexander?
+          </button>
+          <button
+            type="button"
+            className="welcome__toggle"
+            aria-expanded={objectsOpen}
+            aria-controls={panelId}
+            onClick={() => togglePanel('objects')}
+          >
+            Start from a museum object
+          </button>
+        </div>
+        {/* Always there (empty until first opened) so it can grow and shrink, moving the page around it smoothly.
+            Closed, it's inert: nothing inside can be reached or read out. */}
+        <div className={panelClass} id={panelId} inert={!openPanel} ref={panelRef}>
+          <div className="welcome__panel-inner">
+            {shownPanel === 'bio' && <p className="welcome__bio">{BIO}</p>}
+            {shownPanel === 'objects' && (
               <div className="welcome__objects">
                 {MUSEUM_OBJECTS.map((object) => (
                   <button key={object.id} type="button" className="welcome__object-choice" onClick={() => chooseObject(object.id)}>
-                    <img src={object.image} alt="" loading="lazy" />
+                    <img src={object.image} alt="" loading="lazy" style={{ objectPosition: object.focus }} />
                     {object.name}
                   </button>
                 ))}
               </div>
             )}
-          </details>
+          </div>
         </div>
 
         <Disclaimer studentMode={studentMode} />

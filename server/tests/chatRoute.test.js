@@ -447,3 +447,9 @@ test("every museum object's question gets a written answer in both modes", async
     }
   }
 });
+
+test('every museum object says where its picture should be cropped around', () => {
+  for (const object of require('../../client/src/objects.json')) {
+    assert.match(object.focus, /^\d{1,3}% \d{1,3}%$/, `${object.id} has a focus like "50% 30%"`);
+  }
+});

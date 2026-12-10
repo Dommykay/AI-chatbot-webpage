@@ -12,7 +12,13 @@ export default function ObjectCard({ object, compact = false }) {
   const className = compact ? 'object-card object-card--compact' : 'object-card';
   return (
     <figure className={className}>
-      <img className="object-card__image" src={object.image} alt={object.alt} loading="lazy" />
+      <img
+        className="object-card__image"
+        src={object.image}
+        alt={object.alt}
+        loading="lazy"
+        style={{ objectPosition: object.focus }}
+      />
       <figcaption>
         <strong className="object-card__name">{object.name}</strong>
         {!compact && <span className="object-card__made">{object.made}</span>}

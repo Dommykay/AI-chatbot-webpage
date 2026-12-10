@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { plainText } from './plainText.js';
+import ToolButton from './ToolButton.jsx';
+import speakerIcon from '../assets/speaker.svg';
+import stopIcon from '../assets/stop.svg';
+import copyIcon from '../assets/copy.svg';
+import checkIcon from '../assets/check.svg';
 import './components.css';
 
 /** How long "Copied" shows before the button says "Copy" again. */
@@ -14,14 +19,13 @@ function canSpeak() {
 }
 
 /**
- * Labelled buttons under one of Alexander's replies: Listen reads it aloud with the browser's own voice, Copy copies it,
- * so a reply can be heard or reused without reading or selecting it.
+ * Icon buttons in the footer of one of Alexander's replies, beside the time: Listen reads it aloud with the browser's
+ * own voice, Copy copies it, so a reply can be heard or reused without reading or selecting it.
  * @param {object} props
  * @param {string} props.text The reply, which may use **bold** and *italic*; the marks are left out when copied.
- * @param {() => void} [props.onSimpler] Asks for this reply again in plain, short words; without it, no Simpler button.
  * @returns {JSX.Element}
  */
-export default function ReplyActions({ text, onSimpler }) {
+export default function ReplyActions({ text }) {
   const [copied, setCopied] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   // The reading in progress, so leaving the page can stop it. Never shown.
@@ -68,22 +72,16 @@ export default function ReplyActions({ text, onSimpler }) {
   const listenHint = speaking ? 'Stop reading this reply aloud' : 'Read this reply aloud';
   const showListen = canSpeak();
 
+  const listenIcon = speaking ? stopIcon : speakerIcon;
+  const copyIconShown = copied ? checkIcon : copyIcon;
+
   return (
-    <div className="reply-actions">
+    <>
       {showListen && (
-        <button type="button" className="reply-actions__button" onClick={toggleListen} title={listenHint} aria-pressed={speaking}>
-          {listenLabel}
-        </button>
+        <ToolButton icon={listenIcon} label={listenLabel} hint={listenHint} onClick={toggleListen} pressed={speaking} />
       )}
-      {onSimpler && (
-        <button type="button" className="reply-actions__button" onClick={onSimpler} title="Ask Alexander to say this again in plain, short words">
-          Simpler
-        </button>
-      )}
-      <button type="button" className="reply-actions__button" onClick={copy} title="Copy this reply as plain text">
-        {copyLabel}
-      </button>
+      <ToolButton icon={copyIconShown} label={copyLabel} hint="Copy this reply as plain text" onClick={copy} />
       <span className="visually-hidden" role="status">{copied ? 'Reply copied' : ''}</span>
-    </div>
+    </>
   );
 }

@@ -4,6 +4,8 @@ import RichText from './RichText.jsx';
 import ChatEmbed from './ChatEmbed.jsx';
 import SuggestionButton from './SuggestionButton.jsx';
 import ReplyActions from './ReplyActions.jsx';
+import ToolButton from './ToolButton.jsx';
+import editIcon from '../assets/edit.svg';
 import AccountsPanel from './AccountsPanel.jsx';
 import ObjectCard from './ObjectCard.jsx';
 import './components.css';
@@ -36,10 +38,11 @@ const FACT_LABELS = {
  * @param {string[]} [props.topics=[]] Topic questions offered as buttons inside a bot reply.
  * @param {(question: string) => void} [props.onTopic] Called with the topic question the user picks.
  * @param {string} [props.origin] Where a reply came from (Debug mode), shown small under it.
- * @param {boolean} [props.actions=false] Show buttons under a bot reply (Copy).
+ * @param {boolean} [props.actions=false] On a bot reply: Listen and Copy beside the time (shown on hover).
  * @param {string} [props.replyText] The whole reply, when this bubble is only its last part; Copy uses it. Defaults to `children`.
  * @param {() => void} [props.onSimpler] On Alexander's latest reply: shows a Simpler button asking for it in plain words.
- * @param {() => void} [props.onEdit] On the visitor's last question: shows an Edit button that takes it back to fix.
+ * @param {() => void} [props.onEdit] On the visitor's last question: an Edit button beside the time (shown on hover)
+ *   that takes it back to fix.
  * @param {boolean} [props.continued=false] A later part of a split reply: no author name, and it fades in after the one before.
  * @param {number} [props.part=0] Which part of a split reply this is, so each later part appears a moment after the last.
  * @param {number} [props.sentAt] When the message was sent (ms since 1970), shown as a time at the bottom; none if missing.
@@ -124,6 +127,8 @@ export default function ChatMessage({
   const hasTopics = topics.length > 0 && Boolean(onTopic);
   const sourcesText = `Sources: ${sources.join('; ')}`;
   const sentDate = sentAt ? new Date(sentAt) : null;
+  const showFooter = showActions || Boolean(onEdit) || Boolean(sentDate);
+  const showSimpler = showActions && Boolean(onSimpler);
   // The visitor's own clock and format (e.g. 14:05 or 2:05 PM).
   const sentTime = sentDate && sentDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   // Only Alexander's replies are formatted; what the user typed is shown exactly as typed.
@@ -163,18 +168,27 @@ export default function ChatMessage({
           <RichText text={sourcesText} />
         </p>
       )}
-      {onEdit && (
-        <button type="button" className="chat-message__edit" onClick={onEdit} title="Take this question back and change it">
-          Edit
-        </button>
-      )}
       {accounts && <AccountsPanel accounts={accounts} />}
-      {showActions && <ReplyActions text={replyText ?? children} onSimpler={onSimpler} />}
+      {showSimpler && (
+        <div className="reply-actions">
+          <button type="button" className="reply-actions__button" onClick={onSimpler} title="Ask Alexander to say this again in plain, short words">
+            Simpler
+          </button>
+        </div>
+      )}
       {origin && <span className="chat-message__origin">{origin}</span>}
-      {sentDate && (
-        <time className="chat-message__time" dateTime={sentDate.toISOString()}>
-          {sentTime}
-        </time>
+      {showFooter && (
+        <div className="chat-message__footer">
+          <div className="chat-message__tools">
+            {showActions && <ReplyActions text={replyText ?? children} />}
+            {onEdit && <ToolButton icon={editIcon} label="Edit" hint="Take this question back and change it" onClick={onEdit} />}
+          </div>
+          {sentDate && (
+            <time className="chat-message__time" dateTime={sentDate.toISOString()}>
+              {sentTime}
+            </time>
+          )}
+        </div>
       )}
     </div>
   );

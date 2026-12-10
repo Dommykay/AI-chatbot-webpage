@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import chevron from '../assets/chevron-down.svg';
+import { reduceMotion } from './motion.js';
 import './components.css';
 
 /**
@@ -15,6 +16,8 @@ import './components.css';
  */
 export default function Dropdown({ label, value, options, onChange }) {
   const [isOpen, setIsOpen] = useState(false);
+  // Whether the list is still on screen, folding away, after closing.
+  const [isClosing, setIsClosing] = useState(false);
   // The option the keyboard is on while the list is open (highlighted).
   const [activeIndex, setActiveIndex] = useState(0);
   const wrapperRef = useRef(null);
@@ -27,6 +30,7 @@ export default function Dropdown({ label, value, options, onChange }) {
   const labelId = `${id}-label`;
   const optionId = (index) => `${id}-option-${index}`;
   const dropdownClass = `dropdown${isOpen ? ' dropdown--open' : ''}`;
+  const listClass = isOpen ? 'dropdown__list' : 'dropdown__list dropdown__list--closing';
 
   // While open: the list takes the keyboard, and a click anywhere else closes it.
   useEffect(() => {
@@ -34,7 +38,7 @@ export default function Dropdown({ label, value, options, onChange }) {
     listRef.current.focus();
     /** Closes the list when the click lands outside the dropdown. */
     function closeOnOutsideClick(event) {
-      if (!wrapperRef.current.contains(event.target)) setIsOpen(false);
+      if (!wrapperRef.current.contains(event.target)) shut();
     }
     document.addEventListener('mousedown', closeOnOutsideClick);
     return () => document.removeEventListener('mousedown', closeOnOutsideClick);
@@ -43,12 +47,24 @@ export default function Dropdown({ label, value, options, onChange }) {
   /** Opens the list with the current choice highlighted. */
   function open() {
     setActiveIndex(chosenIndex);
+    setIsClosing(false);
     setIsOpen(true);
+  }
+
+  /** Closes the list, letting it fold away first unless animations are off (then there'd be no animation to end). */
+  function shut() {
+    setIsOpen(false);
+    if (!reduceMotion()) setIsClosing(true);
+  }
+
+  /** Removes the list once its closing animation has finished (the opening one ends here too, and is ignored). */
+  function handleListAnimationEnd() {
+    if (!isOpen) setIsClosing(false);
   }
 
   /** Closes the list and puts the keyboard back on the button. */
   function close() {
-    setIsOpen(false);
+    shut();
     buttonRef.current.focus();
   }
 
@@ -100,7 +116,7 @@ export default function Dropdown({ label, value, options, onChange }) {
       event.preventDefault();
       close();
     } else if (event.key === 'Tab') {
-      setIsOpen(false);
+      shut();
     }
   }
 
@@ -138,10 +154,12 @@ export default function Dropdown({ label, value, options, onChange }) {
           <span id={`${id}-value`}>{chosen.label}</span>
           <img className="dropdown__arrow" src={chevron} alt="" />
         </button>
-        {isOpen && (
+        {(isOpen || isClosing) && (
           <ul
             ref={listRef}
-            className="dropdown__list"
+            className={listClass}
+            aria-hidden={!isOpen}
+            onAnimationEnd={handleListAnimationEnd}
             role="listbox"
             tabIndex={-1}
             aria-labelledby={labelId}

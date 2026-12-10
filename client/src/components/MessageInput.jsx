@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import pigeonImg from '../assets/send-pigeon.png';
+import micIcon from '../assets/microphone.svg';
 import './components.css';
 
 /**
@@ -100,8 +101,9 @@ export default function MessageInput({ onSend, disabled = false, placeholder = '
           onClick={toggleListening}
           title={speakHint}
           aria-pressed={listening}
+          aria-label={speakLabel}
         >
-          {speakLabel}
+          <img src={micIcon} alt="" />
         </button>
       )}
       <button

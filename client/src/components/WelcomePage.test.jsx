@@ -1,4 +1,4 @@
-/** @file Welcome: says plainly what to do, has a short bio, and can start from a museum object (?object=id). */
+/** @file Welcome: has a short bio and can start from a museum object (?object=id). */
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
@@ -21,10 +21,10 @@ function openWelcome(path = '/') {
 }
 
 describe('WelcomePage', () => {
-  it("tells first-time visitors what to do and that it's free, with a bio of Alexander to open", () => {
+  it('has a bio of Alexander to open', () => {
     openWelcome();
-    expect(screen.getByText(/Free, no sign-up/).textContent).toContain('press Send');
-    expect(screen.getByText('Who was Alexander?').tagName).toBe('SUMMARY');
+    expect(screen.queryByText(/356–323 BC/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Who was Alexander?', expanded: false }));
     expect(screen.getByText(/356–323 BC/)).toBeTruthy();
   });
 
@@ -40,9 +40,9 @@ describe('WelcomePage', () => {
   it('objects can be picked from the list, and an unknown object shows the usual questions', () => {
     openWelcome('/?object=nonsense');
     expect(screen.queryByRole('button', { name: /Ask about this/ })).toBeNull();
-    const list = screen.getByText('Start from a museum object').closest('details');
-    list.open = true;
-    fireEvent(list, new Event('toggle'));
+    fireEvent.click(screen.getByRole('button', { name: 'Who was Alexander?' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start from a museum object' }));
+    expect(screen.queryByText(/356–323 BC/)).toBeNull(); // one panel at a time
     fireEvent.click(screen.getByRole('button', { name: 'The Azara herm' }));
     expect(screen.getByRole('button', { name: /Ask about this: What did you look like/ })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Back to questions' }));

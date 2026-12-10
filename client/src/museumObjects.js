@@ -15,6 +15,8 @@ import OBJECTS from './objects.json';
  * @property {string} question What "Ask about this" sends (answered in both modes; server/tests checks).
  * @property {string} image Picture on upload.wikimedia.org.
  * @property {string} alt What the picture shows, for screen readers.
+ * @property {string} focus Where the important part is (CSS object-position, e.g. "55% 15%" for the herm's face), so a
+ *   picture cropped to fill its frame keeps it in view.
  * @property {string} credit Author and licence, as the licence requires.
  * @property {string} page The file's Commons page, with its licence.
  */

@@ -43,8 +43,8 @@ describe('ChatPage', () => {
     expect([...bubbles].map((b) => b.querySelector('p').textContent)).toEqual(['First part.', 'Second part.']);
     expect(bubbles[0].textContent).toContain('Alexander');
     expect(bubbles[1].querySelector('.chat-message__author')).toBeNull();
-    expect(bubbles[0].querySelector('.reply-actions')).toBeNull();
-    expect(bubbles[1].querySelector('.reply-actions')).not.toBeNull();
+    expect(bubbles[0].querySelector('[aria-label="Copy"]')).toBeNull();
+    expect(bubbles[1].querySelector('[aria-label="Copy"]')).not.toBeNull();
   });
 
   it('offers one topic by the box after a quiet spell, sent only when pressed', () => {

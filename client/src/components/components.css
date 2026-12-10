@@ -37,7 +37,8 @@
 .dropdown__list,
 .key-field__input,
 .reply-actions__button,
-.message-input__speak {
+.message-input__speak,
+.welcome__toggle {
   --edge: var(--color-stone-edge);
   border-style: solid;
   border-top-color: color-mix(in srgb, var(--edge) calc(var(--stroke-top) * 100%), transparent);
@@ -132,7 +133,7 @@
   flex: 1;
   max-width: var(--content-width);
   min-height: 0;
-  overflow-y: auto; /* welcome page scrolls here on short screens */
+  overflow: clip; /* never scrolls itself, or the bust would scroll away: each page scrolls inside (.welcome, .chat__messages) */
   display: flex;
   flex-direction: column;
 }
@@ -231,8 +232,8 @@
   transition: none !important;
 }
 
-/* Thin stone-coloured scroll bars on the two areas that scroll */
-.temple__content,
+/* Thin stone-coloured scroll bars on the areas that scroll */
+.welcome,
 .chat__messages {
   scrollbar-width: thin;
   scrollbar-color: var(--color-stone-edge) transparent;
@@ -488,15 +489,68 @@
 }
 
 /* When the message was sent, bottom right of every bubble */
-.chat-message__time {
-  display: block;
+/* Footer: the small tool buttons (Listen, Copy, Edit) and the time, in one row at the bottom right */
+.chat-message__footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
   margin-top: 4px;
-  text-align: right;
+  min-height: 28px;
+}
+/* Shown while the message is hovered or has keyboard focus, while reading aloud, and always on touch screens
+   (no hover there). Hidden with opacity, so they keep their place and the time never jumps. */
+.chat-message__tools {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.chat-message:hover .chat-message__tools,
+.chat-message:focus-within .chat-message__tools,
+.chat-message__tools:has([aria-pressed='true']) {
+  opacity: 1;
+}
+@media (hover: none) {
+  .chat-message__tools {
+    opacity: 1;
+  }
+}
+.tool-button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px; /* above the 24px WCAG minimum target size */
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: inherit; /* the icon follows the bubble's text colour */
+  opacity: 0.75;
+  cursor: pointer;
+}
+.tool-button:hover,
+.tool-button[aria-pressed='true'] {
+  opacity: 1;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.tool-button:focus-visible {
+  opacity: 1;
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.tool-button__icon {
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+.chat-message__time {
   font: 11px/14px var(--font-ui);
   opacity: 0.7; /* fainter than the text in both bubble colours, without a colour of its own */
 }
 
-/* Labelled buttons under a reply (ReplyActions): Copy, and the like. Tall enough to hit with a shaky hand. */
+/* Labelled text buttons under a reply (Simpler; AccountsPanel uses the look too). Tall enough to hit with a shaky hand. */
 .reply-actions {
   display: flex;
   flex-wrap: wrap;
@@ -544,24 +598,6 @@
 .accounts__says {
   margin: 0;
   font: 14px/20px var(--font-body);
-}
-
-/* Edit on the visitor's last question: takes it back into the box. White-on-blue like the bubble. */
-.chat-message__edit {
-  display: block;
-  min-height: 44px;
-  margin-top: 6px;
-  padding: 0 14px;
-  background: none;
-  border: 1px solid var(--color-on-blue);
-  border-radius: var(--radius);
-  font: 500 14px var(--font-ui);
-  color: var(--color-on-blue);
-  cursor: pointer;
-}
-.chat-message__edit:focus-visible {
-  outline: 2px solid var(--color-on-blue);
-  outline-offset: 2px;
 }
 
 /* Debug mode: where a reply came from, under it */
@@ -677,9 +713,13 @@
   background: var(--color-marble);
   border-width: 1px 0;
   border-radius: 4px;
-  font: 600 16px var(--font-ui);
-  color: var(--color-ink);
   cursor: pointer;
+}
+.message-input__speak img {
+  width: 20px;
+  display: block;
+  margin: auto;
+  filter: var(--icon-filter);
 }
 .message-input__speak[aria-pressed='true'] {
   --edge: var(--color-blue);
@@ -708,11 +748,15 @@
    ============================================================ */
 .welcome {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto; /* scrolls on short screens, over the bust, which stays put */
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center; /* centred, but starts at the top when it overflows so nothing is cut off */
   gap: 10px;
-  padding: 40px 0;
+  /* Starts below the Settings button (44px + its 10px margins), so scrolled text never runs under it */
+  margin-top: 64px;
+  padding: 0 0 40px;
   text-align: center;
 }
 
@@ -737,43 +781,84 @@
   color: var(--color-muted);
 }
 
-/* The plain "what to do" line above the message box */
-.welcome__help {
-  margin: 0;
-  font: 500 16px/22px var(--font-ui);
-  color: var(--color-ink);
-}
-
-/* "Who was Alexander?": closed to start, so it doesn't crowd the first screen */
-.welcome__bio {
-  align-self: center;
-  max-width: 520px;
-  font: 500 16px/22px var(--font-body);
-}
-.welcome__bio summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 10px;
-  font: 500 16px var(--font-ui);
-  color: var(--color-blue-text);
-  cursor: pointer;
-}
-.welcome__bio summary:focus-visible {
-  outline: 2px solid var(--color-blue);
-  outline-offset: 2px;
-}
-.welcome__bio p {
-  margin: 4px 0 0;
-}
-
-/* "Who was Alexander?" and "Start from a museum object", side by side (stacked when narrow) */
+/* "Who was Alexander?" and "Start from a museum object": buttons side by side; whichever is open shows in a panel below
+   them, closed to start so it doesn't crowd the first screen */
 .welcome__more {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: flex-start;
-  gap: 0 12px;
+  gap: 10px 12px;
+}
+/* Styled like the starter questions, with an arrow that turns when open */
+.welcome__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--color-card);
+  border-width: 1px 0;
+  border-radius: var(--radius);
+  font: 500 16px var(--font-ui);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.welcome__toggle:hover,
+.welcome__toggle[aria-expanded='true'] {
+  --edge: var(--color-blue);
+}
+.welcome__toggle::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background: url('../assets/chevron-down.svg') center / contain no-repeat;
+  filter: var(--icon-filter);
+  transition: transform 0.2s ease;
+}
+.welcome__toggle[aria-expanded='true']::after {
+  transform: rotate(180deg);
+}
+.welcome__toggle:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+/* Opens and closes like Settings arrives and leaves (slide, blur, fade), at a dropdown's pace. Its height animates
+   too (0fr → 1fr), so the page around it moves smoothly instead of snapping. */
+.welcome__panel {
+  align-self: center;
+  width: min(640px, 100%);
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: -10px; /* cancels .welcome's gap while closed; the inner ::before puts it back when open */
+  transition: grid-template-rows 0.35s ease;
+}
+.welcome__panel--open {
+  grid-template-rows: 1fr;
+}
+.welcome__panel-inner {
+  min-height: 0;
+  overflow: clip; /* the contents slide out from under the buttons, like Settings from under the roof */
+  overflow-clip-margin: 4px; /* room for focus rings */
+  container-type: inline-size; /* the object grid sizes itself to the panel, not the window */
+  opacity: 0;
+  transform: translateY(-16px);
+  filter: blur(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+}
+.welcome__panel-inner::before {
+  content: '';
+  display: block;
+  height: 10px;
+}
+.welcome__panel--open .welcome__panel-inner {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.welcome__bio {
+  margin: 0;
+  font: 500 16px/22px var(--font-body);
+  text-align: center;
 }
 
 /* Museum objects (ObjectCard): a picture, what it is, and its licence credit */
@@ -787,7 +872,7 @@
 .object-card__image {
   width: 140px;
   max-height: 140px;
-  object-fit: cover;
+  object-fit: cover; /* fills the frame, cropped around the object's focus (objects.json) */
   border-radius: var(--radius);
   background: var(--color-stone);
 }
@@ -835,11 +920,23 @@
 }
 
 /* The list of objects to start from, opened from Welcome */
+/* Columns that divide the objects evenly: 4 in a row, 2 × 2 when the panel is narrow, 1 wide when thin, never 3 + 1.
+   shortcut: assumes 4 objects in objects.json; with a different count, pick column counts that divide it. */
 .welcome__objects {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  margin-top: 6px;
+}
+@container (max-width: 479px) {
+  .welcome__objects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* Thin screens (or Larger text on a phone): one per row, so each picture stays big enough to see */
+@container (max-width: 319px) {
+  .welcome__objects {
+    grid-template-columns: 1fr;
+  }
 }
 .welcome__object-choice {
   display: flex;
@@ -853,9 +950,10 @@
   color: var(--color-ink);
   cursor: pointer;
 }
+/* Fills the tile, cropped around each object's focus (objects.json), so the herm keeps its head */
 .welcome__object-choice img {
   width: 100%;
-  height: 80px;
+  aspect-ratio: 1;
   object-fit: cover;
   border-radius: calc(var(--radius) - 4px);
 }
@@ -1055,7 +1153,35 @@
   border-width: 1px 0;
   border-radius: var(--radius);
   box-shadow: 0 4px 12px var(--color-shadow);
+  animation: dropdown-open 0.25s ease backwards; /* backwards, not both: no clip left behind to cut off the shadow */
   outline: none;
+}
+/* Opens like the Settings panel arrives: slides down from the button while it unfolds and fades in. */
+/* Closing: the opening in reverse, folding back up into the button. Dropdown removes the list when it ends. */
+.dropdown__list--closing {
+  animation: dropdown-close 0.2s ease forwards;
+  pointer-events: none;
+}
+@keyframes dropdown-close {
+  from {
+    clip-path: inset(0 -20px -20px -20px);
+  }
+  to {
+    transform: translateY(-8px);
+    clip-path: inset(0 -20px 100% -20px);
+    opacity: 0;
+  }
+}
+@keyframes dropdown-open {
+  /* The clip has room around the list for its shadow; inset() to none can't animate, so it ends on a matching inset. */
+  from {
+    transform: translateY(-8px);
+    clip-path: inset(0 -20px 100% -20px);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 -20px -20px -20px);
+  }
 }
 
 .dropdown__option {
@@ -1369,6 +1495,9 @@
 :root.low-detail::view-transition-new(message-input):only-child,
 :root.low-detail::view-transition-new(settings-button):only-child {
   animation-name: page-fade-in;
+}
+:root.low-detail .welcome__panel-inner {
+  filter: none; /* same slide and fade, without the blur */
 }
 :root.low-detail::view-transition-new(settings-page) {
   animation-name: settings-slide-in;
