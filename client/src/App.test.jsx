@@ -193,6 +193,18 @@ describe('Settings', () => {
     for (const key of ['darkMode', 'reduceMotion', 'lowDetail', 'readableFont']) expect(sessionStorage.getItem(key)).toBe('true');
   });
 
+  it('Text size makes the page bigger and is remembered for the tab', () => {
+    openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: /Text size/ }));
+    fireEvent.click(screen.getByRole('option', { name: 'Larger' }));
+    expect(document.documentElement.classList.contains('text-larger')).toBe(true);
+    expect(sessionStorage.getItem('textSize')).toBe('larger');
+    fireEvent.click(screen.getByRole('button', { name: /Text size/ }));
+    fireEvent.click(screen.getByRole('option', { name: 'Normal' }));
+    expect(document.documentElement.className).not.toMatch(/text-large/);
+  });
+
   it('starts from the device settings for dark mode and reduce motion', () => {
     window.matchMedia.mockImplementation((query) => ({ matches: true, media: query }));
     openApp();

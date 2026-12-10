@@ -75,12 +75,22 @@ export default function ChatPage({
   const bubbles = messageBubbles.flatMap(toBubbles);
 
   // Glide to the newest message whenever one is added or the typing bubble appears.
-  // The first scroll is instant so returning from settings doesn't glide down the whole chat.
+  // The first scroll is instant so returning from settings doesn't glide down the whole chat. It also waits a frame:
+  // App sets the text size and font on <html> after this page's effects run, which can make the chat taller.
   useEffect(() => {
     const list = listRef.current;
     const glide = hasScrolled.current && !reduceMotion();
-    list.scrollTo({ top: list.scrollHeight, behavior: glide ? 'smooth' : 'instant' });
-    hasScrolled.current = true;
+    /** Scrolls the list to its end. */
+    const toEnd = () => list.scrollTo({ top: list.scrollHeight, behavior: glide ? 'smooth' : 'instant' });
+    if (hasScrolled.current) {
+      toEnd();
+      return undefined;
+    }
+    const frame = requestAnimationFrame(() => {
+      toEnd();
+      hasScrolled.current = true;
+    });
+    return () => cancelAnimationFrame(frame);
   }, [messages.length, isTyping]);
 
   // useOverflow re-checks when the list changes size (window resized, settings closed). A chat growing long

@@ -16,6 +16,13 @@ const LOW_DETAIL_HINT = 'Turns off background effects (blurs, the bust picture a
 const READABLE_FONT_HINT = 'Uses a plain font designed to be easy to read, instead of the decorative ones';
 /** What Debug mode shows, and that it costs nothing while off. */
 const DEBUG_HINT = 'Shows whether the server is online, where each reply came from (written or AI), and a log of everything the page does. Nothing is recorded while it is off';
+/** The text sizes offered; 'large' and 'larger' put a class on <html> (App) that scales the content (components.css). */
+const TEXT_SIZES = [
+  { value: 'normal', label: 'Normal' },
+  { value: 'large', label: 'Large' },
+  { value: 'larger', label: 'Larger' },
+];
+
 /** What changes in Student mode. */
 const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded, with the sources listed under each reply';
 
@@ -31,6 +38,8 @@ const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded
  * @param {(value: boolean) => void} props.onLowDetailChange Called with the new value when the switch is flipped.
  * @param {boolean} props.readableFont Whether text uses an easy-to-read font instead of the decorative ones.
  * @param {(value: boolean) => void} props.onReadableFontChange Called with the new value when the switch is flipped.
+ * @param {string} [props.textSize='normal'] How big the text is: 'normal', 'large' or 'larger'.
+ * @param {(value: string) => void} [props.onTextSizeChange] Called with the chosen size.
  * @param {boolean} props.studentMode Whether replies stick to the ancient sources and show citations.
  * @param {(value: boolean) => void} props.onStudentModeChange Called with the new value when the switch is flipped.
  * @param {boolean} props.showTimestamps Whether chat bubbles show when they were sent.
@@ -63,6 +72,8 @@ export default function SettingsPage({
   onLowDetailChange,
   readableFont,
   onReadableFontChange,
+  textSize = 'normal',
+  onTextSizeChange,
   studentMode,
   onStudentModeChange,
   showTimestamps,
@@ -137,6 +148,7 @@ export default function SettingsPage({
                 onChange={onReadableFontChange}
                 hint={READABLE_FONT_HINT}
               />
+              <Dropdown label="Text size" value={textSize} options={TEXT_SIZES} onChange={onTextSizeChange} />
             </SettingsGroup>
             <SettingsGroup title="Chat">
               <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} hint={STUDENT_MODE_HINT} />

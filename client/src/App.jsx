@@ -15,6 +15,7 @@ const DARK_KEY = 'darkMode';
 const LOW_DETAIL_KEY = 'lowDetail';
 const STUDENT_KEY = 'studentMode';
 const READABLE_FONT_KEY = 'readableFont';
+const TEXT_SIZE_KEY = 'textSize';
 const TIMESTAMPS_KEY = 'showTimestamps';
 const AI_MODEL_KEY = 'aiModel';
 // The visitor's own API key: kept for this tab only, like everything else here, and gone when it closes.
@@ -84,6 +85,8 @@ export default function App() {
   const [studentMode, setStudentMode] = useState(() => loadSetting(STUDENT_KEY));
   // Off to start; the class swaps the decorative fonts for one that is easier to read (e.g. for dyslexia or low vision).
   const [readableFont, setReadableFont] = useState(() => loadSetting(READABLE_FONT_KEY));
+  // How big the page's text is (TEXT_SIZES in SettingsPage): 'normal' to start; the class on <html> scales the content.
+  const [textSize, setTextSize] = useState(() => sessionStorage.getItem(TEXT_SIZE_KEY) || 'normal');
   // On to start (unlike the others); hides the sent time under each bubble when off.
   const [showTimestamps, setShowTimestamps] = useState(() => sessionStorage.getItem(TIMESTAMPS_KEY) !== 'false');
   // Which AI answers what the written replies don't cover (aiModels.js); only used with the visitor's own key.
@@ -122,7 +125,7 @@ export default function App() {
       : `Server's own Claude, if it has a key${aiLite ? ', lite' : ''}`;
   // Every setting, as text, so one effect can log whichever changed. The key itself is never logged.
   const settingsText = JSON.stringify({
-    darkMode, lowDetail, reduceMotion, readableFont, studentMode, showTimestamps,
+    darkMode, lowDetail, reduceMotion, readableFont, textSize, studentMode, showTimestamps,
     aiModel, apiKey: apiKey ? 'set' : 'empty', aiLite, useSiteKey,
   });
 
@@ -147,6 +150,13 @@ export default function App() {
     document.documentElement.classList.toggle('readable-font', readableFont);
     sessionStorage.setItem(READABLE_FONT_KEY, readableFont);
   }, [readableFont]);
+
+  useEffect(() => {
+    const root = document.documentElement.classList;
+    root.toggle('text-large', textSize === 'large');
+    root.toggle('text-larger', textSize === 'larger');
+    sessionStorage.setItem(TEXT_SIZE_KEY, textSize);
+  }, [textSize]);
 
   useEffect(() => {
     sessionStorage.setItem(STUDENT_KEY, studentMode);
@@ -354,6 +364,8 @@ export default function App() {
         onLowDetailChange={setLowDetail}
         readableFont={readableFont}
         onReadableFontChange={setReadableFont}
+        textSize={textSize}
+        onTextSizeChange={setTextSize}
         studentMode={studentMode}
         onStudentModeChange={setStudentMode}
         showTimestamps={showTimestamps}

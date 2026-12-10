@@ -1255,6 +1255,24 @@
 }
 
 /* ============================================================
+   Text size: App adds `text-large` or `text-larger` to <html> from Settings.
+   Zooms the parts people read and press (messages, the box, Welcome, Settings), not the temple around them,
+   so everything grows together (text, buttons, spacing) and still fits between the pillars.
+   ============================================================ */
+.text-large :is(.chat__messages, .message-input, .disclaimer, .welcome, .settings__groups, .back-button, .settings-button) {
+  zoom: 1.2;
+}
+.text-larger :is(.chat__messages, .message-input, .disclaimer, .welcome, .settings__groups, .back-button, .settings-button) {
+  zoom: 1.4;
+}
+/* Phones: the message box stays at Large, or the bigger Send button leaves too little room to see what you type. */
+@media (max-width: 699px) {
+  .text-larger .message-input {
+    zoom: 1.2;
+  }
+}
+
+/* ============================================================
    Reading-friendly font: App adds `readable-font` to <html> from the Settings switch.
    Every font token becomes Atkinson Hyperlegible (designed for low vision; clear letter shapes),
    so all text changes without touching each component.
