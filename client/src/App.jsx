@@ -22,6 +22,8 @@ const READABLE_FONT_KEY = 'readableFont';
 const TEXT_SIZE_KEY = 'textSize';
 const HIGH_CONTRAST_KEY = 'highContrast';
 const TIMESTAMPS_KEY = 'showTimestamps';
+/** sessionStorage key for Pronunciation notes. */
+const PRONUNCIATIONS_KEY = 'showPronunciations';
 /** sessionStorage key for Read replies aloud. */
 const AUTO_READ_KEY = 'autoRead';
 const AI_MODEL_KEY = 'aiModel';
@@ -151,6 +153,8 @@ export default function App() {
   const [textSize, setTextSize] = useState(() => sessionStorage.getItem(TEXT_SIZE_KEY) || 'normal');
   // On to start (unlike the others); hides the sent time under each bubble when off.
   const [showTimestamps, setShowTimestamps] = useState(() => sessionStorage.getItem(TIMESTAMPS_KEY) !== 'false');
+  // A note under a reply on how to say a hard name and who it was (Settings → Accessibility). On to start.
+  const [showPronunciations, setShowPronunciations] = useState(() => sessionStorage.getItem(PRONUNCIATIONS_KEY) !== 'false');
   // Read each new reply aloud as it arrives (Settings → Accessibility). Off to start.
   const [autoRead, setAutoRead] = useState(() => sessionStorage.getItem(AUTO_READ_KEY) === 'true');
   // Which AI answers what the written replies don't cover (aiModels.js); only used with the visitor's own key.
@@ -194,7 +198,7 @@ export default function App() {
       : `Server's own Claude, if it has a key${aiLite ? ', lite' : ''}`;
   // Every setting, as text, so one effect can log whichever changed. The key itself is never logged.
   const settingsText = JSON.stringify({
-    darkMode, lowDetail, reduceMotion, readableFont, highContrast, textSize, studentMode, debateMode, plainWords, moment, showTimestamps, autoRead,
+    darkMode, lowDetail, reduceMotion, readableFont, highContrast, textSize, studentMode, debateMode, plainWords, moment, showTimestamps, showPronunciations, autoRead,
     aiModel, apiKey: apiKey ? 'set' : 'empty', aiLite, useSiteKey,
   });
 
@@ -253,6 +257,10 @@ export default function App() {
   useEffect(() => {
     sessionStorage.setItem(TIMESTAMPS_KEY, showTimestamps);
   }, [showTimestamps]);
+
+  useEffect(() => {
+    sessionStorage.setItem(PRONUNCIATIONS_KEY, showPronunciations);
+  }, [showPronunciations]);
 
   useEffect(() => {
     sessionStorage.setItem(AUTO_READ_KEY, autoRead);
@@ -463,6 +471,7 @@ export default function App() {
     ['Messages in this chat', String(messages.length)],
     ['Waiting for a reply', isTyping ? 'Yes' : 'No'],
     ['Read replies aloud', autoRead ? 'On' : 'Off'],
+    ['Pronunciation notes', showPronunciations ? 'On' : 'Off'],
   ];
 
   if (showSettings) {
@@ -493,6 +502,8 @@ export default function App() {
         onAutoReadChange={setAutoRead}
         showTimestamps={showTimestamps}
         onShowTimestampsChange={setShowTimestamps}
+        showPronunciations={showPronunciations}
+        onShowPronunciationsChange={setShowPronunciations}
         aiModel={aiModel}
         onAiModelChange={changeAiModel}
         apiKey={apiKey}
@@ -529,6 +540,7 @@ export default function App() {
       studentMode={studentMode}
       moment={aiAvailable ? moment : 'any'}
       showTimestamps={showTimestamps}
+      showPronunciations={showPronunciations}
       autoRead={autoRead}
       debugMode={debugOn}
     />

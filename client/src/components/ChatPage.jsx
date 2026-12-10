@@ -31,6 +31,7 @@ export const IDLE_MS = 3 * 60 * 1000;
  * @param {boolean} [props.studentMode=false] Whether Student mode is on. Citations only show while it is.
  * @param {string} [props.moment='any'] The moment in his life Alexander speaks from (moments.json), named above the chat.
  * @param {boolean} [props.showTimestamps=true] Whether each bubble shows when it was sent.
+ * @param {boolean} [props.showPronunciations=true] Whether hard names get a note on how to say them and who they were.
  * @param {boolean} [props.autoRead=false] Read each new reply aloud as it arrives (not ones already shown).
  * @param {boolean} [props.debugMode=false] Whether Alexander's bubbles say where they came from (recorded in Debug mode).
  * @returns {JSX.Element}
@@ -47,6 +48,7 @@ export default function ChatPage({
   studentMode = false,
   moment = 'any',
   showTimestamps = true,
+  showPronunciations = true,
   autoRead = false,
   debugMode = false,
 }) {
@@ -79,7 +81,7 @@ export default function ChatPage({
   // Replies answered in Student mode keep their citations and fact label, but they only show while Student mode is on.
   // "I didn't understand" gets no fact label: there's no claim to back.
   // How to say each hard name, the first time Alexander uses it.
-  const names = firstMentions(messages);
+  const names = showPronunciations ? firstMentions(messages) : [];
   // Only the last question can be taken back: anything earlier already shaped the replies after it.
   const lastQuestion = messages.findLastIndex((message) => message.from === 'user');
   const messageBubbles = shown.map((message, i) => ({

@@ -20,6 +20,8 @@ const READABLE_FONT_HINT = 'Uses a plain font designed to be easy to read, inste
 const DEBUG_HINT = 'Shows whether the server is online, where each reply came from (written or AI), and a log of everything the page does. Nothing is recorded while it is off';
 /** What Read replies aloud does. */
 const READ_ALOUD_HINT = "Alexander's new replies are read out with your device's own voice as they arrive; press the stop button on a reply to stop it";
+/** What Pronunciation notes are. */
+const PRONUNCIATIONS_HINT = 'The first time Alexander uses a hard name, a note under his reply says how to say it and who it was';
 /** What High contrast changes. */
 const HIGH_CONTRAST_HINT = 'Darker text and stronger edges (lighter in dark mode), so everything stands out more from the background';
 
@@ -68,6 +70,8 @@ const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded
  * @param {(value: boolean) => void} props.onAutoReadChange Called with the new value when the switch is flipped.
  * @param {boolean} props.showTimestamps Whether chat bubbles show when they were sent.
  * @param {(value: boolean) => void} props.onShowTimestampsChange Called with the new value when the switch is flipped.
+ * @param {boolean} props.showPronunciations Whether hard names get a note on how to say them and who they were.
+ * @param {(value: boolean) => void} props.onShowPronunciationsChange Called with the new value when the switch is flipped.
  * @param {string} props.aiModel Which AI answers questions the written replies don't cover (an AI_MODELS value).
  * @param {(value: string) => void} props.onAiModelChange Called with the chosen AI.
  * @param {string} props.apiKey The visitor's own key for that AI; empty uses the site's own AI.
@@ -113,6 +117,8 @@ export default function SettingsPage({
   onAutoReadChange,
   showTimestamps,
   onShowTimestampsChange,
+  showPronunciations,
+  onShowPronunciationsChange,
   aiModel,
   onAiModelChange,
   apiKey,
@@ -192,6 +198,12 @@ export default function SettingsPage({
               />
               <Switch label="High contrast" checked={highContrast} onChange={onHighContrastChange} hint={HIGH_CONTRAST_HINT} />
               <Dropdown label="Text size" value={textSize} options={TEXT_SIZES} onChange={onTextSizeChange} />
+              <Switch
+                label="Pronunciation notes"
+                checked={showPronunciations}
+                onChange={onShowPronunciationsChange}
+                hint={PRONUNCIATIONS_HINT}
+              />
               {speechAvailable && (
                 <Switch label="Read replies aloud" checked={autoRead} onChange={onAutoReadChange} hint={READ_ALOUD_HINT} />
               )}

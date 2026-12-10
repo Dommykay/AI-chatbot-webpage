@@ -311,6 +311,18 @@ describe('Settings', () => {
     expect(document.querySelectorAll('time')).toHaveLength(2);
   });
 
+  it('pronunciation notes can be turned off and on again', async () => {
+    getReply.mockResolvedValue(reply({ text: 'Hephaestion was my dearest friend.' }));
+    openApp();
+    send('Who was your best friend?');
+    await replyLanded();
+    expect(screen.getByRole('list', { name: 'How to say the names' })).toBeTruthy();
+    flipSetting('Pronunciation notes');
+    expect(screen.queryByRole('list', { name: 'How to say the names' })).toBeNull();
+    flipSetting('Pronunciation notes');
+    expect(screen.getByRole('list', { name: 'How to say the names' })).toBeTruthy();
+  });
+
   it('the display switches change the page and are remembered for the tab', () => {
     openApp();
     flipSetting('Dark mode');
@@ -476,7 +488,7 @@ describe('Settings', () => {
   it('groups the settings under titled sections', () => {
     openApp();
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    const groups = { Appearance: ['Dark mode', 'Low detail'], Accessibility: ['Reduce animations', 'Reading-friendly font', 'High contrast'], Chat: ['Student mode', 'Plain words', 'Debate mode', 'Show message times'], AI: ['Lite mode'] };
+    const groups = { Appearance: ['Dark mode', 'Low detail'], Accessibility: ['Reduce animations', 'Reading-friendly font', 'High contrast', 'Pronunciation notes'], Chat: ['Student mode', 'Plain words', 'Debate mode', 'Show message times'], AI: ['Lite mode'] };
     for (const [title, switches] of Object.entries(groups)) {
       const region = screen.getByRole('region', { name: title });
       expect(within(region).getAllByRole('switch').map((el) => el.closest('label').textContent)).toEqual(switches);
