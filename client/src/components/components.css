@@ -395,6 +395,12 @@
 .chat-message--user {
   animation: fly-in 0.35s ease-out;
 }
+/* Alexander's bubbles back to back (the parts of a split reply) sit closer than the list's 28px gap, so they read
+   as one reply. */
+.chat-message--bot + .chat-message--bot {
+  margin-top: -20px;
+}
+
 /* Later parts of a split reply fade in one after another, half a second apart. */
 .chat-message--continued {
   animation: fade-in 0.3s ease-out both;
