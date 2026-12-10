@@ -814,8 +814,7 @@
   background: var(--color-card);
   border-width: 1px 0;
   border-radius: var(--radius);
-  font: 400 17px var(--font-display); /* the title's font; Marcellus has one weight */
-  letter-spacing: 0.02em;
+  font: 500 16px var(--font-body); /* like the question buttons above them */
   color: var(--color-ink);
   cursor: pointer;
 }
