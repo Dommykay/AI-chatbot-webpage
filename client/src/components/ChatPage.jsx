@@ -8,6 +8,7 @@ import { reduceMotion } from './motion.js';
 import useOverflow from './useOverflow.js';
 import { plainText } from './plainText.js';
 import { firstMentions } from '../pronunciations.js';
+import MOMENTS from '../moments.json';
 import './components.css';
 
 /**
@@ -23,6 +24,7 @@ import './components.css';
  * @param {() => void} props.onBack Called by the back button (starts a new chat).
  * @param {() => void} props.onSettings Called by the gear button.
  * @param {boolean} [props.studentMode=false] Whether Student mode is on. Citations only show while it is.
+ * @param {string} [props.moment='any'] The moment in his life Alexander speaks from (moments.json), named above the chat.
  * @param {boolean} [props.showTimestamps=true] Whether each bubble shows when it was sent.
  * @param {boolean} [props.debugMode=false] Whether Alexander's bubbles say where they came from (recorded in Debug mode).
  * @returns {JSX.Element}
@@ -38,6 +40,7 @@ export default function ChatPage({
   onBack,
   onSettings,
   studentMode = false,
+  moment = 'any',
   showTimestamps = true,
   debugMode = false,
 }) {
@@ -113,6 +116,9 @@ export default function ChatPage({
   const newReply = latest?.from === 'bot' && messages.length > animateFrom;
   const announcement = newReply ? `Alexander says: ${plainText(latest.text)}` : '';
 
+  // Which moment Alexander is speaking from, if not his whole life.
+  const momentLabel = moment === 'any' ? '' : MOMENTS.find((entry) => entry.id === moment)?.label;
+
   const viewportClass = overflows ? 'chat__viewport chat__viewport--overflowing' : 'chat__viewport';
   // "Back" here throws the chat away, and does nothing while a reply is coming, so hovering it says which.
   const backHint = isTyping
@@ -123,6 +129,7 @@ export default function ChatPage({
     <TempleLayout onSettings={onSettings}>
       <section className="chat">
         <BackButton onClick={onBack} hint={backHint} />
+        {momentLabel && <p className="chat__moment">Speaking to Alexander at: {momentLabel}</p>}
 
         <div className={viewportClass}>
           <div className="chat__messages" ref={listRef} onScroll={updateOverflow}>

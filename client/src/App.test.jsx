@@ -181,8 +181,22 @@ describe('Chat', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     send('Darius was the better king');
     await replyLanded();
-    expect(getReply.mock.calls.at(-1)[5]).toEqual({ debate: true });
+    expect(getReply.mock.calls.at(-1)[5]).toEqual({ debate: true, moment: 'any' });
     expect(sessionStorage.getItem('debateMode')).toBe('true');
+  });
+
+  it('a moment in his life is sent with each question when an AI can answer, and named above the chat', async () => {
+    getSiteFeatures.mockResolvedValue({ builtIn: [], serverAi: true, debug: false });
+    openApp();
+    await waitFor(() => expect(getSiteFeatures).toHaveBeenCalled());
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: /Moment in his life/ }));
+    fireEvent.click(screen.getByRole('option', { name: 'The night before Gaugamela, 331 BC' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    send('Are you afraid?');
+    await replyLanded();
+    expect(getReply.mock.calls.at(-1)[5]).toEqual({ debate: false, moment: 'gaugamela' });
+    expect(screen.getByText(/Speaking to Alexander at: The night before Gaugamela/)).toBeTruthy();
   });
 
   it('back starts a new chat once the reply is in', async () => {

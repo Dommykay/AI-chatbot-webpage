@@ -78,6 +78,9 @@ const BUILT_IN_AIS = Object.keys(SERVER_KEYS).filter((provider) => SERVER_KEYS[p
 /** How often one visitor may ask an AI on the site's key, so nobody can run through its quota. */
 const SITE_KEY_GAP_MS = 5000;
 /** What Alexander says when a visitor asks the site's AI again too soon. */
+/** Moments in Alexander's life the visitor can pick (Settings → Chat), shared with the page so the ids match. */
+const MOMENTS = require('../client/src/moments.json');
+
 /** The "Simpler" button with no AI to rephrase: written replies only come one way. */
 const SIMPLER_NEEDS_AI = 'Saying it more simply needs the AI, and none is switched on here. You can add a key in Settings, or ask me a shorter question.';
 
@@ -299,7 +302,8 @@ function findDialogueMatch(normalizedMessage, dialogue) {
  * Body: `{ message, history?, device?, learnerMode?, ai?, aiLite?, simpler?, debate?, scenario?, moment? }`; only `message` is required. `ai` is the
  * visitor's own `{ provider, apiKey }` from Settings (see readVisitorAi), `aiLite: true` asks for its smaller model; `simpler: true` (the
  * page's Simpler button) skips the written replies and asks the AI to repeat its last reply in plain words; `debate: true` (Debate
- * mode) sends everything to the AI, told to challenge the visitor, when there is one (otherwise the written replies answer as usual); a key that AI turns down gets an explanation (`keyProblem: true`).
+ * mode) sends everything to the AI, told to challenge the visitor, when there is one (otherwise the written replies answer as usual);
+ * `moment` (an id from client/src/moments.json) does the same, with the AI speaking from that point in his life; a key that AI turns down gets an explanation (`keyProblem: true`).
  * `debug: true` (the page's Debug mode, only on a server with the right DEBUG_KEY in .env) adds `debug: { origin, detail, steps, serverMs }`: where the reply came from and what was tried first.
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
  * from the matching dialogue node, a predicted reply or the fallback.
@@ -342,9 +346,12 @@ app.post('/api/chat', async (req, res) => {
     // What the page asked of this reply (llmReply.js ReplyOptions); these need the AI, so the written replies are skipped.
     const simpler = req.body.simpler === true;
     const debate = req.body.debate === true;
-    const aiOptions = { simpler, ...(debate && { debate }) };
-    // Debate mode needs the AI to argue, so it skips the written replies when there is one; without, they answer as usual.
-    const onlyAi = simpler || (debate && aiOn);
+    // A moment in his life: only an id from moments.json counts, so the page can't put its own words in the AI's instructions.
+    const momentPrompt = MOMENTS.find((entry) => entry.id === moment)?.prompt || '';
+    const aiOptions = { simpler, ...(debate && { debate }), ...(momentPrompt && { moment: momentPrompt }) };
+    // Debate mode and a moment need the AI (written replies can't argue, and speak as the older Alexander), so they skip the
+    // written replies when there is one; without, those answer as usual.
+    const onlyAi = simpler || ((debate || Boolean(momentPrompt)) && aiOn);
   if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Please enter a message before sending.' });
     }
@@ -381,7 +388,7 @@ app.post('/api/chat', async (req, res) => {
       }, 'notice', 'simpler needs the AI');
     }
     if (simpler && aiOn) note('Simpler: straight to the AI');
-    else if (onlyAi) note('Debate mode: straight to the AI');
+    else if (onlyAi) note(`${debate ? 'Debate mode' : 'A moment in his life'}: straight to the AI`);
 
     const matchedNode = onlySwearing || onlyAi ? null : findDialogueMatch(cleanedMessage, dialogue);
     note(swore ? `Swearing found${learnerMode ? ' (ignored in Student mode)' : ', so Alexander scolds'}` : 'No swearing');

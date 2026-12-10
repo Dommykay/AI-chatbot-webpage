@@ -304,6 +304,14 @@
   padding-bottom: 24px;
 }
 
+/* Which moment in his life Alexander speaks from (Settings → Chat), above the chat */
+.chat__moment {
+  margin: 0 50px;
+  font: 500 13px/18px var(--font-ui);
+  color: var(--color-muted);
+  text-align: center;
+}
+
 /* Holds the scrolling list and draws its edge fades: two strips of page colour fading to
    transparent, laid over the top and bottom edges. Both show whenever the chat is too long to fit
    (ChatPage adds --overflowing), and stay while scrolling. Overlays rather than a mask: a mask on or

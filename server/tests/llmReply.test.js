@@ -214,3 +214,10 @@ test('Debate mode tells every AI to challenge the visitor, and only when on', ()
   assert.ok(buildRequest('hi', [], false, false, { debate: true }).system.includes('DEBATE MODE IS ON'));
   assert.ok(buildGeminiRequest('hi', [], true, false, { debate: true }).systemInstruction.parts[0].text.includes('DEBATE MODE IS ON'));
 });
+
+test('a moment in his life is given to the AI, with the rule not to know what came later', () => {
+  const system = buildRequest('hi', [], false, false, { moment: 'It is 343 BC at Mieza.' }).system;
+  assert.ok(system.includes('It is 343 BC at Mieza.'));
+  assert.ok(system.includes('Anything that happened later you do not know'));
+  assert.ok(!buildRequest('hi').system.includes('ONE MOMENT IN YOUR LIFE'));
+});

@@ -74,10 +74,22 @@ const DEBATE_RULES =
   'Keep it to a few sentences and end with one pointed question back to them.';
 
 /**
+ * A moment in his life (Settings → Chat): who he is then, and that he can't know what came after.
+ * @param {string} moment The moment's description (client/src/moments.json `prompt`).
+ * @returns {string} The rule.
+ */
+function momentRules(moment) {
+  return `YOU ARE SPEAKING AT ONE MOMENT IN YOUR LIFE. ${moment} Speak from that moment: your age, mood and plans then. ` +
+    'Anything that happened later you do not know; talk about it only as a hope or fear, never as something that happened. ' +
+    'If the visitor asks about later events, say you cannot know them yet.';
+}
+
+/**
  * Extra things the page can ask of a reply, on top of the mode's rules.
  * @typedef {object} ReplyOptions
  * @property {boolean} [simpler] The "Simpler" button: repeat the last reply in plain, short words.
  * @property {boolean} [debate] Debate mode: challenge the visitor's arguments.
+ * @property {string} [moment] A moment in his life to speak from (its description), instead of looking back on all of it.
  */
 
 /**
@@ -87,6 +99,7 @@ const DEBATE_RULES =
  */
 function optionRules(options) {
   const rules = [];
+  if (options.moment) rules.push(momentRules(options.moment));
   if (options.debate) rules.push(DEBATE_RULES);
   if (options.simpler) rules.push(SIMPLER_RULES);
   return rules;

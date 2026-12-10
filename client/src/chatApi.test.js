@@ -79,6 +79,16 @@ describe('getReply', () => {
     expect(JSON.parse(fetch.mock.calls[1][1].body).simpler).toBeUndefined();
   });
 
+  it('sends Debate mode and a chosen moment, and no moment for "any"', async () => {
+    const fetch = answerWith({ messages: ['Hm.'] });
+    vi.stubGlobal('fetch', fetch);
+    await ask(conversation, false, null, false, false, { debate: true, moment: 'babylon' });
+    expect(JSON.parse(fetch.mock.calls[0][1].body)).toMatchObject({ debate: true, moment: 'babylon' });
+    await ask(conversation, false, null, false, false, { debate: false, moment: 'any' });
+    const plain = JSON.parse(fetch.mock.calls[1][1].body);
+    expect('debate' in plain || 'moment' in plain).toBe(false);
+  });
+
   it('says whether the screen is phone-sized, so the server keeps bubbles short there', async () => {
     const fetch = answerWith({ messages: ['Hi.'] });
     vi.stubGlobal('fetch', fetch);

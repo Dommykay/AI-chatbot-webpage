@@ -7,6 +7,7 @@ import SettingsGroup from './SettingsGroup.jsx';
 import DebugPanel from './DebugPanel.jsx';
 import useOverflow from './useOverflow.js';
 import { AI_MODELS, SITE_KEY_AI, findAiModel } from '../aiModels.js';
+import MOMENTS from '../moments.json';
 import './components.css';
 
 // Hover text for the settings whose names don't explain themselves. Dark mode and Reduce animations need none.
@@ -53,6 +54,8 @@ const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded
  * @param {boolean} [props.debateMode=false] Whether Alexander challenges the visitor's arguments (needs an AI).
  * @param {(value: boolean) => void} [props.onDebateModeChange] Called with the new value when the switch is flipped.
  * @param {boolean} [props.aiAvailable=false] Whether any AI can answer; Debate mode says it needs one when not.
+ * @param {string} [props.moment='any'] Which moment in his life Alexander speaks from (an id in moments.json).
+ * @param {(value: string) => void} [props.onMomentChange] Called with the chosen moment.
  * @param {boolean} props.showTimestamps Whether chat bubbles show when they were sent.
  * @param {(value: boolean) => void} props.onShowTimestampsChange Called with the new value when the switch is flipped.
  * @param {string} props.aiModel Which AI answers questions the written replies don't cover (an AI_MODELS value).
@@ -92,6 +95,8 @@ export default function SettingsPage({
   debateMode = false,
   onDebateModeChange,
   aiAvailable = false,
+  moment = 'any',
+  onMomentChange,
   showTimestamps,
   onShowTimestampsChange,
   aiModel,
@@ -119,6 +124,8 @@ export default function SettingsPage({
   const chosenAi = findAiModel(aiModel);
   // Written replies can't argue back, so Debate mode says so when no AI can answer.
   const debateNeedsAi = debateMode && !aiAvailable;
+  const momentNeedsAi = moment !== 'any' && !aiAvailable;
+  const momentOptions = MOMENTS.map(({ id, label }) => ({ value: id, label }));
   const keyHelp = apiKey
     ? `Your key stays in this tab and is only passed on to ${chosenAi.label} through our server.`
     : 'Optional. Without a key, the site’s own AI answers, if it has one.';
@@ -173,6 +180,8 @@ export default function SettingsPage({
               <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} hint={STUDENT_MODE_HINT} />
               <Switch label="Debate mode" checked={debateMode} onChange={onDebateModeChange} hint={DEBATE_HINT} />
               {debateNeedsAi && <p className="key-field__help">Debate mode needs an AI: add a key under AI below.</p>}
+              <Dropdown label="Moment in his life" value={moment} options={momentOptions} onChange={onMomentChange} />
+              {momentNeedsAi && <p className="key-field__help">Speaking from a moment needs an AI: add a key under AI below.</p>}
               <Switch label="Show message times" checked={showTimestamps} onChange={onShowTimestampsChange} />
             </SettingsGroup>
             <SettingsGroup title="AI">
