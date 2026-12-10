@@ -36,7 +36,8 @@
 .dropdown__button,
 .dropdown__list,
 .key-field__input,
-.reply-actions__button {
+.reply-actions__button,
+.message-input__speak {
   --edge: var(--color-stone-edge);
   border-style: solid;
   border-top-color: color-mix(in srgb, var(--edge) calc(var(--stroke-top) * 100%), transparent);
@@ -604,6 +605,24 @@
   width: 30px;
   filter: var(--on-blue-filter, none); /* set by high contrast in dark mode (theme.css) */
 }
+/* Speak: fills the box from the microphone (only where the browser can). Card-coloured, so Send stays the main button. */
+.message-input__speak {
+  flex-shrink: 0;
+  min-width: 50px;
+  height: 50px;
+  padding: 0 12px;
+  background: var(--color-marble);
+  border-width: 1px 0;
+  border-radius: 4px;
+  font: 600 16px var(--font-ui);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.message-input__speak[aria-pressed='true'] {
+  --edge: var(--color-blue);
+  color: var(--color-blue);
+}
+
 /* The word beside the pigeon, so the button says what it does (a picture alone is easy to miss). */
 .message-input__send-label {
   font: 600 16px var(--font-ui);

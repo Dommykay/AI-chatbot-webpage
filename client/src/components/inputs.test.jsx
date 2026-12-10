@@ -1,6 +1,6 @@
 /** @file The small controls: message box, switch, buttons and the disclaimer line. */
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import MessageInput from './MessageInput.jsx';
 import Switch from './Switch.jsx';
 import SuggestionButton from './SuggestionButton.jsx';
@@ -29,6 +29,31 @@ describe('MessageInput', () => {
   it('says Send in words on the button, not only with the pigeon', () => {
     render(<MessageInput />);
     expect(screen.getByRole('button', { name: 'Send message' }).textContent).toBe('Send');
+  });
+
+  it('Speak fills the box from the microphone, after anything typed, and does not send it', () => {
+    let session;
+    window.SpeechRecognition = function () {
+      session = this;
+      this.start = vi.fn();
+      this.stop = () => this.onend();
+      this.abort = vi.fn();
+    };
+    const onSend = vi.fn();
+    render(<MessageInput onSend={onSend} />);
+    fireEvent.change(screen.getByRole('textbox', { name: 'Message' }), { target: { value: 'Tell me' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Speak' }));
+    act(() => session.onresult({ results: [[{ transcript: 'about your horse' }]] }));
+    expect(screen.getByRole('textbox', { name: 'Message' }).value).toBe('Tell me about your horse');
+    fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+    expect(screen.getByRole('button', { name: 'Speak' })).toBeTruthy();
+    expect(onSend).not.toHaveBeenCalled();
+    delete window.SpeechRecognition;
+  });
+
+  it('offers no Speak button where the browser cannot listen', () => {
+    render(<MessageInput />);
+    expect(screen.queryByRole('button', { name: 'Speak' })).toBeNull();
   });
 
   it('does not send an empty message', () => {
