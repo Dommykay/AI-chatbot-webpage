@@ -19,6 +19,9 @@ export const AI_MODELS = [
   { value: 'gemini', label: 'Gemini (Google)', keyHint: 'AIza…', liteLabel: 'Gemini Flash-Lite' },
 ];
 
+/** The AI the site's own key is for: "Use the site's key" in Settings switches to it, with Lite mode forced on. */
+export const SITE_KEY_AI = 'gemini';
+
 /**
  * Finds an AI by id, falling back to the default (e.g. for an id saved by an older version of the page).
  * @param {string} value An AiModel value.

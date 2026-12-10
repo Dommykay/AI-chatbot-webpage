@@ -5,7 +5,7 @@ import Switch from './Switch.jsx';
 import Dropdown from './Dropdown.jsx';
 import SettingsGroup from './SettingsGroup.jsx';
 import useOverflow from './useOverflow.js';
-import { AI_MODELS, findAiModel } from '../aiModels.js';
+import { AI_MODELS, SITE_KEY_AI, findAiModel } from '../aiModels.js';
 import './components.css';
 
 // Hover text for the settings whose names don't explain themselves. Dark mode and Reduce animations need none.
@@ -38,7 +38,7 @@ const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded
  * @param {(value: string) => void} props.onApiKeyChange Called with the key as it is typed.
  * @param {boolean} props.aiLite Lite mode: a smaller, cheaper model and less of the chat sent, to use fewer tokens.
  * @param {(value: boolean) => void} props.onAiLiteChange Called with the new value when the switch is flipped.
- * @param {string[]} [props.builtInAis=[]] AIs the site has its own key for (GET /api/ai); only those offer "Use the site's key".
+ * @param {string[]} [props.builtInAis=[]] AIs the site has its own key for (GET /api/ai); "Use the site's key" shows when SITE_KEY_AI is one.
  * @param {boolean} [props.useSiteKey=false] Whether to use the site's key for the chosen AI instead of the visitor's.
  * @param {(value: boolean) => void} [props.onUseSiteKeyChange] Called with the new value when the switch is flipped.
  * @param {() => void} props.onBack Returns to whichever page opened settings.
@@ -76,14 +76,20 @@ export default function SettingsPage({
   const keyHelp = apiKey
     ? `Your key stays in this tab and is only passed on to ${chosenAi.label} through our server.`
     : 'Optional. Without a key, the site’s own AI answers, if it has one.';
-  const siteHasKey = builtInAis.includes(chosenAi.value);
+  // Offered whatever AI is picked; turning it on switches to the site key's AI (App).
+  const siteHasKey = builtInAis.includes(SITE_KEY_AI);
+  const siteAi = findAiModel(SITE_KEY_AI);
   const usingSiteKey = siteHasKey && useSiteKey;
   const siteKeyHelp = usingSiteKey
-    ? `Answers come from ${chosenAi.label} on the site's own key, so you don't need one.`
-    : `The site has its own ${chosenAi.label} key you can use instead of yours.`;
+    ? `Answers come from ${siteAi.liteLabel} on the site's own key, so you don't need one.`
+    : `Use the site's own ${siteAi.label} key instead of yours (Lite mode only).`;
+  // The site's key always runs in Lite mode, so the switch shows on and can't be turned off.
+  const liteOn = aiLite || usingSiteKey;
   // Without any key the site's own AI (Claude) answers, whatever the dropdown says.
   const answeringAi = usingSiteKey || apiKey.trim() ? chosenAi : AI_MODELS[0];
-  const liteHelp = aiLite
+  const liteHelp = usingSiteKey
+    ? "Always on with the site's key, to keep its cost down."
+    : liteOn
     ? `Uses ${answeringAi.liteLabel} and only the last few messages: fewer tokens, shorter memory, simpler answers.`
     : `Switch on to use ${answeringAi.liteLabel}, a smaller and cheaper model, and send less of the chat.`;
 
@@ -141,7 +147,7 @@ export default function SettingsPage({
                   <p className="key-field__help" id="api-key-help">{keyHelp}</p>
                 </>
               )}
-              <Switch label="Lite mode" checked={aiLite} onChange={onAiLiteChange} />
+              <Switch label="Lite mode" checked={liteOn} disabled={usingSiteKey} onChange={onAiLiteChange} />
               <p className="key-field__help">{liteHelp}</p>
             </SettingsGroup>
           </div>

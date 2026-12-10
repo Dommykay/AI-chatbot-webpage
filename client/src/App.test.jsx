@@ -241,23 +241,37 @@ describe('Settings', () => {
     expect(sessionStorage.getItem('aiLite')).toBe('true');
   });
 
-  it("the site's key: offered only for AIs the site has a key for, sent instead of the visitor's key, and remembered", async () => {
+  it("the site's key: offered under any AI, switches to Gemini with Lite mode locked on, and is remembered", async () => {
     getBuiltInAis.mockResolvedValue(['gemini']);
     openApp();
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    await waitFor(() => expect(getBuiltInAis).toHaveBeenCalled());
-    expect(screen.queryByRole('switch', { name: "Use the site's key" })).toBeNull(); // Claude is chosen
-    fireEvent.click(screen.getByRole('button', { name: /AI model/ }));
-    fireEvent.click(screen.getByRole('option', { name: 'Gemini (Google)' }));
-    fireEvent.change(screen.getByLabelText('API key'), { target: { value: 'g-key' } });
-    fireEvent.click(await screen.findByRole('switch', { name: "Use the site's key" }));
+    fireEvent.click(await screen.findByRole('switch', { name: "Use the site's key" })); // Claude is chosen
+    expect(screen.getByRole('button', { name: /AI model/ }).textContent).toContain('Gemini (Google)');
     expect(screen.queryByLabelText('API key')).toBeNull();
-    expect(screen.getByText(/to use Gemini Flash-Lite/)).toBeTruthy();
+    const lite = screen.getByRole('switch', { name: 'Lite mode' });
+    expect(lite.getAttribute('aria-checked')).toBe('true');
+    expect(lite.disabled).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     send('Hello');
     await replyLanded();
-    expect(getReply.mock.calls[0][2]).toEqual({ provider: 'gemini', builtIn: true });
+    expect(getReply.mock.calls[0].slice(2)).toEqual([{ provider: 'gemini', builtIn: true }, true]);
     expect(sessionStorage.getItem('useSiteKey')).toBe('true');
+    expect(sessionStorage.getItem('aiLite')).toBe('false'); // the visitor's own Lite choice is kept for later
+
+    // Another AI can't use the site's key, so picking one turns it off and frees Lite mode again.
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: /AI model/ }));
+    fireEvent.click(screen.getByRole('option', { name: 'ChatGPT (OpenAI)' }));
+    expect(screen.getByRole('switch', { name: "Use the site's key" }).getAttribute('aria-checked')).toBe('false');
+    expect(screen.getByRole('switch', { name: 'Lite mode' }).disabled).toBe(false);
+    expect(screen.getByLabelText('API key')).toBeTruthy();
+  });
+
+  it("hides the site's key when the site has none", async () => {
+    openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    await waitFor(() => expect(getBuiltInAis).toHaveBeenCalled());
+    expect(screen.queryByRole('switch', { name: "Use the site's key" })).toBeNull();
   });
 
   it('groups the settings under titled sections', () => {

@@ -272,7 +272,8 @@ app.post('/api/chat', async (req, res) => {
     } = req.body;
     const learnerMode = learnerModeSent === true; // only a real true, so "yes" or "false" can't switch Student mode on
     const visitorAi = readVisitorAi(req.body.ai);
-    const aiLite = req.body.aiLite === true; // Settings' Lite mode: a smaller, cheaper model
+    // Settings' Lite mode: a smaller, cheaper model. Always on with the site's key, to keep its cost down.
+    const aiLite = req.body.aiLite === true || Boolean(visitorAi?.builtIn);
     const aiOn = Boolean(getLlmReply) && (SERVER_HAS_AI_KEY || Boolean(visitorAi));
   if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Please enter a message before sending.' });

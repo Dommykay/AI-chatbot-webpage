@@ -186,6 +186,7 @@ test("the site's own keys: listed by name only, and used when the visitor picks 
 
   await chat({ message: 'blorp glorp', ai: { provider: 'gemini', builtIn: true } });
   assert.deepStrictEqual(aiCalls[0][3], { provider: 'gemini', apiKey: 'test-gemini-key-never-sent', builtIn: true });
+  assert.strictEqual(aiCalls[0][4], true); // the site's key always runs in Lite mode, even if the page didn't ask
 
   aiCalls.length = 0;
   await chat({ message: 'blorp glorp', ai: { provider: 'chatgpt', builtIn: true } }); // the site has no ChatGPT key

@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { Navigate, Route, Routes, useNavigate } from 'react-router';
 import { ChatPage, SettingsPage, WelcomePage } from './components';
 import { getBuiltInAis, getReply } from './chatApi.js';
+import { SITE_KEY_AI } from './aiModels.js';
 import { reduceMotion } from './components/motion.js';
 import { MISSES_BEFORE_TOPICS, missStreak, pickTopics } from './suggestTopics.js';
 
@@ -147,6 +148,24 @@ export default function App() {
     sessionStorage.setItem(CHAT_KEY, JSON.stringify(messages));
   }, [messages]);
 
+  /**
+   * Turns "Use the site's key" on or off; on, it switches the AI to the one the site has a key for.
+   * @param {boolean} on The new value.
+   */
+  function changeUseSiteKey(on) {
+    setUseSiteKey(on);
+    if (on) setAiModel(SITE_KEY_AI);
+  }
+
+  /**
+   * Picks the AI; any other AI than the site key's turns the site's key off, since it can't answer on it.
+   * @param {string} model An AiModel value (aiModels.js).
+   */
+  function changeAiModel(model) {
+    setAiModel(model);
+    if (model !== SITE_KEY_AI) setUseSiteKey(false);
+  }
+
   // The only place a reply is fetched: runs whenever a question is waiting.
   // Flipping Student mode (or changing the AI) while waiting re-asks; the cancelled answer is dropped, so only one lands.
   useEffect(() => {
@@ -157,7 +176,8 @@ export default function App() {
     const ownKey = apiKey.trim();
     const ownAi = ownKey ? { provider: aiModel, apiKey: ownKey } : null;
     const ai = siteKeyOn ? { provider: aiModel, builtIn: true } : ownAi;
-    getReply(messages, studentMode, ai, aiLite).then((reply) => {
+    // The site's key always uses Lite mode, to keep its cost down.
+    getReply(messages, studentMode, ai, aiLite || siteKeyOn).then((reply) => {
       if (cancelled) return;
       setMessages((prev) => {
         const { offerTopics: replyAsksForTopics, ...botReply } = reply;
@@ -247,14 +267,14 @@ export default function App() {
         showTimestamps={showTimestamps}
         onShowTimestampsChange={setShowTimestamps}
         aiModel={aiModel}
-        onAiModelChange={setAiModel}
+        onAiModelChange={changeAiModel}
         apiKey={apiKey}
         onApiKeyChange={setApiKey}
         aiLite={aiLite}
         onAiLiteChange={setAiLite}
         builtInAis={builtInAis}
         useSiteKey={useSiteKey}
-        onUseSiteKeyChange={setUseSiteKey}
+        onUseSiteKeyChange={changeUseSiteKey}
         onBack={closeSettings}
       />
     );
