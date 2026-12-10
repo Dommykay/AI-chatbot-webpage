@@ -1,4 +1,4 @@
-import './components.css';
+import '../styles/components.css';
 
 /**
  * The line under the message box saying how far to trust the answers. Sources are only named in Student mode,

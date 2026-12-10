@@ -10,7 +10,7 @@ let fakeAi = async () => ({ reply: 'An AI answer.', sources: [], mood: 'composed
 /** Every call the stand-in AI received: [message, history, learnerMode]. */
 const aiCalls = [];
 
-// The server reads these when it loads, so set them first. The stand-in replaces llmReply.js before index.js requires it.
+// The server reads these when it loads, so set them first. The stand-in replaces llmReply.js before services/aiService.js requires it.
 process.env.USE_PREDICTED_REPLIES = 'true';
 process.env.LLM_API_KEY = 'test-key-never-sent';
 process.env.GEMINI_API_KEY = 'test-gemini-key-never-sent';
@@ -30,7 +30,8 @@ require.cache[llmPath] = {
     },
   },
 };
-const { app, siteKeyTooSoon, siteKeyLastUse } = require('../index');
+const { app } = require('../server');
+const { siteKeyTooSoon, siteKeyLastUse } = require('../services/aiService');
 const responses = require('../data/predictedResponses.json');
 const { onlyRebukes } = require('../data/profanity.json');
 const { NOTHING_MORE } = require('../matching/moreAbout');
@@ -200,7 +201,7 @@ test('Debate mode sends even a known question to the AI, told to argue', async (
 });
 
 test('a moment in his life goes to the AI with its description; an unknown id is ignored', async () => {
-  const mieza = require('../../client/src/moments.json').find((m) => m.id === 'mieza');
+  const mieza = require('../../client/src/data/moments.json').find((m) => m.id === 'mieza');
   await chat({ message: 'Tell me about your horse', moment: 'mieza' });
   assert.deepStrictEqual(aiCalls[0][5], { moment: mieza.prompt });
   aiCalls.length = 0;
@@ -438,7 +439,7 @@ test('Student mode: a disputed topic comes with each ancient account, and playfu
 });
 
 test("every museum object's question gets a written answer in both modes", async () => {
-  for (const object of require('../../client/src/objects.json')) {
+  for (const object of require('../../client/src/data/objects.json')) {
     assert.match(object.image, /^https:\/\/upload\.wikimedia\.org\//, `${object.id} picture comes from Wikimedia`);
     assert.ok(object.credit && object.page, `${object.id} keeps its licence credit`);
     for (const learnerMode of [false, true]) {
@@ -449,7 +450,7 @@ test("every museum object's question gets a written answer in both modes", async
 });
 
 test('every museum object says where its picture should be cropped around', () => {
-  for (const object of require('../../client/src/objects.json')) {
+  for (const object of require('../../client/src/data/objects.json')) {
     assert.match(object.focus, /^\d{1,3}% \d{1,3}%$/, `${object.id} has a focus like "50% 30%"`);
   }
 });

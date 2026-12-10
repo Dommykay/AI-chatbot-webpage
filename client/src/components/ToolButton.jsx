@@ -1,4 +1,4 @@
-import './components.css';
+import '../styles/components.css';
 
 /**
  * A small icon button in a message's footer, next to the time (Listen, Copy, Edit). The icon takes the text colour of

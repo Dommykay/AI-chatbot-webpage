@@ -1,6 +1,6 @@
 /** @file Random topic picking and counting misses in a row. */
 import { describe, expect, it } from 'vitest';
-import TOPICS from './topics.json';
+import TOPICS from '../data/topics.json';
 import { MISSES_BEFORE_TOPICS, TOPIC_COUNT, missStreak, pickTopics } from './suggestTopics.js';
 
 describe('pickTopics', () => {

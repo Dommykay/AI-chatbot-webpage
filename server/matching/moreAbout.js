@@ -12,7 +12,7 @@ const { saidBefore, squash } = require('./variety');
 
 /**
  * Reply when there is nothing more written on the topic (or it was already said). Offers topic buttons, and
- * `preferAi` lets index.js hand the question to the AI instead when one is switched on, since it can say more.
+ * `preferAi` lets the chat controller hand the question to the AI instead when one is switched on, since it can say more.
  */
 const NOTHING_MORE = {
   id: 'nothing-more',

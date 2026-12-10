@@ -1,13 +1,13 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
-import { plainText } from './plainText.js';
-import { canSpeak } from './speech.js';
-import { clearHighlight, highlightWord } from './speechHighlight.js';
+import { plainText } from '../utils/plainText.js';
+import { canSpeak } from '../utils/speech.js';
+import { clearHighlight, highlightWord } from '../utils/speechHighlight.js';
 import ToolButton from './ToolButton.jsx';
 import speakerIcon from '../assets/speaker.svg';
 import stopIcon from '../assets/stop.svg';
 import copyIcon from '../assets/copy.svg';
 import checkIcon from '../assets/check.svg';
-import './components.css';
+import '../styles/components.css';
 
 /** How long "Copied" shows before the button says "Copy" again. */
 const COPIED_FOR_MS = 2000;

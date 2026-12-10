@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import SettingsPage from './SettingsPage.jsx';
+import SettingsPage from '../pages/SettingsPage.jsx';
 
 /**
  * Makes an element report a content height and a visible height, as a browser would.

@@ -14,8 +14,8 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:3102', trace: 'retain-on-failure' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    // node index.js, not npm start: that would load server/.env and its AI keys.
-    command: 'node ../server/index.js',
+    // node server.js, not npm start: that would load server/.env and its AI keys.
+    command: 'node ../server/server.js',
     url: 'http://localhost:3102/api/health',
     env: { PORT: '3102', USE_PREDICTED_REPLIES: 'true', LLM_API_KEY: '', GEMINI_API_KEY: '' },
     reuseExistingServer: false,

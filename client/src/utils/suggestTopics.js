@@ -2,7 +2,7 @@
  * @file Random topic questions (topics.json) for the Welcome page, and for the chat after Alexander fails to understand
  * several messages in a row. Every topic is answered by the server, in Student mode too (server/tests/checkData.js checks).
  */
-import TOPICS from './topics.json';
+import TOPICS from '../data/topics.json';
 
 /** How many unrecognised messages in a row before Alexander offers topics (and again after each further run of this many). */
 export const MISSES_BEFORE_TOPICS = 3;
@@ -27,7 +27,7 @@ export function pickTopics(count = TOPIC_COUNT) {
 
 /**
  * How many of Alexander's latest replies in a row were "I didn't understand", so the chat knows when to offer topics.
- * @param {import('./chatApi.js').Message[]} messages The conversation, oldest first.
+ * @param {import('../services/chatApi.js').Message[]} messages The conversation, oldest first.
  * @returns {number} Unrecognised replies since the last understood one.
  */
 export function missStreak(messages) {

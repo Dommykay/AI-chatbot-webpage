@@ -5,11 +5,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import TOPICS from './topics.json';
+import TOPICS from './data/topics.json';
 import App from './App.jsx';
-import { getReply, getServerStatus, getSiteFeatures } from './chatApi.js';
+import { getReply, getServerStatus, getSiteFeatures } from './services/chatApi.js';
 
-vi.mock('./chatApi.js', () => ({ getReply: vi.fn(), getSiteFeatures: vi.fn(), getServerStatus: vi.fn() }));
+vi.mock('./services/chatApi.js', () => ({ getReply: vi.fn(), getSiteFeatures: vi.fn(), getServerStatus: vi.fn() }));
 
 /**
  * A reply as getReply returns it.

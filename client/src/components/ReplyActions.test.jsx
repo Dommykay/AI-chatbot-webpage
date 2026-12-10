@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import ReplyActions from './ReplyActions.jsx';
-import { plainText } from './plainText.js';
+import { plainText } from '../utils/plainText.js';
 
 describe('plainText', () => {
   it('drops the bold and italic marks', () => {

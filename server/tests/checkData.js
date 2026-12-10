@@ -229,8 +229,8 @@ for (const [question, previousId, expected] of tricky) {
 }
 
 // ---- 5. the full function with a conversation history ----
-console.log('5. Works with message + history (like index.js)');
-/** A short conversation, to check follow-ups are recognised from history the way index.js passes it. */
+console.log('5. Works with message + history (like the chat controller)');
+/** A short conversation, to check follow-ups are recognised from history the way the chat controller passes it. */
 const history = [
   { role: 'user', text: 'What do you think of phones?' },
   { role: 'assistant', text: 'Ah, the glowing tablets...' },
@@ -238,7 +238,7 @@ const history = [
 const result = getPredictedReply('Would you use one?', history);
 if (!result || result.id !== 'would-you-use-phone') fail('follow-up with history did not match');
 
-/** The same conversation in the shape our frontend sends (client/src/chatApi.js: `{ from, text }`). */
+/** The same conversation in the shape our frontend sends (client/src/services/chatApi.js: `{ from, text }`). */
 const frontendHistory = [
   { from: 'user', text: 'What do you think of phones?' },
   { from: 'bot', text: 'Ah, the glowing tablets...' },
@@ -292,8 +292,8 @@ for (const [id, response] of Object.entries(responses)) {
   checkStudentButtons(student.followUps || response.followUps, id);
 }
 checkStudentButtons(NOT_RECORDED.followUps, 'not-recorded');
-// Topic buttons on the Welcome page and after repeated misses (client/src/topics.json) must work in both modes.
-checkStudentButtons(require('../../client/src/topics.json'), 'client topics.json');
+// Topic buttons on the Welcome page and after repeated misses (client/src/data/topics.json) must work in both modes.
+checkStudentButtons(require('../../client/src/data/topics.json'), 'client topics.json');
 const modernTopic = getPredictedReply('What do you think of phones?', [], true);
 if (!modernTopic || modernTopic.factStatus !== 'not_recorded') fail('student mode answered a modern topic instead of declining');
 const horseHistory = [
@@ -307,7 +307,7 @@ if (!sourced || sourced.id !== 'tame-bucephalus' || sourced.sources.length === 0
 console.log('7. Bold/italic marks are well formed, embeds are valid and never reach student mode');
 /**
  * Checks **bold** / *italic* marks: every mark is closed, and none spans a sentence end
- * (index.js splits replies into bubbles at . ! ?, which would cut a mark in two).
+ * (the server splits replies into bubbles at . ! ?, which would cut a mark in two).
  * @param {string} text Reply or citation.
  * @param {string} where For the error message.
  */
@@ -413,7 +413,7 @@ if (profanity.withoutProfanity('what the f*** is your horse called?') !== 'what 
 const swornAt = getPredictedReply(profanity.withoutProfanity('what the fuck is your horse called'));
 if (!swornAt || swornAt.id !== 'bucephalus') fail('a question with swearing taken out no longer found its answer');
 if (!swornAt || !swornAt.rebuke) fail("getPredictedReply lost the topic's rebuke");
-/** A rebuke goes in front of the reply, so it must be a finished sentence (index.js splits bubbles at sentence ends). */
+/** A rebuke goes in front of the reply, so it must be a finished sentence (the server splits bubbles at sentence ends). */
 const ENDS_SENTENCE = /[.!?]$/;
 for (const [id, response] of Object.entries(responses)) {
   if (response.rebuke && !ENDS_SENTENCE.test(response.rebuke)) fail(`${id}: rebuke must end with . ! or ?`);

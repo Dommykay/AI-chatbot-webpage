@@ -3,7 +3,7 @@
  * A link such as /?object=coin opens Welcome on that object, so a museum label or QR code can point straight to it.
  * Pictures are freely licensed Wikimedia Commons files; `credit` and `page` are the licence attribution, so keep them.
  */
-import OBJECTS from './objects.json';
+import OBJECTS from '../data/objects.json';
 
 /**
  * One museum object.

@@ -7,9 +7,9 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import axe from 'axe-core';
 import App from './App.jsx';
-import { getReply, getSiteFeatures } from './chatApi.js';
+import { getReply, getSiteFeatures } from './services/chatApi.js';
 
-vi.mock('./chatApi.js', () => ({ getReply: vi.fn(), getSiteFeatures: vi.fn(), getServerStatus: vi.fn() }));
+vi.mock('./services/chatApi.js', () => ({ getReply: vi.fn(), getSiteFeatures: vi.fn(), getServerStatus: vi.fn() }));
 
 /**
  * Runs axe on the page and lists what fails, one line per rule.
