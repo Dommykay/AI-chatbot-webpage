@@ -132,6 +132,7 @@
   position: relative;
   flex: 1;
   max-width: var(--content-width);
+  min-width: 0; /* may be narrower than its text's natural width (a 344px folding-phone cover screen): the text wraps */
   min-height: 0;
   overflow: clip; /* never scrolls itself, or the bust would scroll away: each page scrolls inside (.welcome, .chat__messages) */
   display: flex;
@@ -1635,6 +1636,21 @@
   }
 }
 
+/* Short screens (a phone on its side, or a folded phone's cover screen): Welcome tightens up so more of it fits
+   before it has to scroll. */
+@media (max-height: 500px) {
+  .welcome {
+    gap: 6px;
+    padding-bottom: 16px;
+  }
+  .welcome__title {
+    font-size: 26px;
+  }
+  .welcome__subtitle {
+    font-size: 17px;
+  }
+}
+
 @media (max-width: 699px) {
   .temple {
     padding: 0; /* no temple drawn on phones, so no margin around it */
@@ -1654,7 +1670,7 @@
     margin: 0 10px;
   }
   .welcome {
-    padding: 40px 10px;
+    padding: 0 10px 24px; /* the top margin already clears the Settings button */
   }
 }
 
