@@ -189,8 +189,9 @@ describe('Settings', () => {
     flipSetting('Reduce animations');
     flipSetting('Low detail');
     flipSetting('Reading-friendly font');
-    for (const name of ['reduce-motion', 'low-detail', 'readable-font']) expect(document.documentElement.classList.contains(name)).toBe(true);
-    for (const key of ['darkMode', 'reduceMotion', 'lowDetail', 'readableFont']) expect(sessionStorage.getItem(key)).toBe('true');
+    flipSetting('High contrast');
+    for (const name of ['reduce-motion', 'low-detail', 'readable-font', 'high-contrast']) expect(document.documentElement.classList.contains(name)).toBe(true);
+    for (const key of ['darkMode', 'reduceMotion', 'lowDetail', 'readableFont', 'highContrast']) expect(sessionStorage.getItem(key)).toBe('true');
   });
 
   it('Text size makes the page bigger and is remembered for the tab', () => {
@@ -210,6 +211,7 @@ describe('Settings', () => {
     openApp();
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(document.documentElement.classList.contains('reduce-motion')).toBe(true);
+    expect(document.documentElement.classList.contains('high-contrast')).toBe(true);
   });
 
   it('AI model and API key: sent with each question, remembered for the tab, and a blank key sends neither', async () => {
@@ -345,7 +347,7 @@ describe('Settings', () => {
   it('groups the settings under titled sections', () => {
     openApp();
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    const groups = { Appearance: ['Dark mode', 'Low detail'], Accessibility: ['Reduce animations', 'Reading-friendly font'], Chat: ['Student mode', 'Show message times'], AI: ['Lite mode'] };
+    const groups = { Appearance: ['Dark mode', 'Low detail'], Accessibility: ['Reduce animations', 'Reading-friendly font', 'High contrast'], Chat: ['Student mode', 'Show message times'], AI: ['Lite mode'] };
     for (const [title, switches] of Object.entries(groups)) {
       const region = screen.getByRole('region', { name: title });
       expect(within(region).getAllByRole('switch').map((el) => el.closest('label').textContent)).toEqual(switches);

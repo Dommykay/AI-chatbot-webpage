@@ -16,6 +16,7 @@ const LOW_DETAIL_KEY = 'lowDetail';
 const STUDENT_KEY = 'studentMode';
 const READABLE_FONT_KEY = 'readableFont';
 const TEXT_SIZE_KEY = 'textSize';
+const HIGH_CONTRAST_KEY = 'highContrast';
 const TIMESTAMPS_KEY = 'showTimestamps';
 const AI_MODEL_KEY = 'aiModel';
 // The visitor's own API key: kept for this tab only, like everything else here, and gone when it closes.
@@ -85,6 +86,8 @@ export default function App() {
   const [studentMode, setStudentMode] = useState(() => loadSetting(STUDENT_KEY));
   // Off to start; the class swaps the decorative fonts for one that is easier to read (e.g. for dyslexia or low vision).
   const [readableFont, setReadableFont] = useState(() => loadSetting(READABLE_FONT_KEY));
+  // Starts from the device's "more contrast" setting; the class swaps in stronger colours (theme.css).
+  const [highContrast, setHighContrast] = useState(() => loadSetting(HIGH_CONTRAST_KEY, '(prefers-contrast: more)'));
   // How big the page's text is (TEXT_SIZES in SettingsPage): 'normal' to start; the class on <html> scales the content.
   const [textSize, setTextSize] = useState(() => sessionStorage.getItem(TEXT_SIZE_KEY) || 'normal');
   // On to start (unlike the others); hides the sent time under each bubble when off.
@@ -125,7 +128,7 @@ export default function App() {
       : `Server's own Claude, if it has a key${aiLite ? ', lite' : ''}`;
   // Every setting, as text, so one effect can log whichever changed. The key itself is never logged.
   const settingsText = JSON.stringify({
-    darkMode, lowDetail, reduceMotion, readableFont, textSize, studentMode, showTimestamps,
+    darkMode, lowDetail, reduceMotion, readableFont, highContrast, textSize, studentMode, showTimestamps,
     aiModel, apiKey: apiKey ? 'set' : 'empty', aiLite, useSiteKey,
   });
 
@@ -150,6 +153,11 @@ export default function App() {
     document.documentElement.classList.toggle('readable-font', readableFont);
     sessionStorage.setItem(READABLE_FONT_KEY, readableFont);
   }, [readableFont]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('high-contrast', highContrast);
+    sessionStorage.setItem(HIGH_CONTRAST_KEY, highContrast);
+  }, [highContrast]);
 
   useEffect(() => {
     const root = document.documentElement.classList;
@@ -364,6 +372,8 @@ export default function App() {
         onLowDetailChange={setLowDetail}
         readableFont={readableFont}
         onReadableFontChange={setReadableFont}
+        highContrast={highContrast}
+        onHighContrastChange={setHighContrast}
         textSize={textSize}
         onTextSizeChange={setTextSize}
         studentMode={studentMode}

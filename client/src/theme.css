@@ -102,3 +102,34 @@
 :root.theme-fade img {
   transition: filter var(--theme-fade);
 }
+
+/* ============================================================
+   High contrast: App adds `high-contrast` to <html> from the Settings switch, for low vision.
+   Stronger text, edges and blue in both themes; every text colour is at least 7:1 on its background (WCAG AAA).
+   Dark mode's blue turns light (with black text on it), since one dark blue can't be readable both behind white text
+   and as text on black.
+   ============================================================ */
+:root.high-contrast {
+  --color-marble: #f6f5f1;
+  --color-card: #ffffff;
+  --color-stone-edge: #4a4538;
+  --color-blue: #132a7a;
+  --color-blue-edge: #000000;
+  --color-on-blue: #ffffff;
+  --color-ink: #000000;
+  --color-muted: #33363f;
+  --color-wait: #7a4700;
+}
+
+:root.high-contrast[data-theme='dark'] {
+  --color-marble: #0b0c10;
+  --color-card: #16181f;
+  --color-stone-edge: #c4c9d4;
+  --color-blue: #9fb4ff;
+  --color-blue-edge: #ffffff;
+  --color-on-blue: #000000;
+  --color-ink: #ffffff;
+  --color-muted: #d6d9e1;
+  --color-wait: #ffc163;
+  --on-blue-filter: invert(1); /* the white pigeon on the send button turns black, like the text on light blue */
+}

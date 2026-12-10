@@ -602,6 +602,7 @@
 }
 .message-input__send img {
   width: 30px;
+  filter: var(--on-blue-filter, none); /* set by high contrast in dark mode (theme.css) */
 }
 /* The word beside the pigeon, so the button says what it does (a picture alone is easy to miss). */
 .message-input__send-label {
@@ -1292,4 +1293,10 @@
 }
 .readable-font em {
   font-weight: 700;
+}
+
+/* High contrast (colours in theme.css): the faded small print (times, reply origins) is shown at full strength. */
+.high-contrast .chat-message__time,
+.high-contrast .chat-message__origin {
+  opacity: 1;
 }
