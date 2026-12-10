@@ -17,6 +17,9 @@
   --color-ink: #16181f;           /* main text */
   --color-muted: #5a5f6e;         /* placeholder, disclaimer, subtitle, typing dots */
   --color-shadow: rgba(22, 24, 31, 0.25); /* switch knob shadow */
+  --color-ok: #2e7d32;            /* debug status light: working */
+  --color-bad: #b3261e;           /* debug status light: off or failing */
+  --color-wait: #b26a00;          /* debug status light: still checking */
   --icon-filter: none;            /* applied to the black icons (gear, back arrow) */
   --color-bust: var(--color-stone-shadow); /* bust behind the content: darkest pillar colour */
   --color-frieze: var(--color-stone-light); /* strip between the roof beam and the pillars */
@@ -42,6 +45,9 @@
   --color-ink: #ece9e1;
   --color-muted: #a2a6b3;
   --color-shadow: rgba(0, 0, 0, 0.5);
+  --color-ok: #6fd08c;
+  --color-bad: #ff8a80;
+  --color-wait: #ffc163;
   --icon-filter: invert(0.92);    /* turns the black icons light */
   --color-bust: var(--color-stone-light);  /* bust behind the content: lightest pillar colour */
   --color-frieze: var(--color-stone-light);

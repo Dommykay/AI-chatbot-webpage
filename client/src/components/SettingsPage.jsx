@@ -4,6 +4,7 @@ import BackButton from './BackButton.jsx';
 import Switch from './Switch.jsx';
 import Dropdown from './Dropdown.jsx';
 import SettingsGroup from './SettingsGroup.jsx';
+import DebugPanel from './DebugPanel.jsx';
 import useOverflow from './useOverflow.js';
 import { AI_MODELS, SITE_KEY_AI, findAiModel } from '../aiModels.js';
 import './components.css';
@@ -13,11 +14,13 @@ import './components.css';
 const LOW_DETAIL_HINT = 'Turns off background effects (blurs, the bust picture and colour fades) so the page runs faster on older devices';
 /** Which font Reading-friendly font switches to. */
 const READABLE_FONT_HINT = 'Uses a plain font designed to be easy to read, instead of the decorative ones';
+/** What Debug mode shows, and that it costs nothing while off. */
+const DEBUG_HINT = 'Shows whether the server is online, where each reply came from (written or AI), and a log of everything the page does. Nothing is recorded while it is off';
 /** What changes in Student mode. */
 const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded, with the sources listed under each reply';
 
 /**
- * Settings screen, shown as a full page over Welcome or Chat, in titled groups: Appearance, Accessibility, Chat and AI.
+ * Settings screen, shown as a full page over Welcome or Chat, in titled groups: Appearance, Accessibility, Chat, AI and Debug.
  * Setting values live in App.
  * @param {object} props
  * @param {boolean} props.reduceMotion Whether animations are switched off.
@@ -41,6 +44,13 @@ const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded
  * @param {string[]} [props.builtInAis=[]] AIs the site has its own key for (GET /api/ai); "Use the site's key" shows when SITE_KEY_AI is one.
  * @param {boolean} [props.useSiteKey=false] Whether to use the site's key for the chosen AI instead of the visitor's.
  * @param {(value: boolean) => void} [props.onUseSiteKeyChange] Called with the new value when the switch is flipped.
+ * @param {boolean} [props.debugAllowed=false] Whether the server allows Debug mode (a key in server/.env); without it the Debug group is hidden.
+ * @param {boolean} [props.debugMode=false] Whether Debug mode is on (shows the debug panel).
+ * @param {(value: boolean) => void} [props.onDebugModeChange] Called with the new value when the switch is flipped.
+ * @param {import('../debugLog.js').LogEntry[]} [props.debugLog=[]] Debug mode's log.
+ * @param {() => void} [props.onClearDebugLog] Empties the log.
+ * @param {(kind: string, text: string) => void} [props.onDebugLog] Adds to the log.
+ * @param {[string, string][]} [props.debugRows=[]] The page's own state for the debug panel, as [label, value] pairs.
  * @param {() => void} props.onBack Returns to whichever page opened settings.
  * @returns {JSX.Element}
  */
@@ -66,6 +76,13 @@ export default function SettingsPage({
   builtInAis = [],
   useSiteKey = false,
   onUseSiteKeyChange,
+  debugAllowed = false,
+  debugMode = false,
+  onDebugModeChange,
+  debugLog = [],
+  onClearDebugLog,
+  onDebugLog,
+  debugRows = [],
   onBack,
 }) {
   const groupsRef = useRef(null);
@@ -150,6 +167,12 @@ export default function SettingsPage({
               <Switch label="Lite mode" checked={liteOn} disabled={usingSiteKey} onChange={onAiLiteChange} />
               <p className="key-field__help">{liteHelp}</p>
             </SettingsGroup>
+            {debugAllowed && (
+              <SettingsGroup title="Debug">
+                <Switch label="Debug mode" checked={debugMode} onChange={onDebugModeChange} hint={DEBUG_HINT} />
+                {debugMode && <DebugPanel log={debugLog} onClear={onClearDebugLog} onLog={onDebugLog} rows={debugRows} />}
+              </SettingsGroup>
+            )}
           </div>
         </div>
       </section>

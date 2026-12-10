@@ -8,6 +8,8 @@ const assert = require('node:assert');
 delete process.env.USE_PREDICTED_REPLIES;
 delete process.env.LLM_API_KEY;
 delete process.env.GEMINI_API_KEY;
+delete process.env.DEBUG_KEY;
+delete process.env.DEBUG_KEY_HASH;
 const { app } = require('../index');
 const { onlyRebukes } = require('../data/profanity.json');
 
@@ -30,9 +32,16 @@ async function chat(body) {
   return res.json();
 }
 
-test('with no keys in the environment, the site offers no built-in AI', async () => {
+test('with no keys in the environment, the site offers no built-in AI and no Debug mode', async () => {
   const res = await fetch(`${base}/api/ai`);
-  assert.deepStrictEqual(await res.json(), { builtIn: [] });
+  assert.deepStrictEqual(await res.json(), { builtIn: [], debug: false });
+});
+
+test('without DEBUG_KEY in .env, debug details are never sent, and health only says the server is up', async () => {
+  const data = await chat({ message: 'Hello', debug: true });
+  assert.ok(!('debug' in data));
+  const health = await (await fetch(`${base}/api/health`)).json();
+  assert.deepStrictEqual(Object.keys(health), ['status', 'message']);
 });
 
 test('with predicted replies off, even a known question gets the fallback', async () => {

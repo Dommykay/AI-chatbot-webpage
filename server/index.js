@@ -4,6 +4,7 @@
  */
 const express = require('express');
 const cors = require('cors');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -47,6 +48,30 @@ const SERVER_HAS_AI_KEY = Boolean(process.env.LLM_API_KEY);
  * Visitors can choose to use these ("Use the site's key" in Settings); the keys themselves never leave the server.
  */
 const SERVER_KEYS = { claude: process.env.LLM_API_KEY, gemini: process.env.GEMINI_API_KEY };
+/**
+ * SHA-256 of the debug key, so the code can check DEBUG_KEY in server/.env without the key itself being committed.
+ * To change the key, put a new one in .env and its hash here. DEBUG_KEY_HASH in the environment replaces it (for tests).
+ */
+const DEBUG_KEY_HASH = process.env.DEBUG_KEY_HASH || 'cfaa452619c284f59dc247fbb0ff9679da07b60decd34e216d1839b7e0a0fcd3';
+
+/**
+ * Whether a key is the debug key: its SHA-256 must match the stored hash. Compared in constant time.
+ * @param {unknown} key The DEBUG_KEY value from server/.env.
+ * @param {string} [hash=DEBUG_KEY_HASH] The expected SHA-256, as hex.
+ * @returns {boolean}
+ */
+function isDebugKey(key, hash = DEBUG_KEY_HASH) {
+  if (typeof key !== 'string' || !key) return false;
+  const expected = Buffer.from(hash, 'hex');
+  const actual = crypto.createHash('sha256').update(key).digest();
+  return expected.length === actual.length && crypto.timingSafeEqual(actual, expected);
+}
+
+/**
+ * Whether Debug mode is allowed: only on a server whose server/.env holds the right DEBUG_KEY (the developers' own
+ * copies), so a public server never shows debug details.
+ */
+const DEBUG_ALLOWED = isDebugKey(process.env.DEBUG_KEY);
 /** Which AIs the site has a key for, so Settings can offer them. */
 const BUILT_IN_AIS = Object.keys(SERVER_KEYS).filter((provider) => SERVER_KEYS[provider] && Object.hasOwn(aiProviders, provider));
 
@@ -147,14 +172,28 @@ function loadJSON(filename) {
   const rawData = fs.readFileSync(filePath, 'utf-8'); 
   return JSON.parse(rawData);
 }
-/** GET /api/ai: which AIs the site has its own key for (`{ builtIn: ['gemini', ...] }`), so Settings can offer them. Never the keys. */
+/**
+ * GET /api/ai: which AIs the site has its own key for, and whether Debug mode is allowed (`{ builtIn: ['gemini', ...], debug }`),
+ * so Settings can offer them. Never the keys.
+ */
 app.get('/api/ai', (req, res) => {
-  res.json({ builtIn: BUILT_IN_AIS });
+  res.json({ builtIn: BUILT_IN_AIS, debug: DEBUG_ALLOWED });
 });
 
-/** GET /api/health: tells you the server is up. Responds `{ status, message }`. */
+/**
+ * GET /api/health: tells you the server is up, and (for the debug panel, when Debug mode is allowed) what it has switched on.
+ * Responds `{ status, message }`, plus `{ predictedReplies, serverAi, builtIn, uptimeSeconds }` when allowed. Never the keys.
+ */
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'Alexander chatbot backend is up and running' });
+  const up = { status: 'ok', message: 'Alexander chatbot backend is up and running' };
+  if (!DEBUG_ALLOWED) return res.json(up);
+  res.json({
+    ...up,
+    predictedReplies: USE_PREDICTED_REPLIES && Boolean(getPredictedReply),
+    serverAi: Boolean(getLlmReply) && SERVER_HAS_AI_KEY,
+    builtIn: BUILT_IN_AIS,
+    uptimeSeconds: Math.round(process.uptime()),
+  });
 });
 
 /** GET /api/dialogue/start: the opening dialogue node from dialogue.json. */
@@ -256,11 +295,31 @@ function findDialogueMatch(normalizedMessage, dialogue) {
  * POST /api/chat: Alexander's reply to a message.
  * Body: `{ message, history?, device?, learnerMode?, ai?, aiLite?, scenario?, moment? }`; only `message` is required. `ai` is the
  * visitor's own `{ provider, apiKey }` from Settings (see readVisitorAi), `aiLite: true` asks for its smaller model; a key that AI turns down gets an explanation (`keyProblem: true`).
+ * `debug: true` (the page's Debug mode, only on a server with the right DEBUG_KEY in .env) adds `debug: { origin, detail, steps, serverMs }`: where the reply came from and what was tried first.
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
  * from the matching dialogue node, a predicted reply or the fallback.
  * Text may contain **bold** and *italic*; a predicted reply may add `embed` (`{ kind: 'audio' | 'video', src, title, credit, page }` or `{ kind: 'spotify', id, title }`, never with learnerMode). 400 if the message is empty, 500 if the data can't be read.
  */
 app.post('/api/chat', async (req, res) => {
+  const started = Date.now();
+  // Debug mode: notes on each step, sent back with the reply. Off by default, so normal replies do no extra work.
+  const debugOn = DEBUG_ALLOWED && req.body?.debug === true;
+  const steps = [];
+  /**
+   * Notes a step for the debug log (only in Debug mode).
+   * @param {string} text What happened.
+   */
+  const note = (text) => {
+    if (debugOn) steps.push(text);
+  };
+  /**
+   * Sends a reply, with where it came from when Debug mode asked.
+   * @param {object} body The reply.
+   * @param {'dialogue' | 'predicted' | 'ai' | 'notice' | 'fallback'} origin Which step answered: 'ai' is the AI, the rest are written replies.
+   * @param {string} [detail] Which node, topic or model.
+   */
+  const reply = (body, origin, detail = '') =>
+    res.json(debugOn ? { ...body, debug: { origin, detail, steps, serverMs: Date.now() - started } } : body);
   try {
     const {
       message,
@@ -294,6 +353,8 @@ app.post('/api/chat', async (req, res) => {
     const timestamp = new Date().toISOString();
 
     const matchedNode = onlySwearing ? null : findDialogueMatch(cleanedMessage, dialogue);
+    note(swore ? `Swearing found${learnerMode ? ' (ignored in Student mode)' : ', so Alexander scolds'}` : 'No swearing');
+    note(matchedNode ? 'dialogue.json: matched' : 'dialogue.json: no match');
 
     if (matchedNode) {
       const baseText = Array.isArray(matchedNode.messages)
@@ -308,7 +369,7 @@ app.post('/api/chat', async (req, res) => {
         ? matchedNode.sourceIds.map((id) => sources[id]).filter(Boolean)
         : [];
 
-      return res.json({
+      return reply({
         messages: buildBubbles(combinedText, device),
         timestamp,
         portraitMood: matchedNode.portraitMood || 'composed',
@@ -319,7 +380,7 @@ app.post('/api/chat', async (req, res) => {
         sources: learnerMode ? nodeSources : [],
         suggestedReplies: matchedNode.suggestedReplies || [],
         context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
-      });
+      }, 'dialogue', Object.keys(dialogue).find((id) => dialogue[id] === matchedNode));
     }
     // ---- Predicted replies: only used when dialogue.json had no match ----
     let predicted = null;
@@ -328,13 +389,19 @@ app.post('/api/chat', async (req, res) => {
         predicted = getPredictedReply(matchMessage, matchHistory, learnerMode); // learnerMode = the Student mode switch
       } catch (err) {
         console.error('Predicted replies failed:', err.message); // carry on to the fallback
+        note(`Predicted replies failed: ${err.message}`);
       }
     }
+    if (!USE_PREDICTED_REPLIES) note('Predicted replies: switched off');
+    else note(predicted ? `Predicted replies: matched "${predicted.id}"` : 'Predicted replies: no match');
     // A stand-in like "that's all I'll say on that" gives way to the AI when it's on, since the AI can say more.
-    if (predicted && predicted.preferAi && aiOn) predicted = null;
+    if (predicted && predicted.preferAi && aiOn) {
+      note('Predicted reply gives way to the AI');
+      predicted = null;
+    }
 
     if (predicted) {
-      return res.json({
+      return reply({
         messages: buildBubbles(scolding ? profanity.scold(predicted.reply, predicted.rebuke) : predicted.reply, device),
         timestamp,
         portraitMood: predicted.mood,
@@ -347,20 +414,28 @@ app.post('/api/chat', async (req, res) => {
         offerTopics: Boolean(predicted.offerTopics), // e.g. after "I see": the page adds random topic buttons
         suggestedReplies: predicted.followUps,
         context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
-      });
+      }, 'predicted', predicted.id);
     }
 
     // Nothing matched: ask the AI. In Student mode it cites sources and declines anything they don't record.
     // It gets the message as written, swearing included, and scolds it itself (llmReply.js PLAY_RULES).
     // Any failure (no network, refusal, bad output) falls through to the fallback below.
+    // Which AI answers and on whose key, for the debug log: the visitor's choice, or the server's own Claude.
+    const aiProvider = visitorAi ? visitorAi.provider : 'claude';
+    const aiModel = aiProviders[aiProvider]?.[aiLite ? 'liteModel' : 'model'] || aiProvider;
+    const aiKeySource = visitorAi ? (visitorAi.builtIn ? "site's key" : 'own key') : "server's key";
+    const aiDetail = `${aiProviders[aiProvider]?.label || aiProvider} · ${aiModel} · ${aiKeySource}${aiLite ? ' · lite' : ''}`;
+    if (!aiOn) note('AI: not available (no key)');
     if (aiOn) {
       // A notice in place of the AI's answer: asking the site's AI too soon, or a key the AI turned down.
       let notice = null;
       let isKeyProblem = false;
       if (visitorAi?.builtIn && siteKeyTooSoon(req.ip)) notice = SITE_KEY_WAIT;
       else try {
+        const aiStarted = Date.now();
         const ai = await getLlmReply(message, history, learnerMode, visitorAi, aiLite);
-        return res.json({
+        note(`AI answered in ${Date.now() - aiStarted} ms${ai.recognisedTopic ? '' : " (didn't recognise the topic)"}`);
+        return reply({
           messages: buildBubbles(ai.reply, device),
           timestamp,
           portraitMood: ai.mood,
@@ -373,15 +448,17 @@ app.post('/api/chat', async (req, res) => {
           understood: ai.recognisedTopic, // false counts towards the topic buttons, like the fallback
           suggestedReplies: [],
           context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
-        });
+        }, 'ai', aiDetail);
       } catch (err) {
         console.error('AI reply failed:', err.message); // the message never contains the key
+        note(`AI failed: ${err.message}`);
         // The visitor's own key was turned down: say so, rather than the usual "I don't know" fallback.
         notice = visitorAi && visitorKeyProblem(err, visitorAi);
         isKeyProblem = Boolean(notice);
       }
       if (notice) {
-        return res.json({
+        if (!isKeyProblem) note("Site's key asked again within 5 seconds");
+        return reply({
           messages: buildBubbles(notice, device),
           timestamp,
           portraitMood: 'thoughtful',
@@ -395,7 +472,7 @@ app.post('/api/chat', async (req, res) => {
           ...(isKeyProblem && { keyProblem: true }),
           suggestedReplies: [],
           context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
-        });
+        }, 'notice', isKeyProblem ? `key problem · ${aiDetail}` : "site's key rate limit");
       }
     }
     const fallbackNode = dialogue.fallback || {};
@@ -404,7 +481,7 @@ app.post('/api/chat', async (req, res) => {
       : fallbackNode.text ||
         "My scribes kept orders and marches, not every rumor—and I won't guess where the ink runs dry.";
     const fallbackBody = scolding ? profanity.onlyRebuke() : fallbackText;
-    return res.json({
+    return reply({
       messages: buildBubbles(fallbackBody, device),
       timestamp,
       portraitMood: fallbackNode.portraitMood || 'thoughtful',
@@ -420,9 +497,10 @@ app.post('/api/chat', async (req, res) => {
         'View a historical object'
       ],
       context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
-    });
+    }, 'fallback', scolding ? 'rebuke only' : '');
   } catch (err) {
-    return res.status(500).json({ error: 'Unable to process chat request right now.' });
+    console.error('Chat request failed:', err.message);
+    return res.status(500).json({ error: 'Unable to process chat request right now.', ...(debugOn && { debug: { origin: 'error', detail: err.message, steps, serverMs: Date.now() - started } }) });
   }
 });
 
@@ -443,4 +521,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { app, normalizeInput, buildBubbles, findDialogueMatch, siteKeyTooSoon, siteKeyLastUse };
+module.exports = { app, normalizeInput, buildBubbles, findDialogueMatch, siteKeyTooSoon, siteKeyLastUse, isDebugKey };

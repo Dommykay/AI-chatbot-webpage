@@ -14,3 +14,4 @@ export { default as SettingsGroup } from './SettingsGroup.jsx';
 export { default as SettingsButton } from './SettingsButton.jsx';
 export { default as Switch } from './Switch.jsx';
 export { default as Dropdown } from './Dropdown.jsx';
+export { default as DebugPanel } from './DebugPanel.jsx';

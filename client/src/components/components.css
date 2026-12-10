@@ -460,6 +460,15 @@
   opacity: 0.7; /* fainter than the text in both bubble colours, without a colour of its own */
 }
 
+/* Debug mode: where a reply came from, under it */
+.chat-message__origin {
+  display: block;
+  margin-top: 6px;
+  font: 11px/14px var(--font-ui);
+  opacity: 0.7;
+  overflow-wrap: anywhere;
+}
+
 /* Student mode citations under a bot reply */
 .chat-message .chat-message__sources {
   margin-top: 6px;
@@ -754,6 +763,131 @@
   margin: -8px 0 0;
   color: var(--color-muted);
   font: 13px/18px var(--font-ui);
+}
+
+/* ============================================================
+   Debug panel (Settings → Debug, only while Debug mode is on): status lights and the log
+   ============================================================ */
+.debug {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.debug__heading {
+  margin: 0;
+  color: var(--color-muted);
+  font: 600 12px/18px var(--font-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.debug__checked {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.debug__status {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font: 14px/20px var(--font-ui);
+}
+
+.debug__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.debug__row dt {
+  color: var(--color-muted);
+}
+
+.debug__row dd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.debug__dot {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.debug__dot--ok { background: var(--color-ok); }
+.debug__dot--bad { background: var(--color-bad); }
+.debug__dot--wait { background: var(--color-wait); }
+
+.debug__log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.debug__clear {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: 500 13px var(--font-ui);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.debug__clear:disabled {
+  color: var(--color-muted);
+  text-decoration: none;
+  cursor: default;
+}
+.debug__clear:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+/* Its own small scroll area, so a long log doesn't push the rest of Settings away */
+.debug__log {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 280px;
+  margin: 0;
+  padding: 8px 10px;
+  overflow-y: auto;
+  border-radius: 8px;
+  background: var(--color-marble);
+  font: 12px/17px var(--font-ui);
+  list-style: none;
+}
+
+.debug__entry {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.debug__time {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.debug__kind {
+  color: var(--color-muted);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.debug__entry--reply .debug__kind { color: var(--color-ok); }
+.debug__entry--error .debug__kind { color: var(--color-bad); }
+
+.debug__text {
+  overflow-wrap: anywhere;
 }
 
 /* ============================================================

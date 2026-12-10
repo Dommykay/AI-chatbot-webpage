@@ -7,9 +7,9 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { MemoryRouter } from 'react-router';
 import TOPICS from './topics.json';
 import App from './App.jsx';
-import { getBuiltInAis, getReply } from './chatApi.js';
+import { getReply, getServerStatus, getSiteFeatures } from './chatApi.js';
 
-vi.mock('./chatApi.js', () => ({ getReply: vi.fn(), getBuiltInAis: vi.fn() }));
+vi.mock('./chatApi.js', () => ({ getReply: vi.fn(), getSiteFeatures: vi.fn(), getServerStatus: vi.fn() }));
 
 /**
  * A reply as getReply returns it.
@@ -55,8 +55,10 @@ const replyLanded = () => waitFor(() => expect(screen.getByRole('button', { name
 beforeEach(() => {
   getReply.mockReset();
   getReply.mockResolvedValue(reply());
-  getBuiltInAis.mockReset();
-  getBuiltInAis.mockResolvedValue([]);
+  getSiteFeatures.mockReset();
+  getSiteFeatures.mockResolvedValue({ builtIn: [], debug: false });
+  getServerStatus.mockReset();
+  getServerStatus.mockResolvedValue({ online: true, ms: 12, predictedReplies: true, serverAi: false, builtIn: ['gemini'], uptimeSeconds: 90 });
 });
 
 describe('Welcome', () => {
@@ -237,12 +239,12 @@ describe('Settings', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     send('Hello');
     await replyLanded();
-    expect(getReply.mock.calls[0].slice(2)).toEqual([{ provider: 'gemini', apiKey: 'g-key' }, true]);
+    expect(getReply.mock.calls[0].slice(2, 4)).toEqual([{ provider: 'gemini', apiKey: 'g-key' }, true]);
     expect(sessionStorage.getItem('aiLite')).toBe('true');
   });
 
   it("the site's key: offered under any AI, switches to Gemini with Lite mode locked on, and is remembered", async () => {
-    getBuiltInAis.mockResolvedValue(['gemini']);
+    getSiteFeatures.mockResolvedValue({ builtIn: ['gemini'], debug: false });
     openApp();
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(await screen.findByRole('switch', { name: "Use the site's key" })); // Claude is chosen
@@ -254,7 +256,7 @@ describe('Settings', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     send('Hello');
     await replyLanded();
-    expect(getReply.mock.calls[0].slice(2)).toEqual([{ provider: 'gemini', builtIn: true }, true]);
+    expect(getReply.mock.calls[0].slice(2, 4)).toEqual([{ provider: 'gemini', builtIn: true }, true]);
     expect(sessionStorage.getItem('useSiteKey')).toBe('true');
     expect(sessionStorage.getItem('aiLite')).toBe('false'); // the visitor's own Lite choice is kept for later
 
@@ -270,8 +272,62 @@ describe('Settings', () => {
   it("hides the site's key when the site has none", async () => {
     openApp();
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    await waitFor(() => expect(getBuiltInAis).toHaveBeenCalled());
+    await waitFor(() => expect(getSiteFeatures).toHaveBeenCalled());
     expect(screen.queryByRole('switch', { name: "Use the site's key" })).toBeNull();
+  });
+
+  it('Debug mode is hidden when the server has no key in .env, and stays off even if it was left on', async () => {
+    sessionStorage.setItem('debugMode', 'true');
+    openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    await waitFor(() => expect(getSiteFeatures).toHaveBeenCalled());
+    expect(screen.queryByRole('region', { name: 'Debug' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    send('Hello');
+    await replyLanded();
+    expect(getReply.mock.calls[0][4]).toBe(false);
+    expect(getServerStatus).not.toHaveBeenCalled();
+  });
+
+  it('Debug mode is off to start: nothing is checked, logged or asked for', async () => {
+    getSiteFeatures.mockResolvedValue({ builtIn: [], debug: true });
+    openApp();
+    send('Hello');
+    await replyLanded();
+    expect(getReply.mock.calls[0][4]).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    expect((await screen.findByRole('switch', { name: 'Debug mode' })).getAttribute('aria-checked')).toBe('false');
+    expect(screen.queryByText('Log')).toBeNull();
+    expect(getServerStatus).not.toHaveBeenCalled();
+  });
+
+  it('Debug mode: shows the server status, logs questions, replies and settings, and labels where each reply came from', async () => {
+    getReply.mockResolvedValue(reply({
+      debug: { origin: 'predicted', detail: 'greeting', steps: ['dialogue.json: no match'], serverMs: 4, totalMs: 1004 },
+    }));
+    getSiteFeatures.mockResolvedValue({ builtIn: ['gemini'], debug: true });
+    openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(await screen.findByRole('switch', { name: 'Debug mode' }));
+    expect(await screen.findByText('Online · 12 ms')).toBeTruthy();
+    expect(screen.getByText('gemini')).toBeTruthy(); // the site's keys
+    expect(screen.getByText('Server online (12 ms)')).toBeTruthy();
+    fireEvent.click(screen.getByRole('switch', { name: 'Dark mode' }));
+    expect(screen.getByText(/^darkMode: (true → false|false → true)$/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+
+    send('Hello');
+    await replyLanded();
+    expect(getReply.mock.calls[0][4]).toBe(true);
+    expect(screen.getByText('Written · predicted · greeting')).toBeTruthy(); // under the bubble
+
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    const log = screen.getByRole('list', { name: /Debug log/ });
+    expect(within(log).getByText(/^Asked "Hello"/)).toBeTruthy();
+    expect(within(log).getByText('dialogue.json: no match')).toBeTruthy();
+    expect(within(log).getByText('Written · predicted · greeting (1004 ms, server 4 ms)')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(screen.queryByRole('list', { name: /Debug log/ })).toBeNull();
   });
 
   it('groups the settings under titled sections', () => {

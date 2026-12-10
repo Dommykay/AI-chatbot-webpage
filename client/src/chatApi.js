@@ -8,7 +8,46 @@
  * @property {boolean} [understood] False on a bot reply that didn't understand the question (the server's fallback).
  * @property {string[]} [topics] Topic questions offered as buttons inside a bot reply, after several misses in a row.
  * @property {number} [sentAt] When it was sent (ms since 1970), shown under the bubble. Missing on chats saved before timestamps.
+ * @property {string} [origin] Where a bot reply came from (e.g. "predicted · bucephalus"), only recorded in Debug mode.
  */
+
+/**
+ * Where a reply came from, sent back only in Debug mode.
+ * @typedef {object} ReplyDebug
+ * @property {'dialogue' | 'predicted' | 'ai' | 'notice' | 'fallback' | 'error'} origin Which step answered: 'ai' is the AI,
+ *   the rest are written replies; 'error' means the server failed or couldn't be reached.
+ * @property {string} detail Which node, topic or model, or what went wrong.
+ * @property {string[]} steps What the server tried first, in order.
+ * @property {number} [serverMs] How long the server took.
+ * @property {number} totalMs How long the page waited, including the 1-second minimum.
+ * @property {number} [status] The HTTP status.
+ */
+
+/**
+ * The server's state, for the debug panel's status lights (GET /api/health).
+ * @typedef {object} ServerStatus
+ * @property {boolean} online Whether the server answered.
+ * @property {number} [ms] How long it took to answer.
+ * @property {boolean} [predictedReplies] Whether written predicted replies are switched on.
+ * @property {boolean} [serverAi] Whether the server has its own AI (Claude) key.
+ * @property {string[]} [builtIn] AIs the site has a key for.
+ * @property {number} [uptimeSeconds] How long the server has been running.
+ */
+
+/**
+ * Checks whether the server is up and what it has switched on (GET /api/health), for Debug mode. Never rejects.
+ * @returns {Promise<ServerStatus>} `{ online: false }` if it can't be reached.
+ */
+export async function getServerStatus() {
+  const started = performance.now();
+  try {
+    const res = await fetch('/api/health', { cache: 'no-store' });
+    const data = await res.json();
+    return { ...data, online: res.ok && data.status === 'ok', ms: Math.round(performance.now() - started) };
+  } catch {
+    return { online: false };
+  }
+}
 
 /**
  * Media shown under a bot reply.
@@ -22,17 +61,20 @@
  */
 
 /**
- * Which AIs the site has its own key for (GET /api/ai), so Settings can offer "Use the site's key". Never rejects.
- * @returns {Promise<string[]>} AI ids such as `['gemini']` (see aiModels.js); empty if the server can't say.
+ * What the server offers (GET /api/ai): which AIs it has its own key for, so Settings can offer "Use the site's key",
+ * and whether Debug mode is allowed (only on a server with a key in server/.env). Never rejects.
+ * @returns {Promise<{ builtIn: string[], debug: boolean }>} AI ids such as `['gemini']` (see aiModels.js), and the
+ *   Debug mode flag; neither if the server can't say.
  */
-export async function getBuiltInAis() {
+export async function getSiteFeatures() {
+  const none = { builtIn: [], debug: false };
   try {
     const res = await fetch('/api/ai');
-    if (!res.ok) return [];
+    if (!res.ok) return none;
     const data = await res.json();
-    return Array.isArray(data.builtIn) ? data.builtIn : [];
+    return { builtIn: Array.isArray(data.builtIn) ? data.builtIn : [], debug: data.debug === true };
   } catch {
-    return [];
+    return none;
   }
 }
 
@@ -44,11 +86,14 @@ export async function getBuiltInAis() {
  * @param {{ provider: string, apiKey?: string, builtIn?: boolean } | null} [ai=null] The AI chosen in Settings (aiModels.js) with
  *   the visitor's own key, or `builtIn: true` for the site's key for it; null lets the server use its own AI.
  * @param {boolean} [lite=false] Lite mode: ask for the AI's smaller, cheaper model (sent as `aiLite`).
- * @returns {Promise<{ text: string, sources: string[], embed: Embed | null, understood: boolean, offerTopics: boolean }>} The reply text,
- *   its citations (empty outside Student mode), any media, whether the question was understood (false for the server's fallback
- *   or when the AI didn't recognise the topic), and whether the reply asks for topic buttons (e.g. after "I see").
+ * @param {boolean} [debug=false] Debug mode: ask the server where the reply came from, and time it.
+ * @returns {Promise<{ text: string, sources: string[], embed: Embed | null, understood: boolean, offerTopics: boolean, debug?: ReplyDebug }>}
+ *   The reply text, its citations (empty outside Student mode), any media, whether the question was understood (false for the
+ *   server's fallback or when the AI didn't recognise the topic), whether the reply asks for topic buttons (e.g. after "I see"),
+ *   and in Debug mode where it came from.
  */
-export async function getReply(messages, studentMode = false, ai = null, lite = false) {
+export async function getReply(messages, studentMode = false, ai = null, lite = false, debug = false) {
+  const started = performance.now();
   const history = messages.slice(0, -1);
   const message = messages[messages.length - 1].text;
   // Wait at least this long so a fast reply still feels considered, not instant.
@@ -57,16 +102,19 @@ export async function getReply(messages, studentMode = false, ai = null, lite = 
     const [res] = await Promise.all([fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, history, learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }) }),
+      body: JSON.stringify({ message, history, learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }), ...(debug && { debug: true }) }),
     }), minDelay]);
     const data = await res.json();
-    if (!res.ok) return { text: data.error || 'Something went wrong. Please try again.', sources: [], embed: null, understood: true, offerTopics: false };
+    /** Where the reply came from, plus timing and status (Debug mode only). */
+    const withDebug = (reply) => (debug ? { ...reply, debug: { origin: 'error', detail: '', steps: [], ...data.debug, status: res.status, totalMs: Math.round(performance.now() - started) } } : reply);
+    if (!res.ok) return withDebug({ text: data.error || 'Something went wrong. Please try again.', sources: [], embed: null, understood: true, offerTopics: false });
     // shortcut: the server splits the reply into several bubbles; we show them as one until the UI supports multiple.
     const text = data.messages.join(' ');
     const sources = (data.sources || []).map((source) => source.title);
-    return { text, sources, embed: data.embed || null, understood: data.understood !== false, offerTopics: data.offerTopics === true };
-  } catch {
+    return withDebug({ text, sources, embed: data.embed || null, understood: data.understood !== false, offerTopics: data.offerTopics === true });
+  } catch (err) {
     await minDelay;
-    return { text: 'The oracle cannot be reached right now. Please try again in a moment.', sources: [], embed: null, understood: true, offerTopics: false };
+    const offline = { text: 'The oracle cannot be reached right now. Please try again in a moment.', sources: [], embed: null, understood: true, offerTopics: false };
+    return debug ? { ...offline, debug: { origin: 'error', detail: `Server not reached: ${err.message}`, steps: [], totalMs: Math.round(performance.now() - started) } } : offline;
   }
 }

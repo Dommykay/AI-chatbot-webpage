@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 
 delete process.env.LLM_API_KEY;
-const { normalizeInput, buildBubbles, findDialogueMatch } = require('../index');
+const { normalizeInput, buildBubbles, findDialogueMatch, isDebugKey } = require('../index');
 const profanity = require('../profanity');
 const { rebukes, onlyRebukes } = require('../data/profanity.json');
 
@@ -58,4 +58,14 @@ test('withoutProfanity leaves clean text alone and empties pure swearing', () =>
   assert.strictEqual(profanity.withoutProfanity('Tell me about your horse!'), 'Tell me about your horse!');
   assert.strictEqual(profanity.withoutProfanity('fuck  shit'), '');
   assert.strictEqual(profanity.withoutProfanity('sh1t, who was Darius?'), ', who was Darius?');
+});
+
+test('isDebugKey accepts only the key whose SHA-256 matches, so the key itself never sits in the code', () => {
+  const hash = require('crypto').createHash('sha256').update('right key').digest('hex');
+  assert.strictEqual(isDebugKey('right key', hash), true);
+  assert.strictEqual(isDebugKey('wrong key', hash), false);
+  assert.strictEqual(isDebugKey('right key ', hash), false); // exact match only
+  assert.strictEqual(isDebugKey('', hash), false);
+  assert.strictEqual(isDebugKey(undefined, hash), false);
+  assert.strictEqual(isDebugKey('right key', 'abc'), false); // a malformed hash never matches
 });

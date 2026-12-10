@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Navigate, Route, Routes, useNavigate } from 'react-router';
 import { ChatPage, SettingsPage, WelcomePage } from './components';
-import { getBuiltInAis, getReply } from './chatApi.js';
-import { SITE_KEY_AI } from './aiModels.js';
+import { getReply, getSiteFeatures } from './chatApi.js';
+import { SITE_KEY_AI, findAiModel } from './aiModels.js';
+import { describeOrigin, withEntry } from './debugLog.js';
 import { reduceMotion } from './components/motion.js';
 import { MISSES_BEFORE_TOPICS, missStreak, pickTopics } from './suggestTopics.js';
 
@@ -20,6 +21,7 @@ const AI_MODEL_KEY = 'aiModel';
 const API_KEY_KEY = 'apiKey';
 const AI_LITE_KEY = 'aiLite';
 const SITE_KEY_KEY = 'useSiteKey';
+const DEBUG_KEY = 'debugMode';
 
 /**
  * Reads the chat saved for this tab.
@@ -93,6 +95,36 @@ export default function App() {
   // Which AIs the server has its own key for (asked once on load), and whether to use that key instead of the visitor's.
   const [builtInAis, setBuiltInAis] = useState([]);
   const [useSiteKey, setUseSiteKey] = useState(() => loadSetting(SITE_KEY_KEY));
+  // Off to start; logs what the page and server do, and shows status lights in Settings. Nothing is recorded while off.
+  const [debugMode, setDebugMode] = useState(() => loadSetting(DEBUG_KEY));
+  // Whether the server allows Debug mode (only with a key in server/.env); until it says so, Debug mode stays hidden and off.
+  const [debugAllowed, setDebugAllowed] = useState(false);
+  const debugOn = debugMode && debugAllowed;
+  // Debug mode's log (debugLog.js), kept in memory only, so a reload starts it fresh.
+  const [debugLog, setDebugLog] = useState([]);
+  // The settings as last logged, so Debug mode can say which one changed. Never shown.
+  const loggedSettings = useRef(null);
+
+  /**
+   * Adds a line to the debug log. Callers check Debug mode first.
+   * @param {import('./debugLog.js').LogEntry['kind']} kind What sort of event.
+   * @param {string} text What happened.
+   */
+  const addLog = useCallback((kind, text) => setDebugLog((log) => withEntry(log, kind, text)), []);
+
+  // Who answers what the written replies don't cover, for the debug log and panel (mirrors the reply effect below).
+  const siteKeyInUse = useSiteKey && builtInAis.includes(aiModel);
+  const aiLabel = findAiModel(aiModel).label;
+  const aiInUse = siteKeyInUse
+    ? `${aiLabel}, site's key, lite`
+    : apiKey.trim()
+      ? `${aiLabel}, own key${aiLite ? ', lite' : ''}`
+      : `Server's own Claude, if it has a key${aiLite ? ', lite' : ''}`;
+  // Every setting, as text, so one effect can log whichever changed. The key itself is never logged.
+  const settingsText = JSON.stringify({
+    darkMode, lowDetail, reduceMotion, readableFont, studentMode, showTimestamps,
+    aiModel, apiKey: apiKey ? 'set' : 'empty', aiLite, useSiteKey,
+  });
 
   const hasChat = messages.length > 0;
 
@@ -141,7 +173,25 @@ export default function App() {
   }, [useSiteKey]);
 
   useEffect(() => {
-    getBuiltInAis().then(setBuiltInAis);
+    sessionStorage.setItem(DEBUG_KEY, debugMode);
+  }, [debugMode]);
+
+  // Debug mode: logs each setting that changes, as "name: old → new".
+  useEffect(() => {
+    const now = JSON.parse(settingsText);
+    const before = loggedSettings.current;
+    loggedSettings.current = now;
+    if (!debugOn || !before) return;
+    for (const name of Object.keys(now)) {
+      if (now[name] !== before[name]) addLog('setting', `${name}: ${before[name]} → ${now[name]}`);
+    }
+  }, [settingsText, debugOn, addLog]);
+
+  useEffect(() => {
+    getSiteFeatures().then((features) => {
+      setBuiltInAis(features.builtIn);
+      setDebugAllowed(features.debug);
+    });
   }, []);
 
   useEffect(() => {
@@ -177,11 +227,18 @@ export default function App() {
     const ownAi = ownKey ? { provider: aiModel, apiKey: ownKey } : null;
     const ai = siteKeyOn ? { provider: aiModel, builtIn: true } : ownAi;
     // The site's key always uses Lite mode, to keep its cost down.
-    getReply(messages, studentMode, ai, aiLite || siteKeyOn).then((reply) => {
+    getReply(messages, studentMode, ai, aiLite || siteKeyOn, debugOn).then((reply) => {
       if (cancelled) return;
+      const { offerTopics: replyAsksForTopics, debug, ...botReply } = reply;
+      // Debug mode: where the reply came from goes in the log and under the bubble.
+      const origin = debug && describeOrigin(debug);
+      if (debug) {
+        const serverTime = debug.serverMs === undefined ? '' : `, server ${debug.serverMs} ms`;
+        debug.steps.forEach((step) => addLog('server', step));
+        addLog(debug.origin === 'error' ? 'error' : 'reply', `${origin} (${debug.totalMs} ms${serverTime})`);
+      }
       setMessages((prev) => {
-        const { offerTopics: replyAsksForTopics, ...botReply } = reply;
-        const botMessage = { from: 'bot', ...botReply, sentAt: Date.now() };
+        const botMessage = { from: 'bot', ...botReply, ...(origin && { origin }), sentAt: Date.now() };
         // Random topics as buttons: when the reply asks for them ("Anything else?"), or after every few misses in a row.
         const misses = missStreak([...prev, botMessage]);
         const lostTheThread = misses > 0 && misses % MISSES_BEFORE_TOPICS === 0;
@@ -193,7 +250,15 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [isTyping, messages, studentMode, aiModel, apiKey, aiLite, useSiteKey, builtInAis]);
+  }, [isTyping, messages, studentMode, aiModel, apiKey, aiLite, useSiteKey, builtInAis, debugOn, addLog]);
+
+  /**
+   * Debug mode: logs a question as it is sent, with the mode and the AI that answers if no written reply fits.
+   * @param {string} text The question.
+   */
+  function logQuestion(text) {
+    if (debugOn) addLog('you', `Asked "${text}" (${studentMode ? 'Student mode' : 'playful'}; AI if needed: ${aiInUse})`);
+  }
 
   /**
    * Asks a question from the chat page; the reply effect above fetches the answer.
@@ -201,6 +266,7 @@ export default function App() {
    */
   function ask(text) {
     if (isTyping) return; // one question at a time
+    logQuestion(text);
     setMessages([...messages, { from: 'user', text, sentAt: Date.now() }]);
     setIsTyping(true);
   }
@@ -211,6 +277,7 @@ export default function App() {
    */
   function startChat(text) {
     if (isTyping) return; // a late reply from an old chat would land in this one
+    logQuestion(text);
     withPageTransition(() => {
       setMessages([{ from: 'user', text, sentAt: Date.now() }]);
       setAnimateFrom(0);
@@ -219,13 +286,29 @@ export default function App() {
     });
   }
 
+  /**
+   * Turns Debug mode on or off; the log is kept, but nothing is added while it's off.
+   * @param {boolean} on The new value.
+   */
+  function changeDebugMode(on) {
+    setDebugMode(on);
+    if (on) addLog('page', 'Debug mode on');
+  }
+
+  /** Empties the debug log. */
+  function clearDebugLog() {
+    setDebugLog([]);
+  }
+
   /** Shows Settings over this page. */
   function openSettings() {
+    if (debugOn) addLog('page', 'Opened Settings');
     withPageTransition(() => setShowSettings(true));
   }
 
   /** Hides Settings. Messages live here, so the chat is kept, and those already shown don't animate again. */
   function closeSettings() {
+    if (debugOn) addLog('page', 'Closed Settings');
     withPageTransition(() => {
       setAnimateFrom(messages.length);
       setShowSettings(false);
@@ -244,12 +327,21 @@ export default function App() {
   /** Clears the chat and goes back to Welcome. Blocked while a reply is coming. */
   function startNewChat() {
     if (isTyping) return; // a late reply would land in the new chat
+    if (debugOn) addLog('page', 'Started a new chat');
     withPageTransition(() => {
       setMessages([]);
       setAnimateFrom(0);
       navigate('/');
     });
   }
+
+  // The page's own state, for the debug panel's status rows.
+  const debugRows = [
+    ['AI if needed', aiInUse],
+    ['Student mode', studentMode ? 'On' : 'Off'],
+    ['Messages in this chat', String(messages.length)],
+    ['Waiting for a reply', isTyping ? 'Yes' : 'No'],
+  ];
 
   if (showSettings) {
     return (
@@ -275,6 +367,13 @@ export default function App() {
         builtInAis={builtInAis}
         useSiteKey={useSiteKey}
         onUseSiteKeyChange={changeUseSiteKey}
+        debugAllowed={debugAllowed}
+        debugMode={debugMode}
+        onDebugModeChange={changeDebugMode}
+        debugLog={debugLog}
+        onClearDebugLog={clearDebugLog}
+        onDebugLog={addLog}
+        debugRows={debugRows}
         onBack={closeSettings}
       />
     );
@@ -292,6 +391,7 @@ export default function App() {
       onSettings={openSettings}
       studentMode={studentMode}
       showTimestamps={showTimestamps}
+      debugMode={debugOn}
     />
   ) : (
     <Navigate to="/" replace />

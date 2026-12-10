@@ -19,6 +19,7 @@ import './components.css';
  * @param {() => void} props.onSettings Called by the gear button.
  * @param {boolean} [props.studentMode=false] Whether Student mode is on. Citations only show while it is.
  * @param {boolean} [props.showTimestamps=true] Whether each bubble shows when it was sent.
+ * @param {boolean} [props.debugMode=false] Whether Alexander's bubbles say where they came from (recorded in Debug mode).
  * @returns {JSX.Element}
  */
 export default function ChatPage({
@@ -30,6 +31,7 @@ export default function ChatPage({
   onSettings,
   studentMode = false,
   showTimestamps = true,
+  debugMode = false,
 }) {
   const listRef = useRef(null);
   const hasScrolled = useRef(false);
@@ -45,6 +47,7 @@ export default function ChatPage({
     still: i < animateFrom,
     sources: studentMode ? message.sources : [],
     sentAt: showTimestamps ? message.sentAt : undefined,
+    origin: debugMode ? message.origin : undefined,
   }));
 
   // Glide to the newest message whenever one is added or the typing bubble appears.
@@ -82,6 +85,7 @@ export default function ChatPage({
                 embed={bubble.embed}
                 topics={bubble.topics}
                 sentAt={bubble.sentAt}
+                origin={bubble.origin}
                 onTopic={onSend}
               >
                 {bubble.text}

@@ -1,6 +1,6 @@
 /** @file getReply: what it sends to the server, what it returns, and that it never throws. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getBuiltInAis, getReply } from './chatApi.js';
+import { getReply, getServerStatus, getSiteFeatures } from './chatApi.js';
 
 /**
  * A fake fetch answering with the given JSON.
@@ -8,7 +8,7 @@ import { getBuiltInAis, getReply } from './chatApi.js';
  * @param {boolean} [ok=true] Whether the status is 2xx.
  * @returns {import('vitest').Mock} The fake, to inspect its calls.
  */
-const answerWith = (json, ok = true) => vi.fn(async () => ({ ok, json: async () => json }));
+const answerWith = (json, ok = true) => vi.fn(async () => ({ ok, status: ok ? 200 : 400, json: async () => json }));
 
 const conversation = [
   { from: 'user', text: 'Hello', sentAt: 1 },
@@ -16,25 +16,39 @@ const conversation = [
   { from: 'user', text: 'Tell me about your horse', sentAt: 3 },
 ];
 
-describe('getBuiltInAis', () => {
+describe('getServerStatus', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('lists the AIs the site has a key for', async () => {
-    const fetch = answerWith({ builtIn: ['gemini'] });
-    vi.stubGlobal('fetch', fetch);
-    expect(await getBuiltInAis()).toEqual(['gemini']);
-    expect(fetch.mock.calls[0][0]).toBe('/api/ai');
-  });
-
-  it('gives an empty list on an error or an odd answer, and never throws', async () => {
-    vi.stubGlobal('fetch', answerWith({ builtIn: 'gemini' }));
-    expect(await getBuiltInAis()).toEqual([]);
-    vi.stubGlobal('fetch', answerWith({}, false));
-    expect(await getBuiltInAis()).toEqual([]);
+  it('reports the server online with what it has switched on, or offline when it cannot be reached', async () => {
+    vi.stubGlobal('fetch', answerWith({ status: 'ok', predictedReplies: true, builtIn: ['gemini'] }));
+    expect(await getServerStatus()).toMatchObject({ online: true, predictedReplies: true, builtIn: ['gemini'], ms: expect.any(Number) });
     vi.stubGlobal('fetch', vi.fn(async () => {
       throw new TypeError('Failed to fetch');
     }));
-    expect(await getBuiltInAis()).toEqual([]);
+    expect(await getServerStatus()).toEqual({ online: false });
+  });
+});
+
+describe('getSiteFeatures', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('lists the AIs the site has a key for, and whether Debug mode is allowed', async () => {
+    const fetch = answerWith({ builtIn: ['gemini'], debug: true });
+    vi.stubGlobal('fetch', fetch);
+    expect(await getSiteFeatures()).toEqual({ builtIn: ['gemini'], debug: true });
+    expect(fetch.mock.calls[0][0]).toBe('/api/ai');
+  });
+
+  it('offers nothing on an error or an odd answer, and never throws', async () => {
+    const none = { builtIn: [], debug: false };
+    vi.stubGlobal('fetch', answerWith({ builtIn: 'gemini', debug: 'yes' }));
+    expect(await getSiteFeatures()).toEqual(none);
+    vi.stubGlobal('fetch', answerWith({}, false));
+    expect(await getSiteFeatures()).toEqual(none);
+    vi.stubGlobal('fetch', vi.fn(async () => {
+      throw new TypeError('Failed to fetch');
+    }));
+    expect(await getSiteFeatures()).toEqual(none);
   });
 });
 
@@ -55,6 +69,26 @@ describe('getReply', () => {
     await vi.advanceTimersByTimeAsync(1000);
     return pending;
   }
+
+  it('Debug mode: asks the server where the reply came from and times it; otherwise neither', async () => {
+    const fetch = answerWith({ messages: ['Hi.'], debug: { origin: 'predicted', detail: 'greeting', steps: ['dialogue.json: no match'], serverMs: 3 } });
+    vi.stubGlobal('fetch', fetch);
+    const reply = await ask(conversation, false, null, false, true);
+    expect(JSON.parse(fetch.mock.calls[0][1].body).debug).toBe(true);
+    expect(reply.debug).toMatchObject({ origin: 'predicted', detail: 'greeting', serverMs: 3, status: 200, totalMs: expect.any(Number) });
+
+    const plain = await ask(conversation);
+    expect('debug' in JSON.parse(fetch.mock.calls[1][1].body)).toBe(false);
+    expect('debug' in plain).toBe(false);
+  });
+
+  it('Debug mode: a server that cannot be reached is logged as an error', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => {
+      throw new TypeError('Failed to fetch');
+    }));
+    const reply = await ask(conversation, false, null, false, true);
+    expect(reply.debug).toMatchObject({ origin: 'error', detail: 'Server not reached: Failed to fetch' });
+  });
 
   it('sends the newest message, the earlier ones as history, and the Student mode switch', async () => {
     const fetch = answerWith({ messages: ['Hi.'] });

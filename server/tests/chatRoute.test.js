@@ -14,6 +14,9 @@ const aiCalls = [];
 process.env.USE_PREDICTED_REPLIES = 'true';
 process.env.LLM_API_KEY = 'test-key-never-sent';
 process.env.GEMINI_API_KEY = 'test-gemini-key-never-sent';
+// A stand-in debug key and its hash, since the real key is only in the developers' .env files.
+process.env.DEBUG_KEY = 'test-debug-key';
+process.env.DEBUG_KEY_HASH = require('crypto').createHash('sha256').update('test-debug-key').digest('hex');
 const llmPath = require.resolve('../llmReply');
 require.cache[llmPath] = {
   id: llmPath,
@@ -181,7 +184,7 @@ test('Lite mode is passed on only for a real true, with or without a visitor key
 test("the site's own keys: listed by name only, and used when the visitor picks one", async () => {
   const res = await fetch(`${base}/api/ai`);
   const text = await res.text();
-  assert.deepStrictEqual(JSON.parse(text), { builtIn: ['claude', 'gemini'] });
+  assert.deepStrictEqual(JSON.parse(text), { builtIn: ['claude', 'gemini'], debug: true });
   assert.ok(!text.includes('never-sent')); // the keys themselves stay on the server
 
   await chat({ message: 'blorp glorp', ai: { provider: 'gemini', builtIn: true } });
@@ -357,9 +360,38 @@ test('a scolded reply still counts as said, so asking again gets a different ver
   assert.notStrictEqual(again.text, firstAnswer);
 });
 
+test('Debug mode: each reply says where it came from and what was tried, and only when asked', async () => {
+  const plain = await chat({ message: 'Tell me about your horse' });
+  assert.ok(!('debug' in plain.data), 'no debug info unless Debug mode asks');
+
+  const predicted = await chat({ message: 'Tell me about your horse', debug: true });
+  assert.strictEqual(predicted.data.debug.origin, 'predicted');
+  assert.strictEqual(predicted.data.debug.detail, 'bucephalus');
+  assert.ok(predicted.data.debug.steps.includes('dialogue.json: no match'));
+  assert.ok(Number.isInteger(predicted.data.debug.serverMs));
+
+  const ai = await chat({ message: 'blorp glorp', debug: true });
+  assert.strictEqual(ai.data.debug.origin, 'ai');
+  assert.match(ai.data.debug.detail, /^Claude .* server's key$/);
+  assert.ok(ai.data.debug.steps.some((step) => step.startsWith('AI answered in')));
+
+  fakeAi = async () => {
+    throw new Error('no network');
+  };
+  const fallback = await chat({ message: 'blorp glorp', debug: true });
+  assert.strictEqual(fallback.data.debug.origin, 'fallback');
+  assert.ok(fallback.data.debug.steps.includes('AI failed: no network'));
+  assert.ok(!JSON.stringify(fallback.data).includes('never-sent'), 'no key in the debug info');
+});
+
 test('the small GET routes answer', async () => {
   const health = await (await fetch(`${base}/api/health`)).json();
   assert.strictEqual(health.status, 'ok');
+  assert.deepStrictEqual(
+    { predictedReplies: health.predictedReplies, serverAi: health.serverAi, builtIn: health.builtIn },
+    { predictedReplies: true, serverAi: true, builtIn: ['claude', 'gemini'] },
+  );
+  assert.ok(Number.isInteger(health.uptimeSeconds));
   assert.strictEqual((await fetch(`${base}/api/sources`)).status, 200);
   assert.strictEqual((await fetch(`${base}/api/dialogue/start`)).status, 200);
   assert.strictEqual((await fetch(`${base}/api/nothing-here`)).status, 404, 'unknown API routes 404 rather than getting the page');
