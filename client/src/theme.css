@@ -13,6 +13,7 @@
   --color-stone-edge: #c9c3b4;    /* borders/shadows on stone and cards, scroll bars */
   --color-blue: #1b3a9c;          /* roof, user messages, send button, accents */
   --color-blue-edge: #3a3f4c;     /* bottom border on blue things */
+  --color-blue-text: #1b3a9c;     /* blue text on the page (eyebrow, links); a fill blue is too dark for it in dark mode */
   --color-on-blue: #ffffff;       /* text on blue (user messages) */
   --color-ink: #16181f;           /* main text */
   --color-muted: #5a5f6e;         /* placeholder, disclaimer, subtitle, typing dots */
@@ -41,6 +42,7 @@
   --color-stone-edge: #59606f;   /* lighter, since dark mode strokes sit on top */
   --color-blue: #3d5fd1;
   --color-blue-edge: #8ca3f2;
+  --color-blue-text: #8ca3f2;
   --color-on-blue: #ffffff;
   --color-ink: #ece9e1;
   --color-muted: #a2a6b3;
@@ -73,6 +75,7 @@
 @property --color-stone-shadow { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --color-stone-edge { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --color-blue { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --color-blue-text { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --color-blue-edge { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --color-on-blue { syntax: '<color>'; inherits: true; initial-value: transparent; }
 @property --color-ink { syntax: '<color>'; inherits: true; initial-value: transparent; }
@@ -91,7 +94,7 @@
     --color-stone-light var(--theme-fade), --color-stone var(--theme-fade),
     --color-stone-dark var(--theme-fade), --color-stone-shadow var(--theme-fade),
     --color-stone-edge var(--theme-fade), --color-blue var(--theme-fade),
-    --color-blue-edge var(--theme-fade), --color-on-blue var(--theme-fade),
+    --color-blue-edge var(--theme-fade), --color-blue-text var(--theme-fade), --color-on-blue var(--theme-fade),
     --color-ink var(--theme-fade), --color-muted var(--theme-fade),
     --color-shadow var(--theme-fade), --color-bust var(--theme-fade), --color-frieze var(--theme-fade),
     --bust-light-opacity var(--theme-fade), --bust-dark-opacity var(--theme-fade),
@@ -115,6 +118,7 @@
   --color-stone-edge: #4a4538;
   --color-blue: #132a7a;
   --color-blue-edge: #000000;
+  --color-blue-text: #132a7a;
   --color-on-blue: #ffffff;
   --color-ink: #000000;
   --color-muted: #33363f;
@@ -127,6 +131,7 @@
   --color-stone-edge: #c4c9d4;
   --color-blue: #9fb4ff;
   --color-blue-edge: #ffffff;
+  --color-blue-text: #9fb4ff;
   --color-on-blue: #000000;
   --color-ink: #ffffff;
   --color-muted: #d6d9e1;

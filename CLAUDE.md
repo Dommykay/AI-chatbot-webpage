@@ -20,6 +20,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 ## Tests
 
 - Client: `*.test.js(x)` next to the file they test; `src/test/setup.js` fills in what jsdom lacks (`matchMedia`, `animate`, scrolling, `ResizeObserver`) and clears `sessionStorage` and the `<html>` classes after each test. `App.test.jsx` drives the whole app like a visitor, with `getReply` mocked, so no server is needed.
+- `a11y.test.jsx` runs axe-core (WCAG 2.2 A/AA) on Welcome, a Student mode chat and Settings. jsdom has no colours, so check contrast in a browser (axe in the dev tools, both themes and High contrast). Blue **text** uses `--color-blue-text`, not `--color-blue` (a fill colour, too dark for text in dark mode).
 - Server: `index.js` exports `app` (and its helpers) and only listens when run directly, so `chatRoute.test.js` can start it on a spare port. It swaps `llmReply.js` for a stand-in through `require.cache`, so the AI path runs without a key. Settings read at load (`USE_PREDICTED_REPLIES`, `LLM_API_KEY`) need their own test file (`chatRouteDefaults.test.js`): each file runs in its own process.
 - `checkData.js` checks the reply data against the real matcher; `matching.test.js` tests each matcher step on its own.
 

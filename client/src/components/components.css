@@ -260,7 +260,7 @@
 }
 
 .accent {
-  color: var(--color-blue);
+  color: var(--color-blue-text);
 }
 
 /* ============================================================
@@ -637,6 +637,11 @@
   font: italic 500 24px var(--font-body);
   color: var(--color-ink);
 }
+/* The field itself draws no outline, so the whole box shows keyboard focus (WCAG 2.4.7) */
+.message-input:has(.message-input__field:focus-visible) {
+  outline: 2px solid var(--color-blue-text);
+  outline-offset: 2px;
+}
 .message-input__field::placeholder {
   color: var(--color-muted);
 }
@@ -678,13 +683,24 @@
 }
 .message-input__speak[aria-pressed='true'] {
   --edge: var(--color-blue);
-  color: var(--color-blue);
+  color: var(--color-blue-text);
 }
 
 /* The word beside the pigeon, so the button says what it does (a picture alone is easy to miss). */
 .message-input__send-label {
   font: 600 16px var(--font-ui);
   color: var(--color-on-blue);
+}
+
+/* Very narrow screens (or 400% zoom): the word "Send" goes so the field keeps room to type; the button keeps its
+   "Send message" label for screen readers. */
+@media (max-width: 379px) {
+  .message-input__send-label {
+    display: none;
+  }
+  .message-input__speak {
+    padding: 0 8px;
+  }
 }
 
 /* ============================================================
@@ -705,7 +721,7 @@
   font: 14px var(--font-display);
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--color-blue);
+  color: var(--color-blue-text);
 }
 
 .welcome__title {
@@ -740,7 +756,7 @@
   min-height: 44px;
   padding: 0 10px;
   font: 500 16px var(--font-ui);
-  color: var(--color-blue);
+  color: var(--color-blue-text);
   cursor: pointer;
 }
 .welcome__bio summary:focus-visible {
