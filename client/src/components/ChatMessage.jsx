@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { reduceMotion } from './motion.js';
 import RichText from './RichText.jsx';
 import ChatEmbed from './ChatEmbed.jsx';
@@ -37,6 +37,10 @@ export default function ChatMessage({
 }) {
   const ref = useRef(null);
   const lastSize = useRef(null);
+  const [copyStatus, setCopyStatus] = useState('');
+  const copyStatusTimer = useRef(null);
+
+  useEffect(() => () => clearTimeout(copyStatusTimer.current), []);
 
   useLayoutEffect(() => {
     const el = ref.current;
@@ -80,6 +84,7 @@ export default function ChatMessage({
   const showAuthor = from === 'bot';
   const hasSources = sources.length > 0;
   const hasTopics = topics.length > 0 && Boolean(onTopic);
+  const canCopy = from === 'bot' && typeof children === 'string';
   const sourcesText = `Sources: ${sources.join('; ')}`;
   const sentDate = sentAt ? new Date(sentAt) : null;
   // The visitor's own clock and format (e.g. 14:05 or 2:05 PM).
@@ -87,10 +92,37 @@ export default function ChatMessage({
   // Only Alexander's replies are formatted; what the user typed is shown exactly as typed.
   const body = from === 'bot' ? <RichText text={children} /> : children;
 
+  /** Copies the reply without its presentation-only formatting markers. */
+  async function copyReply() {
+    let status = 'Copied';
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard API is unavailable');
+      const plainText = children.replace(/\*\*([^*]+)\*\*|\*([^*]+)\*/g, '$1$2');
+      await navigator.clipboard.writeText(plainText);
+    } catch (error) {
+      console.error('Failed to copy chat reply.', error);
+      status = 'Copy failed';
+    }
+
+    setCopyStatus(status);
+    clearTimeout(copyStatusTimer.current);
+    copyStatusTimer.current = setTimeout(() => setCopyStatus(''), 2000);
+  }
+
   return (
     <div ref={ref} className={className}>
       {showAuthor && <span className="chat-message__author">{author}</span>}
       <p>{body}</p>
+      {canCopy && (
+        <div className="chat-message__actions">
+          <button type="button" className="chat-message__copy" aria-label="Copy reply" onClick={copyReply}>
+            Copy
+          </button>
+          <span className="chat-message__copy-status" role="status" aria-live="polite" aria-atomic="true">
+            {copyStatus}
+          </span>
+        </div>
+      )}
       {embed && <ChatEmbed embed={embed} />}
       {hasTopics && (
         <div className="chat-message__topics">

@@ -36,7 +36,28 @@ describe('ChatMessage', () => {
 
   it('shows no topic buttons without a handler for them', () => {
     render(<ChatMessage from="bot" topics={['Who was Darius?']}>Hi.</ChatMessage>);
-    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.queryByRole('button', { name: /Who was Darius/ })).toBeNull();
+  });
+
+  it('copies bot replies without formatting markers and announces success', async () => {
+    const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+
+    try {
+      render(<ChatMessage from="bot">I am **king** and *wise*.</ChatMessage>);
+      fireEvent.click(screen.getByRole('button', { name: 'Copy reply' }));
+      expect(await screen.findByText('Copied')).toBeTruthy();
+      expect(writeText).toHaveBeenCalledWith('I am king and wise.');
+    } finally {
+      if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard);
+      else delete navigator.clipboard;
+    }
+  });
+
+  it('does not show a copy button on user messages', () => {
+    render(<ChatMessage from="user">Hello.</ChatMessage>);
+    expect(screen.queryByRole('button', { name: 'Copy reply' })).toBeNull();
   });
 
   it('shows when it was sent, as a machine-readable time', () => {

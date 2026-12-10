@@ -460,6 +460,34 @@
   opacity: 0.7; /* fainter than the text in both bubble colours, without a colour of its own */
 }
 
+.chat-message__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.chat-message__copy {
+  padding: 12px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 500 14px/20px var(--font-ui);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.chat-message__copy:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.chat-message__copy-status {
+  font: 12px/18px var(--font-ui);
+  color: var(--color-muted);
+}
+
 /* Debug mode: where a reply came from, under it */
 .chat-message__origin {
   display: block;
