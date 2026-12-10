@@ -6,6 +6,7 @@
  * @property {string[]} [parts] A long bot reply split into short bubbles (joined, they make `text`). Missing for a one-bubble reply.
  * @property {string[]} [sources] Citations for a bot reply (Student mode only).
  * @property {FactStatus} [factStatus] How well the ancient sources back a reply (Student mode only).
+ * @property {Accounts} [accounts] Each ancient writer's version of a disputed event (Student mode only).
  * @property {Embed | null} [embed] Audio or video shown under a bot reply (never in Student mode).
  * @property {boolean} [understood] False on a bot reply that didn't understand the question (the server's fallback).
  * @property {string[]} [topics] Topic questions offered as buttons inside a bot reply, after several misses in a row.
@@ -17,6 +18,13 @@
 /**
  * How well the ancient sources back a Student mode reply: recorded, disputed, not in them at all, or small talk.
  * @typedef {'historical_record' | 'uncertain_or_disputed' | 'not_recorded' | 'conversation'} FactStatus
+ */
+
+/**
+ * What each ancient writer says about a disputed event, shown side by side (server/data/accounts.json).
+ * @typedef {object} Accounts
+ * @property {string} event The event, e.g. "The Gordian knot".
+ * @property {{ source: string, says: string }[]} accounts Each source (with *italic* work titles) and its version.
  */
 
 /**
@@ -136,7 +144,8 @@ export async function getReply(messages, studentMode = false, ai = null, lite = 
     const sources = (data.sources || []).map((source) => source.title);
     // Only Student mode replies are checked against the sources, so only they say how well the sources back them.
     const factStatus = studentMode && data.factStatus ? { factStatus: data.factStatus } : {};
-    return withDebug({ text, ...parts, sources, ...factStatus, embed: data.embed || null, understood: data.understood !== false, offerTopics: data.offerTopics === true });
+    const accounts = studentMode && data.accounts ? { accounts: data.accounts } : {};
+    return withDebug({ text, ...parts, sources, ...factStatus, ...accounts, embed: data.embed || null, understood: data.understood !== false, offerTopics: data.offerTopics === true });
   } catch (err) {
     await minDelay;
     const offline = { text: 'The oracle cannot be reached right now. Please try again in a moment.', sources: [], embed: null, understood: true, offerTopics: false };

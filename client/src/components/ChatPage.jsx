@@ -91,6 +91,7 @@ export default function ChatPage({
     still: i < animateFrom,
     sources: studentMode ? message.sources : [],
     factStatus: studentMode && message.understood !== false ? message.factStatus : undefined,
+    accounts: studentMode ? message.accounts : undefined,
     sentAt: showTimestamps ? message.sentAt : undefined,
     origin: debugMode ? message.origin : undefined,
   }));
@@ -157,6 +158,7 @@ export default function ChatPage({
                 still={bubble.still}
                 sources={bubble.sources}
                 factStatus={bubble.factStatus}
+                accounts={bubble.accounts}
                 names={bubble.names}
                 embed={bubble.embed}
                 topics={bubble.topics}

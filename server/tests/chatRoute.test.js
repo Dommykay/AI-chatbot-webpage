@@ -423,3 +423,16 @@ test('the small GET routes answer', async () => {
   assert.strictEqual((await fetch(`${base}/api/dialogue/start`)).status, 200);
   assert.strictEqual((await fetch(`${base}/api/nothing-here`)).status, 404, 'unknown API routes 404 rather than getting the page');
 });
+
+test('Student mode: a disputed topic comes with each ancient account, and playful mode gets none', async () => {
+  const accounts = require('../data/accounts.json');
+  for (const [id, entry] of Object.entries(accounts)) {
+    assert.ok(responses[id]?.student, `${id} is a predicted topic with a Student mode answer`);
+    assert.ok(entry.accounts.length >= 2, `${id} has at least two accounts to compare`);
+  }
+  const student = await chat({ message: 'Did you really cut the Gordian knot?', learnerMode: true });
+  assert.strictEqual(student.data.accounts.event, 'The Gordian knot');
+  assert.ok(student.data.accounts.accounts.some((a) => a.source.startsWith('Arrian')));
+  const playful = await chat({ message: 'Did you really cut the Gordian knot?' });
+  assert.ok(!('accounts' in playful.data));
+});

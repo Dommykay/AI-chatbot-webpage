@@ -78,6 +78,12 @@ const BUILT_IN_AIS = Object.keys(SERVER_KEYS).filter((provider) => SERVER_KEYS[p
 /** How often one visitor may ask an AI on the site's key, so nobody can run through its quota. */
 const SITE_KEY_GAP_MS = 5000;
 /** What Alexander says when a visitor asks the site's AI again too soon. */
+/**
+ * What each ancient writer says about a disputed event, by predicted reply id (data/accounts.json), sent with that topic's
+ * Student mode reply so the page can show the accounts side by side.
+ */
+const ACCOUNTS = require('./data/accounts.json');
+
 /** Moments in Alexander's life the visitor can pick (Settings → Chat), shared with the page so the ids match. */
 const MOMENTS = require('../client/src/moments.json');
 
@@ -307,6 +313,7 @@ function findDialogueMatch(normalizedMessage, dialogue) {
  * `debug: true` (the page's Debug mode, only on a server with the right DEBUG_KEY in .env) adds `debug: { origin, detail, steps, serverMs }`: where the reply came from and what was tried first.
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
  * from the matching dialogue node, a predicted reply or the fallback.
+ * In Student mode a disputed predicted topic adds `accounts: { event, accounts: [{ source, says }] }` (data/accounts.json).
  * Text may contain **bold** and *italic*; a predicted reply may add `embed` (`{ kind: 'audio' | 'video', src, title, credit, page }` or `{ kind: 'spotify', id, title }`, never with learnerMode). 400 if the message is empty, 500 if the data can't be read.
  */
 app.post('/api/chat', async (req, res) => {
@@ -451,6 +458,8 @@ app.post('/api/chat', async (req, res) => {
         sources: (predicted.sources || []).map((title) => ({ title })), // same { title } shape as sources.json
         embed: learnerMode ? null : predicted.embed || null, // media is for fun, so Student mode never gets it
         offerTopics: Boolean(predicted.offerTopics), // e.g. after "I see": the page adds random topic buttons
+        // Student mode, on a disputed topic: each ancient writer's version, for the side-by-side panel.
+        ...(learnerMode && ACCOUNTS[predicted.id] && { accounts: ACCOUNTS[predicted.id] }),
         suggestedReplies: predicted.followUps,
         context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
       }, 'predicted', predicted.id);

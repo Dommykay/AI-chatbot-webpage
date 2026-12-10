@@ -522,6 +522,30 @@
   outline-offset: 2px;
 }
 
+/* Student mode: the ancient accounts of a disputed event, side by side (stacked when there isn't room) */
+.accounts {
+  margin-top: 10px;
+}
+.accounts__panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.accounts__card {
+  padding: 10px;
+  background: var(--color-marble);
+  border-radius: var(--radius);
+}
+.accounts__source {
+  margin: 0 0 4px;
+  font: 600 13px/18px var(--font-ui);
+}
+.accounts__says {
+  margin: 0;
+  font: 14px/20px var(--font-body);
+}
+
 /* Edit on the visitor's last question: takes it back into the box. White-on-blue like the bubble. */
 .chat-message__edit {
   display: block;

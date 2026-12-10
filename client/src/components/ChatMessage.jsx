@@ -4,6 +4,7 @@ import RichText from './RichText.jsx';
 import ChatEmbed from './ChatEmbed.jsx';
 import SuggestionButton from './SuggestionButton.jsx';
 import ReplyActions from './ReplyActions.jsx';
+import AccountsPanel from './AccountsPanel.jsx';
 import './components.css';
 
 /**
@@ -26,6 +27,8 @@ const FACT_LABELS = {
  * @param {boolean} [props.still=false] Skip the entry animation (the bubble was already on screen before).
  * @param {string[]} [props.sources=[]] Citations shown under a bot reply (Student mode).
  * @param {import('../chatApi.js').FactStatus} [props.factStatus] How well the sources back a reply (Student mode), shown as a label.
+ * @param {import('../chatApi.js').Accounts} [props.accounts] Each ancient writer's version of a disputed event (Student mode),
+ *   offered side by side.
  * @param {import('../pronunciations.js').Pronunciation[]} [props.names=[]] Hard names first used here, with how to say them.
  * @param {import('../chatApi.js').Embed | null} [props.embed=null] Audio or video shown under a bot reply.
  * @param {string[]} [props.topics=[]] Topic questions offered as buttons inside a bot reply.
@@ -48,6 +51,7 @@ export default function ChatMessage({
   still = false,
   sources = [],
   factStatus,
+  accounts,
   names = [],
   embed = null,
   topics = [],
@@ -160,6 +164,7 @@ export default function ChatMessage({
           Edit
         </button>
       )}
+      {accounts && <AccountsPanel accounts={accounts} />}
       {showActions && <ReplyActions text={replyText ?? children} onSimpler={onSimpler} />}
       {origin && <span className="chat-message__origin">{origin}</span>}
       {sentDate && (

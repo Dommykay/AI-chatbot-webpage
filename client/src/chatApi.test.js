@@ -114,6 +114,13 @@ describe('getReply', () => {
     expect((await ask(conversation)).parts).toBeUndefined();
   });
 
+  it('keeps the ancient accounts of a disputed event only in Student mode', async () => {
+    const accounts = { event: 'The Gordian knot', accounts: [{ source: 'Arrian', says: 'Two versions.' }] };
+    vi.stubGlobal('fetch', answerWith({ messages: ['Some say I cut it.'], accounts }));
+    expect((await ask(conversation, true)).accounts).toEqual(accounts);
+    expect((await ask(conversation, false)).accounts).toBeUndefined();
+  });
+
   it('Debug mode: asks the server where the reply came from and times it; otherwise neither', async () => {
     const fetch = answerWith({ messages: ['Hi.'], debug: { origin: 'predicted', detail: 'greeting', steps: ['dialogue.json: no match'], serverMs: 3 } });
     vi.stubGlobal('fetch', fetch);
