@@ -33,7 +33,7 @@ function modelFor(provider, lite) {
   return lite ? PROVIDERS[provider].liteModel : PROVIDERS[provider].model;
 }
 
-/** How long to wait for any AI before giving up, so the visitor isn't left watching the typing dots. */
+/** How long to wait for any AI before giving up, so the visitor isn't left watching the typing dots. Keep it under the page's REPLY_TIMEOUT_MS (client chatApi.js). */
 const TIMEOUT_MS = 30_000;
 
 /** Who Alexander is and how he talks (server/data/persona.md), read once at startup. */
@@ -334,8 +334,8 @@ async function getLlmReply(message, history = [], learnerMode = false, visitorAi
     const response = await postJson(url, { 'x-goog-api-key': apiKey }, buildGeminiRequest(message, history, learnerMode, lite, options));
     return readGeminiReply(response, learnerMode);
   }
-  // Short timeout and one retry, so the visitor isn't left waiting on the typing dots.
-  const client = new Anthropic({ apiKey, timeout: TIMEOUT_MS, maxRetries: 1 });
+  // No retry, so like the other AIs it answers or gives up within TIMEOUT_MS, inside the page's own limit (chatApi.js REPLY_TIMEOUT_MS).
+  const client = new Anthropic({ apiKey, timeout: TIMEOUT_MS, maxRetries: 0 });
   const response = await client.beta.messages.create(buildRequest(message, history, learnerMode, lite, options));
   return readReply(response, learnerMode);
 }

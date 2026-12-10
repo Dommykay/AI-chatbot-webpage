@@ -106,8 +106,15 @@ export function deviceType() {
 }
 
 /**
+ * How long to wait for a reply before giving up. Just over the server's 30-second limit on the AI (llmReply.js TIMEOUT_MS),
+ * so a slow AI still answers, but a server that's down or out of reach doesn't leave the typing dots up for minutes
+ * (a phone can wait about 2 minutes for a computer that drops its requests).
+ */
+export const REPLY_TIMEOUT_MS = 35_000;
+
+/**
  * Get Alexander's reply to the conversation so far from the backend (POST /api/chat).
- * Waits at least 1 second, and never rejects: errors come back as a reply the user can read.
+ * Waits at least 1 second and at most REPLY_TIMEOUT_MS, and never rejects: errors come back as a reply the user can read.
  * @param {Message[]} messages The conversation, with the new question last.
  * @param {boolean} [studentMode=false] Ask for sourced replies only, with citations (sent as `learnerMode`).
  * @param {{ provider: string, apiKey?: string, builtIn?: boolean } | null} [ai=null] The AI chosen in Settings (aiModels.js) with
@@ -129,9 +136,13 @@ export async function getReply(messages, studentMode = false, ai = null, lite = 
   const message = question.text;
   // Wait at least this long so a fast reply still feels considered, not instant.
   const minDelay = new Promise((resolve) => setTimeout(resolve, 1000));
+  // A timer rather than AbortSignal.timeout, so tests with fake timers can run the clock past it.
+  const giveUp = new AbortController();
+  const timer = setTimeout(() => giveUp.abort(), REPLY_TIMEOUT_MS);
   try {
     const [res] = await Promise.all([fetch('/api/chat', {
       method: 'POST',
+      signal: giveUp.signal,
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message, history, device: deviceType(), learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }), ...(play.plain && { plain: true }), ...(play.debate && { debate: true }), ...(play.moment && play.moment !== 'any' && { moment: play.moment }), ...(debug && { debug: true }) }),
     }), minDelay]);
@@ -149,7 +160,11 @@ export async function getReply(messages, studentMode = false, ai = null, lite = 
     return withDebug({ text, ...parts, sources, ...factStatus, ...accounts, embed: data.embed || null, understood: data.understood !== false, offerTopics: data.offerTopics === true });
   } catch (err) {
     await minDelay;
-    const offline = { text: 'The oracle cannot be reached right now. Please try again in a moment.', sources: [], embed: null, understood: true, offerTopics: false };
-    return debug ? { ...offline, debug: { origin: 'error', detail: `Server not reached: ${err.message}`, steps: [], totalMs: Math.round(performance.now() - started) } } : offline;
+    const tooSlow = giveUp.signal.aborted;
+    const offlineText = tooSlow ? 'The oracle took too long to answer. Please try again in a moment.' : 'The oracle cannot be reached right now. Please try again in a moment.';
+    const offline = { text: offlineText, sources: [], embed: null, understood: true, offerTopics: false };
+    return debug ? { ...offline, debug: { origin: 'error', detail: tooSlow ? `No answer within ${REPLY_TIMEOUT_MS / 1000} s` : `Server not reached: ${err.message}`, steps: [], totalMs: Math.round(performance.now() - started) } } : offline;
+  } finally {
+    clearTimeout(timer);
   }
 }

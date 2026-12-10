@@ -1,6 +1,6 @@
 /** @file getReply: what it sends to the server, what it returns, and that it never throws. */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getReply, getServerStatus, getSiteFeatures } from './chatApi.js';
+import { REPLY_TIMEOUT_MS, getReply, getServerStatus, getSiteFeatures } from './chatApi.js';
 
 /**
  * A fake fetch answering with the given JSON.
@@ -197,6 +197,19 @@ describe('getReply', () => {
   it('turns a server error into a readable reply', async () => {
     vi.stubGlobal('fetch', answerWith({ error: 'Please enter a message before sending.' }, false));
     expect((await ask(conversation)).text).toBe('Please enter a message before sending.');
+  });
+
+  it('gives up after REPLY_TIMEOUT_MS when the server never answers, and says it took too long', async () => {
+    const fetch = vi.fn((url, { signal }) => new Promise((resolve, reject) => {
+      signal.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')));
+    }));
+    vi.stubGlobal('fetch', fetch);
+    const pending = getReply(conversation);
+    await vi.advanceTimersByTimeAsync(REPLY_TIMEOUT_MS - 1);
+    expect(fetch.mock.calls[0][1].signal.aborted).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+    const reply = await pending;
+    expect(reply.text).toMatch(/took too long/);
   });
 
   it('never throws when the server cannot be reached', async () => {
