@@ -6,6 +6,7 @@ import MessageInput from './MessageInput.jsx';
 import Disclaimer from './Disclaimer.jsx';
 import { reduceMotion } from './motion.js';
 import useOverflow from './useOverflow.js';
+import { plainText } from './plainText.js';
 import './components.css';
 
 /**
@@ -62,6 +63,11 @@ export default function ChatPage({
   // useOverflow re-checks when the list changes size (window resized, settings closed). A chat growing long
   // enough to scroll is caught through onScroll, since the glide to the new message scrolls it.
 
+  // Screen readers hear each new reply once, as it lands. Replies already shown (before opening Settings) aren't repeated.
+  const latest = messages.at(-1);
+  const newReply = latest?.from === 'bot' && messages.length > animateFrom;
+  const announcement = newReply ? `Alexander says: ${plainText(latest.text)}` : '';
+
   const viewportClass = overflows ? 'chat__viewport chat__viewport--overflowing' : 'chat__viewport';
   // "Back" here throws the chat away, and does nothing while a reply is coming, so hovering it says which.
   const backHint = isTyping
@@ -94,6 +100,8 @@ export default function ChatPage({
             ))}
           </div>
         </div>
+
+        <p className="visually-hidden" aria-live="polite">{announcement}</p>
 
         <MessageInput onSend={onSend} disabled={isTyping} />
         <Disclaimer studentMode={studentMode} />
