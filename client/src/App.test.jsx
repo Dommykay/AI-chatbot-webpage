@@ -134,6 +134,26 @@ describe('Chat', () => {
     await replyLanded();
   });
 
+  it('Edit takes the last question back into the box, dropping a reply still coming', async () => {
+    openApp();
+    send('Hello');
+    await replyLanded();
+    let answer;
+    getReply.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    send('Tell me aboot your hrose');
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    expect(screen.queryByText('Tell me aboot your hrose')).toBeNull();
+    expect(screen.getByRole('textbox', { name: 'Message' }).value).toBe('Tell me aboot your hrose');
+    expect(screen.getByRole('button', { name: 'Send message' }).disabled).toBe(false);
+    await act(async () => answer(reply({ text: 'Too late.' })));
+    expect(screen.queryByText('Too late.')).toBeNull();
+    // Only the newest question has Edit; taking back an answered one takes its reply too.
+    expect(screen.getAllByRole('button', { name: 'Edit' })).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    expect(screen.getByText(/The oracle called him/)).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: 'Message' }).value).toBe('Hello');
+  });
+
   it('back starts a new chat once the reply is in', async () => {
     openApp();
     send('Hello');

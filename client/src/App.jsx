@@ -101,6 +101,9 @@ export default function App() {
   // Which AIs the server has its own key for (asked once on load), and whether to use that key instead of the visitor's.
   const [builtInAis, setBuiltInAis] = useState([]);
   const [useSiteKey, setUseSiteKey] = useState(() => loadSetting(SITE_KEY_KEY));
+  // A question taken back to fix (Edit on the last question): its text goes back in the message box. `version` changes
+  // each time so the box starts afresh with it.
+  const [draft, setDraft] = useState({ text: '', version: 0 });
   // Off to start; logs what the page and server do, and shows status lights in Settings. Nothing is recorded while off.
   const [debugMode, setDebugMode] = useState(() => loadSetting(DEBUG_KEY));
   // Whether the server allows Debug mode (only with a key in server/.env); until it says so, Debug mode stays hidden and off.
@@ -305,6 +308,21 @@ export default function App() {
   }
 
   /**
+   * Takes the last question back so it can be fixed: it and any reply after it leave the chat (a reply still coming is
+   * dropped), and its text goes back in the message box. Taking back the only question returns to Welcome.
+   */
+  function editLastQuestion() {
+    const lastQuestion = messages.findLastIndex((message) => message.from === 'user');
+    if (lastQuestion < 0) return;
+    const { text } = messages[lastQuestion];
+    if (debugOn) addLog('page', `Took back "${text}" to edit it`);
+    setMessages(messages.slice(0, lastQuestion));
+    setIsTyping(false); // the reply effect's cleanup drops the pending answer
+    setAnimateFrom(lastQuestion);
+    setDraft((before) => ({ text, version: before.version + 1 }));
+  }
+
+  /**
    * Turns Debug mode on or off; the log is kept, but nothing is added while it's off.
    * @param {boolean} on The new value.
    */
@@ -401,7 +419,7 @@ export default function App() {
     );
   }
 
-  const welcomePage = <WelcomePage onAsk={startChat} onSettings={openSettings} studentMode={studentMode} />;
+  const welcomePage = <WelcomePage onAsk={startChat} onSettings={openSettings} studentMode={studentMode} draft={draft} />;
   // Nothing to show on the chat page without a chat, so it sends you to Welcome.
   const chatPage = hasChat ? (
     <ChatPage
@@ -409,6 +427,8 @@ export default function App() {
       isTyping={isTyping}
       animateFrom={animateFrom}
       onSend={ask}
+      onEdit={editLastQuestion}
+      draft={draft}
       onBack={startNewChat}
       onSettings={openSettings}
       studentMode={studentMode}

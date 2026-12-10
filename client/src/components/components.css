@@ -506,6 +506,24 @@
   outline-offset: 2px;
 }
 
+/* Edit on the visitor's last question: takes it back into the box. White-on-blue like the bubble. */
+.chat-message__edit {
+  display: block;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 14px;
+  background: none;
+  border: 1px solid var(--color-on-blue);
+  border-radius: var(--radius);
+  font: 500 14px var(--font-ui);
+  color: var(--color-on-blue);
+  cursor: pointer;
+}
+.chat-message__edit:focus-visible {
+  outline: 2px solid var(--color-on-blue);
+  outline-offset: 2px;
+}
+
 /* Debug mode: where a reply came from, under it */
 .chat-message__origin {
   display: block;

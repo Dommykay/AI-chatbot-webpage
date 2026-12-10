@@ -17,6 +17,8 @@ import './components.css';
  * @param {boolean} props.isTyping True while waiting for the bot; shows the typing dots and blocks sending.
  * @param {number} [props.animateFrom=0] Messages before this index were already shown, so they appear without animating.
  * @param {(text: string) => void} props.onSend Called with the user's trimmed message.
+ * @param {() => void} [props.onEdit] Called by Edit on the last question, to take it back and fix it.
+ * @param {{ text: string, version: number }} [props.draft] A question taken back to edit, put back in the box.
  * @param {() => void} props.onBack Called by the back button (starts a new chat).
  * @param {() => void} props.onSettings Called by the gear button.
  * @param {boolean} [props.studentMode=false] Whether Student mode is on. Citations only show while it is.
@@ -29,6 +31,8 @@ export default function ChatPage({
   isTyping,
   animateFrom = 0,
   onSend,
+  onEdit,
+  draft = { text: '', version: 0 },
   onBack,
   onSettings,
   studentMode = false,
@@ -63,8 +67,11 @@ export default function ChatPage({
   // "I didn't understand" gets no fact label: there's no claim to back.
   // How to say each hard name, the first time Alexander uses it.
   const names = firstMentions(messages);
+  // Only the last question can be taken back: anything earlier already shaped the replies after it.
+  const lastQuestion = messages.findLastIndex((message) => message.from === 'user');
   const messageBubbles = shown.map((message, i) => ({
     ...message,
+    editable: i === lastQuestion && Boolean(onEdit),
     names: names[i] || [],
     still: i < animateFrom,
     sources: studentMode ? message.sources : [],
@@ -129,6 +136,7 @@ export default function ChatPage({
                 origin={bubble.origin}
                 actions={bubble.actions}
                 replyText={bubble.fullText}
+                onEdit={bubble.editable ? onEdit : undefined}
                 continued={bubble.continued}
                 part={bubble.part}
                 onTopic={onSend}
@@ -141,7 +149,7 @@ export default function ChatPage({
 
         <p className="visually-hidden" aria-live="polite">{announcement}</p>
 
-        <MessageInput onSend={onSend} disabled={isTyping} />
+        <MessageInput key={draft.version} onSend={onSend} disabled={isTyping} initialText={draft.text} />
         <Disclaimer studentMode={studentMode} />
       </section>
     </TempleLayout>

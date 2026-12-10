@@ -23,9 +23,10 @@ const BIO =
  * @param {(question: string) => void} props.onAsk Called by the message box and by each starter question.
  * @param {() => void} props.onSettings Called by the gear button.
  * @param {boolean} [props.studentMode=false] Whether Student mode is on (changes the disclaimer).
+ * @param {{ text: string, version: number }} [props.draft] A question taken back to edit, put back in the box.
  * @returns {JSX.Element}
  */
-export default function WelcomePage({ onAsk, onSettings, studentMode = false }) {
+export default function WelcomePage({ onAsk, onSettings, studentMode = false, draft = { text: '', version: 0 } }) {
   return (
     <TempleLayout onSettings={onSettings}>
       <section className="welcome">
@@ -36,7 +37,7 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false }) 
         <p className="welcome__subtitle">Bring a question and see whether she was right.</p>
 
         <p className="welcome__help">{HELP}</p>
-        <MessageInput onSend={onAsk} />
+        <MessageInput key={draft.version} onSend={onAsk} initialText={draft.text} />
 
         <div className="welcome__suggestions">
           {SUGGESTIONS.map((question, i) => (

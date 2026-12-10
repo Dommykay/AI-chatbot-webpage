@@ -33,6 +33,7 @@ const FACT_LABELS = {
  * @param {string} [props.origin] Where a reply came from (Debug mode), shown small under it.
  * @param {boolean} [props.actions=false] Show buttons under a bot reply (Copy).
  * @param {string} [props.replyText] The whole reply, when this bubble is only its last part; Copy uses it. Defaults to `children`.
+ * @param {() => void} [props.onEdit] On the visitor's last question: shows an Edit button that takes it back to fix.
  * @param {boolean} [props.continued=false] A later part of a split reply: no author name, and it fades in after the one before.
  * @param {number} [props.part=0] Which part of a split reply this is, so each later part appears a moment after the last.
  * @param {number} [props.sentAt] When the message was sent (ms since 1970), shown as a time at the bottom; none if missing.
@@ -54,6 +55,7 @@ export default function ChatMessage({
   origin,
   actions = false,
   replyText,
+  onEdit,
   continued = false,
   part = 0,
   children,
@@ -150,6 +152,11 @@ export default function ChatMessage({
         <p className="chat-message__sources">
           <RichText text={sourcesText} />
         </p>
+      )}
+      {onEdit && (
+        <button type="button" className="chat-message__edit" onClick={onEdit} title="Take this question back and change it">
+          Edit
+        </button>
       )}
       {showActions && <ReplyActions text={replyText ?? children} />}
       {origin && <span className="chat-message__origin">{origin}</span>}

@@ -16,12 +16,14 @@ function speechRecognition() {
  * @param {(text: string) => void} [props.onSend] Called with the trimmed message; never with an empty one.
  * @param {boolean} [props.disabled=false] The user can keep typing but cannot send.
  * @param {string} [props.placeholder='Ask your questions…'] Hint shown in the empty box.
+ * @param {string} [props.initialText=''] Text the box starts with (a question taken back to edit). Give the box a new `key`
+ *   to start it again with new text.
  * Where the browser can turn speech into text, a Speak button fills the box from the microphone; the visitor still
  * presses Send, so nothing is sent by mistake.
  * @returns {JSX.Element}
  */
-export default function MessageInput({ onSend, disabled = false, placeholder = 'Ask your questions…' }) {
-  const [text, setText] = useState('');
+export default function MessageInput({ onSend, disabled = false, placeholder = 'Ask your questions…', initialText = '' }) {
+  const [text, setText] = useState(initialText);
   const [listening, setListening] = useState(false);
   // The speech-to-text session while listening, so Stop and leaving the page can end it. Never shown.
   const recognition = useRef(null);
@@ -89,6 +91,7 @@ export default function MessageInput({ onSend, disabled = false, placeholder = '
         onChange={handleChange}
         placeholder={placeholder}
         aria-label="Message"
+        autoFocus={Boolean(initialText)}
       />
       {canListen && (
         <button
