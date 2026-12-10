@@ -1142,3 +1142,14 @@
   --font-body: var(--font-readable);
   --font-ui: var(--font-readable);
 }
+
+/* Italics and all-capitals are harder to read with dyslexia, so the switch drops both everywhere.
+   Italic emphasis in replies (*word*) shows as bold instead, so the stress isn't lost. */
+.readable-font,
+.readable-font * {
+  font-style: normal;
+  text-transform: none;
+}
+.readable-font em {
+  font-weight: 700;
+}
