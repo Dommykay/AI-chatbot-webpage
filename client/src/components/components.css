@@ -576,7 +576,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 14px;
+  gap: 10px;
   padding: 40px 0;
   text-align: center;
 }
@@ -597,9 +597,39 @@
 }
 
 .welcome__subtitle {
-  margin: 0 0 24px;
+  margin: 0;
   font: italic 500 20px var(--font-body);
   color: var(--color-muted);
+}
+
+/* The plain "what to do" line above the message box */
+.welcome__help {
+  margin: 0;
+  font: 500 16px/22px var(--font-ui);
+  color: var(--color-ink);
+}
+
+/* "Who was Alexander?": closed to start, so it doesn't crowd the first screen */
+.welcome__bio {
+  align-self: center;
+  max-width: 520px;
+  font: 500 16px/22px var(--font-body);
+}
+.welcome__bio summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  font: 500 16px var(--font-ui);
+  color: var(--color-blue);
+  cursor: pointer;
+}
+.welcome__bio summary:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+.welcome__bio p {
+  margin: 4px 0 0;
 }
 
 .welcome__suggestions {
@@ -607,7 +637,7 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  margin-top: 14px;
+  margin-top: 4px;
 }
 
 .suggestion-button {
@@ -1148,9 +1178,9 @@
   }
 }
 
-/* Short windows: drop the roof and steps, keep the pillars. 851px = 587px Welcome content
+/* Short windows: drop the roof and steps, keep the pillars. 900px = 636px Welcome content
    + 200px roof + 48px steps + 16px --temple-margin; shorter and the content would have to scroll. */
-@media (max-height: 850px) {
+@media (max-height: 899px) {
   .temple {
     padding-top: 0; /* no roof, so the pillars run from the very top */
   }

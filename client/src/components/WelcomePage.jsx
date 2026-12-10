@@ -8,8 +8,17 @@ import './components.css';
 /** Starter questions offered as buttons: picked at random once per page load, so they stay put while you move around the site. @type {string[]} */
 const SUGGESTIONS = pickTopics();
 
+/** One plain line saying what to do, and that it's free and safe, for visitors unsure what the page is. */
+const HELP = 'Free, no sign-up, nothing to break. Type a question and press Send.';
+
+/** A few sentences on who Alexander was, for visitors who arrive knowing nothing about him. */
+const BIO =
+  'Alexander III of Macedon (356–323 BC) became king at 20 after his father, Philip II, was murdered. ' +
+  'He led his army into Asia, defeated the Persian king Darius III and marched as far as India. ' +
+  'He died in Babylon at 32, ruling one of the largest empires the world had seen.';
+
 /**
- * Landing screen: title, message box and starter questions.
+ * Landing screen: title, a plain line on what to do, message box, starter questions and a short bio.
  * @param {object} props
  * @param {(question: string) => void} props.onAsk Called by the message box and by each starter question.
  * @param {() => void} props.onSettings Called by the gear button.
@@ -26,6 +35,7 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false }) 
         </h1>
         <p className="welcome__subtitle">Bring a question and see whether she was right.</p>
 
+        <p className="welcome__help">{HELP}</p>
         <MessageInput onSend={onAsk} />
 
         <div className="welcome__suggestions">
@@ -35,6 +45,11 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false }) 
             </SuggestionButton>
           ))}
         </div>
+
+        <details className="welcome__bio">
+          <summary>Who was Alexander?</summary>
+          <p>{BIO}</p>
+        </details>
 
         <Disclaimer studentMode={studentMode} />
       </section>

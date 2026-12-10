@@ -65,7 +65,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 - `animateFrom`: messages already shown before opening Settings get `still` so they don't replay their entry animation on return.
 - The temple sun is a separate image from the roof so the roof can stretch without distorting it. It's capped at 8% of the roof width to stay inside the blue triangle.
 - Breakpoints in `components.css`: phone ≤ 699px (no temple, no margin), tablet ≤ 1475px (one pillar per side). 1476 = 700 chat + 2 × 372 colonnade + 2 × 16 `--temple-margin`. Update it by hand if the pillar, chat or margin sizes change.
-- Height breakpoint: ≤ 850px tall hides the roof and steps and the top margin (pillars stay and start at the very top). 851 = 587 Welcome content + 200 roof + 48 steps + 16 margin. Update it by hand if any of those heights change.
+- Height breakpoint: ≤ 899px tall hides the roof and steps and the top margin (pillars stay and start at the very top). 900 = 636 Welcome content + 200 roof + 48 steps + 16 margin. Update it by hand if any of those heights change.
 
 ## Predicted replies (question → written answer)
 
