@@ -48,6 +48,13 @@ test('the system text has the task note, the persona, and the right mode rules',
   assert.ok(playful.includes('Do not name ancient writers'));
 });
 
+test('Plain words adds its rule to every AI, and an ordinary reply has none', () => {
+  assert.ok(!buildRequest('hi').system.includes('PLAIN WORDS'));
+  assert.ok(buildRequest('hi', [], false, false, { plain: true }).system.includes('PLAIN WORDS ARE ON'));
+  assert.ok(buildOpenAiRequest('hi', [], false, false, { plain: true }).input[0].content.includes('PLAIN WORDS ARE ON'));
+  assert.ok(buildGeminiRequest('hi', [], true, false, { plain: true }).systemInstruction.parts[0].text.includes('PLAIN WORDS ARE ON'));
+});
+
 test('swearing: scolded in playful mode, ignored in Student mode', () => {
   assert.match(buildRequest('hi').system, /If the visitor swears, start with one short, proud rebuke/);
   assert.match(buildRequest('hi', [], true).system, /If the visitor swears, ignore it/);
@@ -200,4 +207,17 @@ test('Lite mode picks the smaller Gemini model in the URL', async () => {
     global.fetch = realFetch;
   }
   assert.match(urls[0], new RegExp(`/models/${PROVIDERS.gemini.liteModel}:generateContent$`));
+});
+
+test('Debate mode tells every AI to challenge the visitor, and only when on', () => {
+  assert.ok(!buildRequest('hi').system.includes('DEBATE MODE'));
+  assert.ok(buildRequest('hi', [], false, false, { debate: true }).system.includes('DEBATE MODE IS ON'));
+  assert.ok(buildGeminiRequest('hi', [], true, false, { debate: true }).systemInstruction.parts[0].text.includes('DEBATE MODE IS ON'));
+});
+
+test('a moment in his life is given to the AI, with the rule not to know what came later', () => {
+  const system = buildRequest('hi', [], false, false, { moment: 'It is 343 BC at Mieza.' }).system;
+  assert.ok(system.includes('It is 343 BC at Mieza.'));
+  assert.ok(system.includes('Anything that happened later you do not know'));
+  assert.ok(!buildRequest('hi').system.includes('ONE MOMENT IN YOUR LIFE'));
 });

@@ -1,0 +1,187 @@
+WHO EACH CHANGE WAS MADE FOR
+Branch: Working-through-issues
+
+Personas are in "Program guidance/Personas/":
+  Maya (student), Graham (history enthusiast), Dan (casual history fan),
+  Priya (museum goer and parent), Kai (gamer), Rowan (pop culture fan, dyslexic),
+  Dorothy (tech-nervous newcomer with a hand tremor).
+Requirement numbers are from "Program guidance/Requirements/".
+Each line gives the commit, the issue it closes (if any), and who asked for it.
+
+
+1. ACCESSIBILITY
+
+8063a30  #29  Announce new replies to screen readers
+         Rowan (uses a screen reader and text-to-speech); requirement 3.1 (WCAG A).
+
+7f5242e  #30  Listen button that reads a reply aloud
+         Rowan (asked for "a built-in read-aloud option"); Dorothy (loses her place in long text).
+
+8940443  -    Read replies aloud setting (each new reply is read out as it arrives)
+         Rowan and Dorothy, as #30, without having to press Listen every time.
+
+867c26c  -    Each word is highlighted as it is read aloud
+         Rowan (dyslexic: following the words while hearing them); Dorothy (keeps her place).
+
+15cd97f  #31  Optional voice input (microphone button in the message box)
+         Rowan (uses speech-to-text). Kept optional for Dorothy, who doesn't trust voice typing.
+
+e2f5eb1  #32  Text size setting (Normal / Large / Larger)
+         Graham (reading glasses, prefers larger text); Rowan; Dorothy (reads with a magnifier).
+
+421fe8d  #33  High contrast mode
+         Graham ("good contrast"); Rowan (dark mode "not harsh or low contrast"); Dorothy.
+
+b891347  #34  Reading-friendly font also drops italics and capitals
+         Rowan (misreads italic and all-caps text).
+
+fc7d0f6  #35  The word "Send" on the send button; 44px tap targets
+         Dorothy (hand tremor: clear words on buttons, large targets).
+
+93295bc  #36  WCAG AA audit and fixes (dark-mode blue text contrast, focus ring on the
+              message box, room to type at 320px wide, automated axe test)
+         Requirements 3.1 (WCAG A, Must) and 3.2 (WCAG AA, Should); helps Rowan and Dorothy most.
+
+a8608b7  #38  Pronunciation guide the first time a hard name comes up
+         Rowan (dyslexic, asked for exactly this); Dorothy.
+
+b5ffdc5  #47  Take back and edit your last question
+         Dorothy ("If my hand slips and sends a half-finished message, let me easily undo or fix it").
+
+
+2. TRUST AND HISTORY
+
+c9205f3  #37  Label on Student mode replies: recorded / disputed / not in the sources
+         Every persona: Dan (doesn't want to repeat made-up things), Priya (before telling
+         her children), Kai (wants documented vs legend split clearly).
+
+caaf692  #39  "Compare the ancient accounts": each writer's version side by side
+         Graham ("like laying two translations open on a desk").
+
+58cea50  #40  Debate mode, where Alexander challenges your arguments
+         Maya ("I want to argue with Alexander"); Graham (bots that cave instantly);
+         Kai (wants to be out-argued occasionally).
+
+7d39d14  #45  Pick a moment in Alexander's life to talk to him at
+         Rowan ("like stepping into a movie scene").
+
+
+3. READING ON A PHONE
+
+1ab76ca  #42  The page tells the server whether it's on a phone
+         Requirement 2.2.4 (adapt response length to device); Maya, Dan, Priya and Rowan use phones.
+
+e4d7839  #41  Long replies split into several bubbles
+         Requirement 1.1.3.4.1; Maya, Dan and Priya dislike walls of text on a phone.
+
+
+4. PLAIN LANGUAGE
+
+e5e00f3  #43  "Simpler" button on a reply (later replaced, see 8443d6c)
+         Priya (explains answers to her nine-year-old); Rowan (shorter versions); Dorothy (plain English).
+
+8443d6c  -    Plain words setting instead of the Simpler button: simple answers from the first reply
+         Same people as #43. Changed at the team's request, to keep large buttons off the
+         messages. Also fixed the cut-off top of the message box's focus ring (keyboard users).
+
+
+5. GETTING STARTED AND THE WELCOME PAGE
+
+8cfba19  #49  Plain help line and a short "Who was Alexander?" bio on Welcome
+         Dorothy (worried it costs money or is a scam; wants "one plain line telling me what
+         to do"); Priya (no sign-up for children); requirements 1.2.1 and 1.2.2.
+         Note: the help line was later removed at the team's request (b9eb57c); the bio stays.
+
+481b4a8  #44  A single topic button by the message box after 3 quiet minutes
+         Requirement 2.3.2; Kai (a clickable prompt, not a bot that double-texts him).
+
+f831146  #50  Museum object mode (pictures, credits, /?object= links for QR codes)
+         Priya (arrives from a museum QR code and wants to ask about what she can see);
+         Graham and Dan also visit museums.
+
+fe0250b  -    Fade between the starter questions and a chosen museum object
+1dac0e1  -    ...and the page around them glides to the new height instead of jumping
+         Priya (smoother museum flow). Asked for by the team.
+
+82b3c85  -    Press 1, 2 or 3 on Welcome to send that numbered starter question
+         Asked for by the team. Helps anyone using a keyboard (not while typing in the box).
+
+
+6. SHARING
+
+4ff99c2  #48  Copy button on Alexander's replies
+         Rowan (grabbing captions); Kai and Dan (share replies).
+
+
+7. LOOK AND FEEL (asked for by the team during review)
+
+b9eb57c  -    - Listen, Copy and Edit became small icon buttons beside the time, shown on hover
+                (always shown on touch screens); the Speak button became a microphone icon.
+                For a tidier chat. Trade-off: Dorothy asked for words on buttons and large
+                targets (#35); the icons keep their names for screen readers and show a hint
+                on hover, and are 28px (above the 24px WCAG minimum, below #35's 44px).
+              - "Who was Alexander?" and "Start from a museum object" are proper buttons that
+                open one sliding panel below them; Settings dropdowns slide open and closed.
+              - Museum object grid of 4 / 2 x 2 / 1 wide, pictures cropped around the important
+                part (Priya).
+              - Welcome scrolls inside itself on short screens so the bust stays put (anyone on a
+                small screen or using Larger text: Graham, Dorothy).
+              - Help line removed from Welcome (see #49).
+
+56d2295  -    "Who was Alexander?" and "Start from a museum object" use the same font as the
+              question buttons above them (an earlier try with the title's font, 6be5087,
+              was replaced).
+
+f51c26b  -    Alexander's back-to-back bubbles (a split reply, #41) sit closer together, so they
+              read as one answer. Maya, Dan and Priya (phones, where replies split most).
+
+
+8. LATER FIXES AND SETTINGS
+
+3564e8f  -    The Speak (microphone) button is hidden on phones and tablets, whose keyboards
+              already have a dictation key. Asked for by the team. Trade-off: Rowan (#31)
+              uses their phone keyboard's dictation there instead.
+
+244d1e8  -    No more white flash when sending a typed question on a phone in dark mode (the
+              keyboard closing mid page change). Found by the team on a Galaxy Fold 5.
+              Rowan (dark mode "not harsh"), and Maya, Dan and Priya, who mostly use phones.
+
+a3a2fb1  -    Alexander answers when the visitor says how they are after his "How are you?"
+              ("I am fine", "not great"...), gently if they aren't well. Found in team testing.
+              Kai (pokes at the chat to see if it stays in character); Dorothy (gets a real
+              answer instead of "I don't understand").
+
+0195839  -    Pronunciation notes (#38) can be turned off in Settings -> Accessibility.
+              Graham (doesn't want "beginner basics he already knows"); on by default for
+              Rowan and Dorothy.
+
+16824ac  -    One "server" launch configuration (with the written replies on) instead of two.
+              For the team running the site locally.
+
+5a0eaf3  -    This file, and later updates to it and to sources.txt (100608a and after).
+100608a       For the team and the report: who each change was for, and every source the
+              chatbot cites or shows.
+
+f8cc758  -    Tests run on GitHub Actions for every push and pull request, plus end-to-end
+              tests that use the real page and server. For the team (keeps every feature above
+              working). Hosting on GitHub was looked at and left out: the chat needs a server.
+
+21f1647  -    "Compare the ancient accounts" (#39) slides open and folds shut like the Welcome
+              panels, and the chat around it glides instead of jumping. Asked for by the team.
+              Graham (uses the side-by-side accounts).
+
+3336507  -    The Welcome page fits narrow and short phone screens: it no longer stays wider
+              than a 344px screen (a folding phone's cover screen, found by the team), and it
+              tightens up on screens 500px tall or less. Maya, Dan, Priya and Rowan (phones);
+              Dorothy and Rowan most, since Reading-friendly font made the text wider.
+
+889498e  -    The browser tab says "Alexander the Great" with his bust (on the temple blue) as
+              its icon, instead of the project's working name and Vite's logo. Asked for by the
+              team. Dorothy (worried about scams: a clear name on the tab) and Priya (finding
+              the tab again among museum pages).
+
+
+NOT DONE
+
+#46  Portrait changes expression with Alexander's mood
+     Dan. Needs new artwork for each mood; left open.

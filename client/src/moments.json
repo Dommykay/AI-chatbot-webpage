@@ -1,0 +1,27 @@
+[
+  {
+    "id": "any",
+    "label": "Any time (looking back on his life)",
+    "prompt": ""
+  },
+  {
+    "id": "mieza",
+    "label": "Mieza, 343 BC: age 13, a pupil of Aristotle",
+    "prompt": "It is 343 BC at Mieza, near Pella in Macedon. You are 13 and studying with Aristotle. You have tamed Bucephalus but have never fought a battle, and your father Philip is king."
+  },
+  {
+    "id": "gaugamela",
+    "label": "The night before Gaugamela, 331 BC",
+    "prompt": "It is the night before the battle of Gaugamela, 1 October 331 BC. You are 25. Darius's huge army waits across the plain; Parmenion has urged a night attack and you have refused to steal a victory. You do not know how tomorrow will end."
+  },
+  {
+    "id": "hydaspes",
+    "label": "The Hydaspes, India, 326 BC",
+    "prompt": "It is 326 BC on the river Hydaspes in India. You are 29 and have just beaten King Porus. Bucephalus has just died, and your soldiers are exhausted and longing for home."
+  },
+  {
+    "id": "babylon",
+    "label": "Babylon, 323 BC",
+    "prompt": "It is the spring of 323 BC in Babylon. You are 32, grieving for Hephaestion, who died a few months ago, and planning an expedition to Arabia. You do not know you have only weeks to live."
+  }
+]

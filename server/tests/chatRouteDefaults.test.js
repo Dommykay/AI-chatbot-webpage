@@ -34,7 +34,7 @@ async function chat(body) {
 
 test('with no keys in the environment, the site offers no built-in AI and no Debug mode', async () => {
   const res = await fetch(`${base}/api/ai`);
-  assert.deepStrictEqual(await res.json(), { builtIn: [], debug: false });
+  assert.deepStrictEqual(await res.json(), { builtIn: [], serverAi: false, debug: false });
 });
 
 test('without DEBUG_KEY in .env, debug details are never sent, and health only says the server is up', async () => {
@@ -64,4 +64,14 @@ test('only swearing gets a rebuke on its own instead of the fallback', async () 
 test('in Student mode swearing gets the plain fallback, no rebuke', async () => {
   const data = await chat({ message: 'f*** this', learnerMode: true });
   assert.ok(!onlyRebukes.includes(data.messages.join(' ')));
+});
+
+test('Plain words with no AI: the written replies answer as usual', async () => {
+  const data = await chat({ message: 'Hello', plain: true });
+  assert.ok(!data.messages.join(' ').includes('needs the AI'));
+});
+
+test('Debate mode with no AI: the written replies answer as usual', async () => {
+  const data = await chat({ message: 'Hello', debate: true });
+  assert.ok(!data.messages.join(' ').includes('needs the AI'));
 });

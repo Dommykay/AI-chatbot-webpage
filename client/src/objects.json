@@ -1,0 +1,50 @@
+[
+  {
+    "id": "mosaic",
+    "name": "The Alexander Mosaic",
+    "made": "Roman floor mosaic from the House of the Faun, Pompeii, about 100 BC, probably copying an earlier Greek painting. Naples Archaeological Museum.",
+    "about": "Alexander charges bare-headed at the Persian king Darius in battle.",
+    "question": "Tell me about the battle of Issus",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Detail_of_Alexander_from_the_Alexander_Mosaic_-_42316191564.jpg/500px-Detail_of_Alexander_from_the_Alexander_Mosaic_-_42316191564.jpg",
+    "alt": "Mosaic detail: Alexander on horseback, wide-eyed, bare-headed, in armour",
+    "focus": "50% 30%",
+    "credit": "TyB, CC BY 2.0, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Detail_of_Alexander_from_the_Alexander_Mosaic_-_42316191564.jpg"
+  },
+  {
+    "id": "herm",
+    "name": "The Azara herm",
+    "made": "Roman marble copy of a portrait by Lysippos, the sculptor Alexander chose to portray him. Louvre, Paris.",
+    "about": "One of the closest likenesses of Alexander that survives.",
+    "question": "What did you look like?",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Azara_herm_Louvre_Ma436.jpg/500px-Azara_herm_Louvre_Ma436.jpg",
+    "alt": "Worn marble head and shoulders of a young man with thick, swept-back hair",
+    "focus": "55% 15%",
+    "credit": "Public domain, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Azara_herm_Louvre_Ma436.jpg"
+  },
+  {
+    "id": "coin",
+    "name": "Silver coin of King Lysimachus",
+    "made": "Tetradrachm minted in Thrace by Lysimachus, one of Alexander's generals, 297–281 BC. Munich.",
+    "about": "Alexander's head wears the ram's horns of the god Ammon, whose oracle at Siwa he visited.",
+    "question": "Are you a god?",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Thrace_-_king_Lysimachos_-_297-281_BC_-_siver_tetradrachm_-_head_of_Alexander_III_-_Athena_Nikephoros_-_M%C3%BCnchen_GL.jpg/500px-Thrace_-_king_Lysimachos_-_297-281_BC_-_siver_tetradrachm_-_head_of_Alexander_III_-_Athena_Nikephoros_-_M%C3%BCnchen_GL.jpg",
+    "alt": "Silver coin showing Alexander's head in profile with a curled ram's horn above the ear",
+    "focus": "57% 45%",
+    "credit": "ArchaiOptix, CC BY-SA 4.0, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Thrace_-_king_Lysimachos_-_297-281_BC_-_siver_tetradrachm_-_head_of_Alexander_III_-_Athena_Nikephoros_-_M%C3%BCnchen_GL.jpg"
+  },
+  {
+    "id": "sarcophagus",
+    "name": "The Alexander Sarcophagus",
+    "made": "Carved marble coffin from Sidon, late 4th century BC, probably made for Abdalonymus, a king Alexander put on the throne there. Istanbul Archaeology Museums.",
+    "about": "Its carvings show Alexander fighting the Persians and out hunting.",
+    "question": "Tell me about your battles",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Alexander_Sarcophagus%2C_Istanbul_Archaeological_Museums_2020.jpg/500px-Alexander_Sarcophagus%2C_Istanbul_Archaeological_Museums_2020.jpg",
+    "alt": "Long marble coffin with a temple-shaped lid, its side carved with a crowded battle scene",
+    "focus": "42% 55%",
+    "credit": "Kingbjelica, CC BY-SA 4.0, via Wikimedia Commons",
+    "page": "https://commons.wikimedia.org/wiki/File:Alexander_Sarcophagus,_Istanbul_Archaeological_Museums_2020.jpg"
+  }
+]

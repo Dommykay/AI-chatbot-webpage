@@ -1,0 +1,45 @@
+{
+  "gordian-knot": {
+    "event": "The Gordian knot",
+    "accounts": [
+      { "source": "Arrian, *Anabasis* 2.3", "says": "Gives two versions: some say he cut the knot with his sword; Aristobulus says he pulled out the pin through the pole and so freed the yoke. Arrian admits he cannot say for certain." },
+      { "source": "Plutarch, *Life of Alexander* 18", "says": "Most writers say he cut it with his sword; Aristobulus says he simply drew out the peg that held the yoke." },
+      { "source": "Curtius, *Histories of Alexander* 3.1", "says": "He struggled with the knot, then cut through the thongs with his sword, saying it made no difference how it was undone." },
+      { "source": "Justin, *Epitome* 11.7", "says": "He cut the knot with his sword." }
+    ]
+  },
+  "persepolis": {
+    "event": "The burning of Persepolis",
+    "accounts": [
+      { "source": "Arrian, *Anabasis* 3.18", "says": "A deliberate act: he burned the palace to punish the Persians for burning Athens. Parmenion urged him not to, and Arrian himself thinks it was not wise." },
+      { "source": "Plutarch, *Life of Alexander* 38", "says": "At a drinking party the Athenian courtesan Thaïs urged the fire and Alexander led the revellers with a torch, but he soon regretted it and ordered it put out." },
+      { "source": "Diodorus, *Library of History* 17.72", "says": "At a drunken feast Thaïs urged burning the palace as revenge for Athens, and Alexander led the procession." },
+      { "source": "Curtius, *Histories of Alexander* 5.7", "says": "At a drunken feast Thaïs proposed it and the drunken king set the fire; once sober, he was ashamed of it." }
+    ]
+  },
+  "cleitus": {
+    "event": "The death of Cleitus",
+    "accounts": [
+      { "source": "Arrian, *Anabasis* 4.8–9", "says": "At a feast, angered by flatterers, Cleitus praised Philip and reminded Alexander that he had saved his life at the Granicus. Alexander killed him with a spear, then grieved for days. Arrian notes the writers disagree on the details." },
+      { "source": "Plutarch, *Life of Alexander* 50–51", "says": "Cleitus, drunk, mocked the flatterers and quoted Euripides on kings taking the credit for their soldiers' work. Alexander snatched a spear from a guard and ran him through." },
+      { "source": "Curtius, *Histories of Alexander* 8.1–2", "says": "Cleitus belittled Alexander's deeds beside Philip's. Alexander killed him with a spear, then in remorse turned it on himself and had to be stopped." }
+    ]
+  },
+  "poisoned": {
+    "event": "Was Alexander poisoned?",
+    "accounts": [
+      { "source": "Arrian, *Anabasis* 7.27", "says": "Records the story that Antipater sent poison carried by his son Iollas, but says he writes it down only to show he knows it, not because he believes it." },
+      { "source": "Plutarch, *Life of Alexander* 77", "says": "Says no one suspected poison at the time; the story came out six years later, when Olympias took revenge on Iollas' family." },
+      { "source": "Diodorus, *Library of History* 17.117–118", "says": "Says he fell ill after drinking a great cup of unmixed wine, and that some writers say he was poisoned, a story kept quiet while Antipater's family held power." },
+      { "source": "Curtius, *Histories of Alexander* 10.10", "says": "Reports that many believed Antipater had him poisoned, though the rumour was silenced by the powerful men it named." }
+    ]
+  },
+  "hephaestion-death": {
+    "event": "Alexander's grief for Hephaestion",
+    "accounts": [
+      { "source": "Arrian, *Anabasis* 7.14", "says": "Says the writers disagree widely: some have him lie on the body all day, have the doctor Glaucias put to death, or cut his hair. Arrian keeps what seems likely and doubts the wilder stories." },
+      { "source": "Plutarch, *Life of Alexander* 72", "says": "Says he had the doctor Glaucias crucified, ordered the manes of horses and mules shorn, and had the battlements of nearby cities pulled down." },
+      { "source": "Diodorus, *Library of History* 17.110, 17.115", "says": "Hephaestion died at Ecbatana, and Alexander planned a vast funeral pyre at Babylon costing twelve thousand talents." }
+    ]
+  }
+}

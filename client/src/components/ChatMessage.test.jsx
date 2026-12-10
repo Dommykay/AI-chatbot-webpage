@@ -22,6 +22,15 @@ describe('ChatMessage', () => {
     expect(screen.getByRole('status', { name: 'Alexander is typing' })).toBeTruthy();
   });
 
+  it('labels how well the sources back a Student mode reply, and gives small talk no label', () => {
+    const { rerender } = render(<ChatMessage from="bot" factStatus="uncertain_or_disputed">Some say I cut it.</ChatMessage>);
+    expect(screen.getByText('Disputed or uncertain').title).toMatch(/disagree/);
+    rerender(<ChatMessage from="bot" factStatus="historical_record">I crossed the Granicus.</ChatMessage>);
+    expect(screen.getByText('Recorded by the ancient writers')).toBeTruthy();
+    rerender(<ChatMessage from="bot" factStatus="conversation">Greetings.</ChatMessage>);
+    expect(document.querySelector('.chat-message__fact')).toBeNull();
+  });
+
   it('lists sources under the reply', () => {
     render(<ChatMessage from="bot" sources={['Arrian, *Anabasis* 5.19', 'Plutarch, *Life* 6']}>Text.</ChatMessage>);
     expect(screen.getByText(/^Sources: Arrian,/).textContent).toBe('Sources: Arrian, Anabasis 5.19; Plutarch, Life 6');

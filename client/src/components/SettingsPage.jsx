@@ -3,10 +3,12 @@ import TempleLayout from './TempleLayout.jsx';
 import BackButton from './BackButton.jsx';
 import Switch from './Switch.jsx';
 import Dropdown from './Dropdown.jsx';
+import { canSpeak } from './speech.js';
 import SettingsGroup from './SettingsGroup.jsx';
 import DebugPanel from './DebugPanel.jsx';
 import useOverflow from './useOverflow.js';
 import { AI_MODELS, SITE_KEY_AI, findAiModel } from '../aiModels.js';
+import MOMENTS from '../moments.json';
 import './components.css';
 
 // Hover text for the settings whose names don't explain themselves. Dark mode and Reduce animations need none.
@@ -16,6 +18,26 @@ const LOW_DETAIL_HINT = 'Turns off background effects (blurs, the bust picture a
 const READABLE_FONT_HINT = 'Uses a plain font designed to be easy to read, instead of the decorative ones';
 /** What Debug mode shows, and that it costs nothing while off. */
 const DEBUG_HINT = 'Shows whether the server is online, where each reply came from (written or AI), and a log of everything the page does. Nothing is recorded while it is off';
+/** What Read replies aloud does. */
+const READ_ALOUD_HINT = "Alexander's new replies are read out with your device's own voice as they arrive; press the stop button on a reply to stop it";
+/** What Pronunciation notes are. */
+const PRONUNCIATIONS_HINT = 'The first time Alexander uses a hard name, a note under his reply says how to say it and who it was';
+/** What High contrast changes. */
+const HIGH_CONTRAST_HINT = 'Darker text and stronger edges (lighter in dark mode), so everything stands out more from the background';
+
+/** The text sizes offered; 'large' and 'larger' put a class on <html> (App) that scales the content (components.css). */
+const TEXT_SIZES = [
+  { value: 'normal', label: 'Normal' },
+  { value: 'large', label: 'Large' },
+  { value: 'larger', label: 'Larger' },
+];
+
+/** What Plain words does. */
+const PLAIN_HINT = 'Alexander answers in short, simple words from the start, easy to follow for younger visitors';
+
+/** What Debate mode does. */
+const DEBATE_HINT = 'Alexander tests your arguments and holds his ground instead of agreeing, and only gives way when you prove him wrong';
+
 /** What changes in Student mode. */
 const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded, with the sources listed under each reply';
 
@@ -31,10 +53,25 @@ const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded
  * @param {(value: boolean) => void} props.onLowDetailChange Called with the new value when the switch is flipped.
  * @param {boolean} props.readableFont Whether text uses an easy-to-read font instead of the decorative ones.
  * @param {(value: boolean) => void} props.onReadableFontChange Called with the new value when the switch is flipped.
+ * @param {boolean} [props.highContrast=false] Whether stronger colours are on.
+ * @param {(value: boolean) => void} [props.onHighContrastChange] Called with the new value when the switch is flipped.
+ * @param {string} [props.textSize='normal'] How big the text is: 'normal', 'large' or 'larger'.
+ * @param {(value: string) => void} [props.onTextSizeChange] Called with the chosen size.
  * @param {boolean} props.studentMode Whether replies stick to the ancient sources and show citations.
  * @param {(value: boolean) => void} props.onStudentModeChange Called with the new value when the switch is flipped.
+ * @param {boolean} [props.plainWords=false] Whether Alexander answers in short, simple words (needs an AI).
+ * @param {(value: boolean) => void} [props.onPlainWordsChange] Called with the new value when the switch is flipped.
+ * @param {boolean} [props.debateMode=false] Whether Alexander challenges the visitor's arguments (needs an AI).
+ * @param {(value: boolean) => void} [props.onDebateModeChange] Called with the new value when the switch is flipped.
+ * @param {boolean} [props.aiAvailable=false] Whether any AI can answer; Debate mode says it needs one when not.
+ * @param {string} [props.moment='any'] Which moment in his life Alexander speaks from (an id in moments.json).
+ * @param {(value: string) => void} [props.onMomentChange] Called with the chosen moment.
+ * @param {boolean} props.autoRead Whether new replies are read aloud as they arrive.
+ * @param {(value: boolean) => void} props.onAutoReadChange Called with the new value when the switch is flipped.
  * @param {boolean} props.showTimestamps Whether chat bubbles show when they were sent.
  * @param {(value: boolean) => void} props.onShowTimestampsChange Called with the new value when the switch is flipped.
+ * @param {boolean} props.showPronunciations Whether hard names get a note on how to say them and who they were.
+ * @param {(value: boolean) => void} props.onShowPronunciationsChange Called with the new value when the switch is flipped.
  * @param {string} props.aiModel Which AI answers questions the written replies don't cover (an AI_MODELS value).
  * @param {(value: string) => void} props.onAiModelChange Called with the chosen AI.
  * @param {string} props.apiKey The visitor's own key for that AI; empty uses the site's own AI.
@@ -63,10 +100,25 @@ export default function SettingsPage({
   onLowDetailChange,
   readableFont,
   onReadableFontChange,
+  highContrast = false,
+  onHighContrastChange,
+  textSize = 'normal',
+  onTextSizeChange,
   studentMode,
   onStudentModeChange,
+  plainWords = false,
+  onPlainWordsChange,
+  debateMode = false,
+  onDebateModeChange,
+  aiAvailable = false,
+  moment = 'any',
+  onMomentChange,
+  autoRead,
+  onAutoReadChange,
   showTimestamps,
   onShowTimestampsChange,
+  showPronunciations,
+  onShowPronunciationsChange,
   aiModel,
   onAiModelChange,
   apiKey,
@@ -90,6 +142,13 @@ export default function SettingsPage({
   const [overflows, updateOverflow] = useOverflow(groupsRef);
   const viewportClass = overflows ? 'settings__viewport settings__viewport--overflowing' : 'settings__viewport';
   const chosenAi = findAiModel(aiModel);
+  // Written replies can't argue back, so Debate mode says so when no AI can answer.
+  // Read replies aloud is only offered where the browser has a voice of its own.
+  const speechAvailable = canSpeak();
+  const plainNeedsAi = plainWords && !aiAvailable;
+  const debateNeedsAi = debateMode && !aiAvailable;
+  const momentNeedsAi = moment !== 'any' && !aiAvailable;
+  const momentOptions = MOMENTS.map(({ id, label }) => ({ value: id, label }));
   const keyHelp = apiKey
     ? `Your key stays in this tab and is only passed on to ${chosenAi.label} through our server.`
     : 'Optional. Without a key, the site’s own AI answers, if it has one.';
@@ -137,9 +196,26 @@ export default function SettingsPage({
                 onChange={onReadableFontChange}
                 hint={READABLE_FONT_HINT}
               />
+              <Switch label="High contrast" checked={highContrast} onChange={onHighContrastChange} hint={HIGH_CONTRAST_HINT} />
+              <Dropdown label="Text size" value={textSize} options={TEXT_SIZES} onChange={onTextSizeChange} />
+              <Switch
+                label="Pronunciation notes"
+                checked={showPronunciations}
+                onChange={onShowPronunciationsChange}
+                hint={PRONUNCIATIONS_HINT}
+              />
+              {speechAvailable && (
+                <Switch label="Read replies aloud" checked={autoRead} onChange={onAutoReadChange} hint={READ_ALOUD_HINT} />
+              )}
             </SettingsGroup>
             <SettingsGroup title="Chat">
               <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} hint={STUDENT_MODE_HINT} />
+              <Switch label="Plain words" checked={plainWords} onChange={onPlainWordsChange} hint={PLAIN_HINT} />
+              {plainNeedsAi && <p className="key-field__help">Plain words needs an AI: add a key under AI below.</p>}
+              <Switch label="Debate mode" checked={debateMode} onChange={onDebateModeChange} hint={DEBATE_HINT} />
+              {debateNeedsAi && <p className="key-field__help">Debate mode needs an AI: add a key under AI below.</p>}
+              <Dropdown label="Moment in his life" value={moment} options={momentOptions} onChange={onMomentChange} />
+              {momentNeedsAi && <p className="key-field__help">Speaking from a moment needs an AI: add a key under AI below.</p>}
               <Switch label="Show message times" checked={showTimestamps} onChange={onShowTimestampsChange} />
             </SettingsGroup>
             <SettingsGroup title="AI">

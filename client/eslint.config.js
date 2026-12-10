@@ -18,4 +18,6 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  // Playwright's config and the end-to-end tests run in Node, not the page.
+  { files: ['playwright.config.js', 'e2e/**'], languageOptions: { globals: globals.node } },
 ])

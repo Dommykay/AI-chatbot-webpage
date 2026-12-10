@@ -14,8 +14,18 @@ const MOTION_KEY = 'reduceMotion';
 const DARK_KEY = 'darkMode';
 const LOW_DETAIL_KEY = 'lowDetail';
 const STUDENT_KEY = 'studentMode';
+const DEBATE_KEY = 'debateMode';
+/** sessionStorage key for Plain words. */
+const PLAIN_KEY = 'plainWords';
+const MOMENT_KEY = 'moment';
 const READABLE_FONT_KEY = 'readableFont';
+const TEXT_SIZE_KEY = 'textSize';
+const HIGH_CONTRAST_KEY = 'highContrast';
 const TIMESTAMPS_KEY = 'showTimestamps';
+/** sessionStorage key for Pronunciation notes. */
+const PRONUNCIATIONS_KEY = 'showPronunciations';
+/** sessionStorage key for Read replies aloud. */
+const AUTO_READ_KEY = 'autoRead';
 const AI_MODEL_KEY = 'aiModel';
 // The visitor's own API key: kept for this tab only, like everything else here, and gone when it closes.
 const API_KEY_KEY = 'apiKey';
@@ -56,7 +66,54 @@ function withPageTransition(update) {
     update();
     return;
   }
-  document.startViewTransition(() => flushSync(update));
+  const start = () => document.startViewTransition(() => flushSync(update));
+  // A phone keyboard sliding away mid-transition leaves a white strip that the new page fades in over, so close it
+  // first and start once it's gone.
+  if (!onScreenKeyboardOpen()) {
+    start();
+    return;
+  }
+  document.activeElement?.blur();
+  waitForKeyboardToClose(start);
+}
+
+/** How long to wait for a phone keyboard to finish closing before changing page anyway. */
+const KEYBOARD_CLOSE_MS = 400;
+
+/** How much shorter than the window the visible area must be to count as a keyboard covering it (CSS pixels). */
+const KEYBOARD_MIN_PX = 100;
+
+/**
+ * Whether a touch-screen keyboard is probably open: a text field has focus on a touch device (pressing Enter), or the
+ * visible area is much shorter than the window (Chrome on Android; tapping Send moves focus off the field first).
+ * @returns {boolean}
+ */
+function onScreenKeyboardOpen() {
+  const viewport = window.visualViewport;
+  const covered = viewport ? window.innerHeight - viewport.height * viewport.scale : 0; // scale: not fooled by zoom
+  const typing = document.activeElement?.matches('input, textarea') && window.matchMedia('(pointer: coarse)').matches;
+  return Boolean(typing) || covered > KEYBOARD_MIN_PX;
+}
+
+/**
+ * Runs `then` once the screen has stopped changing size after the keyboard was told to close (or after
+ * KEYBOARD_CLOSE_MS, if the screen never changes, e.g. no keyboard was really showing).
+ * @param {() => void} then What to do next.
+ */
+function waitForKeyboardToClose(then) {
+  const viewport = window.visualViewport;
+  let settle = setTimeout(done, KEYBOARD_CLOSE_MS);
+  /** Waits a little longer each time the screen resizes, so the keyboard's slide has fully finished. */
+  function resized() {
+    clearTimeout(settle);
+    settle = setTimeout(done, 100);
+  }
+  /** Stops listening and moves on. */
+  function done() {
+    viewport?.removeEventListener('resize', resized);
+    then();
+  }
+  viewport?.addEventListener('resize', resized);
 }
 
 /**
@@ -82,10 +139,24 @@ export default function App() {
   const [lowDetail, setLowDetail] = useState(() => loadSetting(LOW_DETAIL_KEY));
   // Off to start; replies then stick to what the ancient sources record, with citations.
   const [studentMode, setStudentMode] = useState(() => loadSetting(STUDENT_KEY));
+  // Off to start; with an AI, Alexander challenges the visitor's arguments instead of agreeing.
+  const [debateMode, setDebateMode] = useState(() => loadSetting(DEBATE_KEY));
+  // Plain words (Settings → Chat): every answer in short, simple words from the start. Needs an AI.
+  const [plainWords, setPlainWords] = useState(() => loadSetting(PLAIN_KEY));
+  // Which moment in his life Alexander speaks from (moments.json); 'any' (looking back on it all) to start. Needs an AI.
+  const [moment, setMoment] = useState(() => sessionStorage.getItem(MOMENT_KEY) || 'any');
   // Off to start; the class swaps the decorative fonts for one that is easier to read (e.g. for dyslexia or low vision).
   const [readableFont, setReadableFont] = useState(() => loadSetting(READABLE_FONT_KEY));
+  // Starts from the device's "more contrast" setting; the class swaps in stronger colours (theme.css).
+  const [highContrast, setHighContrast] = useState(() => loadSetting(HIGH_CONTRAST_KEY, '(prefers-contrast: more)'));
+  // How big the page's text is (TEXT_SIZES in SettingsPage): 'normal' to start; the class on <html> scales the content.
+  const [textSize, setTextSize] = useState(() => sessionStorage.getItem(TEXT_SIZE_KEY) || 'normal');
   // On to start (unlike the others); hides the sent time under each bubble when off.
   const [showTimestamps, setShowTimestamps] = useState(() => sessionStorage.getItem(TIMESTAMPS_KEY) !== 'false');
+  // A note under a reply on how to say a hard name and who it was (Settings → Accessibility). On to start.
+  const [showPronunciations, setShowPronunciations] = useState(() => sessionStorage.getItem(PRONUNCIATIONS_KEY) !== 'false');
+  // Read each new reply aloud as it arrives (Settings → Accessibility). Off to start.
+  const [autoRead, setAutoRead] = useState(() => sessionStorage.getItem(AUTO_READ_KEY) === 'true');
   // Which AI answers what the written replies don't cover (aiModels.js); only used with the visitor's own key.
   const [aiModel, setAiModel] = useState(() => sessionStorage.getItem(AI_MODEL_KEY) || 'claude');
   // The visitor's own key for that AI; empty means the site's own AI (if the server has one).
@@ -94,7 +165,12 @@ export default function App() {
   const [aiLite, setAiLite] = useState(() => loadSetting(AI_LITE_KEY));
   // Which AIs the server has its own key for (asked once on load), and whether to use that key instead of the visitor's.
   const [builtInAis, setBuiltInAis] = useState([]);
+  // Whether the server has its own AI key (asked once on load), so AI-only buttons work without the visitor's key.
+  const [serverAi, setServerAi] = useState(false);
   const [useSiteKey, setUseSiteKey] = useState(() => loadSetting(SITE_KEY_KEY));
+  // A question taken back to fix (Edit on the last question): its text goes back in the message box. `version` changes
+  // each time so the box starts afresh with it.
+  const [draft, setDraft] = useState({ text: '', version: 0 });
   // Off to start; logs what the page and server do, and shows status lights in Settings. Nothing is recorded while off.
   const [debugMode, setDebugMode] = useState(() => loadSetting(DEBUG_KEY));
   // Whether the server allows Debug mode (only with a key in server/.env); until it says so, Debug mode stays hidden and off.
@@ -122,11 +198,13 @@ export default function App() {
       : `Server's own Claude, if it has a key${aiLite ? ', lite' : ''}`;
   // Every setting, as text, so one effect can log whichever changed. The key itself is never logged.
   const settingsText = JSON.stringify({
-    darkMode, lowDetail, reduceMotion, readableFont, studentMode, showTimestamps,
+    darkMode, lowDetail, reduceMotion, readableFont, highContrast, textSize, studentMode, debateMode, plainWords, moment, showTimestamps, showPronunciations, autoRead,
     aiModel, apiKey: apiKey ? 'set' : 'empty', aiLite, useSiteKey,
   });
 
   const hasChat = messages.length > 0;
+  // Whether any AI can answer: the server's own, the site's key, or the visitor's. Plain words, Debate mode and moments need one.
+  const aiAvailable = serverAi || siteKeyInUse || Boolean(apiKey.trim());
 
   useEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', reduceMotion);
@@ -149,12 +227,44 @@ export default function App() {
   }, [readableFont]);
 
   useEffect(() => {
+    document.documentElement.classList.toggle('high-contrast', highContrast);
+    sessionStorage.setItem(HIGH_CONTRAST_KEY, highContrast);
+  }, [highContrast]);
+
+  useEffect(() => {
+    const root = document.documentElement.classList;
+    root.toggle('text-large', textSize === 'large');
+    root.toggle('text-larger', textSize === 'larger');
+    sessionStorage.setItem(TEXT_SIZE_KEY, textSize);
+  }, [textSize]);
+
+  useEffect(() => {
     sessionStorage.setItem(STUDENT_KEY, studentMode);
   }, [studentMode]);
 
   useEffect(() => {
+    sessionStorage.setItem(DEBATE_KEY, debateMode);
+  }, [debateMode]);
+
+  useEffect(() => {
+    sessionStorage.setItem(PLAIN_KEY, plainWords);
+  }, [plainWords]);
+
+  useEffect(() => {
+    sessionStorage.setItem(MOMENT_KEY, moment);
+  }, [moment]);
+
+  useEffect(() => {
     sessionStorage.setItem(TIMESTAMPS_KEY, showTimestamps);
   }, [showTimestamps]);
+
+  useEffect(() => {
+    sessionStorage.setItem(PRONUNCIATIONS_KEY, showPronunciations);
+  }, [showPronunciations]);
+
+  useEffect(() => {
+    sessionStorage.setItem(AUTO_READ_KEY, autoRead);
+  }, [autoRead]);
 
   useEffect(() => {
     sessionStorage.setItem(AI_MODEL_KEY, aiModel);
@@ -190,6 +300,7 @@ export default function App() {
   useEffect(() => {
     getSiteFeatures().then((features) => {
       setBuiltInAis(features.builtIn);
+      setServerAi(features.serverAi);
       setDebugAllowed(features.debug);
     });
   }, []);
@@ -227,7 +338,7 @@ export default function App() {
     const ownAi = ownKey ? { provider: aiModel, apiKey: ownKey } : null;
     const ai = siteKeyOn ? { provider: aiModel, builtIn: true } : ownAi;
     // The site's key always uses Lite mode, to keep its cost down.
-    getReply(messages, studentMode, ai, aiLite || siteKeyOn, debugOn).then((reply) => {
+    getReply(messages, studentMode, ai, aiLite || siteKeyOn, debugOn, { debate: debateMode, plain: plainWords, moment }).then((reply) => {
       if (cancelled) return;
       const { offerTopics: replyAsksForTopics, debug, ...botReply } = reply;
       // Debug mode: where the reply came from goes in the log and under the bubble.
@@ -250,7 +361,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [isTyping, messages, studentMode, aiModel, apiKey, aiLite, useSiteKey, builtInAis, debugOn, addLog]);
+  }, [isTyping, messages, studentMode, debateMode, plainWords, moment, aiModel, apiKey, aiLite, useSiteKey, builtInAis, debugOn, addLog]);
 
   /**
    * Debug mode: logs a question as it is sent, with the mode and the AI that answers if no written reply fits.
@@ -274,16 +385,32 @@ export default function App() {
   /**
    * Asks a question from Welcome: always starts a fresh chat, then goes to /chat.
    * @param {string} text The question.
+   * @param {string} [objectId] The museum object it's about (objects.json), shown with the question.
    */
-  function startChat(text) {
+  function startChat(text, objectId) {
     if (isTyping) return; // a late reply from an old chat would land in this one
     logQuestion(text);
     withPageTransition(() => {
-      setMessages([{ from: 'user', text, sentAt: Date.now() }]);
+      setMessages([{ from: 'user', text, ...(objectId && { object: objectId }), sentAt: Date.now() }]);
       setAnimateFrom(0);
       setIsTyping(true);
       navigate('/chat');
     });
+  }
+
+  /**
+   * Takes the last question back so it can be fixed: it and any reply after it leave the chat (a reply still coming is
+   * dropped), and its text goes back in the message box. Taking back the only question returns to Welcome.
+   */
+  function editLastQuestion() {
+    const lastQuestion = messages.findLastIndex((message) => message.from === 'user');
+    if (lastQuestion < 0) return;
+    const { text } = messages[lastQuestion];
+    if (debugOn) addLog('page', `Took back "${text}" to edit it`);
+    setMessages(messages.slice(0, lastQuestion));
+    setIsTyping(false); // the reply effect's cleanup drops the pending answer
+    setAnimateFrom(lastQuestion);
+    setDraft((before) => ({ text, version: before.version + 1 }));
   }
 
   /**
@@ -339,8 +466,12 @@ export default function App() {
   const debugRows = [
     ['AI if needed', aiInUse],
     ['Student mode', studentMode ? 'On' : 'Off'],
+    ['Debate mode', debateMode ? (aiAvailable ? 'On' : 'On, but no AI') : 'Off'],
+    ['Plain words', plainWords ? (aiAvailable ? 'On' : 'On, but no AI') : 'Off'],
     ['Messages in this chat', String(messages.length)],
     ['Waiting for a reply', isTyping ? 'Yes' : 'No'],
+    ['Read replies aloud', autoRead ? 'On' : 'Off'],
+    ['Pronunciation notes', showPronunciations ? 'On' : 'Off'],
   ];
 
   if (showSettings) {
@@ -354,10 +485,25 @@ export default function App() {
         onLowDetailChange={setLowDetail}
         readableFont={readableFont}
         onReadableFontChange={setReadableFont}
+        highContrast={highContrast}
+        onHighContrastChange={setHighContrast}
+        textSize={textSize}
+        onTextSizeChange={setTextSize}
         studentMode={studentMode}
         onStudentModeChange={setStudentMode}
+        debateMode={debateMode}
+        onDebateModeChange={setDebateMode}
+        plainWords={plainWords}
+        onPlainWordsChange={setPlainWords}
+        aiAvailable={aiAvailable}
+        moment={moment}
+        onMomentChange={setMoment}
+        autoRead={autoRead}
+        onAutoReadChange={setAutoRead}
         showTimestamps={showTimestamps}
         onShowTimestampsChange={setShowTimestamps}
+        showPronunciations={showPronunciations}
+        onShowPronunciationsChange={setShowPronunciations}
         aiModel={aiModel}
         onAiModelChange={changeAiModel}
         apiKey={apiKey}
@@ -379,7 +525,7 @@ export default function App() {
     );
   }
 
-  const welcomePage = <WelcomePage onAsk={startChat} onSettings={openSettings} studentMode={studentMode} />;
+  const welcomePage = <WelcomePage onAsk={startChat} onSettings={openSettings} studentMode={studentMode} draft={draft} />;
   // Nothing to show on the chat page without a chat, so it sends you to Welcome.
   const chatPage = hasChat ? (
     <ChatPage
@@ -387,10 +533,15 @@ export default function App() {
       isTyping={isTyping}
       animateFrom={animateFrom}
       onSend={ask}
+      onEdit={editLastQuestion}
+      draft={draft}
       onBack={startNewChat}
       onSettings={openSettings}
       studentMode={studentMode}
+      moment={aiAvailable ? moment : 'any'}
       showTimestamps={showTimestamps}
+      showPronunciations={showPronunciations}
+      autoRead={autoRead}
       debugMode={debugOn}
     />
   ) : (

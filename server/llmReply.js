@@ -60,6 +60,50 @@ const PLAY_RULES =
   'Student mode is off: be entertaining. Do not name ancient writers or cite sources, and return "sources" as an empty list. ' +
   'If the visitor swears, start with one short, proud rebuke of their language in character (never swear back), then answer them anyway.';
 
+/** Plain words (a Settings switch): every answer in words a child would follow, from the first time. */
+const PLAIN_RULES =
+  'PLAIN WORDS ARE ON: answer in short, plain words a nine-year-old would understand. Two or three short sentences, ' +
+  'no long words where a short one will do, and if a hard name is needed, say who they were. Stay in character.';
+
+/** Debate mode (a Settings switch): challenge the visitor's arguments instead of agreeing with them. */
+const DEBATE_RULES =
+  'DEBATE MODE IS ON: the visitor wants to be challenged. When they make a claim or an argument, test it: say what the evidence ' +
+  '(or your own campaigns) shows against it and ask them to defend it. Hold your position when you are right, even if they push back. ' +
+  'Concede plainly, and say what changed your mind, only when they show you are wrong. Never agree just to be agreeable. ' +
+  'Keep it to a few sentences and end with one pointed question back to them.';
+
+/**
+ * A moment in his life (Settings → Chat): who he is then, and that he can't know what came after.
+ * @param {string} moment The moment's description (client/src/moments.json `prompt`).
+ * @returns {string} The rule.
+ */
+function momentRules(moment) {
+  return `YOU ARE SPEAKING AT ONE MOMENT IN YOUR LIFE. ${moment} Speak from that moment: your age, mood and plans then. ` +
+    'Anything that happened later you do not know; talk about it only as a hope or fear, never as something that happened. ' +
+    'If the visitor asks about later events, say you cannot know them yet.';
+}
+
+/**
+ * Extra things the page can ask of a reply, on top of the mode's rules.
+ * @typedef {object} ReplyOptions
+ * @property {boolean} [plain] Plain words: answer in short, simple words a child would follow.
+ * @property {boolean} [debate] Debate mode: challenge the visitor's arguments.
+ * @property {string} [moment] A moment in his life to speak from (its description), instead of looking back on all of it.
+ */
+
+/**
+ * The extra rules for what the page asked of this reply.
+ * @param {ReplyOptions} options What was asked.
+ * @returns {string[]} Rules to add to the system prompt (none for an ordinary reply).
+ */
+function optionRules(options) {
+  const rules = [];
+  if (options.moment) rules.push(momentRules(options.moment));
+  if (options.debate) rules.push(DEBATE_RULES);
+  if (options.plain) rules.push(PLAIN_RULES);
+  return rules;
+}
+
 /** Shape the reply must come back in, so Student-mode citations, the portrait mood and whether the topic was recognised arrive separately from the text. */
 const REPLY_FORMAT = {
   type: 'json_schema',
@@ -99,14 +143,11 @@ function labelConversation(message, history) {
 /**
  * Everything the AI is told before the chat: the task, the persona, and the rules for the current mode. Same for every AI.
  * @param {boolean} learnerMode Student mode: sourced answers only, with citations.
+ * @param {ReplyOptions} [options={}] What the page asked of this reply (e.g. Plain words).
  * @returns {string} The system prompt.
  */
-function systemPrompt(learnerMode) {
-  return `${TASK_NOTE}
-
-${PERSONA}
-
-${learnerMode ? STUDENT_RULES : PLAY_RULES}`;
+function systemPrompt(learnerMode, options = {}) {
+  return [TASK_NOTE, PERSONA, learnerMode ? STUDENT_RULES : PLAY_RULES, ...optionRules(options)].join('\n\n');
 }
 
 /**
@@ -127,9 +168,10 @@ function transcript(message, history, lite = false) {
  * @param {object[]} [history=[]] Earlier messages, oldest first.
  * @param {boolean} [learnerMode=false] Student mode: sourced answers only, with citations.
  * @param {boolean} [lite=false] Lite mode: Claude Haiku and a shorter history, to use fewer tokens.
+ * @param {ReplyOptions} [options={}] What the page asked of this reply.
  * @returns {object} Parameters for client.beta.messages.create.
  */
-function buildRequest(message, history = [], learnerMode = false, lite = false) {
+function buildRequest(message, history = [], learnerMode = false, lite = false, options = {}) {
   return {
     model: modelFor('claude', lite),
     max_tokens: 4000,
@@ -138,7 +180,7 @@ function buildRequest(message, history = [], learnerMode = false, lite = false) 
     // If a safety check declines, the API retries on a fallback model inside the same call.
     // Claude Haiku has no server-side fallback, so Lite mode leaves it out (a refusal falls back on our side instead).
     ...(!lite && { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' }),
-    system: systemPrompt(learnerMode),
+    system: systemPrompt(learnerMode, options),
     messages: [{ role: 'user', content: transcript(message, history, lite) }],
   };
 }
@@ -149,14 +191,15 @@ function buildRequest(message, history = [], learnerMode = false, lite = false) 
  * @param {object[]} [history=[]] Earlier messages, oldest first.
  * @param {boolean} [learnerMode=false] Student mode: sourced answers only, with citations.
  * @param {boolean} [lite=false] Lite mode: the smaller model and a shorter history.
+ * @param {ReplyOptions} [options={}] What the page asked of this reply.
  * @returns {object} JSON body for POST https://api.openai.com/v1/responses.
  */
-function buildOpenAiRequest(message, history = [], learnerMode = false, lite = false) {
+function buildOpenAiRequest(message, history = [], learnerMode = false, lite = false, options = {}) {
   return {
     model: modelFor('chatgpt', lite),
     max_output_tokens: 4000,
     input: [
-      { role: 'system', content: systemPrompt(learnerMode) },
+      { role: 'system', content: systemPrompt(learnerMode, options) },
       { role: 'user', content: transcript(message, history, lite) },
     ],
     text: { format: { type: 'json_schema', name: 'alexander_reply', schema: REPLY_FORMAT.schema, strict: true } },
@@ -169,12 +212,13 @@ function buildOpenAiRequest(message, history = [], learnerMode = false, lite = f
  * @param {object[]} [history=[]] Earlier messages, oldest first.
  * @param {boolean} [learnerMode=false] Student mode: sourced answers only, with citations.
  * @param {boolean} [lite=false] Lite mode: a shorter history (the smaller model is picked in the URL, see getLlmReply).
+ * @param {ReplyOptions} [options={}] What the page asked of this reply.
  * @returns {object} JSON body for POST .../v1beta/models/<model>:generateContent.
  */
-function buildGeminiRequest(message, history = [], learnerMode = false, lite = false) {
+function buildGeminiRequest(message, history = [], learnerMode = false, lite = false, options = {}) {
   const { additionalProperties, ...schema } = REPLY_FORMAT.schema; // not every Gemini schema mode accepts it
   return {
-    systemInstruction: { parts: [{ text: systemPrompt(learnerMode) }] },
+    systemInstruction: { parts: [{ text: systemPrompt(learnerMode, options) }] },
     contents: [{ role: 'user', parts: [{ text: transcript(message, history, lite) }] }],
     generationConfig: { maxOutputTokens: 4000, responseMimeType: 'application/json', responseJsonSchema: schema },
   };
@@ -273,30 +317,32 @@ async function postJson(url, headers, body) {
  * @param {{ provider: keyof PROVIDERS, apiKey: string } | null} [visitorAi=null] The AI and key the visitor chose in Settings;
  *   without it, Claude with the server's own LLM_API_KEY.
  * @param {boolean} [lite=false] Lite mode: the AI's smaller, cheaper model and a shorter history, to use fewer tokens.
+ * @param {ReplyOptions} [options={}] What the page asked of this reply (e.g. Plain words).
  * @returns {Promise<{ reply: string, sources: string[], mood: 'composed' | 'thoughtful', recognisedTopic: boolean }>} See readReply.
  * @throws {Error} If there is no key, or the API fails, refuses, or sends back something unusable (`status` set for API errors).
  */
-async function getLlmReply(message, history = [], learnerMode = false, visitorAi = null, lite = false) {
+async function getLlmReply(message, history = [], learnerMode = false, visitorAi = null, lite = false, options = {}) {
   const provider = visitorAi ? visitorAi.provider : 'claude';
   const apiKey = visitorAi ? visitorAi.apiKey : process.env.LLM_API_KEY;
   if (!apiKey) throw new Error('No AI key');
   if (provider === 'chatgpt') {
-    const response = await postJson('https://api.openai.com/v1/responses', { Authorization: `Bearer ${apiKey}` }, buildOpenAiRequest(message, history, learnerMode, lite));
+    const response = await postJson('https://api.openai.com/v1/responses', { Authorization: `Bearer ${apiKey}` }, buildOpenAiRequest(message, history, learnerMode, lite, options));
     return readOpenAiReply(response, learnerMode);
   }
   if (provider === 'gemini') {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelFor('gemini', lite)}:generateContent`;
-    const response = await postJson(url, { 'x-goog-api-key': apiKey }, buildGeminiRequest(message, history, learnerMode, lite));
+    const response = await postJson(url, { 'x-goog-api-key': apiKey }, buildGeminiRequest(message, history, learnerMode, lite, options));
     return readGeminiReply(response, learnerMode);
   }
   // Short timeout and one retry, so the visitor isn't left waiting on the typing dots.
   const client = new Anthropic({ apiKey, timeout: TIMEOUT_MS, maxRetries: 1 });
-  const response = await client.beta.messages.create(buildRequest(message, history, learnerMode, lite));
+  const response = await client.beta.messages.create(buildRequest(message, history, learnerMode, lite, options));
   return readReply(response, learnerMode);
 }
 
 module.exports = {
   PROVIDERS,
+  systemPrompt,
   getLlmReply,
   buildRequest,
   buildOpenAiRequest,

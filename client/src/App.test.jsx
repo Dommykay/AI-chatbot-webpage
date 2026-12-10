@@ -3,7 +3,7 @@
  * The server is replaced by a stand-in getReply, so no backend is needed.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import TOPICS from './topics.json';
 import App from './App.jsx';
@@ -56,7 +56,7 @@ beforeEach(() => {
   getReply.mockReset();
   getReply.mockResolvedValue(reply());
   getSiteFeatures.mockReset();
-  getSiteFeatures.mockResolvedValue({ builtIn: [], debug: false });
+  getSiteFeatures.mockResolvedValue({ builtIn: [], serverAi: false, debug: false });
   getServerStatus.mockReset();
   getServerStatus.mockResolvedValue({ online: true, ms: 12, predictedReplies: true, serverAi: false, builtIn: ['gemini'], uptimeSeconds: 90 });
 });
@@ -82,6 +82,50 @@ describe('Welcome', () => {
     const [messages, studentMode] = getReply.mock.calls[0];
     expect(messages).toEqual([{ from: 'user', text: 'Who are you?', sentAt: expect.any(Number) }]);
     expect(studentMode).toBe(false);
+  });
+});
+
+describe('Phone keyboard', () => {
+  it('tapping Send while the keyboard covers the screen closes it before the page changes', async () => {
+    const listeners = new Set();
+    window.visualViewport = {
+      height: window.innerHeight - 300, // the keyboard
+      scale: 1,
+      addEventListener: (type, fn) => listeners.add(fn),
+      removeEventListener: (type, fn) => listeners.delete(fn),
+    };
+    document.startViewTransition = vi.fn((change) => change());
+    try {
+      openApp();
+      send('Hello'); // the button, not Enter: focus isn't in the box
+      expect(document.startViewTransition).not.toHaveBeenCalled();
+      window.visualViewport.height = window.innerHeight; // keyboard gone
+      listeners.forEach((fn) => fn());
+      await waitFor(() => expect(document.startViewTransition).toHaveBeenCalledTimes(1));
+      expect(listeners.size).toBe(0);
+    } finally {
+      delete window.visualViewport;
+      delete document.startViewTransition;
+    }
+  });
+
+  it('pressing Enter in the box on a touch screen closes the keyboard before the page changes', async () => {
+    const coarse = window.matchMedia;
+    window.matchMedia = vi.fn((query) => ({ ...coarse(query), matches: query === '(pointer: coarse)' }));
+    document.startViewTransition = vi.fn((change) => change());
+    try {
+      openApp();
+      const box = screen.getByRole('textbox', { name: 'Message' });
+      box.focus();
+      send('Hello');
+      expect(document.activeElement).not.toBe(box); // keyboard told to close
+      expect(document.startViewTransition).not.toHaveBeenCalled(); // and the page waits for it
+      await waitFor(() => expect(document.startViewTransition).toHaveBeenCalledTimes(1));
+      expect(await screen.findByText('Hello')).toBeTruthy();
+    } finally {
+      window.matchMedia = coarse;
+      delete document.startViewTransition;
+    }
   });
 });
 
@@ -134,6 +178,91 @@ describe('Chat', () => {
     await replyLanded();
   });
 
+  it('Edit takes the last question back into the box, dropping a reply still coming', async () => {
+    openApp();
+    send('Hello');
+    await replyLanded();
+    let answer;
+    getReply.mockReturnValue(new Promise((resolve) => (answer = resolve)));
+    send('Tell me aboot your hrose');
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    expect(screen.queryByText('Tell me aboot your hrose')).toBeNull();
+    expect(screen.getByRole('textbox', { name: 'Message' }).value).toBe('Tell me aboot your hrose');
+    expect(screen.getByRole('button', { name: 'Send message' }).disabled).toBe(false);
+    await act(async () => answer(reply({ text: 'Too late.' })));
+    expect(screen.queryByText('Too late.')).toBeNull();
+    // Only the newest question has Edit; taking back an answered one takes its reply too.
+    expect(screen.getAllByRole('button', { name: 'Edit' })).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    expect(screen.getByText(/The oracle called him/)).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: 'Message' }).value).toBe('Hello');
+  });
+
+  it('Read replies aloud reads each new reply as it arrives, not ones already shown', async () => {
+    const spoken = [];
+    window.SpeechSynthesisUtterance = function (words) {
+      this.text = words;
+    };
+    window.speechSynthesis = { speak: (u) => spoken.push(u.text), cancel: () => {} };
+    openApp();
+    send('Hello');
+    await replyLanded();
+    expect(spoken).toEqual([]); // off to start
+
+    flipSetting('Read replies aloud');
+    expect(spoken).toEqual([]); // back from Settings: the reply already shown isn't read again
+    getReply.mockResolvedValueOnce(reply({ text: 'I am **king**.' }));
+    send('Who are you?');
+    await replyLanded();
+    await waitFor(() => expect(spoken).toEqual(['I am king.']));
+    cleanup(); // while the fake voice is still there: leaving stops the reading
+    delete window.speechSynthesis;
+    delete window.SpeechSynthesisUtterance;
+  });
+
+  it('Plain words is sent with each question, says when it needs an AI, and is remembered; no Simpler button on replies', async () => {
+    openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('switch', { name: 'Plain words' }));
+    expect(screen.getByText(/Plain words needs an AI/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('API key'), { target: { value: 'sk-test' } });
+    expect(screen.queryByText(/Plain words needs an AI/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    send('Hello');
+    await replyLanded();
+    expect(getReply.mock.calls.at(-1)[5]).toMatchObject({ plain: true });
+    expect(sessionStorage.getItem('plainWords')).toBe('true');
+    expect(screen.queryByRole('button', { name: 'Simpler' })).toBeNull();
+  });
+
+  it('Debate mode is sent with each question, says when it needs an AI, and is remembered', async () => {
+    openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('switch', { name: 'Debate mode' }));
+    expect(screen.getByText(/Debate mode needs an AI/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('API key'), { target: { value: 'sk-test' } });
+    expect(screen.queryByText(/Debate mode needs an AI/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    send('Darius was the better king');
+    await replyLanded();
+    expect(getReply.mock.calls.at(-1)[5]).toEqual({ debate: true, plain: false, moment: 'any' });
+    expect(sessionStorage.getItem('debateMode')).toBe('true');
+  });
+
+  it('a moment in his life is sent with each question when an AI can answer, and named above the chat', async () => {
+    getSiteFeatures.mockResolvedValue({ builtIn: [], serverAi: true, debug: false });
+    openApp();
+    await waitFor(() => expect(getSiteFeatures).toHaveBeenCalled());
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: /Moment in his life/ }));
+    fireEvent.click(screen.getByRole('option', { name: 'The night before Gaugamela, 331 BC' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    send('Are you afraid?');
+    await replyLanded();
+    expect(getReply.mock.calls.at(-1)[5]).toEqual({ debate: false, plain: false, moment: 'gaugamela' });
+    expect(screen.getByText(/Speaking to Alexander at: The night before Gaugamela/)).toBeTruthy();
+  });
+
   it('back starts a new chat once the reply is in', async () => {
     openApp();
     send('Hello');
@@ -182,6 +311,18 @@ describe('Settings', () => {
     expect(document.querySelectorAll('time')).toHaveLength(2);
   });
 
+  it('pronunciation notes can be turned off and on again', async () => {
+    getReply.mockResolvedValue(reply({ text: 'Hephaestion was my dearest friend.' }));
+    openApp();
+    send('Who was your best friend?');
+    await replyLanded();
+    expect(screen.getByRole('list', { name: 'How to say the names' })).toBeTruthy();
+    flipSetting('Pronunciation notes');
+    expect(screen.queryByRole('list', { name: 'How to say the names' })).toBeNull();
+    flipSetting('Pronunciation notes');
+    expect(screen.getByRole('list', { name: 'How to say the names' })).toBeTruthy();
+  });
+
   it('the display switches change the page and are remembered for the tab', () => {
     openApp();
     flipSetting('Dark mode');
@@ -189,8 +330,21 @@ describe('Settings', () => {
     flipSetting('Reduce animations');
     flipSetting('Low detail');
     flipSetting('Reading-friendly font');
-    for (const name of ['reduce-motion', 'low-detail', 'readable-font']) expect(document.documentElement.classList.contains(name)).toBe(true);
-    for (const key of ['darkMode', 'reduceMotion', 'lowDetail', 'readableFont']) expect(sessionStorage.getItem(key)).toBe('true');
+    flipSetting('High contrast');
+    for (const name of ['reduce-motion', 'low-detail', 'readable-font', 'high-contrast']) expect(document.documentElement.classList.contains(name)).toBe(true);
+    for (const key of ['darkMode', 'reduceMotion', 'lowDetail', 'readableFont', 'highContrast']) expect(sessionStorage.getItem(key)).toBe('true');
+  });
+
+  it('Text size makes the page bigger and is remembered for the tab', () => {
+    openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: /Text size/ }));
+    fireEvent.click(screen.getByRole('option', { name: 'Larger' }));
+    expect(document.documentElement.classList.contains('text-larger')).toBe(true);
+    expect(sessionStorage.getItem('textSize')).toBe('larger');
+    fireEvent.click(screen.getByRole('button', { name: /Text size/ }));
+    fireEvent.click(screen.getByRole('option', { name: 'Normal' }));
+    expect(document.documentElement.className).not.toMatch(/text-large/);
   });
 
   it('starts from the device settings for dark mode and reduce motion', () => {
@@ -198,6 +352,7 @@ describe('Settings', () => {
     openApp();
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(document.documentElement.classList.contains('reduce-motion')).toBe(true);
+    expect(document.documentElement.classList.contains('high-contrast')).toBe(true);
   });
 
   it('AI model and API key: sent with each question, remembered for the tab, and a blank key sends neither', async () => {
@@ -333,7 +488,7 @@ describe('Settings', () => {
   it('groups the settings under titled sections', () => {
     openApp();
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    const groups = { Appearance: ['Dark mode', 'Low detail'], Accessibility: ['Reduce animations', 'Reading-friendly font'], Chat: ['Student mode', 'Show message times'], AI: ['Lite mode'] };
+    const groups = { Appearance: ['Dark mode', 'Low detail'], Accessibility: ['Reduce animations', 'Reading-friendly font', 'High contrast', 'Pronunciation notes'], Chat: ['Student mode', 'Plain words', 'Debate mode', 'Show message times'], AI: ['Lite mode'] };
     for (const [title, switches] of Object.entries(groups)) {
       const region = screen.getByRole('region', { name: title });
       expect(within(region).getAllByRole('switch').map((el) => el.closest('label').textContent)).toEqual(switches);

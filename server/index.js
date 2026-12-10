@@ -78,6 +78,15 @@ const BUILT_IN_AIS = Object.keys(SERVER_KEYS).filter((provider) => SERVER_KEYS[p
 /** How often one visitor may ask an AI on the site's key, so nobody can run through its quota. */
 const SITE_KEY_GAP_MS = 5000;
 /** What Alexander says when a visitor asks the site's AI again too soon. */
+/**
+ * What each ancient writer says about a disputed event, by predicted reply id (data/accounts.json), sent with that topic's
+ * Student mode reply so the page can show the accounts side by side.
+ */
+const ACCOUNTS = require('./data/accounts.json');
+
+/** Moments in Alexander's life the visitor can pick (Settings → Chat), shared with the page so the ids match. */
+const MOMENTS = require('../client/src/moments.json');
+
 const SITE_KEY_WAIT = "The site's key answers one question every 5 seconds. Wait a moment, then ask again.";
 /** When each visitor (by IP) last asked an AI on the site's key. In memory: resets when the server restarts. */
 const siteKeyLastUse = new Map();
@@ -153,7 +162,8 @@ try {
 }
 
 const app = express();
-const PORT = 3002;
+/** Port to listen on: 3002 (where Vite's dev proxy looks), unless PORT says otherwise (end-to-end tests, hosts). */
+const PORT = Number(process.env.PORT) || 3002;
 app.use(cors());
 app.use(express.json());
 /** A body that isn't valid JSON (or is too big) gets a short JSON error instead of Express's HTML page, which shows file paths. */
@@ -177,7 +187,7 @@ function loadJSON(filename) {
  * so Settings can offer them. Never the keys.
  */
 app.get('/api/ai', (req, res) => {
-  res.json({ builtIn: BUILT_IN_AIS, debug: DEBUG_ALLOWED });
+  res.json({ builtIn: BUILT_IN_AIS, serverAi: SERVER_HAS_AI_KEY, debug: DEBUG_ALLOWED });
 });
 
 /**
@@ -293,11 +303,14 @@ function findDialogueMatch(normalizedMessage, dialogue) {
 }
 /**
  * POST /api/chat: Alexander's reply to a message.
- * Body: `{ message, history?, device?, learnerMode?, ai?, aiLite?, scenario?, moment? }`; only `message` is required. `ai` is the
- * visitor's own `{ provider, apiKey }` from Settings (see readVisitorAi), `aiLite: true` asks for its smaller model; a key that AI turns down gets an explanation (`keyProblem: true`).
+ * Body: `{ message, history?, device?, learnerMode?, ai?, aiLite?, plain?, debate?, scenario?, moment? }`; only `message` is required. `ai` is the
+ * visitor's own `{ provider, apiKey }` from Settings (see readVisitorAi), `aiLite: true` asks for its smaller model; `plain: true` (Settings'
+ * Plain words) and `debate: true` (Debate mode) send everything to the AI, told to answer in simple words or to challenge the visitor, when there is one (otherwise the written replies answer as usual);
+ * `moment` (an id from client/src/moments.json) does the same, with the AI speaking from that point in his life; a key that AI turns down gets an explanation (`keyProblem: true`).
  * `debug: true` (the page's Debug mode, only on a server with the right DEBUG_KEY in .env) adds `debug: { origin, detail, steps, serverMs }`: where the reply came from and what was tried first.
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
  * from the matching dialogue node, a predicted reply or the fallback.
+ * In Student mode a disputed predicted topic adds `accounts: { event, accounts: [{ source, says }] }` (data/accounts.json).
  * Text may contain **bold** and *italic*; a predicted reply may add `embed` (`{ kind: 'audio' | 'video', src, title, credit, page }` or `{ kind: 'spotify', id, title }`, never with learnerMode). 400 if the message is empty, 500 if the data can't be read.
  */
 app.post('/api/chat', async (req, res) => {
@@ -334,6 +347,16 @@ app.post('/api/chat', async (req, res) => {
     // Settings' Lite mode: a smaller, cheaper model. Always on with the site's key, to keep its cost down.
     const aiLite = req.body.aiLite === true || Boolean(visitorAi?.builtIn);
     const aiOn = Boolean(getLlmReply) && (SERVER_HAS_AI_KEY || Boolean(visitorAi));
+    // What the page asked of this reply (llmReply.js ReplyOptions); these need the AI, so the written replies are skipped.
+    const plain = req.body.plain === true;
+    const debate = req.body.debate === true;
+    // A moment in his life: only an id from moments.json counts, so the page can't put its own words in the AI's instructions.
+    const momentPrompt = MOMENTS.find((entry) => entry.id === moment)?.prompt || '';
+    const aiOptions = { ...(plain && { plain }), ...(debate && { debate }), ...(momentPrompt && { moment: momentPrompt }) };
+    // Plain words, Debate mode and a moment need the AI (written replies are fixed, can't argue, and speak as the older
+    // Alexander), so they skip the written replies when there is one; without, those answer as usual.
+    const onlyAi = (plain || debate || Boolean(momentPrompt)) && aiOn;
+    const aiOnlyBecause = [plain && 'Plain words', debate && 'Debate mode', momentPrompt && 'A moment in his life'].filter(Boolean).join(', ');
   if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Please enter a message before sending.' });
     }
@@ -352,9 +375,11 @@ app.post('/api/chat', async (req, res) => {
     const sources = loadJSON('sources.json');
     const timestamp = new Date().toISOString();
 
-    const matchedNode = onlySwearing ? null : findDialogueMatch(cleanedMessage, dialogue);
+    if (onlyAi) note(`${aiOnlyBecause}: straight to the AI`);
+
+    const matchedNode = onlySwearing || onlyAi ? null : findDialogueMatch(cleanedMessage, dialogue);
     note(swore ? `Swearing found${learnerMode ? ' (ignored in Student mode)' : ', so Alexander scolds'}` : 'No swearing');
-    note(matchedNode ? 'dialogue.json: matched' : 'dialogue.json: no match');
+    if (!onlyAi) note(matchedNode ? 'dialogue.json: matched' : 'dialogue.json: no match');
 
     if (matchedNode) {
       const baseText = Array.isArray(matchedNode.messages)
@@ -384,7 +409,7 @@ app.post('/api/chat', async (req, res) => {
     }
     // ---- Predicted replies: only used when dialogue.json had no match ----
     let predicted = null;
-    if (USE_PREDICTED_REPLIES && getPredictedReply && !onlySwearing) {
+    if (USE_PREDICTED_REPLIES && getPredictedReply && !onlySwearing && !onlyAi) {
       try {
         predicted = getPredictedReply(matchMessage, matchHistory, learnerMode); // learnerMode = the Student mode switch
       } catch (err) {
@@ -392,7 +417,8 @@ app.post('/api/chat', async (req, res) => {
         note(`Predicted replies failed: ${err.message}`);
       }
     }
-    if (!USE_PREDICTED_REPLIES) note('Predicted replies: switched off');
+    if (onlyAi) note('Written replies skipped');
+    else if (!USE_PREDICTED_REPLIES) note('Predicted replies: switched off');
     else note(predicted ? `Predicted replies: matched "${predicted.id}"` : 'Predicted replies: no match');
     // A stand-in like "that's all I'll say on that" gives way to the AI when it's on, since the AI can say more.
     if (predicted && predicted.preferAi && aiOn) {
@@ -412,6 +438,8 @@ app.post('/api/chat', async (req, res) => {
         sources: (predicted.sources || []).map((title) => ({ title })), // same { title } shape as sources.json
         embed: learnerMode ? null : predicted.embed || null, // media is for fun, so Student mode never gets it
         offerTopics: Boolean(predicted.offerTopics), // e.g. after "I see": the page adds random topic buttons
+        // Student mode, on a disputed topic: each ancient writer's version, for the side-by-side panel.
+        ...(learnerMode && ACCOUNTS[predicted.id] && { accounts: ACCOUNTS[predicted.id] }),
         suggestedReplies: predicted.followUps,
         context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
       }, 'predicted', predicted.id);
@@ -433,7 +461,7 @@ app.post('/api/chat', async (req, res) => {
       if (visitorAi?.builtIn && siteKeyTooSoon(req.ip)) notice = SITE_KEY_WAIT;
       else try {
         const aiStarted = Date.now();
-        const ai = await getLlmReply(message, history, learnerMode, visitorAi, aiLite);
+        const ai = await getLlmReply(message, history, learnerMode, visitorAi, aiLite, aiOptions);
         note(`AI answered in ${Date.now() - aiStarted} ms${ai.recognisedTopic ? '' : " (didn't recognise the topic)"}`);
         return reply({
           messages: buildBubbles(ai.reply, device),
