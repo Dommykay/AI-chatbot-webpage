@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import TempleLayout from './TempleLayout.jsx';
 import ObjectCard from './ObjectCard.jsx';
@@ -80,6 +80,25 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false, dr
     const to = swapAreaRef.current.offsetHeight;
     swapAreaRef.current.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 350, easing: 'ease' });
   }, [swapKey]);
+
+  /**
+   * Number keys send the numbered starter question (1, 2, 3…), as long as the visitor isn't typing somewhere and the
+   * questions are showing (not a museum object).
+   * @param {KeyboardEvent} event
+   */
+  const askByNumber = useEffectEvent((event) => {
+    if (chosenObject || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+    const question = SUGGESTIONS[Number(event.key) - 1];
+    if (!/^[1-9]$/.test(event.key) || !question) return;
+    event.preventDefault();
+    onAsk(question);
+  });
+
+  useEffect(() => {
+    document.addEventListener('keydown', askByNumber);
+    return () => document.removeEventListener('keydown', askByNumber);
+  }, []);
 
   // Leaving Welcome mid-fade: drop the swap.
   useEffect(() => () => clearTimeout(swapTimer.current), []);

@@ -37,6 +37,23 @@ describe('WelcomePage', () => {
     expect(onAsk).toHaveBeenCalledWith(coin.question, 'coin');
   });
 
+  it('number keys send the numbered starter questions, but not while typing or with an object showing', () => {
+    const onAsk = openWelcome();
+    const questions = [...document.querySelectorAll('.welcome__suggestions .suggestion-button')].map((b) => b.textContent.slice(1));
+    fireEvent.keyDown(screen.getByRole('textbox', { name: 'Message' }), { key: '2' });
+    expect(onAsk).not.toHaveBeenCalled(); // a 2 typed into a question
+    fireEvent.keyDown(document.body, { key: '2' });
+    expect(onAsk).toHaveBeenCalledWith(questions[1]);
+    fireEvent.keyDown(document.body, { key: '9' });
+    expect(onAsk).toHaveBeenCalledTimes(1); // no ninth question
+  });
+
+  it('number keys do nothing while a museum object is showing', () => {
+    const onAsk = openWelcome('/?object=coin');
+    fireEvent.keyDown(document.body, { key: '1' });
+    expect(onAsk).not.toHaveBeenCalled();
+  });
+
   it('objects can be picked from the list (fading in), and an unknown object shows the usual questions', async () => {
     openWelcome('/?object=nonsense');
     expect(screen.queryByRole('button', { name: /Ask about this/ })).toBeNull();
