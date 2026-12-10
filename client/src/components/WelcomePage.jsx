@@ -66,6 +66,21 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false, dr
   const swapTimer = useRef(null);
   const swapClass = swapping ? 'welcome__swap welcome__swap--out' : 'welcome__swap';
 
+  // The area holding the questions or an object, and its height just before they swap, to glide from. Never shown.
+  const swapAreaRef = useRef(null);
+  const swapFromHeight = useRef(null);
+  const swapKey = chosenObject ? chosenObject.id : 'questions';
+
+  // The questions and an object aren't the same height: glide the area to the new one's height (the page around it
+  // moves with it, like the panels below), instead of snapping.
+  useLayoutEffect(() => {
+    const from = swapFromHeight.current;
+    swapFromHeight.current = null;
+    if (from === null || reduceMotion()) return;
+    const to = swapAreaRef.current.offsetHeight;
+    swapAreaRef.current.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 350, easing: 'ease' });
+  }, [swapKey]);
+
   // Leaving Welcome mid-fade: drop the swap.
   useEffect(() => () => clearTimeout(swapTimer.current), []);
   const bioOpen = openPanel === 'bio';
@@ -109,6 +124,7 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false, dr
     }
     setSwapping(true);
     swapTimer.current = setTimeout(() => {
+      swapFromHeight.current = swapAreaRef.current?.offsetHeight ?? null;
       setSearchParams(params);
       setSwapping(false);
     }, SWAP_FADE_MS);
@@ -130,27 +146,29 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false, dr
 
         <MessageInput key={draft.version} onSend={onAsk} initialText={draft.text} />
 
-        {chosenObject ? (
-          <div key={chosenObject.id} className={`welcome__object ${swapClass}`}>
-            <ObjectCard object={chosenObject} />
-            <div className="welcome__object-actions">
-              <SuggestionButton number="?" onClick={askAboutObject}>
-                Ask about this: {chosenObject.question}
-              </SuggestionButton>
-              <button type="button" className="reply-actions__button" onClick={clearObject}>
-                Back to questions
-              </button>
+        <div className="welcome__swap-area" ref={swapAreaRef}>
+          {chosenObject ? (
+            <div key={chosenObject.id} className={`welcome__object ${swapClass}`}>
+              <ObjectCard object={chosenObject} />
+              <div className="welcome__object-actions">
+                <SuggestionButton number="?" onClick={askAboutObject}>
+                  Ask about this: {chosenObject.question}
+                </SuggestionButton>
+                <button type="button" className="reply-actions__button" onClick={clearObject}>
+                  Back to questions
+                </button>
+              </div>
             </div>
-          </div>
-        ) : (
-          <div key="questions" className={`welcome__suggestions ${swapClass}`}>
-            {SUGGESTIONS.map((question, i) => (
-              <SuggestionButton key={question} number={i + 1} onClick={() => onAsk(question)}>
-                {question}
-              </SuggestionButton>
-            ))}
-          </div>
-        )}
+          ) : (
+            <div key="questions" className={`welcome__suggestions ${swapClass}`}>
+              {SUGGESTIONS.map((question, i) => (
+                <SuggestionButton key={question} number={i + 1} onClick={() => onAsk(question)}>
+                  {question}
+                </SuggestionButton>
+              ))}
+            </div>
+          )}
+        </div>
 
         <div className="welcome__more">
           <button

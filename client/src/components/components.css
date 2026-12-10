@@ -982,6 +982,15 @@
   }
 }
 
+/* Holds the questions or an object; its height glides between them (WelcomePage). Clipped while it does, with room
+   for focus rings. */
+.welcome__swap-area {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+
 /* Swapping the questions for an object (or one object for another): the old fades out, then the new fades in */
 .welcome__swap {
   animation: fade-in 0.25s ease;
