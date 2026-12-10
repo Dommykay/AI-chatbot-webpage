@@ -30,4 +30,27 @@ describe('ReplyActions', () => {
     act(() => vi.advanceTimersByTime(2000));
     expect(screen.getByRole('button', { name: 'Copy' })).toBeTruthy();
   });
+
+  it('reads the reply aloud without its marks, and stops when pressed again', () => {
+    const spoken = [];
+    window.SpeechSynthesisUtterance = function (words) {
+      this.text = words;
+    };
+    window.speechSynthesis = {
+      speak: (u) => spoken.push(u),
+      cancel: () => spoken.forEach((u) => u.onend?.()),
+    };
+    render(<ReplyActions text="I am **king**." />);
+    fireEvent.click(screen.getByRole('button', { name: 'Listen' }));
+    expect(spoken[0].text).toBe('I am king.');
+    fireEvent.click(screen.getByRole('button', { name: 'Stop' }));
+    expect(screen.getByRole('button', { name: 'Listen' })).toBeTruthy();
+    delete window.speechSynthesis;
+    delete window.SpeechSynthesisUtterance;
+  });
+
+  it('offers no Listen button where the browser cannot speak', () => {
+    render(<ReplyActions text="Hi." />);
+    expect(screen.queryByRole('button', { name: 'Listen' })).toBeNull();
+  });
 });
