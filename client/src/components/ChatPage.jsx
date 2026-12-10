@@ -10,6 +10,7 @@ import { plainText } from './plainText.js';
 import { firstMentions } from '../pronunciations.js';
 import MOMENTS from '../moments.json';
 import { pickTopics } from '../suggestTopics.js';
+import { findObject } from '../museumObjects.js';
 import SuggestionButton from './SuggestionButton.jsx';
 import './components.css';
 
@@ -88,6 +89,7 @@ export default function ChatPage({
     editable: i === lastQuestion && Boolean(onEdit),
     simplifiable: i === lastReply && Boolean(onSimpler),
     names: names[i] || [],
+    museumObject: findObject(message.object),
     still: i < animateFrom,
     sources: studentMode ? message.sources : [],
     factStatus: studentMode && message.understood !== false ? message.factStatus : undefined,
@@ -160,6 +162,7 @@ export default function ChatPage({
                 factStatus={bubble.factStatus}
                 accounts={bubble.accounts}
                 names={bubble.names}
+                museumObject={bubble.museumObject}
                 embed={bubble.embed}
                 topics={bubble.topics}
                 sentAt={bubble.sentAt}

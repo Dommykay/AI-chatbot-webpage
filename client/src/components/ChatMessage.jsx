@@ -5,6 +5,7 @@ import ChatEmbed from './ChatEmbed.jsx';
 import SuggestionButton from './SuggestionButton.jsx';
 import ReplyActions from './ReplyActions.jsx';
 import AccountsPanel from './AccountsPanel.jsx';
+import ObjectCard from './ObjectCard.jsx';
 import './components.css';
 
 /**
@@ -29,6 +30,7 @@ const FACT_LABELS = {
  * @param {import('../chatApi.js').FactStatus} [props.factStatus] How well the sources back a reply (Student mode), shown as a label.
  * @param {import('../chatApi.js').Accounts} [props.accounts] Each ancient writer's version of a disputed event (Student mode),
  *   offered side by side.
+ * @param {import('../museumObjects.js').MuseumObject} [props.museumObject] The museum object a question was asked about, pictured with it.
  * @param {import('../pronunciations.js').Pronunciation[]} [props.names=[]] Hard names first used here, with how to say them.
  * @param {import('../chatApi.js').Embed | null} [props.embed=null] Audio or video shown under a bot reply.
  * @param {string[]} [props.topics=[]] Topic questions offered as buttons inside a bot reply.
@@ -52,6 +54,7 @@ export default function ChatMessage({
   sources = [],
   factStatus,
   accounts,
+  museumObject,
   names = [],
   embed = null,
   topics = [],
@@ -129,6 +132,7 @@ export default function ChatMessage({
   return (
     <div ref={ref} className={className} style={partStyle}>
       {showAuthor && <span className="chat-message__author">{author}</span>}
+      {museumObject && <ObjectCard object={museumObject} compact />}
       <p>{body}</p>
       {hasNames && (
         <ul className="chat-message__names" aria-label="How to say the names">

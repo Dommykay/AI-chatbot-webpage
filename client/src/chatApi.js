@@ -11,6 +11,7 @@
  * @property {boolean} [understood] False on a bot reply that didn't understand the question (the server's fallback).
  * @property {string[]} [topics] Topic questions offered as buttons inside a bot reply, after several misses in a row.
  * @property {number} [sentAt] When it was sent (ms since 1970), shown under the bubble. Missing on chats saved before timestamps.
+ * @property {string} [object] On a question asked from a museum object: its id (objects.json), shown with the question.
  * @property {boolean} [simpler] On a question sent by the Simpler button: asks for the last reply again in plain words.
  * @property {string} [origin] Where a bot reply came from (e.g. "predicted · bucephalus"), only recorded in Debug mode.
  */

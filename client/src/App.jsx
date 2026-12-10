@@ -323,12 +323,13 @@ export default function App() {
   /**
    * Asks a question from Welcome: always starts a fresh chat, then goes to /chat.
    * @param {string} text The question.
+   * @param {string} [objectId] The museum object it's about (objects.json), shown with the question.
    */
-  function startChat(text) {
+  function startChat(text, objectId) {
     if (isTyping) return; // a late reply from an old chat would land in this one
     logQuestion(text);
     withPageTransition(() => {
-      setMessages([{ from: 'user', text, sentAt: Date.now() }]);
+      setMessages([{ from: 'user', text, ...(objectId && { object: objectId }), sentAt: Date.now() }]);
       setAnimateFrom(0);
       setIsTyping(true);
       navigate('/chat');

@@ -436,3 +436,14 @@ test('Student mode: a disputed topic comes with each ancient account, and playfu
   const playful = await chat({ message: 'Did you really cut the Gordian knot?' });
   assert.ok(!('accounts' in playful.data));
 });
+
+test("every museum object's question gets a written answer in both modes", async () => {
+  for (const object of require('../../client/src/objects.json')) {
+    assert.match(object.image, /^https:\/\/upload\.wikimedia\.org\//, `${object.id} picture comes from Wikimedia`);
+    assert.ok(object.credit && object.page, `${object.id} keeps its licence credit`);
+    for (const learnerMode of [false, true]) {
+      const { data } = await chat({ message: object.question, learnerMode, debug: true });
+      assert.strictEqual(data.debug.origin, 'predicted', `${object.id} (${learnerMode ? 'Student' : 'playful'})`);
+    }
+  }
+});
