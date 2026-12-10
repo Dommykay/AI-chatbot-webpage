@@ -171,6 +171,20 @@ describe('Chat', () => {
     expect(screen.getAllByRole('button', { name: 'Simpler' })).toHaveLength(1); // only on the newest reply
   });
 
+  it('Debate mode is sent with each question, says when it needs an AI, and is remembered', async () => {
+    openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('switch', { name: 'Debate mode' }));
+    expect(screen.getByText(/Debate mode needs an AI/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('API key'), { target: { value: 'sk-test' } });
+    expect(screen.queryByText(/Debate mode needs an AI/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    send('Darius was the better king');
+    await replyLanded();
+    expect(getReply.mock.calls.at(-1)[5]).toEqual({ debate: true });
+    expect(sessionStorage.getItem('debateMode')).toBe('true');
+  });
+
   it('back starts a new chat once the reply is in', async () => {
     openApp();
     send('Hello');
@@ -384,7 +398,7 @@ describe('Settings', () => {
   it('groups the settings under titled sections', () => {
     openApp();
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    const groups = { Appearance: ['Dark mode', 'Low detail'], Accessibility: ['Reduce animations', 'Reading-friendly font', 'High contrast'], Chat: ['Student mode', 'Show message times'], AI: ['Lite mode'] };
+    const groups = { Appearance: ['Dark mode', 'Low detail'], Accessibility: ['Reduce animations', 'Reading-friendly font', 'High contrast'], Chat: ['Student mode', 'Debate mode', 'Show message times'], AI: ['Lite mode'] };
     for (const [title, switches] of Object.entries(groups)) {
       const region = screen.getByRole('region', { name: title });
       expect(within(region).getAllByRole('switch').map((el) => el.closest('label').textContent)).toEqual(switches);

@@ -106,12 +106,13 @@ export function deviceType() {
  *   the visitor's own key, or `builtIn: true` for the site's key for it; null lets the server use its own AI.
  * @param {boolean} [lite=false] Lite mode: ask for the AI's smaller, cheaper model (sent as `aiLite`).
  * @param {boolean} [debug=false] Debug mode: ask the server where the reply came from, and time it.
+ * @param {{ debate?: boolean }} [play={}] How Alexander should talk: `debate` (Debate mode) has him challenge the visitor.
  * @returns {Promise<{ text: string, parts?: string[], sources: string[], factStatus?: FactStatus, embed: Embed | null, understood: boolean, offerTopics: boolean, debug?: ReplyDebug }>}
  *   The reply text (and its bubbles, when the server split it), its citations and how well the sources back it (Student mode only), any media, whether the question was understood (false for the
  *   server's fallback or when the AI didn't recognise the topic), whether the reply asks for topic buttons (e.g. after "I see"),
  *   and in Debug mode where it came from.
  */
-export async function getReply(messages, studentMode = false, ai = null, lite = false, debug = false) {
+export async function getReply(messages, studentMode = false, ai = null, lite = false, debug = false, play = {}) {
   const started = performance.now();
   const history = messages.slice(0, -1);
   const question = messages[messages.length - 1];
@@ -122,7 +123,7 @@ export async function getReply(messages, studentMode = false, ai = null, lite = 
     const [res] = await Promise.all([fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, history, device: deviceType(), learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }), ...(question.simpler && { simpler: true }), ...(debug && { debug: true }) }),
+      body: JSON.stringify({ message, history, device: deviceType(), learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }), ...(question.simpler && { simpler: true }), ...(play.debate && { debate: true }), ...(debug && { debug: true }) }),
     }), minDelay]);
     const data = await res.json();
     /** Where the reply came from, plus timing and status (Debug mode only). */

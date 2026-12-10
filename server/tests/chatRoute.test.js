@@ -193,6 +193,12 @@ test('Simpler goes straight to the AI, even for a question a written reply would
   assert.strictEqual(aiCalls.length, 0); // without it, the written reply answers as usual
 });
 
+test('Debate mode sends even a known question to the AI, told to argue', async () => {
+  const { data } = await chat({ message: 'Tell me about your horse', debate: true, debug: true });
+  assert.deepStrictEqual(aiCalls[0][5], { simpler: false, debate: true });
+  assert.ok(data.debug.steps.includes('Debate mode: straight to the AI'));
+});
+
 test("the site's own keys: listed by name only, and used when the visitor picks one", async () => {
   const res = await fetch(`${base}/api/ai`);
   const text = await res.text();

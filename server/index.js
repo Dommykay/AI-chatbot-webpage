@@ -296,9 +296,10 @@ function findDialogueMatch(normalizedMessage, dialogue) {
 }
 /**
  * POST /api/chat: Alexander's reply to a message.
- * Body: `{ message, history?, device?, learnerMode?, ai?, aiLite?, simpler?, scenario?, moment? }`; only `message` is required. `ai` is the
+ * Body: `{ message, history?, device?, learnerMode?, ai?, aiLite?, simpler?, debate?, scenario?, moment? }`; only `message` is required. `ai` is the
  * visitor's own `{ provider, apiKey }` from Settings (see readVisitorAi), `aiLite: true` asks for its smaller model; `simpler: true` (the
- * page's Simpler button) skips the written replies and asks the AI to repeat its last reply in plain words; a key that AI turns down gets an explanation (`keyProblem: true`).
+ * page's Simpler button) skips the written replies and asks the AI to repeat its last reply in plain words; `debate: true` (Debate
+ * mode) sends everything to the AI, told to challenge the visitor, when there is one (otherwise the written replies answer as usual); a key that AI turns down gets an explanation (`keyProblem: true`).
  * `debug: true` (the page's Debug mode, only on a server with the right DEBUG_KEY in .env) adds `debug: { origin, detail, steps, serverMs }`: where the reply came from and what was tried first.
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
  * from the matching dialogue node, a predicted reply or the fallback.
@@ -340,8 +341,10 @@ app.post('/api/chat', async (req, res) => {
     const aiOn = Boolean(getLlmReply) && (SERVER_HAS_AI_KEY || Boolean(visitorAi));
     // What the page asked of this reply (llmReply.js ReplyOptions); these need the AI, so the written replies are skipped.
     const simpler = req.body.simpler === true;
-    const aiOptions = { simpler };
-    const onlyAi = simpler;
+    const debate = req.body.debate === true;
+    const aiOptions = { simpler, ...(debate && { debate }) };
+    // Debate mode needs the AI to argue, so it skips the written replies when there is one; without, they answer as usual.
+    const onlyAi = simpler || (debate && aiOn);
   if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Please enter a message before sending.' });
     }
@@ -360,7 +363,7 @@ app.post('/api/chat', async (req, res) => {
     const sources = loadJSON('sources.json');
     const timestamp = new Date().toISOString();
 
-    if (onlyAi && !aiOn) {
+    if (simpler && !aiOn) {
       note('Simpler asked, but no AI is available');
       return reply({
         messages: buildBubbles(SIMPLER_NEEDS_AI, device),
@@ -377,11 +380,12 @@ app.post('/api/chat', async (req, res) => {
         context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
       }, 'notice', 'simpler needs the AI');
     }
-    if (onlyAi) note('Simpler: straight to the AI');
+    if (simpler && aiOn) note('Simpler: straight to the AI');
+    else if (onlyAi) note('Debate mode: straight to the AI');
 
     const matchedNode = onlySwearing || onlyAi ? null : findDialogueMatch(cleanedMessage, dialogue);
     note(swore ? `Swearing found${learnerMode ? ' (ignored in Student mode)' : ', so Alexander scolds'}` : 'No swearing');
-    note(matchedNode ? 'dialogue.json: matched' : 'dialogue.json: no match');
+    if (!onlyAi) note(matchedNode ? 'dialogue.json: matched' : 'dialogue.json: no match');
 
     if (matchedNode) {
       const baseText = Array.isArray(matchedNode.messages)
@@ -419,7 +423,8 @@ app.post('/api/chat', async (req, res) => {
         note(`Predicted replies failed: ${err.message}`);
       }
     }
-    if (!USE_PREDICTED_REPLIES) note('Predicted replies: switched off');
+    if (onlyAi) note('Written replies skipped');
+    else if (!USE_PREDICTED_REPLIES) note('Predicted replies: switched off');
     else note(predicted ? `Predicted replies: matched "${predicted.id}"` : 'Predicted replies: no match');
     // A stand-in like "that's all I'll say on that" gives way to the AI when it's on, since the AI can say more.
     if (predicted && predicted.preferAi && aiOn) {

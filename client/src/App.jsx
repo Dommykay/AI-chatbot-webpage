@@ -14,6 +14,7 @@ const MOTION_KEY = 'reduceMotion';
 const DARK_KEY = 'darkMode';
 const LOW_DETAIL_KEY = 'lowDetail';
 const STUDENT_KEY = 'studentMode';
+const DEBATE_KEY = 'debateMode';
 const READABLE_FONT_KEY = 'readableFont';
 const TEXT_SIZE_KEY = 'textSize';
 const HIGH_CONTRAST_KEY = 'highContrast';
@@ -84,6 +85,8 @@ export default function App() {
   const [lowDetail, setLowDetail] = useState(() => loadSetting(LOW_DETAIL_KEY));
   // Off to start; replies then stick to what the ancient sources record, with citations.
   const [studentMode, setStudentMode] = useState(() => loadSetting(STUDENT_KEY));
+  // Off to start; with an AI, Alexander challenges the visitor's arguments instead of agreeing.
+  const [debateMode, setDebateMode] = useState(() => loadSetting(DEBATE_KEY));
   // Off to start; the class swaps the decorative fonts for one that is easier to read (e.g. for dyslexia or low vision).
   const [readableFont, setReadableFont] = useState(() => loadSetting(READABLE_FONT_KEY));
   // Starts from the device's "more contrast" setting; the class swaps in stronger colours (theme.css).
@@ -133,7 +136,7 @@ export default function App() {
       : `Server's own Claude, if it has a key${aiLite ? ', lite' : ''}`;
   // Every setting, as text, so one effect can log whichever changed. The key itself is never logged.
   const settingsText = JSON.stringify({
-    darkMode, lowDetail, reduceMotion, readableFont, highContrast, textSize, studentMode, showTimestamps,
+    darkMode, lowDetail, reduceMotion, readableFont, highContrast, textSize, studentMode, debateMode, showTimestamps,
     aiModel, apiKey: apiKey ? 'set' : 'empty', aiLite, useSiteKey,
   });
 
@@ -176,6 +179,10 @@ export default function App() {
   useEffect(() => {
     sessionStorage.setItem(STUDENT_KEY, studentMode);
   }, [studentMode]);
+
+  useEffect(() => {
+    sessionStorage.setItem(DEBATE_KEY, debateMode);
+  }, [debateMode]);
 
   useEffect(() => {
     sessionStorage.setItem(TIMESTAMPS_KEY, showTimestamps);
@@ -253,7 +260,7 @@ export default function App() {
     const ownAi = ownKey ? { provider: aiModel, apiKey: ownKey } : null;
     const ai = siteKeyOn ? { provider: aiModel, builtIn: true } : ownAi;
     // The site's key always uses Lite mode, to keep its cost down.
-    getReply(messages, studentMode, ai, aiLite || siteKeyOn, debugOn).then((reply) => {
+    getReply(messages, studentMode, ai, aiLite || siteKeyOn, debugOn, { debate: debateMode }).then((reply) => {
       if (cancelled) return;
       const { offerTopics: replyAsksForTopics, debug, ...botReply } = reply;
       // Debug mode: where the reply came from goes in the log and under the bubble.
@@ -276,7 +283,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [isTyping, messages, studentMode, aiModel, apiKey, aiLite, useSiteKey, builtInAis, debugOn, addLog]);
+  }, [isTyping, messages, studentMode, debateMode, aiModel, apiKey, aiLite, useSiteKey, builtInAis, debugOn, addLog]);
 
   /**
    * Debug mode: logs a question as it is sent, with the mode and the AI that answers if no written reply fits.
@@ -389,6 +396,7 @@ export default function App() {
   const debugRows = [
     ['AI if needed', aiInUse],
     ['Student mode', studentMode ? 'On' : 'Off'],
+    ['Debate mode', debateMode ? (aiAvailable ? 'On' : 'On, but no AI') : 'Off'],
     ['Messages in this chat', String(messages.length)],
     ['Waiting for a reply', isTyping ? 'Yes' : 'No'],
   ];
@@ -410,6 +418,9 @@ export default function App() {
         onTextSizeChange={setTextSize}
         studentMode={studentMode}
         onStudentModeChange={setStudentMode}
+        debateMode={debateMode}
+        onDebateModeChange={setDebateMode}
+        aiAvailable={aiAvailable}
         showTimestamps={showTimestamps}
         onShowTimestampsChange={setShowTimestamps}
         aiModel={aiModel}

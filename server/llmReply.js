@@ -66,10 +66,18 @@ const SIMPLER_RULES =
   'Two or three short sentences. Keep the same facts and add nothing new; if a hard name is needed, say who they were. ' +
   'Stay in character, and set "recognisedTopic" to true.';
 
+/** Debate mode (a Settings switch): challenge the visitor's arguments instead of agreeing with them. */
+const DEBATE_RULES =
+  'DEBATE MODE IS ON: the visitor wants to be challenged. When they make a claim or an argument, test it: say what the evidence ' +
+  '(or your own campaigns) shows against it and ask them to defend it. Hold your position when you are right, even if they push back. ' +
+  'Concede plainly, and say what changed your mind, only when they show you are wrong. Never agree just to be agreeable. ' +
+  'Keep it to a few sentences and end with one pointed question back to them.';
+
 /**
  * Extra things the page can ask of a reply, on top of the mode's rules.
  * @typedef {object} ReplyOptions
  * @property {boolean} [simpler] The "Simpler" button: repeat the last reply in plain, short words.
+ * @property {boolean} [debate] Debate mode: challenge the visitor's arguments.
  */
 
 /**
@@ -79,6 +87,7 @@ const SIMPLER_RULES =
  */
 function optionRules(options) {
   const rules = [];
+  if (options.debate) rules.push(DEBATE_RULES);
   if (options.simpler) rules.push(SIMPLER_RULES);
   return rules;
 }

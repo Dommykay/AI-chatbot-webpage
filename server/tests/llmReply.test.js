@@ -208,3 +208,9 @@ test('Lite mode picks the smaller Gemini model in the URL', async () => {
   }
   assert.match(urls[0], new RegExp(`/models/${PROVIDERS.gemini.liteModel}:generateContent$`));
 });
+
+test('Debate mode tells every AI to challenge the visitor, and only when on', () => {
+  assert.ok(!buildRequest('hi').system.includes('DEBATE MODE'));
+  assert.ok(buildRequest('hi', [], false, false, { debate: true }).system.includes('DEBATE MODE IS ON'));
+  assert.ok(buildGeminiRequest('hi', [], true, false, { debate: true }).systemInstruction.parts[0].text.includes('DEBATE MODE IS ON'));
+});

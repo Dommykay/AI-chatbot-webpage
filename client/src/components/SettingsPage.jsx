@@ -26,6 +26,9 @@ const TEXT_SIZES = [
   { value: 'larger', label: 'Larger' },
 ];
 
+/** What Debate mode does. */
+const DEBATE_HINT = 'Alexander tests your arguments and holds his ground instead of agreeing, and only gives way when you prove him wrong';
+
 /** What changes in Student mode. */
 const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded, with the sources listed under each reply';
 
@@ -47,6 +50,9 @@ const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded
  * @param {(value: string) => void} [props.onTextSizeChange] Called with the chosen size.
  * @param {boolean} props.studentMode Whether replies stick to the ancient sources and show citations.
  * @param {(value: boolean) => void} props.onStudentModeChange Called with the new value when the switch is flipped.
+ * @param {boolean} [props.debateMode=false] Whether Alexander challenges the visitor's arguments (needs an AI).
+ * @param {(value: boolean) => void} [props.onDebateModeChange] Called with the new value when the switch is flipped.
+ * @param {boolean} [props.aiAvailable=false] Whether any AI can answer; Debate mode says it needs one when not.
  * @param {boolean} props.showTimestamps Whether chat bubbles show when they were sent.
  * @param {(value: boolean) => void} props.onShowTimestampsChange Called with the new value when the switch is flipped.
  * @param {string} props.aiModel Which AI answers questions the written replies don't cover (an AI_MODELS value).
@@ -83,6 +89,9 @@ export default function SettingsPage({
   onTextSizeChange,
   studentMode,
   onStudentModeChange,
+  debateMode = false,
+  onDebateModeChange,
+  aiAvailable = false,
   showTimestamps,
   onShowTimestampsChange,
   aiModel,
@@ -108,6 +117,8 @@ export default function SettingsPage({
   const [overflows, updateOverflow] = useOverflow(groupsRef);
   const viewportClass = overflows ? 'settings__viewport settings__viewport--overflowing' : 'settings__viewport';
   const chosenAi = findAiModel(aiModel);
+  // Written replies can't argue back, so Debate mode says so when no AI can answer.
+  const debateNeedsAi = debateMode && !aiAvailable;
   const keyHelp = apiKey
     ? `Your key stays in this tab and is only passed on to ${chosenAi.label} through our server.`
     : 'Optional. Without a key, the site’s own AI answers, if it has one.';
@@ -160,6 +171,8 @@ export default function SettingsPage({
             </SettingsGroup>
             <SettingsGroup title="Chat">
               <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} hint={STUDENT_MODE_HINT} />
+              <Switch label="Debate mode" checked={debateMode} onChange={onDebateModeChange} hint={DEBATE_HINT} />
+              {debateNeedsAi && <p className="key-field__help">Debate mode needs an AI: add a key under AI below.</p>}
               <Switch label="Show message times" checked={showTimestamps} onChange={onShowTimestampsChange} />
             </SettingsGroup>
             <SettingsGroup title="AI">
