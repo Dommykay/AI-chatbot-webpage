@@ -10,7 +10,7 @@ let fakeAi = async () => ({ reply: 'An AI answer.', sources: [], mood: 'composed
 /** Every call the stand-in AI received: [message, history, learnerMode]. */
 const aiCalls = [];
 
-// The server reads these when it loads, so set them first. The stand-in replaces llmReply.js before index.js requires it.
+// The server reads these when it loads, so set them first. The stand-in replaces llmReply.js before services/aiService.js requires it.
 process.env.USE_PREDICTED_REPLIES = 'true';
 process.env.LLM_API_KEY = 'test-key-never-sent';
 process.env.GEMINI_API_KEY = 'test-gemini-key-never-sent';
@@ -30,7 +30,8 @@ require.cache[llmPath] = {
     },
   },
 };
-const { app, siteKeyTooSoon, siteKeyLastUse } = require('../index');
+const { app } = require('../server');
+const { siteKeyTooSoon, siteKeyLastUse } = require('../services/aiService');
 const responses = require('../data/predictedResponses.json');
 const { onlyRebukes } = require('../data/profanity.json');
 const { NOTHING_MORE } = require('../matching/moreAbout');

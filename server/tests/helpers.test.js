@@ -1,11 +1,13 @@
 /**
- * @file The small helpers in index.js and profanity.js: text clean-up, bubble splitting, dialogue matching, scolding.
+ * @file The small helpers in services/ and profanity.js: text clean-up, bubble splitting, dialogue matching, scolding.
  */
 const test = require('node:test');
 const assert = require('node:assert');
 
 delete process.env.LLM_API_KEY;
-const { normalizeInput, buildBubbles, findDialogueMatch, isDebugKey } = require('../index');
+const { normalizeInput, findDialogueMatch } = require('../services/dialogueService');
+const { buildBubbles } = require('../services/bubbleService');
+const { isDebugKey } = require('../services/debugService');
 const profanity = require('../profanity');
 const { rebukes, onlyRebukes } = require('../data/profanity.json');
 

@@ -1,6 +1,6 @@
 /**
  * @file POST /api/chat with the server's defaults: predicted replies off and no AI key. Its own file, because the
- * switches are read once when index.js loads (node --test runs each file in its own process).
+ * switches are read once when the server's services load (node --test runs each file in its own process).
  */
 const test = require('node:test');
 const assert = require('node:assert');
@@ -10,7 +10,7 @@ delete process.env.LLM_API_KEY;
 delete process.env.GEMINI_API_KEY;
 delete process.env.DEBUG_KEY;
 delete process.env.DEBUG_KEY_HASH;
-const { app } = require('../index');
+const { app } = require('../server');
 const { onlyRebukes } = require('../data/profanity.json');
 
 let server;

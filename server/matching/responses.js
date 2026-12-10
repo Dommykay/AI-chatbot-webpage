@@ -3,7 +3,7 @@
 const responses = require('../data/predictedResponses.json');
 
 /**
- * The written reply for a matched question, with defaults filled in so index.js always gets the same shape.
+ * The written reply for a matched question, with defaults filled in so the chat controller always gets the same shape.
  * @param {string} id A predicted question id.
  * @returns {{ id: string, reply: string, variants: string[], followUps: string[], mood: string, student: object | null, embed: object | null } | null} The reply, or null (with a warning) if none is written.
  */

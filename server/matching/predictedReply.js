@@ -1,7 +1,7 @@
 // MAIN FILE for predicted replies.
 // It only lists the steps. Every step is a function from another file.
 //
-// Used in index.js:   const predicted = getPredictedReply(message, history);
+// Used in controllers/chatController.js:   const predicted = getPredictedReply(message, history);
 const { getUserQuestions } = require('./conversation');
 const { NO_TOPIC, nextTopic } = require('./topic');
 const { getImportantWords } = require('./textTools');
