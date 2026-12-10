@@ -70,7 +70,7 @@ export default function ChatPage({
     const parts = message.parts?.length > 1 ? message.parts : [message.text];
     return parts.map((part, p) => {
       const isLast = p === parts.length - 1;
-      const bubble = isLast ? { ...message } : { from: message.from, still: message.still, names: [] };
+      const bubble = isLast ? { ...message } : { from: message.from, still: message.still, names: [], reply: message.reply };
       const actions = isLast && message.from === 'bot';
       return { ...bubble, text: part, fullText: message.text, continued: p > 0, part: p, actions };
     });
@@ -84,6 +84,7 @@ export default function ChatPage({
   const lastQuestion = messages.findLastIndex((message) => message.from === 'user');
   const messageBubbles = shown.map((message, i) => ({
     ...message,
+    reply: i,
     editable: i === lastQuestion && Boolean(onEdit),
     // Only the newest reply, and only if it just arrived: not ones already shown before Settings or a reload.
     readAloud: autoRead && message.from === 'bot' && !message.typing && i === messages.length - 1 && i >= animateFrom,
@@ -168,6 +169,7 @@ export default function ChatPage({
                 origin={bubble.origin}
                 actions={bubble.actions}
                 readAloud={bubble.readAloud}
+                replyId={bubble.reply}
                 replyText={bubble.fullText}
                 onEdit={bubble.editable ? onEdit : undefined}
                 continued={bubble.continued}

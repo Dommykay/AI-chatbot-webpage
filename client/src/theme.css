@@ -21,6 +21,7 @@
   --color-ok: #2e7d32;            /* debug status light: working */
   --color-bad: #b3261e;           /* debug status light: off or failing */
   --color-wait: #b26a00;          /* debug status light: still checking */
+  --color-spoken: #c9d4f5;        /* behind the word being read aloud (main text on it stays 7:1+) */
   --icon-filter: none;            /* applied to the black icons (gear, back arrow) */
   --color-bust: var(--color-stone-shadow); /* bust behind the content: darkest pillar colour */
   --color-frieze: var(--color-stone-light); /* strip between the roof beam and the pillars */
@@ -50,6 +51,7 @@
   --color-ok: #6fd08c;
   --color-bad: #ff8a80;
   --color-wait: #ffc163;
+  --color-spoken: #33427a;
   --icon-filter: invert(0.92);    /* turns the black icons light */
   --color-bust: var(--color-stone-light);  /* bust behind the content: lightest pillar colour */
   --color-frieze: var(--color-stone-light);
@@ -123,6 +125,7 @@
   --color-ink: #000000;
   --color-muted: #33363f;
   --color-wait: #7a4700;
+  --color-spoken: #ffe066;
 }
 
 :root.high-contrast[data-theme='dark'] {
@@ -136,5 +139,6 @@
   --color-ink: #ffffff;
   --color-muted: #d6d9e1;
   --color-wait: #ffc163;
+  --color-spoken: #5c4a00;
   --on-blue-filter: invert(1); /* the white pigeon on the send button turns black, like the text on light blue */
 }

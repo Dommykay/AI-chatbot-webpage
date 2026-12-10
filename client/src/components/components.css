@@ -489,6 +489,12 @@
 }
 
 /* When the message was sent, bottom right of every bubble */
+/* The word being read aloud (speechHighlight.js), marked without changing the page */
+::highlight(spoken-word) {
+  background-color: var(--color-spoken);
+  color: var(--color-ink);
+}
+
 /* Footer: the small tool buttons (Listen, Copy, Edit) and the time, in one row at the bottom right */
 .chat-message__footer {
   display: flex;

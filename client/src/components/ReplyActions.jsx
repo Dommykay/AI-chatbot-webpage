@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { plainText } from './plainText.js';
 import { canSpeak } from './speech.js';
+import { clearHighlight, highlightWord } from './speechHighlight.js';
 import ToolButton from './ToolButton.jsx';
 import speakerIcon from '../assets/speaker.svg';
 import stopIcon from '../assets/stop.svg';
@@ -24,10 +25,15 @@ export default function ReplyActions({ text, autoListen = false }) {
   const [speaking, setSpeaking] = useState(false);
   // The reading in progress, so leaving the page can stop it. Never shown.
   const utterance = useRef(null);
+  // Sits in this reply's last bubble, to find the reply's text on screen for the word highlight. Never shown.
+  const anchorRef = useRef(null);
 
   // Stop reading if the reply leaves the screen (new chat, Settings opened).
   useEffect(() => () => {
-    if (utterance.current) window.speechSynthesis.cancel();
+    if (utterance.current) {
+      window.speechSynthesis.cancel();
+      clearHighlight();
+    }
   }, []);
 
   // "Copied" goes back to "Copy" after a moment, so the button can be used again.
@@ -56,10 +62,20 @@ export default function ReplyActions({ text, autoListen = false }) {
 
   /** Starts reading the reply aloud with the browser's voice; the Listen button turns into Stop until it ends. */
   function read() {
-    const reading = new window.SpeechSynthesisUtterance(plainText(text));
+    const spoken = plainText(text);
+    const reading = new window.SpeechSynthesisUtterance(spoken);
     reading.onend = reading.onerror = () => {
+      if (utterance.current === reading) clearHighlight(); // not when another reply has already taken over
       utterance.current = null;
       setSpeaking(false);
+    };
+    // Each word as it's reached: highlight it in this reply's bubbles (a split reply has several).
+    reading.onboundary = (event) => {
+      if (event.name && event.name !== 'word') return;
+      const bubble = anchorRef.current?.closest('[data-reply]');
+      if (!bubble) return;
+      const texts = [...document.querySelectorAll(`[data-reply="${bubble.dataset.reply}"] .chat-message__text`)];
+      highlightWord(texts, spoken, event.charIndex, event.charLength);
     };
     utterance.current = reading;
     window.speechSynthesis.speak(reading);
@@ -91,7 +107,7 @@ export default function ReplyActions({ text, autoListen = false }) {
         <ToolButton icon={listenIcon} label={listenLabel} hint={listenHint} onClick={toggleListen} pressed={speaking} />
       )}
       <ToolButton icon={copyIconShown} label={copyLabel} hint="Copy this reply as plain text" onClick={copy} />
-      <span className="visually-hidden" role="status">{copied ? 'Reply copied' : ''}</span>
+      <span ref={anchorRef} className="visually-hidden" role="status">{copied ? 'Reply copied' : ''}</span>
     </>
   );
 }

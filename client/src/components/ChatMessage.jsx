@@ -39,6 +39,8 @@ const FACT_LABELS = {
  * @param {(question: string) => void} [props.onTopic] Called with the topic question the user picks.
  * @param {string} [props.origin] Where a reply came from (Debug mode), shown small under it.
  * @param {boolean} [props.actions=false] On a bot reply: Listen and Copy beside the time (shown on hover).
+ * @param {number} [props.replyId] Which message this bubble belongs to; all bubbles of a split reply share it, so the word
+ *   being read aloud can be found in any of them.
  * @param {boolean} [props.readAloud=false] With actions: start reading the reply aloud as it appears.
  * @param {string} [props.replyText] The whole reply, when this bubble is only its last part; Copy uses it. Defaults to `children`.
  * @param {() => void} [props.onEdit] On the visitor's last question: an Edit button beside the time (shown on hover)
@@ -66,6 +68,7 @@ export default function ChatMessage({
   origin,
   actions = false,
   readAloud = false,
+  replyId,
   replyText,
   onEdit,
   continued = false,
@@ -134,10 +137,10 @@ export default function ChatMessage({
   const body = from === 'bot' ? <RichText text={children} /> : children;
 
   return (
-    <div ref={ref} className={className} style={partStyle}>
+    <div ref={ref} className={className} style={partStyle} data-reply={replyId}>
       {showAuthor && <span className="chat-message__author">{author}</span>}
       {museumObject && <ObjectCard object={museumObject} compact />}
-      <p>{body}</p>
+      <p className="chat-message__text">{body}</p>
       {hasNames && (
         <ul className="chat-message__names" aria-label="How to say the names">
           {names.map((n) => (
