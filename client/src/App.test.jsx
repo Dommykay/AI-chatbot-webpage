@@ -176,21 +176,19 @@ describe('Chat', () => {
     delete window.SpeechSynthesisUtterance;
   });
 
-  it('Simpler asks for the latest reply again in plain words, only when an AI can answer', async () => {
+  it('Plain words is sent with each question, says when it needs an AI, and is remembered; no Simpler button on replies', async () => {
     openApp();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('switch', { name: 'Plain words' }));
+    expect(screen.getByText(/Plain words needs an AI/)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('API key'), { target: { value: 'sk-test' } });
+    expect(screen.queryByText(/Plain words needs an AI/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     send('Hello');
     await replyLanded();
-    expect(screen.queryByRole('button', { name: 'Simpler' })).toBeNull(); // no AI: written replies come one way only
-
-    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    fireEvent.change(screen.getByLabelText('API key'), { target: { value: 'sk-test' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
-    getReply.mockResolvedValue(reply({ text: 'Plainly: hello.' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Simpler' }));
-    expect(getReply.mock.calls.at(-1)[0].at(-1)).toMatchObject({ text: 'Say that more simply, please.', simpler: true });
-    await replyLanded();
-    expect(screen.getByText('Plainly: hello.')).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: 'Simpler' })).toHaveLength(1); // only on the newest reply
+    expect(getReply.mock.calls.at(-1)[5]).toMatchObject({ plain: true });
+    expect(sessionStorage.getItem('plainWords')).toBe('true');
+    expect(screen.queryByRole('button', { name: 'Simpler' })).toBeNull();
   });
 
   it('Debate mode is sent with each question, says when it needs an AI, and is remembered', async () => {
@@ -203,7 +201,7 @@ describe('Chat', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     send('Darius was the better king');
     await replyLanded();
-    expect(getReply.mock.calls.at(-1)[5]).toEqual({ debate: true, moment: 'any' });
+    expect(getReply.mock.calls.at(-1)[5]).toEqual({ debate: true, plain: false, moment: 'any' });
     expect(sessionStorage.getItem('debateMode')).toBe('true');
   });
 
@@ -217,7 +215,7 @@ describe('Chat', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     send('Are you afraid?');
     await replyLanded();
-    expect(getReply.mock.calls.at(-1)[5]).toEqual({ debate: false, moment: 'gaugamela' });
+    expect(getReply.mock.calls.at(-1)[5]).toEqual({ debate: false, plain: false, moment: 'gaugamela' });
     expect(screen.getByText(/Speaking to Alexander at: The night before Gaugamela/)).toBeTruthy();
   });
 
@@ -434,7 +432,7 @@ describe('Settings', () => {
   it('groups the settings under titled sections', () => {
     openApp();
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    const groups = { Appearance: ['Dark mode', 'Low detail'], Accessibility: ['Reduce animations', 'Reading-friendly font', 'High contrast'], Chat: ['Student mode', 'Debate mode', 'Show message times'], AI: ['Lite mode'] };
+    const groups = { Appearance: ['Dark mode', 'Low detail'], Accessibility: ['Reduce animations', 'Reading-friendly font', 'High contrast'], Chat: ['Student mode', 'Plain words', 'Debate mode', 'Show message times'], AI: ['Lite mode'] };
     for (const [title, switches] of Object.entries(groups)) {
       const region = screen.getByRole('region', { name: title });
       expect(within(region).getAllByRole('switch').map((el) => el.closest('label').textContent)).toEqual(switches);

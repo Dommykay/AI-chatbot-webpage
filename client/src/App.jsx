@@ -15,6 +15,8 @@ const DARK_KEY = 'darkMode';
 const LOW_DETAIL_KEY = 'lowDetail';
 const STUDENT_KEY = 'studentMode';
 const DEBATE_KEY = 'debateMode';
+/** sessionStorage key for Plain words. */
+const PLAIN_KEY = 'plainWords';
 const MOMENT_KEY = 'moment';
 const READABLE_FONT_KEY = 'readableFont';
 const TEXT_SIZE_KEY = 'textSize';
@@ -90,6 +92,8 @@ export default function App() {
   const [studentMode, setStudentMode] = useState(() => loadSetting(STUDENT_KEY));
   // Off to start; with an AI, Alexander challenges the visitor's arguments instead of agreeing.
   const [debateMode, setDebateMode] = useState(() => loadSetting(DEBATE_KEY));
+  // Plain words (Settings → Chat): every answer in short, simple words from the start. Needs an AI.
+  const [plainWords, setPlainWords] = useState(() => loadSetting(PLAIN_KEY));
   // Which moment in his life Alexander speaks from (moments.json); 'any' (looking back on it all) to start. Needs an AI.
   const [moment, setMoment] = useState(() => sessionStorage.getItem(MOMENT_KEY) || 'any');
   // Off to start; the class swaps the decorative fonts for one that is easier to read (e.g. for dyslexia or low vision).
@@ -143,12 +147,12 @@ export default function App() {
       : `Server's own Claude, if it has a key${aiLite ? ', lite' : ''}`;
   // Every setting, as text, so one effect can log whichever changed. The key itself is never logged.
   const settingsText = JSON.stringify({
-    darkMode, lowDetail, reduceMotion, readableFont, highContrast, textSize, studentMode, debateMode, moment, showTimestamps, autoRead,
+    darkMode, lowDetail, reduceMotion, readableFont, highContrast, textSize, studentMode, debateMode, plainWords, moment, showTimestamps, autoRead,
     aiModel, apiKey: apiKey ? 'set' : 'empty', aiLite, useSiteKey,
   });
 
   const hasChat = messages.length > 0;
-  // Whether any AI can answer: the server's own, the site's key, or the visitor's. Simpler only works with one.
+  // Whether any AI can answer: the server's own, the site's key, or the visitor's. Plain words, Debate mode and moments need one.
   const aiAvailable = serverAi || siteKeyInUse || Boolean(apiKey.trim());
 
   useEffect(() => {
@@ -190,6 +194,10 @@ export default function App() {
   useEffect(() => {
     sessionStorage.setItem(DEBATE_KEY, debateMode);
   }, [debateMode]);
+
+  useEffect(() => {
+    sessionStorage.setItem(PLAIN_KEY, plainWords);
+  }, [plainWords]);
 
   useEffect(() => {
     sessionStorage.setItem(MOMENT_KEY, moment);
@@ -275,7 +283,7 @@ export default function App() {
     const ownAi = ownKey ? { provider: aiModel, apiKey: ownKey } : null;
     const ai = siteKeyOn ? { provider: aiModel, builtIn: true } : ownAi;
     // The site's key always uses Lite mode, to keep its cost down.
-    getReply(messages, studentMode, ai, aiLite || siteKeyOn, debugOn, { debate: debateMode, moment }).then((reply) => {
+    getReply(messages, studentMode, ai, aiLite || siteKeyOn, debugOn, { debate: debateMode, plain: plainWords, moment }).then((reply) => {
       if (cancelled) return;
       const { offerTopics: replyAsksForTopics, debug, ...botReply } = reply;
       // Debug mode: where the reply came from goes in the log and under the bubble.
@@ -298,7 +306,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [isTyping, messages, studentMode, debateMode, moment, aiModel, apiKey, aiLite, useSiteKey, builtInAis, debugOn, addLog]);
+  }, [isTyping, messages, studentMode, debateMode, plainWords, moment, aiModel, apiKey, aiLite, useSiteKey, builtInAis, debugOn, addLog]);
 
   /**
    * Debug mode: logs a question as it is sent, with the mode and the AI that answers if no written reply fits.
@@ -316,15 +324,6 @@ export default function App() {
     if (isTyping) return; // one question at a time
     logQuestion(text);
     setMessages([...messages, { from: 'user', text, sentAt: Date.now() }]);
-    setIsTyping(true);
-  }
-
-  /** The Simpler button: asks for Alexander's last reply again, in plain words (the server sends it to the AI). */
-  function askSimpler() {
-    if (isTyping) return;
-    const text = 'Say that more simply, please.';
-    logQuestion(text);
-    setMessages([...messages, { from: 'user', text, simpler: true, sentAt: Date.now() }]);
     setIsTyping(true);
   }
 
@@ -413,6 +412,7 @@ export default function App() {
     ['AI if needed', aiInUse],
     ['Student mode', studentMode ? 'On' : 'Off'],
     ['Debate mode', debateMode ? (aiAvailable ? 'On' : 'On, but no AI') : 'Off'],
+    ['Plain words', plainWords ? (aiAvailable ? 'On' : 'On, but no AI') : 'Off'],
     ['Messages in this chat', String(messages.length)],
     ['Waiting for a reply', isTyping ? 'Yes' : 'No'],
     ['Read replies aloud', autoRead ? 'On' : 'Off'],
@@ -437,6 +437,8 @@ export default function App() {
         onStudentModeChange={setStudentMode}
         debateMode={debateMode}
         onDebateModeChange={setDebateMode}
+        plainWords={plainWords}
+        onPlainWordsChange={setPlainWords}
         aiAvailable={aiAvailable}
         moment={moment}
         onMomentChange={setMoment}
@@ -474,7 +476,6 @@ export default function App() {
       animateFrom={animateFrom}
       onSend={ask}
       onEdit={editLastQuestion}
-      onSimpler={aiAvailable ? askSimpler : undefined}
       draft={draft}
       onBack={startNewChat}
       onSettings={openSettings}

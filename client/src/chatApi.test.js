@@ -70,13 +70,13 @@ describe('getReply', () => {
     return pending;
   }
 
-  it('sends the Simpler flag only for a question the Simpler button sent', async () => {
-    const fetch = answerWith({ messages: ['Plainly: I won.'] });
+  it('sends Plain words only when it is on', async () => {
+    const fetch = answerWith({ messages: ['I won.'] });
     vi.stubGlobal('fetch', fetch);
-    await ask([...conversation, { from: 'user', text: 'Say that more simply, please.', simpler: true }]);
-    expect(JSON.parse(fetch.mock.calls[0][1].body).simpler).toBe(true);
+    await ask(conversation, false, null, false, false, { plain: true });
+    expect(JSON.parse(fetch.mock.calls[0][1].body).plain).toBe(true);
     await ask(conversation);
-    expect(JSON.parse(fetch.mock.calls[1][1].body).simpler).toBeUndefined();
+    expect(JSON.parse(fetch.mock.calls[1][1].body).plain).toBeUndefined();
   });
 
   it('sends Debate mode and a chosen moment, and no moment for "any"', async () => {

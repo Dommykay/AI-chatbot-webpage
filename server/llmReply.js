@@ -60,11 +60,10 @@ const PLAY_RULES =
   'Student mode is off: be entertaining. Do not name ancient writers or cite sources, and return "sources" as an empty list. ' +
   'If the visitor swears, start with one short, proud rebuke of their language in character (never swear back), then answer them anyway.';
 
-/** Asked by the page's "Simpler" button: the last reply again, in words a child would follow. */
-const SIMPLER_RULES =
-  'The visitor pressed "Simpler": say your last reply again in short, plain words a nine-year-old would understand. ' +
-  'Two or three short sentences. Keep the same facts and add nothing new; if a hard name is needed, say who they were. ' +
-  'Stay in character, and set "recognisedTopic" to true.';
+/** Plain words (a Settings switch): every answer in words a child would follow, from the first time. */
+const PLAIN_RULES =
+  'PLAIN WORDS ARE ON: answer in short, plain words a nine-year-old would understand. Two or three short sentences, ' +
+  'no long words where a short one will do, and if a hard name is needed, say who they were. Stay in character.';
 
 /** Debate mode (a Settings switch): challenge the visitor's arguments instead of agreeing with them. */
 const DEBATE_RULES =
@@ -87,7 +86,7 @@ function momentRules(moment) {
 /**
  * Extra things the page can ask of a reply, on top of the mode's rules.
  * @typedef {object} ReplyOptions
- * @property {boolean} [simpler] The "Simpler" button: repeat the last reply in plain, short words.
+ * @property {boolean} [plain] Plain words: answer in short, simple words a child would follow.
  * @property {boolean} [debate] Debate mode: challenge the visitor's arguments.
  * @property {string} [moment] A moment in his life to speak from (its description), instead of looking back on all of it.
  */
@@ -101,7 +100,7 @@ function optionRules(options) {
   const rules = [];
   if (options.moment) rules.push(momentRules(options.moment));
   if (options.debate) rules.push(DEBATE_RULES);
-  if (options.simpler) rules.push(SIMPLER_RULES);
+  if (options.plain) rules.push(PLAIN_RULES);
   return rules;
 }
 
@@ -144,7 +143,7 @@ function labelConversation(message, history) {
 /**
  * Everything the AI is told before the chat: the task, the persona, and the rules for the current mode. Same for every AI.
  * @param {boolean} learnerMode Student mode: sourced answers only, with citations.
- * @param {ReplyOptions} [options={}] What the page asked of this reply (e.g. Simpler).
+ * @param {ReplyOptions} [options={}] What the page asked of this reply (e.g. Plain words).
  * @returns {string} The system prompt.
  */
 function systemPrompt(learnerMode, options = {}) {
@@ -318,7 +317,7 @@ async function postJson(url, headers, body) {
  * @param {{ provider: keyof PROVIDERS, apiKey: string } | null} [visitorAi=null] The AI and key the visitor chose in Settings;
  *   without it, Claude with the server's own LLM_API_KEY.
  * @param {boolean} [lite=false] Lite mode: the AI's smaller, cheaper model and a shorter history, to use fewer tokens.
- * @param {ReplyOptions} [options={}] What the page asked of this reply (e.g. Simpler).
+ * @param {ReplyOptions} [options={}] What the page asked of this reply (e.g. Plain words).
  * @returns {Promise<{ reply: string, sources: string[], mood: 'composed' | 'thoughtful', recognisedTopic: boolean }>} See readReply.
  * @throws {Error} If there is no key, or the API fails, refuses, or sends back something unusable (`status` set for API errors).
  */

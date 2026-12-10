@@ -66,10 +66,9 @@ test('in Student mode swearing gets the plain fallback, no rebuke', async () => 
   assert.ok(!onlyRebukes.includes(data.messages.join(' ')));
 });
 
-test('Simpler with no AI says it needs one, rather than the fallback', async () => {
-  const data = await chat({ message: 'Say that more simply, please.', simpler: true });
-  assert.match(data.messages.join(' '), /needs the AI/);
-  assert.strictEqual(data.understood, true); // not a miss, so no topic buttons
+test('Plain words with no AI: the written replies answer as usual', async () => {
+  const data = await chat({ message: 'Hello', plain: true });
+  assert.ok(!data.messages.join(' ').includes('needs the AI'));
 });
 
 test('Debate mode with no AI: the written replies answer as usual', async () => {

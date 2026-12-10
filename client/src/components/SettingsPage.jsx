@@ -30,6 +30,9 @@ const TEXT_SIZES = [
   { value: 'larger', label: 'Larger' },
 ];
 
+/** What Plain words does. */
+const PLAIN_HINT = 'Alexander answers in short, simple words from the start, easy to follow for younger visitors';
+
 /** What Debate mode does. */
 const DEBATE_HINT = 'Alexander tests your arguments and holds his ground instead of agreeing, and only gives way when you prove him wrong';
 
@@ -54,6 +57,8 @@ const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded
  * @param {(value: string) => void} [props.onTextSizeChange] Called with the chosen size.
  * @param {boolean} props.studentMode Whether replies stick to the ancient sources and show citations.
  * @param {(value: boolean) => void} props.onStudentModeChange Called with the new value when the switch is flipped.
+ * @param {boolean} [props.plainWords=false] Whether Alexander answers in short, simple words (needs an AI).
+ * @param {(value: boolean) => void} [props.onPlainWordsChange] Called with the new value when the switch is flipped.
  * @param {boolean} [props.debateMode=false] Whether Alexander challenges the visitor's arguments (needs an AI).
  * @param {(value: boolean) => void} [props.onDebateModeChange] Called with the new value when the switch is flipped.
  * @param {boolean} [props.aiAvailable=false] Whether any AI can answer; Debate mode says it needs one when not.
@@ -97,6 +102,8 @@ export default function SettingsPage({
   onTextSizeChange,
   studentMode,
   onStudentModeChange,
+  plainWords = false,
+  onPlainWordsChange,
   debateMode = false,
   onDebateModeChange,
   aiAvailable = false,
@@ -132,6 +139,7 @@ export default function SettingsPage({
   // Written replies can't argue back, so Debate mode says so when no AI can answer.
   // Read replies aloud is only offered where the browser has a voice of its own.
   const speechAvailable = canSpeak();
+  const plainNeedsAi = plainWords && !aiAvailable;
   const debateNeedsAi = debateMode && !aiAvailable;
   const momentNeedsAi = moment !== 'any' && !aiAvailable;
   const momentOptions = MOMENTS.map(({ id, label }) => ({ value: id, label }));
@@ -190,6 +198,8 @@ export default function SettingsPage({
             </SettingsGroup>
             <SettingsGroup title="Chat">
               <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} hint={STUDENT_MODE_HINT} />
+              <Switch label="Plain words" checked={plainWords} onChange={onPlainWordsChange} hint={PLAIN_HINT} />
+              {plainNeedsAi && <p className="key-field__help">Plain words needs an AI: add a key under AI below.</p>}
               <Switch label="Debate mode" checked={debateMode} onChange={onDebateModeChange} hint={DEBATE_HINT} />
               {debateNeedsAi && <p className="key-field__help">Debate mode needs an AI: add a key under AI below.</p>}
               <Dropdown label="Moment in his life" value={moment} options={momentOptions} onChange={onMomentChange} />

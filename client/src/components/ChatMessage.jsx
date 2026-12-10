@@ -41,7 +41,6 @@ const FACT_LABELS = {
  * @param {boolean} [props.actions=false] On a bot reply: Listen and Copy beside the time (shown on hover).
  * @param {boolean} [props.readAloud=false] With actions: start reading the reply aloud as it appears.
  * @param {string} [props.replyText] The whole reply, when this bubble is only its last part; Copy uses it. Defaults to `children`.
- * @param {() => void} [props.onSimpler] On Alexander's latest reply: shows a Simpler button asking for it in plain words.
  * @param {() => void} [props.onEdit] On the visitor's last question: an Edit button beside the time (shown on hover)
  *   that takes it back to fix.
  * @param {boolean} [props.continued=false] A later part of a split reply: no author name, and it fades in after the one before.
@@ -69,7 +68,6 @@ export default function ChatMessage({
   readAloud = false,
   replyText,
   onEdit,
-  onSimpler,
   continued = false,
   part = 0,
   children,
@@ -130,7 +128,6 @@ export default function ChatMessage({
   const sourcesText = `Sources: ${sources.join('; ')}`;
   const sentDate = sentAt ? new Date(sentAt) : null;
   const showFooter = showActions || Boolean(onEdit) || Boolean(sentDate);
-  const showSimpler = showActions && Boolean(onSimpler);
   // The visitor's own clock and format (e.g. 14:05 or 2:05 PM).
   const sentTime = sentDate && sentDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   // Only Alexander's replies are formatted; what the user typed is shown exactly as typed.
@@ -171,13 +168,6 @@ export default function ChatMessage({
         </p>
       )}
       {accounts && <AccountsPanel accounts={accounts} />}
-      {showSimpler && (
-        <div className="reply-actions">
-          <button type="button" className="reply-actions__button" onClick={onSimpler} title="Ask Alexander to say this again in plain, short words">
-            Simpler
-          </button>
-        </div>
-      )}
       {origin && <span className="chat-message__origin">{origin}</span>}
       {showFooter && (
         <div className="chat-message__footer">

@@ -12,7 +12,6 @@
  * @property {string[]} [topics] Topic questions offered as buttons inside a bot reply, after several misses in a row.
  * @property {number} [sentAt] When it was sent (ms since 1970), shown under the bubble. Missing on chats saved before timestamps.
  * @property {string} [object] On a question asked from a museum object: its id (objects.json), shown with the question.
- * @property {boolean} [simpler] On a question sent by the Simpler button: asks for the last reply again in plain words.
  * @property {string} [origin] Where a bot reply came from (e.g. "predicted · bucephalus"), only recorded in Debug mode.
  */
 
@@ -79,7 +78,7 @@ export async function getServerStatus() {
 
 /**
  * What the server offers (GET /api/ai): which AIs it has its own key for, so Settings can offer "Use the site's key",
- * whether it has its own AI (so AI-only buttons like Simpler can be offered without a key), and whether Debug mode is allowed (only on a server with a key in server/.env). Never rejects.
+ * whether it has its own AI (so AI-only settings like Plain words work without a key), and whether Debug mode is allowed (only on a server with a key in server/.env). Never rejects.
  * @returns {Promise<{ builtIn: string[], serverAi: boolean, debug: boolean }>} AI ids such as `['gemini']` (see aiModels.js),
  *   whether the server has its own AI, and the Debug mode flag; none of them if the server can't say.
  */
@@ -115,7 +114,8 @@ export function deviceType() {
  *   the visitor's own key, or `builtIn: true` for the site's key for it; null lets the server use its own AI.
  * @param {boolean} [lite=false] Lite mode: ask for the AI's smaller, cheaper model (sent as `aiLite`).
  * @param {boolean} [debug=false] Debug mode: ask the server where the reply came from, and time it.
- * @param {{ debate?: boolean, moment?: string }} [play={}] How Alexander should talk: `debate` (Debate mode) has him challenge
+ * @param {{ debate?: boolean, plain?: boolean, moment?: string }} [play={}] How Alexander should talk: `plain` (Plain words) keeps
+ *   his answers short and simple, `debate` (Debate mode) has him challenge
  *   the visitor; `moment` (an id from moments.json, not 'any') has him speak from that point in his life.
  * @returns {Promise<{ text: string, parts?: string[], sources: string[], factStatus?: FactStatus, embed: Embed | null, understood: boolean, offerTopics: boolean, debug?: ReplyDebug }>}
  *   The reply text (and its bubbles, when the server split it), its citations and how well the sources back it (Student mode only), any media, whether the question was understood (false for the
@@ -133,7 +133,7 @@ export async function getReply(messages, studentMode = false, ai = null, lite = 
     const [res] = await Promise.all([fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, history, device: deviceType(), learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }), ...(question.simpler && { simpler: true }), ...(play.debate && { debate: true }), ...(play.moment && play.moment !== 'any' && { moment: play.moment }), ...(debug && { debug: true }) }),
+      body: JSON.stringify({ message, history, device: deviceType(), learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }), ...(play.plain && { plain: true }), ...(play.debate && { debate: true }), ...(play.moment && play.moment !== 'any' && { moment: play.moment }), ...(debug && { debug: true }) }),
     }), minDelay]);
     const data = await res.json();
     /** Where the reply came from, plus timing and status (Debug mode only). */
