@@ -10,6 +10,7 @@
  * @property {boolean} [understood] False on a bot reply that didn't understand the question (the server's fallback).
  * @property {string[]} [topics] Topic questions offered as buttons inside a bot reply, after several misses in a row.
  * @property {number} [sentAt] When it was sent (ms since 1970), shown under the bubble. Missing on chats saved before timestamps.
+ * @property {boolean} [simpler] On a question sent by the Simpler button: asks for the last reply again in plain words.
  * @property {string} [origin] Where a bot reply came from (e.g. "predicted · bucephalus"), only recorded in Debug mode.
  */
 
@@ -69,17 +70,17 @@ export async function getServerStatus() {
 
 /**
  * What the server offers (GET /api/ai): which AIs it has its own key for, so Settings can offer "Use the site's key",
- * and whether Debug mode is allowed (only on a server with a key in server/.env). Never rejects.
- * @returns {Promise<{ builtIn: string[], debug: boolean }>} AI ids such as `['gemini']` (see aiModels.js), and the
- *   Debug mode flag; neither if the server can't say.
+ * whether it has its own AI (so AI-only buttons like Simpler can be offered without a key), and whether Debug mode is allowed (only on a server with a key in server/.env). Never rejects.
+ * @returns {Promise<{ builtIn: string[], serverAi: boolean, debug: boolean }>} AI ids such as `['gemini']` (see aiModels.js),
+ *   whether the server has its own AI, and the Debug mode flag; none of them if the server can't say.
  */
 export async function getSiteFeatures() {
-  const none = { builtIn: [], debug: false };
+  const none = { builtIn: [], serverAi: false, debug: false };
   try {
     const res = await fetch('/api/ai');
     if (!res.ok) return none;
     const data = await res.json();
-    return { builtIn: Array.isArray(data.builtIn) ? data.builtIn : [], debug: data.debug === true };
+    return { builtIn: Array.isArray(data.builtIn) ? data.builtIn : [], serverAi: data.serverAi === true, debug: data.debug === true };
   } catch {
     return none;
   }
@@ -113,14 +114,15 @@ export function deviceType() {
 export async function getReply(messages, studentMode = false, ai = null, lite = false, debug = false) {
   const started = performance.now();
   const history = messages.slice(0, -1);
-  const message = messages[messages.length - 1].text;
+  const question = messages[messages.length - 1];
+  const message = question.text;
   // Wait at least this long so a fast reply still feels considered, not instant.
   const minDelay = new Promise((resolve) => setTimeout(resolve, 1000));
   try {
     const [res] = await Promise.all([fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message, history, device: deviceType(), learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }), ...(debug && { debug: true }) }),
+      body: JSON.stringify({ message, history, device: deviceType(), learnerMode: studentMode, ...(ai && { ai }), ...(lite && { aiLite: true }), ...(question.simpler && { simpler: true }), ...(debug && { debug: true }) }),
     }), minDelay]);
     const data = await res.json();
     /** Where the reply came from, plus timing and status (Debug mode only). */

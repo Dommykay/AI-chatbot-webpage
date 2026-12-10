@@ -17,6 +17,7 @@ import './components.css';
  * @param {boolean} props.isTyping True while waiting for the bot; shows the typing dots and blocks sending.
  * @param {number} [props.animateFrom=0] Messages before this index were already shown, so they appear without animating.
  * @param {(text: string) => void} props.onSend Called with the user's trimmed message.
+ * @param {() => void} [props.onSimpler] Called by Simpler on Alexander's latest reply; without it (no AI), no Simpler button.
  * @param {() => void} [props.onEdit] Called by Edit on the last question, to take it back and fix it.
  * @param {{ text: string, version: number }} [props.draft] A question taken back to edit, put back in the box.
  * @param {() => void} props.onBack Called by the back button (starts a new chat).
@@ -32,6 +33,7 @@ export default function ChatPage({
   animateFrom = 0,
   onSend,
   onEdit,
+  onSimpler,
   draft = { text: '', version: 0 },
   onBack,
   onSettings,
@@ -69,9 +71,12 @@ export default function ChatPage({
   const names = firstMentions(messages);
   // Only the last question can be taken back: anything earlier already shaped the replies after it.
   const lastQuestion = messages.findLastIndex((message) => message.from === 'user');
+  // Simpler is offered on the newest reply only, and not while the next one is coming.
+  const lastReply = isTyping ? -1 : messages.findLastIndex((message) => message.from === 'bot');
   const messageBubbles = shown.map((message, i) => ({
     ...message,
     editable: i === lastQuestion && Boolean(onEdit),
+    simplifiable: i === lastReply && Boolean(onSimpler),
     names: names[i] || [],
     still: i < animateFrom,
     sources: studentMode ? message.sources : [],
@@ -137,6 +142,7 @@ export default function ChatPage({
                 actions={bubble.actions}
                 replyText={bubble.fullText}
                 onEdit={bubble.editable ? onEdit : undefined}
+                onSimpler={bubble.simplifiable ? onSimpler : undefined}
                 continued={bubble.continued}
                 part={bubble.part}
                 onTopic={onSend}

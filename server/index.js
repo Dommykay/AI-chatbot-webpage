@@ -78,6 +78,9 @@ const BUILT_IN_AIS = Object.keys(SERVER_KEYS).filter((provider) => SERVER_KEYS[p
 /** How often one visitor may ask an AI on the site's key, so nobody can run through its quota. */
 const SITE_KEY_GAP_MS = 5000;
 /** What Alexander says when a visitor asks the site's AI again too soon. */
+/** The "Simpler" button with no AI to rephrase: written replies only come one way. */
+const SIMPLER_NEEDS_AI = 'Saying it more simply needs the AI, and none is switched on here. You can add a key in Settings, or ask me a shorter question.';
+
 const SITE_KEY_WAIT = "The site's key answers one question every 5 seconds. Wait a moment, then ask again.";
 /** When each visitor (by IP) last asked an AI on the site's key. In memory: resets when the server restarts. */
 const siteKeyLastUse = new Map();
@@ -177,7 +180,7 @@ function loadJSON(filename) {
  * so Settings can offer them. Never the keys.
  */
 app.get('/api/ai', (req, res) => {
-  res.json({ builtIn: BUILT_IN_AIS, debug: DEBUG_ALLOWED });
+  res.json({ builtIn: BUILT_IN_AIS, serverAi: SERVER_HAS_AI_KEY, debug: DEBUG_ALLOWED });
 });
 
 /**
@@ -293,8 +296,9 @@ function findDialogueMatch(normalizedMessage, dialogue) {
 }
 /**
  * POST /api/chat: Alexander's reply to a message.
- * Body: `{ message, history?, device?, learnerMode?, ai?, aiLite?, scenario?, moment? }`; only `message` is required. `ai` is the
- * visitor's own `{ provider, apiKey }` from Settings (see readVisitorAi), `aiLite: true` asks for its smaller model; a key that AI turns down gets an explanation (`keyProblem: true`).
+ * Body: `{ message, history?, device?, learnerMode?, ai?, aiLite?, simpler?, scenario?, moment? }`; only `message` is required. `ai` is the
+ * visitor's own `{ provider, apiKey }` from Settings (see readVisitorAi), `aiLite: true` asks for its smaller model; `simpler: true` (the
+ * page's Simpler button) skips the written replies and asks the AI to repeat its last reply in plain words; a key that AI turns down gets an explanation (`keyProblem: true`).
  * `debug: true` (the page's Debug mode, only on a server with the right DEBUG_KEY in .env) adds `debug: { origin, detail, steps, serverMs }`: where the reply came from and what was tried first.
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
  * from the matching dialogue node, a predicted reply or the fallback.
@@ -334,6 +338,10 @@ app.post('/api/chat', async (req, res) => {
     // Settings' Lite mode: a smaller, cheaper model. Always on with the site's key, to keep its cost down.
     const aiLite = req.body.aiLite === true || Boolean(visitorAi?.builtIn);
     const aiOn = Boolean(getLlmReply) && (SERVER_HAS_AI_KEY || Boolean(visitorAi));
+    // What the page asked of this reply (llmReply.js ReplyOptions); these need the AI, so the written replies are skipped.
+    const simpler = req.body.simpler === true;
+    const aiOptions = { simpler };
+    const onlyAi = simpler;
   if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Please enter a message before sending.' });
     }
@@ -352,7 +360,26 @@ app.post('/api/chat', async (req, res) => {
     const sources = loadJSON('sources.json');
     const timestamp = new Date().toISOString();
 
-    const matchedNode = onlySwearing ? null : findDialogueMatch(cleanedMessage, dialogue);
+    if (onlyAi && !aiOn) {
+      note('Simpler asked, but no AI is available');
+      return reply({
+        messages: buildBubbles(SIMPLER_NEEDS_AI, device),
+        timestamp,
+        portraitMood: 'thoughtful',
+        factStatus: 'uncertain_or_disputed',
+        sourceTraditions: [],
+        pronunciations: [],
+        artifact: null,
+        sources: [],
+        embed: null,
+        understood: true,
+        suggestedReplies: [],
+        context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
+      }, 'notice', 'simpler needs the AI');
+    }
+    if (onlyAi) note('Simpler: straight to the AI');
+
+    const matchedNode = onlySwearing || onlyAi ? null : findDialogueMatch(cleanedMessage, dialogue);
     note(swore ? `Swearing found${learnerMode ? ' (ignored in Student mode)' : ', so Alexander scolds'}` : 'No swearing');
     note(matchedNode ? 'dialogue.json: matched' : 'dialogue.json: no match');
 
@@ -384,7 +411,7 @@ app.post('/api/chat', async (req, res) => {
     }
     // ---- Predicted replies: only used when dialogue.json had no match ----
     let predicted = null;
-    if (USE_PREDICTED_REPLIES && getPredictedReply && !onlySwearing) {
+    if (USE_PREDICTED_REPLIES && getPredictedReply && !onlySwearing && !onlyAi) {
       try {
         predicted = getPredictedReply(matchMessage, matchHistory, learnerMode); // learnerMode = the Student mode switch
       } catch (err) {
@@ -433,7 +460,7 @@ app.post('/api/chat', async (req, res) => {
       if (visitorAi?.builtIn && siteKeyTooSoon(req.ip)) notice = SITE_KEY_WAIT;
       else try {
         const aiStarted = Date.now();
-        const ai = await getLlmReply(message, history, learnerMode, visitorAi, aiLite);
+        const ai = await getLlmReply(message, history, learnerMode, visitorAi, aiLite, aiOptions);
         note(`AI answered in ${Date.now() - aiStarted} ms${ai.recognisedTopic ? '' : " (didn't recognise the topic)"}`);
         return reply({
           messages: buildBubbles(ai.reply, device),

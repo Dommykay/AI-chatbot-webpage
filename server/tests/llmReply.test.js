@@ -48,6 +48,13 @@ test('the system text has the task note, the persona, and the right mode rules',
   assert.ok(playful.includes('Do not name ancient writers'));
 });
 
+test('Simpler adds its rule to every AI, and an ordinary reply has none', () => {
+  assert.ok(!buildRequest('hi').system.includes('Simpler'));
+  assert.ok(buildRequest('hi', [], false, false, { simpler: true }).system.includes('pressed "Simpler"'));
+  assert.ok(buildOpenAiRequest('hi', [], false, false, { simpler: true }).input[0].content.includes('pressed "Simpler"'));
+  assert.ok(buildGeminiRequest('hi', [], true, false, { simpler: true }).systemInstruction.parts[0].text.includes('pressed "Simpler"'));
+});
+
 test('swearing: scolded in playful mode, ignored in Student mode', () => {
   assert.match(buildRequest('hi').system, /If the visitor swears, start with one short, proud rebuke/);
   assert.match(buildRequest('hi', [], true).system, /If the visitor swears, ignore it/);

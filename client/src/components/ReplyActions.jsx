@@ -18,9 +18,10 @@ function canSpeak() {
  * so a reply can be heard or reused without reading or selecting it.
  * @param {object} props
  * @param {string} props.text The reply, which may use **bold** and *italic*; the marks are left out when copied.
+ * @param {() => void} [props.onSimpler] Asks for this reply again in plain, short words; without it, no Simpler button.
  * @returns {JSX.Element}
  */
-export default function ReplyActions({ text }) {
+export default function ReplyActions({ text, onSimpler }) {
   const [copied, setCopied] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   // The reading in progress, so leaving the page can stop it. Never shown.
@@ -72,6 +73,11 @@ export default function ReplyActions({ text }) {
       {showListen && (
         <button type="button" className="reply-actions__button" onClick={toggleListen} title={listenHint} aria-pressed={speaking}>
           {listenLabel}
+        </button>
+      )}
+      {onSimpler && (
+        <button type="button" className="reply-actions__button" onClick={onSimpler} title="Ask Alexander to say this again in plain, short words">
+          Simpler
         </button>
       )}
       <button type="button" className="reply-actions__button" onClick={copy} title="Copy this reply as plain text">

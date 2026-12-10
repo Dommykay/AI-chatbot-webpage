@@ -156,7 +156,7 @@ test('an unknown question goes to the AI with the message, history and mode', as
   fakeAi = async () => ({ reply: 'Persia fell to me.', sources: ['Arrian, *Anabasis* 3.15'], mood: 'thoughtful', recognisedTopic: true });
   const history = [{ from: 'user', text: 'Hello' }, { from: 'bot', text: 'Greetings.' }];
   const { data, text } = await chat({ message: 'How did you conquer Persia?', history, learnerMode: true });
-  assert.deepStrictEqual(aiCalls[0], ['How did you conquer Persia?', history, true, null, false]);
+  assert.deepStrictEqual(aiCalls[0], ['How did you conquer Persia?', history, true, null, false, { simpler: false }]);
   assert.strictEqual(text, 'Persia fell to me.');
   assert.deepStrictEqual(data.sources, [{ title: 'Arrian, *Anabasis* 3.15' }]);
   assert.strictEqual(data.portraitMood, 'thoughtful');
@@ -178,13 +178,25 @@ test('Lite mode is passed on only for a real true, with or without a visitor key
   }
   aiCalls.length = 0;
   await chat({ message: 'blorp glorp', aiLite: true, ai: { provider: 'chatgpt', apiKey: 'k' } });
-  assert.deepStrictEqual(aiCalls[0].slice(3), [{ provider: 'chatgpt', apiKey: 'k' }, true]);
+  assert.deepStrictEqual(aiCalls[0].slice(3, 5), [{ provider: 'chatgpt', apiKey: 'k' }, true]);
+});
+
+test('Simpler goes straight to the AI, even for a question a written reply would answer, and says so', async () => {
+  const { data } = await chat({ message: 'Say that more simply, please.', simpler: true, history: [{ from: 'user', text: 'Tell me about your horse' }], debug: true });
+  assert.strictEqual(aiCalls.length, 1);
+  assert.deepStrictEqual(aiCalls[0][5], { simpler: true });
+  assert.strictEqual(data.debug.origin, 'ai');
+  assert.ok(data.debug.steps.includes('Simpler: straight to the AI'));
+
+  aiCalls.length = 0;
+  await chat({ message: 'Tell me about your horse' });
+  assert.strictEqual(aiCalls.length, 0); // without it, the written reply answers as usual
 });
 
 test("the site's own keys: listed by name only, and used when the visitor picks one", async () => {
   const res = await fetch(`${base}/api/ai`);
   const text = await res.text();
-  assert.deepStrictEqual(JSON.parse(text), { builtIn: ['claude', 'gemini'], debug: true });
+  assert.deepStrictEqual(JSON.parse(text), { builtIn: ['claude', 'gemini'], serverAi: true, debug: true });
   assert.ok(!text.includes('never-sent')); // the keys themselves stay on the server
 
   await chat({ message: 'blorp glorp', ai: { provider: 'gemini', builtIn: true } });
@@ -289,7 +301,7 @@ test('odd inputs (an emoji, only punctuation, only digits) reach the AI as writt
       aiCalls.length = 0;
       const { status, text } = await chat({ message, learnerMode });
       assert.strictEqual(status, 200, message);
-      assert.deepStrictEqual(aiCalls[0], [message, [], learnerMode, null, false], message);
+      assert.deepStrictEqual(aiCalls[0], [message, [], learnerMode, null, false, { simpler: false }], message);
       assert.strictEqual(text, 'An AI answer.', message);
     }
   }

@@ -56,7 +56,7 @@ beforeEach(() => {
   getReply.mockReset();
   getReply.mockResolvedValue(reply());
   getSiteFeatures.mockReset();
-  getSiteFeatures.mockResolvedValue({ builtIn: [], debug: false });
+  getSiteFeatures.mockResolvedValue({ builtIn: [], serverAi: false, debug: false });
   getServerStatus.mockReset();
   getServerStatus.mockResolvedValue({ online: true, ms: 12, predictedReplies: true, serverAi: false, builtIn: ['gemini'], uptimeSeconds: 90 });
 });
@@ -152,6 +152,23 @@ describe('Chat', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
     expect(screen.getByText(/The oracle called him/)).toBeTruthy();
     expect(screen.getByRole('textbox', { name: 'Message' }).value).toBe('Hello');
+  });
+
+  it('Simpler asks for the latest reply again in plain words, only when an AI can answer', async () => {
+    openApp();
+    send('Hello');
+    await replyLanded();
+    expect(screen.queryByRole('button', { name: 'Simpler' })).toBeNull(); // no AI: written replies come one way only
+
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.change(screen.getByLabelText('API key'), { target: { value: 'sk-test' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+    getReply.mockResolvedValue(reply({ text: 'Plainly: hello.' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Simpler' }));
+    expect(getReply.mock.calls.at(-1)[0].at(-1)).toMatchObject({ text: 'Say that more simply, please.', simpler: true });
+    await replyLanded();
+    expect(screen.getByText('Plainly: hello.')).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: 'Simpler' })).toHaveLength(1); // only on the newest reply
   });
 
   it('back starts a new chat once the reply is in', async () => {

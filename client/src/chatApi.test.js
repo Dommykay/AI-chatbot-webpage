@@ -33,15 +33,15 @@ describe('getSiteFeatures', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('lists the AIs the site has a key for, and whether Debug mode is allowed', async () => {
-    const fetch = answerWith({ builtIn: ['gemini'], debug: true });
+    const fetch = answerWith({ builtIn: ['gemini'], serverAi: true, debug: true });
     vi.stubGlobal('fetch', fetch);
-    expect(await getSiteFeatures()).toEqual({ builtIn: ['gemini'], debug: true });
+    expect(await getSiteFeatures()).toEqual({ builtIn: ['gemini'], serverAi: true, debug: true });
     expect(fetch.mock.calls[0][0]).toBe('/api/ai');
   });
 
   it('offers nothing on an error or an odd answer, and never throws', async () => {
-    const none = { builtIn: [], debug: false };
-    vi.stubGlobal('fetch', answerWith({ builtIn: 'gemini', debug: 'yes' }));
+    const none = { builtIn: [], serverAi: false, debug: false };
+    vi.stubGlobal('fetch', answerWith({ builtIn: 'gemini', serverAi: 'yes', debug: 'yes' }));
     expect(await getSiteFeatures()).toEqual(none);
     vi.stubGlobal('fetch', answerWith({}, false));
     expect(await getSiteFeatures()).toEqual(none);
@@ -69,6 +69,15 @@ describe('getReply', () => {
     await vi.advanceTimersByTimeAsync(1000);
     return pending;
   }
+
+  it('sends the Simpler flag only for a question the Simpler button sent', async () => {
+    const fetch = answerWith({ messages: ['Plainly: I won.'] });
+    vi.stubGlobal('fetch', fetch);
+    await ask([...conversation, { from: 'user', text: 'Say that more simply, please.', simpler: true }]);
+    expect(JSON.parse(fetch.mock.calls[0][1].body).simpler).toBe(true);
+    await ask(conversation);
+    expect(JSON.parse(fetch.mock.calls[1][1].body).simpler).toBeUndefined();
+  });
 
   it('says whether the screen is phone-sized, so the server keeps bubbles short there', async () => {
     const fetch = answerWith({ messages: ['Hi.'] });

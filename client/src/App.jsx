@@ -100,6 +100,8 @@ export default function App() {
   const [aiLite, setAiLite] = useState(() => loadSetting(AI_LITE_KEY));
   // Which AIs the server has its own key for (asked once on load), and whether to use that key instead of the visitor's.
   const [builtInAis, setBuiltInAis] = useState([]);
+  // Whether the server has its own AI key (asked once on load), so AI-only buttons work without the visitor's key.
+  const [serverAi, setServerAi] = useState(false);
   const [useSiteKey, setUseSiteKey] = useState(() => loadSetting(SITE_KEY_KEY));
   // A question taken back to fix (Edit on the last question): its text goes back in the message box. `version` changes
   // each time so the box starts afresh with it.
@@ -136,6 +138,8 @@ export default function App() {
   });
 
   const hasChat = messages.length > 0;
+  // Whether any AI can answer: the server's own, the site's key, or the visitor's. Simpler only works with one.
+  const aiAvailable = serverAi || siteKeyInUse || Boolean(apiKey.trim());
 
   useEffect(() => {
     document.documentElement.classList.toggle('reduce-motion', reduceMotion);
@@ -211,6 +215,7 @@ export default function App() {
   useEffect(() => {
     getSiteFeatures().then((features) => {
       setBuiltInAis(features.builtIn);
+      setServerAi(features.serverAi);
       setDebugAllowed(features.debug);
     });
   }, []);
@@ -289,6 +294,15 @@ export default function App() {
     if (isTyping) return; // one question at a time
     logQuestion(text);
     setMessages([...messages, { from: 'user', text, sentAt: Date.now() }]);
+    setIsTyping(true);
+  }
+
+  /** The Simpler button: asks for Alexander's last reply again, in plain words (the server sends it to the AI). */
+  function askSimpler() {
+    if (isTyping) return;
+    const text = 'Say that more simply, please.';
+    logQuestion(text);
+    setMessages([...messages, { from: 'user', text, simpler: true, sentAt: Date.now() }]);
     setIsTyping(true);
   }
 
@@ -428,6 +442,7 @@ export default function App() {
       animateFrom={animateFrom}
       onSend={ask}
       onEdit={editLastQuestion}
+      onSimpler={aiAvailable ? askSimpler : undefined}
       draft={draft}
       onBack={startNewChat}
       onSettings={openSettings}
