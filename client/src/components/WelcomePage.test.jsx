@@ -1,6 +1,6 @@
 /** @file Welcome: has a short bio and can start from a museum object (?object=id). */
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import WelcomePage from './WelcomePage.jsx';
 import { MUSEUM_OBJECTS } from '../museumObjects.js';
@@ -37,15 +37,15 @@ describe('WelcomePage', () => {
     expect(onAsk).toHaveBeenCalledWith(coin.question, 'coin');
   });
 
-  it('objects can be picked from the list, and an unknown object shows the usual questions', () => {
+  it('objects can be picked from the list (fading in), and an unknown object shows the usual questions', async () => {
     openWelcome('/?object=nonsense');
     expect(screen.queryByRole('button', { name: /Ask about this/ })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Who was Alexander?' }));
     fireEvent.click(screen.getByRole('button', { name: 'Start from a museum object' }));
     expect(screen.queryByText(/356–323 BC/)).toBeNull(); // one panel at a time
     fireEvent.click(screen.getByRole('button', { name: 'The Azara herm' }));
-    expect(screen.getByRole('button', { name: /Ask about this: What did you look like/ })).toBeTruthy();
+    expect(await screen.findByRole('button', { name: /Ask about this: What did you look like/ })).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Back to questions' }));
-    expect(screen.queryByRole('button', { name: /Ask about this/ })).toBeNull();
+    await waitFor(() => expect(screen.queryByRole('button', { name: /Ask about this/ })).toBeNull());
   });
 });

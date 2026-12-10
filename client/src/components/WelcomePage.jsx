@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import TempleLayout from './TempleLayout.jsx';
 import ObjectCard from './ObjectCard.jsx';
@@ -9,6 +9,9 @@ import Disclaimer from './Disclaimer.jsx';
 import { reduceMotion } from './motion.js';
 import { pickTopics } from '../suggestTopics.js';
 import './components.css';
+
+/** How long the questions (or an object) take to fade out before the next appears; it then fades in (components.css). */
+const SWAP_FADE_MS = 150;
 
 /** Starter questions offered as buttons: picked at random once per page load, so they stay put while you move around the site. @type {string[]} */
 const SUGGESTIONS = pickTopics();
@@ -57,6 +60,14 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false, dr
     );
   }, [shownPanel]);
   const chosenObject = findObject(searchParams.get('object'));
+  // While the questions or an object fade out, before the next one shows.
+  const [swapping, setSwapping] = useState(false);
+  // The pending swap, so leaving the page cancels it instead of changing the address afterwards. Never shown.
+  const swapTimer = useRef(null);
+  const swapClass = swapping ? 'welcome__swap welcome__swap--out' : 'welcome__swap';
+
+  // Leaving Welcome mid-fade: drop the swap.
+  useEffect(() => () => clearTimeout(swapTimer.current), []);
   const bioOpen = openPanel === 'bio';
   const objectsOpen = openPanel === 'objects';
   const panelClass = openPanel ? 'welcome__panel welcome__panel--open' : 'welcome__panel';
@@ -77,12 +88,30 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false, dr
    * @param {string} id The object's id.
    */
   function chooseObject(id) {
-    setSearchParams({ object: id });
+    fadeTo({ object: id });
   }
 
   /** Goes back to the starter questions. */
   function clearObject() {
-    setSearchParams({});
+    fadeTo({});
+  }
+
+  /**
+   * Fades out what's under the message box (the questions or an object), then shows the next, which fades in.
+   * Straight away when animations are off.
+   * @param {Record<string, string>} params The address's new search params.
+   */
+  function fadeTo(params) {
+    clearTimeout(swapTimer.current);
+    if (reduceMotion()) {
+      setSearchParams(params);
+      return;
+    }
+    setSwapping(true);
+    swapTimer.current = setTimeout(() => {
+      setSearchParams(params);
+      setSwapping(false);
+    }, SWAP_FADE_MS);
   }
 
   /** Asks the chosen object's question, starting the chat from it. */
@@ -102,7 +131,7 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false, dr
         <MessageInput key={draft.version} onSend={onAsk} initialText={draft.text} />
 
         {chosenObject ? (
-          <div className="welcome__object">
+          <div key={chosenObject.id} className={`welcome__object ${swapClass}`}>
             <ObjectCard object={chosenObject} />
             <div className="welcome__object-actions">
               <SuggestionButton number="?" onClick={askAboutObject}>
@@ -114,7 +143,7 @@ export default function WelcomePage({ onAsk, onSettings, studentMode = false, dr
             </div>
           </div>
         ) : (
-          <div className="welcome__suggestions">
+          <div key="questions" className={`welcome__suggestions ${swapClass}`}>
             {SUGGESTIONS.map((question, i) => (
               <SuggestionButton key={question} number={i + 1} onClick={() => onAsk(question)}>
                 {question}

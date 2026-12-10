@@ -982,6 +982,15 @@
   }
 }
 
+/* Swapping the questions for an object (or one object for another): the old fades out, then the new fades in */
+.welcome__swap {
+  animation: fade-in 0.25s ease;
+  transition: opacity 0.15s ease; /* SWAP_FADE_MS in WelcomePage */
+}
+.welcome__swap--out {
+  opacity: 0;
+}
+
 .welcome__suggestions {
   display: flex;
   flex-direction: column;
