@@ -33,3 +33,7 @@ Rubric.html
 
 # Secrets: API keys for the server (see server/.env.example)
 .env
+
+# Playwright end-to-end test output
+playwright-report
+test-results

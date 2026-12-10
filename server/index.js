@@ -162,7 +162,8 @@ try {
 }
 
 const app = express();
-const PORT = 3002;
+/** Port to listen on: 3002 (where Vite's dev proxy looks), unless PORT says otherwise (end-to-end tests, hosts). */
+const PORT = Number(process.env.PORT) || 3002;
 app.use(cors());
 app.use(express.json());
 /** A body that isn't valid JSON (or is too big) gets a short JSON error instead of Express's HTML page, which shows file paths. */

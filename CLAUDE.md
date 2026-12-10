@@ -14,7 +14,9 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 - Dev server: `npm --prefix client run dev`
 - Build: `npm --prefix client run build`
 - Lint: `npm --prefix client run lint`
-- Server (serves the last build): `npm --prefix server start`. The Vite dev server forwards `/api` to it.
+- Server (serves the last build): `npm --prefix server start`. The Vite dev server forwards `/api` to it. It listens on port 3002, or `PORT` if set.
+- End-to-end tests: `npm --prefix client run test:e2e` (builds, then Playwright). First time only: `npx --prefix client playwright install chromium`.
+- CI: `.github/workflows/ci.yml` runs all of the above (lint, unit tests, build, server tests, and end-to-end tests as their own job) on every push and pull request; a failed end-to-end run uploads `playwright-report` as an artifact.
 - Tests: `npm --prefix client test` (Vitest + jsdom + React Testing Library) and `npm --prefix server test` (`checkData.js`, then Node's built-in runner on `server/tests/*.test.js`). Both must pass before a pull request. New features and bug fixes get a test next to the code they touch.
 
 ## Tests
@@ -23,6 +25,7 @@ Group project: personas and requirements are in `Program guidance/` (read those 
 - `a11y.test.jsx` runs axe-core (WCAG 2.2 A/AA) on Welcome, a Student mode chat and Settings. jsdom has no colours, so check contrast in a browser (axe in the dev tools, both themes and High contrast). Blue **text** uses `--color-blue-text`, not `--color-blue` (a fill colour, too dark for text in dark mode).
 - Server: `index.js` exports `app` (and its helpers) and only listens when run directly, so `chatRoute.test.js` can start it on a spare port. It swaps `llmReply.js` for a stand-in through `require.cache`, so the AI path runs without a key. Settings read at load (`USE_PREDICTED_REPLIES`, `LLM_API_KEY`) need their own test file (`chatRouteDefaults.test.js`): each file runs in its own process.
 - `checkData.js` checks the reply data against the real matcher; `matching.test.js` tests each matcher step on its own.
+- End-to-end: `client/e2e/*.e2e.js` (not `.test`/`.spec`, so Vitest skips them). `playwright.config.js` starts the real server (`node ../server/index.js`, not `npm start`, so `server/.env` and its AI keys are never loaded) on port 3102 with `USE_PREDICTED_REPLIES=true`, against the built `client/dist`; Chromium only. Replies come from the written data, so pick questions with a known predicted answer. Add a flow there when a feature changes what a visitor sees end to end.
 
 ## How the client fits together
 
