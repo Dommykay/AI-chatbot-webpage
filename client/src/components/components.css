@@ -592,11 +592,42 @@
 .accounts {
   margin-top: 10px;
 }
+/* Opens and closes like the Welcome panels: its height grows from nothing (0fr → 1fr) so the bubble and the chat
+   around it glide, while the cards slide down from under the button, unblur and fade in. Closing reverses it, and
+   AccountsPanel removes it when the height has finished. */
+.accounts__drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+.accounts__drawer--open {
+  grid-template-rows: 1fr;
+  @starting-style {
+    grid-template-rows: 0fr;
+  }
+}
 .accounts__panel {
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: 4px; /* room for focus rings */
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 8px;
-  margin-top: 8px;
+  padding-top: 8px; /* inside the clip, so it folds away with the cards */
+  opacity: 0;
+  transform: translateY(-16px);
+  filter: blur(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+}
+.accounts__drawer--open .accounts__panel {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-16px);
+    filter: blur(8px);
+  }
 }
 .accounts__card {
   padding: 10px;
@@ -1535,6 +1566,8 @@
 :root.low-detail::view-transition-new(settings-button):only-child {
   animation-name: page-fade-in;
 }
+:root.low-detail .accounts__panel,
+:root.low-detail .accounts__drawer--open .accounts__panel,
 :root.low-detail .welcome__panel-inner {
   filter: none; /* same slide and fade, without the blur */
 }

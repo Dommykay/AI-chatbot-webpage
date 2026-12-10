@@ -12,7 +12,7 @@ const accounts = {
 };
 
 describe('AccountsPanel', () => {
-  it('opens to show each source and what it says, and closes again', () => {
+  it('opens to show each source and what it says, and closes again once it has folded away', () => {
     render(<AccountsPanel accounts={accounts} />);
     const button = screen.getByRole('button', { name: 'Compare the ancient accounts' });
     expect(button.getAttribute('aria-expanded')).toBe('false');
@@ -20,6 +20,16 @@ describe('AccountsPanel', () => {
     const panel = screen.getByRole('region', { name: /The Gordian knot/ });
     expect([...panel.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(['Arrian, Anabasis 2.3', 'Curtius, Histories 3.1']);
     expect(panel.querySelector('em').textContent).toBe('Anabasis');
+    fireEvent.click(screen.getByRole('button', { name: 'Hide the ancient accounts' }));
+    expect(panel.parentElement.hasAttribute('inert')).toBe(true); // folding away: can't be reached while it goes
+    fireEvent.transitionEnd(panel.parentElement, { propertyName: 'grid-template-rows' });
+    expect(screen.queryByRole('region')).toBeNull();
+  });
+
+  it('closes at once when animations are off', () => {
+    document.documentElement.classList.add('reduce-motion');
+    render(<AccountsPanel accounts={accounts} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Compare the ancient accounts' }));
     fireEvent.click(screen.getByRole('button', { name: 'Hide the ancient accounts' }));
     expect(screen.queryByRole('region')).toBeNull();
   });
