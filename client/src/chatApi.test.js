@@ -88,6 +88,13 @@ describe('getReply', () => {
     expect((await ask(conversation, false)).factStatus).toBeUndefined();
   });
 
+  it('keeps the bubbles of a split reply, and the whole text', async () => {
+    vi.stubGlobal('fetch', answerWith({ messages: ['One.', 'Two.'] }));
+    expect(await ask(conversation)).toMatchObject({ text: 'One. Two.', parts: ['One.', 'Two.'] });
+    vi.stubGlobal('fetch', answerWith({ messages: ['Only one.'] }));
+    expect((await ask(conversation)).parts).toBeUndefined();
+  });
+
   it('Debug mode: asks the server where the reply came from and times it; otherwise neither', async () => {
     const fetch = answerWith({ messages: ['Hi.'], debug: { origin: 'predicted', detail: 'greeting', steps: ['dialogue.json: no match'], serverMs: 3 } });
     vi.stubGlobal('fetch', fetch);
@@ -136,7 +143,7 @@ describe('getReply', () => {
     expect('aiLite' in JSON.parse(fetch.mock.calls[1][1].body)).toBe(false);
   });
 
-  it('joins the bubbles and turns sources into their titles', async () => {
+  it('joins the bubbles (keeping them too) and turns sources into their titles', async () => {
     vi.stubGlobal('fetch', answerWith({
       messages: ['One.', 'Two.'],
       sources: [{ title: 'Arrian, *Anabasis* 5.19' }],
@@ -145,6 +152,7 @@ describe('getReply', () => {
     }));
     expect(await ask(conversation)).toEqual({
       text: 'One. Two.',
+      parts: ['One.', 'Two.'],
       sources: ['Arrian, *Anabasis* 5.19'],
       embed: { kind: 'spotify', id: 'x', title: 't' },
       understood: true,

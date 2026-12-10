@@ -377,6 +377,12 @@
 .chat-message--user {
   animation: fly-in 0.35s ease-out;
 }
+/* Later parts of a split reply fade in one after another, half a second apart. */
+.chat-message--continued {
+  animation: fade-in 0.3s ease-out both;
+  animation-delay: calc(var(--part) * 0.5s);
+}
+
 /* Already shown before (e.g. coming back from settings): no entry animation */
 .chat-message--still,
 .chat-message--still p {

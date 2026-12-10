@@ -42,9 +42,25 @@ export default function ChatPage({
   // The typing bubble sits in the same list at the index the reply will take, so React
   // reuses that element for the reply and it can grow from the dots into the message.
   const shown = isTyping ? [...messages, { from: 'bot', typing: true }] : messages;
+  /**
+   * One message as its bubbles: a split reply becomes one bubble per part, and only the last carries the extras
+   * (citations, media, buttons, time). The author's name shows only on the first.
+   * @param {object} message The message, with its display settings already applied.
+   * @returns {object[]} Its bubbles, in order.
+   */
+  function toBubbles(message) {
+    const parts = message.parts?.length > 1 ? message.parts : [message.text];
+    return parts.map((part, p) => {
+      const isLast = p === parts.length - 1;
+      const bubble = isLast ? { ...message } : { from: message.from, still: message.still };
+      const actions = isLast && message.from === 'bot';
+      return { ...bubble, text: part, fullText: message.text, continued: p > 0, part: p, actions };
+    });
+  }
+
   // Replies answered in Student mode keep their citations and fact label, but they only show while Student mode is on.
   // "I didn't understand" gets no fact label: there's no claim to back.
-  const bubbles = shown.map((message, i) => ({
+  const messageBubbles = shown.map((message, i) => ({
     ...message,
     still: i < animateFrom,
     sources: studentMode ? message.sources : [],
@@ -52,6 +68,7 @@ export default function ChatPage({
     sentAt: showTimestamps ? message.sentAt : undefined,
     origin: debugMode ? message.origin : undefined,
   }));
+  const bubbles = messageBubbles.flatMap(toBubbles);
 
   // Glide to the newest message whenever one is added or the typing bubble appears.
   // The first scroll is instant so returning from settings doesn't glide down the whole chat.
@@ -95,7 +112,10 @@ export default function ChatPage({
                 topics={bubble.topics}
                 sentAt={bubble.sentAt}
                 origin={bubble.origin}
-                actions
+                actions={bubble.actions}
+                replyText={bubble.fullText}
+                continued={bubble.continued}
+                part={bubble.part}
                 onTopic={onSend}
               >
                 {bubble.text}

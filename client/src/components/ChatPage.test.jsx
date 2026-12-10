@@ -35,4 +35,15 @@ describe('ChatPage', () => {
   it('says nothing while the newest message is the question', () => {
     expect(announcer({ messages: chat.slice(0, 1), isTyping: true }).textContent).toBe('');
   });
+
+  it('shows a split reply as one bubble per part, with the name on the first and Copy (of the whole reply) on the last', () => {
+    const split = [chat[0], { from: 'bot', text: 'First part. Second part.', parts: ['First part.', 'Second part.'], sentAt: 2 }];
+    announcer({ messages: split });
+    const bubbles = document.querySelectorAll('.chat-message--bot');
+    expect([...bubbles].map((b) => b.querySelector('p').textContent)).toEqual(['First part.', 'Second part.']);
+    expect(bubbles[0].textContent).toContain('Alexander');
+    expect(bubbles[1].querySelector('.chat-message__author')).toBeNull();
+    expect(bubbles[0].querySelector('.reply-actions')).toBeNull();
+    expect(bubbles[1].querySelector('.reply-actions')).not.toBeNull();
+  });
 });

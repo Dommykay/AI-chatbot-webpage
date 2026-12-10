@@ -31,6 +31,9 @@ const FACT_LABELS = {
  * @param {(question: string) => void} [props.onTopic] Called with the topic question the user picks.
  * @param {string} [props.origin] Where a reply came from (Debug mode), shown small under it.
  * @param {boolean} [props.actions=false] Show buttons under a bot reply (Copy).
+ * @param {string} [props.replyText] The whole reply, when this bubble is only its last part; Copy uses it. Defaults to `children`.
+ * @param {boolean} [props.continued=false] A later part of a split reply: no author name, and it fades in after the one before.
+ * @param {number} [props.part=0] Which part of a split reply this is, so each later part appears a moment after the last.
  * @param {number} [props.sentAt] When the message was sent (ms since 1970), shown as a time at the bottom; none if missing.
  * @param {string} [props.children] The message text; bot text may use **bold** and *italic*.
  * @returns {JSX.Element}
@@ -48,6 +51,9 @@ export default function ChatMessage({
   sentAt,
   origin,
   actions = false,
+  replyText,
+  continued = false,
+  part = 0,
   children,
 }) {
   const ref = useRef(null);
@@ -64,10 +70,11 @@ export default function ChatMessage({
       { width: [before.width, after.width], height: [before.height, after.height] },
       { duration: 300, easing: 'ease-out' },
     );
-    // Keep the growing bubble's bottom in view every frame so the scroll moves with the grow.
+    // Keep the end of the chat in view every frame so the scroll moves with the grow. That's the last bubble in the
+    // list, not this one: a split reply's later parts sit below it.
     let frame;
     const follow = () => {
-      el.scrollIntoView({ block: 'nearest' });
+      (el.parentElement?.lastElementChild ?? el).scrollIntoView({ block: 'nearest' });
       frame = requestAnimationFrame(follow);
     };
     follow();
@@ -91,8 +98,11 @@ export default function ChatMessage({
     );
   }
 
-  const className = still ? `${baseClass} chat-message--still` : baseClass;
-  const showAuthor = from === 'bot';
+  const stillClass = still ? `${baseClass} chat-message--still` : baseClass;
+  const className = continued ? `${stillClass} chat-message--continued` : stillClass;
+  // Later parts wait their turn: each fades in a moment after the one before (components.css).
+  const partStyle = continued ? { '--part': part } : undefined;
+  const showAuthor = from === 'bot' && !continued;
   const hasSources = sources.length > 0;
   const fact = from === 'bot' ? FACT_LABELS[factStatus] : undefined;
   const factClass = `chat-message__fact chat-message__fact--${factStatus}`;
@@ -106,7 +116,7 @@ export default function ChatMessage({
   const body = from === 'bot' ? <RichText text={children} /> : children;
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={className} style={partStyle}>
       {showAuthor && <span className="chat-message__author">{author}</span>}
       <p>{body}</p>
       {embed && <ChatEmbed embed={embed} />}
@@ -129,7 +139,7 @@ export default function ChatMessage({
           <RichText text={sourcesText} />
         </p>
       )}
-      {showActions && <ReplyActions text={children} />}
+      {showActions && <ReplyActions text={replyText ?? children} />}
       {origin && <span className="chat-message__origin">{origin}</span>}
       {sentDate && (
         <time className="chat-message__time" dateTime={sentDate.toISOString()}>
