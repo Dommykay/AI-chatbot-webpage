@@ -3,7 +3,7 @@ import pigeonImg from '../assets/send-pigeon.png';
 import './components.css';
 
 /**
- * Text box with the pigeon send button. Clears itself after sending.
+ * Text box with the Send button (the pigeon plus the word, so it's clear without the picture). Clears itself after sending.
  * @param {object} props
  * @param {(text: string) => void} [props.onSend] Called with the trimmed message; never with an empty one.
  * @param {boolean} [props.disabled=false] The user can keep typing but cannot send.
@@ -33,7 +33,7 @@ export default function MessageInput({ onSend, disabled = false, placeholder = '
     setText('');
   }
 
-  // The send button is only a pigeon, so hovering it says what it does, and why it's locked while Alexander replies.
+  // Hovering the button says why it's locked while Alexander replies.
   const sendHint = disabled ? 'Wait for Alexander to finish replying' : 'Send message';
 
   return (
@@ -53,6 +53,7 @@ export default function MessageInput({ onSend, disabled = false, placeholder = '
         disabled={disabled}
       >
         <img src={pigeonImg} alt="" />
+        <span className="message-input__send-label">Send</span>
       </button>
     </form>
   );

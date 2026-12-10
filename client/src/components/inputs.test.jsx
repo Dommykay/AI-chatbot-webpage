@@ -26,6 +26,11 @@ describe('MessageInput', () => {
     expect(screen.getByRole('textbox', { name: 'Message' }).value).toBe('');
   });
 
+  it('says Send in words on the button, not only with the pigeon', () => {
+    render(<MessageInput />);
+    expect(screen.getByRole('button', { name: 'Send message' }).textContent).toBe('Send');
+  });
+
   it('does not send an empty message', () => {
     const onSend = vi.fn();
     render(<MessageInput onSend={onSend} />);
