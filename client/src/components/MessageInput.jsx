@@ -19,7 +19,8 @@ function speechRecognition() {
  * @param {string} [props.placeholder='Ask your questions…'] Hint shown in the empty box.
  * @param {string} [props.initialText=''] Text the box starts with (a question taken back to edit). Give the box a new `key`
  *   to start it again with new text.
- * Where the browser can turn speech into text, a Speak button fills the box from the microphone; the visitor still
+ * Where the browser can turn speech into text, a Speak button fills the box from the microphone (hidden on touch
+ * screens, whose keyboards dictate already; components.css); the visitor still
  * presses Send, so nothing is sent by mistake.
  * @returns {JSX.Element}
  */

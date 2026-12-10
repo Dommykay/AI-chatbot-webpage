@@ -751,6 +751,13 @@
   }
 }
 
+/* Phones and tablets: their keyboards already have a dictation key, so the Speak button only takes room. */
+@media (pointer: coarse) {
+  .message-input__speak {
+    display: none;
+  }
+}
+
 /* ============================================================
    WelcomePage + SuggestionButton
    ============================================================ */
