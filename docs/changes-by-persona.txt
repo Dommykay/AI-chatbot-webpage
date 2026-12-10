@@ -155,9 +155,30 @@ a3a2fb1  -    Alexander answers when the visitor says how they are after his "Ho
               Graham (doesn't want "beginner basics he already knows"); on by default for
               Rowan and Dorothy.
 
+16824ac  -    One "server" launch configuration (with the written replies on) instead of two.
+              For the team running the site locally.
+
+5a0eaf3  -    This file, and later updates to it and to sources.txt (100608a and after).
+100608a       For the team and the report: who each change was for, and every source the
+              chatbot cites or shows.
+
 f8cc758  -    Tests run on GitHub Actions for every push and pull request, plus end-to-end
               tests that use the real page and server. For the team (keeps every feature above
               working). Hosting on GitHub was looked at and left out: the chat needs a server.
+
+21f1647  -    "Compare the ancient accounts" (#39) slides open and folds shut like the Welcome
+              panels, and the chat around it glides instead of jumping. Asked for by the team.
+              Graham (uses the side-by-side accounts).
+
+3336507  -    The Welcome page fits narrow and short phone screens: it no longer stays wider
+              than a 344px screen (a folding phone's cover screen, found by the team), and it
+              tightens up on screens 500px tall or less. Maya, Dan, Priya and Rowan (phones);
+              Dorothy and Rowan most, since Reading-friendly font made the text wider.
+
+889498e  -    The browser tab says "Alexander the Great" with his bust (on the temple blue) as
+              its icon, instead of the project's working name and Vite's logo. Asked for by the
+              team. Dorothy (worried about scams: a clear name on the tab) and Priya (finding
+              the tab again among museum pages).
 
 
 NOT DONE
