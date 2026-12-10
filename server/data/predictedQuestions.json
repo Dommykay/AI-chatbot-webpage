@@ -49,6 +49,57 @@
     ]
   },
   {
+    "id": "visitor-well",
+    "topicWords": [
+      "fine",
+      "good",
+      "well",
+      "alright",
+      "wonderful",
+      "splendid",
+      "excellent",
+      "brilliant",
+      "fantastic",
+      "amazing"
+    ],
+    "followUpOf": [
+      "how-are-you"
+    ],
+    "examples": [
+      "I am fine",
+      "Doing well, thanks",
+      "I am alright",
+      "Not bad",
+      "All good here"
+    ]
+  },
+  {
+    "id": "visitor-unwell",
+    "topicWords": [
+      "bad",
+      "tired",
+      "sad",
+      "awful",
+      "terrible",
+      "ill",
+      "sick",
+      "rough",
+      "unwell",
+      "stressed",
+      "not"
+    ],
+    "followUpOf": [
+      "how-are-you"
+    ],
+    "examples": [
+      "Not good",
+      "Not great",
+      "I am tired",
+      "Bad",
+      "Rough day"
+    ]
+  },
+  {
     "id": "happy",
     "topicWords": [
       "happy",

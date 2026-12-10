@@ -119,3 +119,12 @@ test('responses: defaults filled in, unknown ids give null', () => {
     console.warn = originalWarn;
   }
 });
+
+test('answering "How are you?": well or not, only straight after it', () => {
+  const { getPredictedReply } = require('../matching/predictedReply');
+  const asked = [{ role: 'user', text: 'How are you?' }, { role: 'assistant', text: 'And you?' }];
+  const idOf = (message, history) => getPredictedReply(message, history)?.id ?? null;
+  for (const fine of ['I am fine', 'good', 'not bad', "I'm alright"]) assert.strictEqual(idOf(fine, asked), 'visitor-well', fine);
+  for (const unwell of ['not good', 'not great', 'I am tired', 'rough day']) assert.strictEqual(idOf(unwell, asked), 'visitor-unwell', unwell);
+  assert.strictEqual(idOf('I am fine', []), null); // out of the blue, it means nothing
+});

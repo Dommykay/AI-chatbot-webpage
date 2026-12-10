@@ -64,6 +64,48 @@
     ],
     "rebuke": "I was well until I heard that language."
   },
+  "visitor-well": {
+    "reply": "Good! A **cheerful visitor** is worth more to a king than a chest of Persian gold. Now, what shall we talk about?",
+    "followUps": [
+      "Who are you?",
+      "What was your greatest battle?"
+    ],
+    "mood": "composed",
+    "student": {
+      "reply": "I am glad to hear it. Ask me about my life, and I will tell you what the ancient sources record.",
+      "sources": [],
+      "factStatus": "conversation",
+      "followUps": [
+        "Who are you?",
+        "What was your greatest battle?"
+      ]
+    },
+    "variants": [
+      "Splendid, then we are both in fine form. Ask me anything, and I will answer like a man with *nothing left to conquer*.",
+      "I am glad to hear it. A visitor in good spirits makes my temple feel like **a feast after a victory**. What would you like to know?"
+    ]
+  },
+  "visitor-unwell": {
+    "reply": "I am sorry to hear it. Even I had days when the march felt endless, and they passed as surely as the seasons. Sit a while, and **talk with me** if it helps.",
+    "followUps": [
+      "Do you have any regrets?",
+      "Who was your best friend?"
+    ],
+    "mood": "thoughtful",
+    "student": {
+      "reply": "I am sorry to hear it. Sit a while; if you like, ask me about my life and I will tell you what the ancient sources record.",
+      "sources": [],
+      "factStatus": "conversation",
+      "followUps": [
+        "Do you have any regrets?",
+        "Who was your best friend?"
+      ]
+    },
+    "variants": [
+      "Then rest here a moment. I led men through deserts and snow, and I learned that *nobody is strong every day*. Tell me what you would like to talk about.",
+      "A hard day, then. My friend Hephaestion always knew when to sit beside me and say nothing, so I will **listen**, if you want to talk."
+    ]
+  },
   "happy": {
     "reply": "I had glory, gold and the best friends a man could ask for, and still I wanted more; *that is my nature and my curse*. Today I am happy simply to be remembered, and to be talking to you.",
     "followUps": [
