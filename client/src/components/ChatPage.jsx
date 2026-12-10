@@ -7,6 +7,7 @@ import Disclaimer from './Disclaimer.jsx';
 import { reduceMotion } from './motion.js';
 import useOverflow from './useOverflow.js';
 import { plainText } from './plainText.js';
+import { firstMentions } from '../pronunciations.js';
 import './components.css';
 
 /**
@@ -52,7 +53,7 @@ export default function ChatPage({
     const parts = message.parts?.length > 1 ? message.parts : [message.text];
     return parts.map((part, p) => {
       const isLast = p === parts.length - 1;
-      const bubble = isLast ? { ...message } : { from: message.from, still: message.still };
+      const bubble = isLast ? { ...message } : { from: message.from, still: message.still, names: [] };
       const actions = isLast && message.from === 'bot';
       return { ...bubble, text: part, fullText: message.text, continued: p > 0, part: p, actions };
     });
@@ -60,8 +61,11 @@ export default function ChatPage({
 
   // Replies answered in Student mode keep their citations and fact label, but they only show while Student mode is on.
   // "I didn't understand" gets no fact label: there's no claim to back.
+  // How to say each hard name, the first time Alexander uses it.
+  const names = firstMentions(messages);
   const messageBubbles = shown.map((message, i) => ({
     ...message,
+    names: names[i] || [],
     still: i < animateFrom,
     sources: studentMode ? message.sources : [],
     factStatus: studentMode && message.understood !== false ? message.factStatus : undefined,
@@ -108,6 +112,7 @@ export default function ChatPage({
                 still={bubble.still}
                 sources={bubble.sources}
                 factStatus={bubble.factStatus}
+                names={bubble.names}
                 embed={bubble.embed}
                 topics={bubble.topics}
                 sentAt={bubble.sentAt}

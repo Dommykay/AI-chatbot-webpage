@@ -26,6 +26,7 @@ const FACT_LABELS = {
  * @param {boolean} [props.still=false] Skip the entry animation (the bubble was already on screen before).
  * @param {string[]} [props.sources=[]] Citations shown under a bot reply (Student mode).
  * @param {import('../chatApi.js').FactStatus} [props.factStatus] How well the sources back a reply (Student mode), shown as a label.
+ * @param {import('../pronunciations.js').Pronunciation[]} [props.names=[]] Hard names first used here, with how to say them.
  * @param {import('../chatApi.js').Embed | null} [props.embed=null] Audio or video shown under a bot reply.
  * @param {string[]} [props.topics=[]] Topic questions offered as buttons inside a bot reply.
  * @param {(question: string) => void} [props.onTopic] Called with the topic question the user picks.
@@ -45,6 +46,7 @@ export default function ChatMessage({
   still = false,
   sources = [],
   factStatus,
+  names = [],
   embed = null,
   topics = [],
   onTopic,
@@ -104,6 +106,7 @@ export default function ChatMessage({
   const partStyle = continued ? { '--part': part } : undefined;
   const showAuthor = from === 'bot' && !continued;
   const hasSources = sources.length > 0;
+  const hasNames = names.length > 0;
   const fact = from === 'bot' ? FACT_LABELS[factStatus] : undefined;
   const factClass = `chat-message__fact chat-message__fact--${factStatus}`;
   const showActions = actions && from === 'bot';
@@ -119,6 +122,15 @@ export default function ChatMessage({
     <div ref={ref} className={className} style={partStyle}>
       {showAuthor && <span className="chat-message__author">{author}</span>}
       <p>{body}</p>
+      {hasNames && (
+        <ul className="chat-message__names" aria-label="How to say the names">
+          {names.map((n) => (
+            <li key={n.name}>
+              <strong>{n.name}</strong> ({n.say}): {n.who}
+            </li>
+          ))}
+        </ul>
+      )}
       {embed && <ChatEmbed embed={embed} />}
       {hasTopics && (
         <div className="chat-message__topics">

@@ -537,6 +537,18 @@
   background: var(--color-muted);
 }
 
+/* How to say the hard names in a reply, the first time each is used */
+.chat-message__names {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font: 13px/19px var(--font-ui);
+  color: var(--color-muted);
+}
+.chat-message__names strong {
+  color: var(--color-ink);
+}
+
 /* Student mode citations under a bot reply */
 .chat-message .chat-message__sources {
   margin-top: 6px;
