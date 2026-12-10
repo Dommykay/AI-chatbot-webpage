@@ -7,6 +7,16 @@ import ReplyActions from './ReplyActions.jsx';
 import './components.css';
 
 /**
+ * What each fact status says under a Student mode reply, and the longer hover text. Small talk ('conversation') gets none.
+ * @type {Record<string, { label: string, hint: string }>}
+ */
+const FACT_LABELS = {
+  historical_record: { label: 'Recorded by the ancient writers', hint: 'The sources listed below record this' },
+  uncertain_or_disputed: { label: 'Disputed or uncertain', hint: 'The ancient writers disagree, or say very little, about this' },
+  not_recorded: { label: 'Not in the ancient sources', hint: 'Nothing the ancient writers left us covers this' },
+};
+
+/**
  * One chat bubble. When `typing` flips to false on the same element, the bubble grows
  * from the dots' size to the message's size.
  * @param {object} props
@@ -15,6 +25,7 @@ import './components.css';
  * @param {boolean} [props.typing=false] Show three bouncing dots instead of the text.
  * @param {boolean} [props.still=false] Skip the entry animation (the bubble was already on screen before).
  * @param {string[]} [props.sources=[]] Citations shown under a bot reply (Student mode).
+ * @param {import('../chatApi.js').FactStatus} [props.factStatus] How well the sources back a reply (Student mode), shown as a label.
  * @param {import('../chatApi.js').Embed | null} [props.embed=null] Audio or video shown under a bot reply.
  * @param {string[]} [props.topics=[]] Topic questions offered as buttons inside a bot reply.
  * @param {(question: string) => void} [props.onTopic] Called with the topic question the user picks.
@@ -30,6 +41,7 @@ export default function ChatMessage({
   typing = false,
   still = false,
   sources = [],
+  factStatus,
   embed = null,
   topics = [],
   onTopic,
@@ -82,6 +94,8 @@ export default function ChatMessage({
   const className = still ? `${baseClass} chat-message--still` : baseClass;
   const showAuthor = from === 'bot';
   const hasSources = sources.length > 0;
+  const fact = from === 'bot' ? FACT_LABELS[factStatus] : undefined;
+  const factClass = `chat-message__fact chat-message__fact--${factStatus}`;
   const showActions = actions && from === 'bot';
   const hasTopics = topics.length > 0 && Boolean(onTopic);
   const sourcesText = `Sources: ${sources.join('; ')}`;
@@ -104,6 +118,11 @@ export default function ChatMessage({
             </SuggestionButton>
           ))}
         </div>
+      )}
+      {fact && (
+        <p className={factClass} title={fact.hint}>
+          {fact.label}
+        </p>
       )}
       {hasSources && (
         <p className="chat-message__sources">

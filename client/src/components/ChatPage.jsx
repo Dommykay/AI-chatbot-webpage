@@ -42,11 +42,13 @@ export default function ChatPage({
   // The typing bubble sits in the same list at the index the reply will take, so React
   // reuses that element for the reply and it can grow from the dots into the message.
   const shown = isTyping ? [...messages, { from: 'bot', typing: true }] : messages;
-  // Replies answered in Student mode keep their citations, but they only show while Student mode is on.
+  // Replies answered in Student mode keep their citations and fact label, but they only show while Student mode is on.
+  // "I didn't understand" gets no fact label: there's no claim to back.
   const bubbles = shown.map((message, i) => ({
     ...message,
     still: i < animateFrom,
     sources: studentMode ? message.sources : [],
+    factStatus: studentMode && message.understood !== false ? message.factStatus : undefined,
     sentAt: showTimestamps ? message.sentAt : undefined,
     origin: debugMode ? message.origin : undefined,
   }));
@@ -88,6 +90,7 @@ export default function ChatPage({
                 typing={bubble.typing}
                 still={bubble.still}
                 sources={bubble.sources}
+                factStatus={bubble.factStatus}
                 embed={bubble.embed}
                 topics={bubble.topics}
                 sentAt={bubble.sentAt}

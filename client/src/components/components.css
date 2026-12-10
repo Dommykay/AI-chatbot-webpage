@@ -508,6 +508,29 @@
   overflow-wrap: anywhere;
 }
 
+/* Student mode: how well the sources back a reply. A small tag; the colour of its dot says which. */
+.chat-message .chat-message__fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font: 600 12px/18px var(--font-ui);
+  color: var(--color-ink);
+}
+.chat-message__fact::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-ok);
+}
+.chat-message__fact--uncertain_or_disputed::before {
+  background: var(--color-wait);
+}
+.chat-message__fact--not_recorded::before {
+  background: var(--color-muted);
+}
+
 /* Student mode citations under a bot reply */
 .chat-message .chat-message__sources {
   margin-top: 6px;

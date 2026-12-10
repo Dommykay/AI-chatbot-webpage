@@ -4,11 +4,17 @@
  * @property {'user' | 'bot'} from Who sent it.
  * @property {string} text What it says. Bot text may use **bold** and *italic*.
  * @property {string[]} [sources] Citations for a bot reply (Student mode only).
+ * @property {FactStatus} [factStatus] How well the ancient sources back a reply (Student mode only).
  * @property {Embed | null} [embed] Audio or video shown under a bot reply (never in Student mode).
  * @property {boolean} [understood] False on a bot reply that didn't understand the question (the server's fallback).
  * @property {string[]} [topics] Topic questions offered as buttons inside a bot reply, after several misses in a row.
  * @property {number} [sentAt] When it was sent (ms since 1970), shown under the bubble. Missing on chats saved before timestamps.
  * @property {string} [origin] Where a bot reply came from (e.g. "predicted · bucephalus"), only recorded in Debug mode.
+ */
+
+/**
+ * How well the ancient sources back a Student mode reply: recorded, disputed, not in them at all, or small talk.
+ * @typedef {'historical_record' | 'uncertain_or_disputed' | 'not_recorded' | 'conversation'} FactStatus
  */
 
 /**
@@ -98,8 +104,8 @@ export function deviceType() {
  *   the visitor's own key, or `builtIn: true` for the site's key for it; null lets the server use its own AI.
  * @param {boolean} [lite=false] Lite mode: ask for the AI's smaller, cheaper model (sent as `aiLite`).
  * @param {boolean} [debug=false] Debug mode: ask the server where the reply came from, and time it.
- * @returns {Promise<{ text: string, sources: string[], embed: Embed | null, understood: boolean, offerTopics: boolean, debug?: ReplyDebug }>}
- *   The reply text, its citations (empty outside Student mode), any media, whether the question was understood (false for the
+ * @returns {Promise<{ text: string, sources: string[], factStatus?: FactStatus, embed: Embed | null, understood: boolean, offerTopics: boolean, debug?: ReplyDebug }>}
+ *   The reply text, its citations and how well the sources back it (Student mode only), any media, whether the question was understood (false for the
  *   server's fallback or when the AI didn't recognise the topic), whether the reply asks for topic buttons (e.g. after "I see"),
  *   and in Debug mode where it came from.
  */
@@ -122,7 +128,9 @@ export async function getReply(messages, studentMode = false, ai = null, lite = 
     // shortcut: the server splits the reply into several bubbles; we show them as one until the UI supports multiple.
     const text = data.messages.join(' ');
     const sources = (data.sources || []).map((source) => source.title);
-    return withDebug({ text, sources, embed: data.embed || null, understood: data.understood !== false, offerTopics: data.offerTopics === true });
+    // Only Student mode replies are checked against the sources, so only they say how well the sources back them.
+    const factStatus = studentMode && data.factStatus ? { factStatus: data.factStatus } : {};
+    return withDebug({ text, sources, ...factStatus, embed: data.embed || null, understood: data.understood !== false, offerTopics: data.offerTopics === true });
   } catch (err) {
     await minDelay;
     const offline = { text: 'The oracle cannot be reached right now. Please try again in a moment.', sources: [], embed: null, understood: true, offerTopics: false };

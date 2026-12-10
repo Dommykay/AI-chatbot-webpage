@@ -82,6 +82,12 @@ describe('getReply', () => {
     expect(JSON.parse(fetch.mock.calls[1][1].body).device).toBe('mobile');
   });
 
+  it('keeps how well the sources back a reply only in Student mode, where it is checked', async () => {
+    vi.stubGlobal('fetch', answerWith({ messages: ['Some say I cut it.'], factStatus: 'uncertain_or_disputed' }));
+    expect((await ask(conversation, true)).factStatus).toBe('uncertain_or_disputed');
+    expect((await ask(conversation, false)).factStatus).toBeUndefined();
+  });
+
   it('Debug mode: asks the server where the reply came from and times it; otherwise neither', async () => {
     const fetch = answerWith({ messages: ['Hi.'], debug: { origin: 'predicted', detail: 'greeting', steps: ['dialogue.json: no match'], serverMs: 3 } });
     vi.stubGlobal('fetch', fetch);
