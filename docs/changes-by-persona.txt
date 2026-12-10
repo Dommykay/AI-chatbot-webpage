@@ -100,7 +100,11 @@ f831146  #50  Museum object mode (pictures, credits, /?object= links for QR code
          Graham and Dan also visit museums.
 
 fe0250b  -    Fade between the starter questions and a chosen museum object
+1dac0e1  -    ...and the page around them glides to the new height instead of jumping
          Priya (smoother museum flow). Asked for by the team.
+
+82b3c85  -    Press 1, 2 or 3 on Welcome to send that numbered starter question
+         Asked for by the team. Helps anyone using a keyboard (not while typing in the box).
 
 
 6. SHARING
@@ -123,6 +127,37 @@ b9eb57c  -    - Listen, Copy and Edit became small icon buttons beside the time,
               - Welcome scrolls inside itself on short screens so the bust stays put (anyone on a
                 small screen or using Larger text: Graham, Dorothy).
               - Help line removed from Welcome (see #49).
+
+56d2295  -    "Who was Alexander?" and "Start from a museum object" use the same font as the
+              question buttons above them (an earlier try with the title's font, 6be5087,
+              was replaced).
+
+f51c26b  -    Alexander's back-to-back bubbles (a split reply, #41) sit closer together, so they
+              read as one answer. Maya, Dan and Priya (phones, where replies split most).
+
+
+8. LATER FIXES AND SETTINGS
+
+3564e8f  -    The Speak (microphone) button is hidden on phones and tablets, whose keyboards
+              already have a dictation key. Asked for by the team. Trade-off: Rowan (#31)
+              uses their phone keyboard's dictation there instead.
+
+244d1e8  -    No more white flash when sending a typed question on a phone in dark mode (the
+              keyboard closing mid page change). Found by the team on a Galaxy Fold 5.
+              Rowan (dark mode "not harsh"), and Maya, Dan and Priya, who mostly use phones.
+
+a3a2fb1  -    Alexander answers when the visitor says how they are after his "How are you?"
+              ("I am fine", "not great"...), gently if they aren't well. Found in team testing.
+              Kai (pokes at the chat to see if it stays in character); Dorothy (gets a real
+              answer instead of "I don't understand").
+
+0195839  -    Pronunciation notes (#38) can be turned off in Settings -> Accessibility.
+              Graham (doesn't want "beginner basics he already knows"); on by default for
+              Rowan and Dorothy.
+
+f8cc758  -    Tests run on GitHub Actions for every push and pull request, plus end-to-end
+              tests that use the real page and server. For the team (keeps every feature above
+              working). Hosting on GitHub was looked at and left out: the chat needs a server.
 
 
 NOT DONE

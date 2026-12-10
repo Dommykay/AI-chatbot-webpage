@@ -6,11 +6,19 @@ Every source the Alexander the Great chatbot cites or embeds, as an APA referenc
   The app records the ancient passage but not a translation, so each is listed in its standard English
   Loeb Classical Library translation, split by volume where the cited passages span more than one.
   Under each entry, "Cited passages" lists each passage and the chatbot topics (with a sample question) it answers.
+- Side-by-side accounts: what each ancient writer says about a disputed event (server/data/accounts.json), shown
+  in Student mode under "Compare the ancient accounts". Those passages are marked [side-by-side accounts].
 - Media: audio, video and Spotify tracks embedded in playful-mode replies ("embed"). Wikimedia files are
   freely licensed; the licence is noted.
+- Museum objects: photographs shown on the Welcome page's "Start from a museum object" (client/src/objects.json),
+  from Wikimedia Commons; the licence is noted. The photos have no stated date, so they are cited as (n.d.).
 - In APA, book, album and video titles are italicised; plain text cannot show italics.
 - In-text, cite ancient works by book and section, e.g. (Arrian, ca. 2nd century C.E./1976, 2.3) or
   (Plutarch, ca. 100 C.E./1919, Alexander 6).
+
+ArchaiOptix. (n.d.). Thrace, king Lysimachos, 297-281 BC, silver tetradrachm, head of Alexander III, Athena Nikephoros, München [Photograph]. Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Thrace_-_king_Lysimachos_-_297-281_BC_-_siver_tetradrachm_-_head_of_Alexander_III_-_Athena_Nikephoros_-_M%C3%BCnchen_GL.jpg
+    Provides: Photo of a coin of Lysimachus with Alexander's head (CC BY-SA 4.0).
+    Used in: museum object "coin"
 
 Arrian. (1976). Anabasis of Alexander, Volume I: Books 1-4 (P. A. Brunt, Trans.). Harvard University Press. (Original work published ca. 2nd century C.E.)
     Provides: The main surviving history of Alexander's campaigns, from his accession to the Indian frontier. Also the source listed in server/data/sources.json (src_1) for the scripted dialogue in dialogue.json.
@@ -19,7 +27,7 @@ Arrian. (1976). Anabasis of Alexander, Volume I: Books 1-4 (P. A. Brunt, Trans.)
       - Arrian, Anabasis 1.11: gods ("Do you believe in the gods?"); homeland ("Where are you from?"); army ("Tell me about your army")
       - Arrian, Anabasis 1.12: best-friend ("Who is your best friend?"); hero ("Who is your hero?")
       - Arrian, Anabasis 1.15: be-brave ("How can I be brave?"); granicus ("What happened at the Granicus?")
-      - Arrian, Anabasis 2.3: gordian-knot ("Did you really cut the Gordian knot?"); gordian-prophecy ("What was the prophecy?"); which-was-it ("So which was it?")
+      - Arrian, Anabasis 2.3: gordian-knot ("Did you really cut the Gordian knot?"); gordian-prophecy ("What was the prophecy?"); which-was-it ("So which was it?") [side-by-side accounts]
       - Arrian, Anabasis 2.4: trusted-doctor ("What happened with your doctor?")
       - Arrian, Anabasis 2.6–12: issus ("Tell me about Issus")
       - Arrian, Anabasis 2.12: best-friend ("Who is your best friend?")
@@ -30,12 +38,12 @@ Arrian. (1976). Anabasis of Alexander, Volume I: Books 1-4 (P. A. Brunt, Trans.)
       - Arrian, Anabasis 3.3–4: are-you-a-god ("Are you a god?")
       - Arrian, Anabasis 3.8–15: greatest-battle ("What was your greatest battle?")
       - Arrian, Anabasis 3.13–14: gaugamela-tactics ("How did you win?")
-      - Arrian, Anabasis 3.18: persepolis ("What happened at Persepolis?")
+      - Arrian, Anabasis 3.18: persepolis ("What happened at Persepolis?") [side-by-side accounts]
       - Arrian, Anabasis 3.21–22: darius ("Who was Darius?")
       - Arrian, Anabasis 3.26: parmenion ("Who was Parmenion?")
       - Arrian, Anabasis 3.28: weather ("What do you think of the weather?")
       - Arrian, Anabasis 4.7: fashion ("What do you think of modern fashion?"); darius ("Who was Darius?")
-      - Arrian, Anabasis 4.8–9: favourite-drink ("What did you drink?"); cleitus ("What happened with Cleitus?")
+      - Arrian, Anabasis 4.8–9: favourite-drink ("What did you drink?"); cleitus ("What happened with Cleitus?") [side-by-side accounts]
       - Arrian, Anabasis 4.9: regrets ("Do you have any regrets?")
       - Arrian, Anabasis 4.10–12: bow ("Should I bow to you?")
       - Arrian, Anabasis 4.19: love ("Have you ever been in love?")
@@ -59,13 +67,13 @@ Arrian. (1983). Anabasis of Alexander, Volume II: Books 5-7 (P. A. Brunt, Trans.
       - Arrian, Anabasis 7.9–10: proudest ("What are you proudest of?")
       - Arrian, Anabasis 7.10: wounds ("Were you ever injured?")
       - Arrian, Anabasis 7.13: amazon ("Have you heard of Amazon?")
-      - Arrian, Anabasis 7.14: love ("Have you ever been in love?"); hephaestion-death ("How did Hephaestion die?"); sad ("I feel sad")
+      - Arrian, Anabasis 7.14: love ("Have you ever been in love?"); hephaestion-death ("How did Hephaestion die?"); sad ("I feel sad") [side-by-side accounts]
       - Arrian, Anabasis 7.14–7.26: last-months ("What happened in the months leading up to your death?")
       - Arrian, Anabasis 7.19: next-conquest ("What were your plans?"); babylon ("What was your favourite city?")
       - Arrian, Anabasis 7.24–26: death ("How did you die?")
       - Arrian, Anabasis 7.25: gods ("Do you believe in the gods?")
       - Arrian, Anabasis 7.26: do-differently ("What would you do differently?")
-      - Arrian, Anabasis 7.27: poisoned ("Were you poisoned?")
+      - Arrian, Anabasis 7.27: poisoned ("Were you poisoned?") [side-by-side accounts]
       - Arrian, Anabasis 7.28: who-are-you ("Who are you?"); age ("How old are you?"); reign ("How long did you rule?")
       - Arrian, Anabasis 7.30: legacy ("What is your legacy?"); known-for ("What are you best known for?")
 
@@ -74,9 +82,25 @@ Athenaeus. (1928). The Deipnosophists, Volume II: Books 3.106e-5 (C. B. Gulick, 
     Cited passages:
       - Athenaeus, Deipnosophists 3.124c: dessert ("Do you like ice cream?")
 
+Azara herm Louvre Ma436 [Photograph]. (n.d.). Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Azara_herm_Louvre_Ma436.jpg
+    Provides: Photo of the Azara herm, a Roman copy of a portrait of Alexander, in the Louvre (public domain).
+    Used in: museum object "herm"
+
 British Library. (2022, October 28). Alexander the Great: The making of a myth - Collection in focus [Video]. Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Alexander_the_Great-_The_Making_of_a_Myth_-_Collection_in_Focus_-_British_Library.webm
     Provides: Video embedded in playful-mode replies (CC BY 3.0) about how Alexander became a legend.
     Used in: why-the-great ("Why are you called the Great?"); movies ("Have you seen any movies?")
+
+Curtius Rufus, Q. (1946a). History of Alexander, Volume I: Books 1-5 (J. C. Rolfe, Trans.). Harvard University Press. (Original work published ca. 1st century C.E.)
+    Provides: A full Latin history of Alexander (its first two books are lost); one of the parallel accounts of disputed events.
+    Cited passages:
+      - Curtius, Histories of Alexander 3.1: gordian-knot ("Did you really cut the Gordian knot?") [side-by-side accounts]
+      - Curtius, Histories of Alexander 5.7: persepolis ("What happened at Persepolis?") [side-by-side accounts]
+
+Curtius Rufus, Q. (1946b). History of Alexander, Volume II: Books 6-10 (J. C. Rolfe, Trans.). Harvard University Press. (Original work published ca. 1st century C.E.)
+    Provides: Curtius on Alexander's later years, from the death of Darius to Babylon.
+    Cited passages:
+      - Curtius, Histories of Alexander 8.1–2: cleitus ("What happened with Cleitus?") [side-by-side accounts]
+      - Curtius, Histories of Alexander 10.10: poisoned ("Were you poisoned?") [side-by-side accounts]
 
 Dio Chrysostom. (1932). Discourses 1-11 (J. W. Cohoon, Trans.). Harvard University Press. (Original work published ca. 100 C.E.)
     Provides: Oration 1 opens with the flute-player Timotheus stirring Alexander to arms; used for his taste in music.
@@ -100,9 +124,11 @@ Diodorus Siculus. (1963). Library of history, Volume VIII: Books 16.66-17 (C. B.
       - Diodorus, Library of History 17.37: best-friend ("Who is your best friend?")
       - Diodorus, Library of History 17.40–46: tyre ("Tell me about the siege of Tyre")
       - Diodorus, Library of History 17.66: appearance ("What did you look like?")
-      - Diodorus, Library of History 17.72: persepolis ("What happened at Persepolis?")
+      - Diodorus, Library of History 17.72: persepolis ("What happened at Persepolis?") [side-by-side accounts]
       - Diodorus, Library of History 17.94: hyphasis ("Why did they refuse?")
+      - Diodorus, Library of History 17.110, 17.115: hephaestion-death ("How did Hephaestion die?") [side-by-side accounts]
       - Diodorus, Library of History 17.117: do-differently ("What would you do differently?")
+      - Diodorus, Library of History 17.117–118: poisoned ("Were you poisoned?") [side-by-side accounts]
 
 Harvey, M. (2006). Epitaph of Seikilos [Audio recording]. Wikimedia Commons. https://commons.wikimedia.org/wiki/File:%CE%9F_%CE%95%CF%80%CE%B9%CF%84%CE%AC%CF%86%CE%B9%CE%BF%CF%82_%CF%84%CE%BF%CF%85_%CE%A3%CE%B5%E1%BF%96%CE%BA%CE%B9%CE%BB%CE%BF%CF%85_-_Epitaph_of_Seikilos.ogg
     Provides: Recording of the oldest complete surviving song, sung in ancient Greek, embedded in playful-mode replies (CC BY-SA 2.5).
@@ -116,6 +142,15 @@ Herodotus. (1922). The Persian wars, Volume III: Books 5-7 (A. D. Godley, Trans.
 Iron Maiden. (2015). Alexander the Great (356-323 B.C.) [Song; 2015 remaster]. On Somewhere in time. Parlophone. https://open.spotify.com/track/2mpdTbHtsUTbunJ62itq2E (Original work published 1986)
     Provides: Spotify track embedded in the playful-mode reply about songs written about Alexander.
     Used in: songs-about-you ("Is there a song about you?")
+
+Justin. (1994). Epitome of the Philippic history of Pompeius Trogus (J. C. Yardley, Trans.). Scholars Press. (Original work published ca. 3rd century C.E.)
+    Provides: A short Latin summary of a lost universal history; one of the parallel accounts of the Gordian knot. Not in the Loeb series, so the standard English translation is listed.
+    Cited passages:
+      - Justin, Epitome 11.7: gordian-knot ("Did you really cut the Gordian knot?") [side-by-side accounts]
+
+Kingbjelica. (n.d.). Alexander Sarcophagus, Istanbul Archaeological Museums [Photograph]. Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Alexander_Sarcophagus,_Istanbul_Archaeological_Museums_2020.jpg
+    Provides: Photo of the Alexander Sarcophagus, Istanbul (CC BY-SA 4.0).
+    Used in: museum object "sarcophagus"
 
 Livy. (1926). History of Rome, Volume IV: Books 8-10 (B. O. Foster, Trans.). Harvard University Press. (Original work published ca. 27 B.C.E.-17 C.E.)
     Provides: Livy's digression on whether Alexander could have beaten Rome.
@@ -164,7 +199,7 @@ Plutarch. (1919). Lives, Volume VII: Demosthenes and Cicero. Alexander and Caesa
       - Plutarch, Life of Alexander 14: are-you-funny ("Are you funny?")
       - Plutarch, Life of Alexander 15: money ("Are you rich?"); hero ("Who is your hero?")
       - Plutarch, Life of Alexander 16: be-brave ("How can I be brave?")
-      - Plutarch, Life of Alexander 18: gordian-knot ("Did you really cut the Gordian knot?")
+      - Plutarch, Life of Alexander 18: gordian-knot ("Did you really cut the Gordian knot?") [side-by-side accounts]
       - Plutarch, Life of Alexander 19: trusted-doctor ("What happened with your doctor?")
       - Plutarch, Life of Alexander 20–21: issus ("Tell me about Issus")
       - Plutarch, Life of Alexander 22: favourite-food ("What is your favourite food?"); childhood ("Where did you grow up?"); diet ("Are you vegan?")
@@ -176,23 +211,23 @@ Plutarch. (1919). Lives, Volume VII: Demosthenes and Cicero. Alexander and Caesa
       - Plutarch, Life of Alexander 32: sleep ("How much do you sleep?")
       - Plutarch, Life of Alexander 34: why-the-great ("Why are you called the Great?")
       - Plutarch, Life of Alexander 36: favourite-colour ("What's your favourite colour?")
-      - Plutarch, Life of Alexander 38: persepolis ("What happened at Persepolis?")
+      - Plutarch, Life of Alexander 38: persepolis ("What happened at Persepolis?") [side-by-side accounts]
       - Plutarch, Life of Alexander 40: hobbies ("What do you do for fun?")
       - Plutarch, Life of Alexander 43: darius ("Who was Darius?")
       - Plutarch, Life of Alexander 45: fashion ("What do you think of modern fashion?")
       - Plutarch, Life of Alexander 46: amazon ("Have you heard of Amazon?")
       - Plutarch, Life of Alexander 48–49: parmenion ("Who was Parmenion?")
-      - Plutarch, Life of Alexander 50–51: cleitus ("What happened with Cleitus?")
+      - Plutarch, Life of Alexander 50–51: cleitus ("What happened with Cleitus?") [side-by-side accounts]
       - Plutarch, Life of Alexander 51: language ("What language do you speak?")
       - Plutarch, Life of Alexander 54: bow ("Should I bow to you?")
       - Plutarch, Life of Alexander 58: swim ("Can you swim?")
       - Plutarch, Life of Alexander 60: india ("Tell me about India")
       - Plutarch, Life of Alexander 61: pets ("Do you have a pet?")
       - Plutarch, Life of Alexander 63: wounds ("Were you ever injured?")
-      - Plutarch, Life of Alexander 72: hephaestion-death ("How did Hephaestion die?"); athos ("What did you say to the architect?")
+      - Plutarch, Life of Alexander 72: hephaestion-death ("How did Hephaestion die?"); athos ("What did you say to the architect?") [side-by-side accounts]
       - Plutarch, Life of Alexander 72–76: last-months ("What happened in the months leading up to your death?")
       - Plutarch, Life of Alexander 75–76: death ("How did you die?")
-      - Plutarch, Life of Alexander 77: poisoned ("Were you poisoned?")
+      - Plutarch, Life of Alexander 77: poisoned ("Were you poisoned?") [side-by-side accounts]
 
 Plutarch. (1921). Lives, Volume X: Agis and Cleomenes. Tiberius and Gaius Gracchus. Philopoemen and Flamininus (B. Perrin, Trans.). Harvard University Press. (Original work published ca. 100 C.E.)
     Provides: Life of Flamininus 21: Hannibal's ranking of the greatest generals, with Alexander first.
@@ -223,6 +258,10 @@ Suetonius. (1914). Lives of the Caesars, Volume I: Julius. Augustus. Tiberius. G
 Tabouris, P., & Ancient Greek Music Workshop. (n.d.). First Delphic hymn to Apollo [Song]. Spotify. https://open.spotify.com/track/3xTjheYYPaVBi5gzY9Pt7B
     Provides: Modern performance of a 2nd-century B.C.E. Greek hymn, embedded in the playful-mode favourite-song reply.
     Used in: favourite-song ("What's your favourite song?")
+
+TyB. (n.d.). Detail of Alexander from the Alexander Mosaic [Photograph]. Wikimedia Commons. https://commons.wikimedia.org/wiki/File:Detail_of_Alexander_from_the_Alexander_Mosaic_-_42316191564.jpg
+    Provides: Photo of Alexander in the Alexander Mosaic from Pompeii (CC BY 2.0).
+    Used in: museum object "mosaic"
 
 Vangelis. (2004a). Eternal Alexander [Song]. On Alexander: Original motion picture soundtrack. Sony Classical. https://open.spotify.com/track/6DDH5VNbeYP5Z7IpQJSv1H
     Provides: From the score of the 2004 film Alexander; embedded in the playful-mode reply about who played Alexander.
