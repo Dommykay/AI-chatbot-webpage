@@ -49,6 +49,20 @@ describe('ReplyActions', () => {
     delete window.SpeechSynthesisUtterance;
   });
 
+  it('with autoListen, starts reading by itself once it appears (Read replies aloud)', () => {
+    const spoken = [];
+    window.SpeechSynthesisUtterance = function (words) {
+      this.text = words;
+    };
+    window.speechSynthesis = { speak: (u) => spoken.push(u), cancel: () => {} };
+    const { unmount } = render(<ReplyActions text="I am **king**." autoListen />);
+    expect(spoken.map((u) => u.text)).toEqual(['I am king.']);
+    expect(screen.getByRole('button', { name: 'Stop' })).toBeTruthy();
+    unmount(); // while the fake voice is still there: leaving stops the reading
+    delete window.speechSynthesis;
+    delete window.SpeechSynthesisUtterance;
+  });
+
   it('offers no Listen button where the browser cannot speak', () => {
     render(<ReplyActions text="Hi." />);
     expect(screen.queryByRole('button', { name: 'Listen' })).toBeNull();

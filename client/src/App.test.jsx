@@ -3,7 +3,7 @@
  * The server is replaced by a stand-in getReply, so no backend is needed.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import TOPICS from './topics.json';
 import App from './App.jsx';
@@ -152,6 +152,28 @@ describe('Chat', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
     expect(screen.getByText(/The oracle called him/)).toBeTruthy();
     expect(screen.getByRole('textbox', { name: 'Message' }).value).toBe('Hello');
+  });
+
+  it('Read replies aloud reads each new reply as it arrives, not ones already shown', async () => {
+    const spoken = [];
+    window.SpeechSynthesisUtterance = function (words) {
+      this.text = words;
+    };
+    window.speechSynthesis = { speak: (u) => spoken.push(u.text), cancel: () => {} };
+    openApp();
+    send('Hello');
+    await replyLanded();
+    expect(spoken).toEqual([]); // off to start
+
+    flipSetting('Read replies aloud');
+    expect(spoken).toEqual([]); // back from Settings: the reply already shown isn't read again
+    getReply.mockResolvedValueOnce(reply({ text: 'I am **king**.' }));
+    send('Who are you?');
+    await replyLanded();
+    await waitFor(() => expect(spoken).toEqual(['I am king.']));
+    cleanup(); // while the fake voice is still there: leaving stops the reading
+    delete window.speechSynthesis;
+    delete window.SpeechSynthesisUtterance;
   });
 
   it('Simpler asks for the latest reply again in plain words, only when an AI can answer', async () => {

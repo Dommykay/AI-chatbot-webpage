@@ -3,6 +3,7 @@ import TempleLayout from './TempleLayout.jsx';
 import BackButton from './BackButton.jsx';
 import Switch from './Switch.jsx';
 import Dropdown from './Dropdown.jsx';
+import { canSpeak } from './speech.js';
 import SettingsGroup from './SettingsGroup.jsx';
 import DebugPanel from './DebugPanel.jsx';
 import useOverflow from './useOverflow.js';
@@ -17,6 +18,8 @@ const LOW_DETAIL_HINT = 'Turns off background effects (blurs, the bust picture a
 const READABLE_FONT_HINT = 'Uses a plain font designed to be easy to read, instead of the decorative ones';
 /** What Debug mode shows, and that it costs nothing while off. */
 const DEBUG_HINT = 'Shows whether the server is online, where each reply came from (written or AI), and a log of everything the page does. Nothing is recorded while it is off';
+/** What Read replies aloud does. */
+const READ_ALOUD_HINT = "Alexander's new replies are read out with your device's own voice as they arrive; press the stop button on a reply to stop it";
 /** What High contrast changes. */
 const HIGH_CONTRAST_HINT = 'Darker text and stronger edges (lighter in dark mode), so everything stands out more from the background';
 
@@ -56,6 +59,8 @@ const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded
  * @param {boolean} [props.aiAvailable=false] Whether any AI can answer; Debate mode says it needs one when not.
  * @param {string} [props.moment='any'] Which moment in his life Alexander speaks from (an id in moments.json).
  * @param {(value: string) => void} [props.onMomentChange] Called with the chosen moment.
+ * @param {boolean} props.autoRead Whether new replies are read aloud as they arrive.
+ * @param {(value: boolean) => void} props.onAutoReadChange Called with the new value when the switch is flipped.
  * @param {boolean} props.showTimestamps Whether chat bubbles show when they were sent.
  * @param {(value: boolean) => void} props.onShowTimestampsChange Called with the new value when the switch is flipped.
  * @param {string} props.aiModel Which AI answers questions the written replies don't cover (an AI_MODELS value).
@@ -97,6 +102,8 @@ export default function SettingsPage({
   aiAvailable = false,
   moment = 'any',
   onMomentChange,
+  autoRead,
+  onAutoReadChange,
   showTimestamps,
   onShowTimestampsChange,
   aiModel,
@@ -123,6 +130,8 @@ export default function SettingsPage({
   const viewportClass = overflows ? 'settings__viewport settings__viewport--overflowing' : 'settings__viewport';
   const chosenAi = findAiModel(aiModel);
   // Written replies can't argue back, so Debate mode says so when no AI can answer.
+  // Read replies aloud is only offered where the browser has a voice of its own.
+  const speechAvailable = canSpeak();
   const debateNeedsAi = debateMode && !aiAvailable;
   const momentNeedsAi = moment !== 'any' && !aiAvailable;
   const momentOptions = MOMENTS.map(({ id, label }) => ({ value: id, label }));
@@ -175,6 +184,9 @@ export default function SettingsPage({
               />
               <Switch label="High contrast" checked={highContrast} onChange={onHighContrastChange} hint={HIGH_CONTRAST_HINT} />
               <Dropdown label="Text size" value={textSize} options={TEXT_SIZES} onChange={onTextSizeChange} />
+              {speechAvailable && (
+                <Switch label="Read replies aloud" checked={autoRead} onChange={onAutoReadChange} hint={READ_ALOUD_HINT} />
+              )}
             </SettingsGroup>
             <SettingsGroup title="Chat">
               <Switch label="Student mode" checked={studentMode} onChange={onStudentModeChange} hint={STUDENT_MODE_HINT} />

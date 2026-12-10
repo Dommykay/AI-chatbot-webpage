@@ -32,6 +32,7 @@ export const IDLE_MS = 3 * 60 * 1000;
  * @param {boolean} [props.studentMode=false] Whether Student mode is on. Citations only show while it is.
  * @param {string} [props.moment='any'] The moment in his life Alexander speaks from (moments.json), named above the chat.
  * @param {boolean} [props.showTimestamps=true] Whether each bubble shows when it was sent.
+ * @param {boolean} [props.autoRead=false] Read each new reply aloud as it arrives (not ones already shown).
  * @param {boolean} [props.debugMode=false] Whether Alexander's bubbles say where they came from (recorded in Debug mode).
  * @returns {JSX.Element}
  */
@@ -48,6 +49,7 @@ export default function ChatPage({
   studentMode = false,
   moment = 'any',
   showTimestamps = true,
+  autoRead = false,
   debugMode = false,
 }) {
   const listRef = useRef(null);
@@ -88,6 +90,8 @@ export default function ChatPage({
     ...message,
     editable: i === lastQuestion && Boolean(onEdit),
     simplifiable: i === lastReply && Boolean(onSimpler),
+    // Only the newest reply, and only if it just arrived: not ones already shown before Settings or a reload.
+    readAloud: autoRead && message.from === 'bot' && !message.typing && i === messages.length - 1 && i >= animateFrom,
     names: names[i] || [],
     museumObject: findObject(message.object),
     still: i < animateFrom,
@@ -168,6 +172,7 @@ export default function ChatPage({
                 sentAt={bubble.sentAt}
                 origin={bubble.origin}
                 actions={bubble.actions}
+                readAloud={bubble.readAloud}
                 replyText={bubble.fullText}
                 onEdit={bubble.editable ? onEdit : undefined}
                 onSimpler={bubble.simplifiable ? onSimpler : undefined}

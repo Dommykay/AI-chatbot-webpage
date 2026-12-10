@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { plainText } from './plainText.js';
+import { canSpeak } from './speech.js';
 import ToolButton from './ToolButton.jsx';
 import speakerIcon from '../assets/speaker.svg';
 import stopIcon from '../assets/stop.svg';
@@ -11,21 +12,14 @@ import './components.css';
 const COPIED_FOR_MS = 2000;
 
 /**
- * Whether this browser can read text aloud by itself (no outside service), so Listen is only offered where it works.
- * @returns {boolean}
- */
-function canSpeak() {
-  return typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-}
-
-/**
  * Icon buttons in the footer of one of Alexander's replies, beside the time: Listen reads it aloud with the browser's
  * own voice, Copy copies it, so a reply can be heard or reused without reading or selecting it.
  * @param {object} props
  * @param {string} props.text The reply, which may use **bold** and *italic*; the marks are left out when copied.
+ * @param {boolean} [props.autoListen=false] Start reading it aloud as soon as it appears (Settings → Read replies aloud).
  * @returns {JSX.Element}
  */
-export default function ReplyActions({ text }) {
+export default function ReplyActions({ text, autoListen = false }) {
   const [copied, setCopied] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   // The reading in progress, so leaving the page can stop it. Never shown.
@@ -57,6 +51,11 @@ export default function ReplyActions({ text }) {
   function toggleListen() {
     window.speechSynthesis.cancel();
     if (speaking) return; // cancel() ends it, and onend resets the button
+    read();
+  }
+
+  /** Starts reading the reply aloud with the browser's voice; the Listen button turns into Stop until it ends. */
+  function read() {
     const reading = new window.SpeechSynthesisUtterance(plainText(text));
     reading.onend = reading.onerror = () => {
       utterance.current = null;
@@ -66,6 +65,17 @@ export default function ReplyActions({ text }) {
     window.speechSynthesis.speak(reading);
     setSpeaking(true);
   }
+
+  /** Reads a newly arrived reply aloud, stopping any other reading first. */
+  const readOnArrival = useEffectEvent(() => {
+    window.speechSynthesis.cancel();
+    read();
+  });
+
+  // Read replies aloud: a new reply starts reading by itself, once, when it appears.
+  useEffect(() => {
+    if (autoListen && canSpeak()) readOnArrival();
+  }, [autoListen]);
 
   const copyLabel = copied ? 'Copied' : 'Copy';
   const listenLabel = speaking ? 'Stop' : 'Listen';

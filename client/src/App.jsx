@@ -20,6 +20,8 @@ const READABLE_FONT_KEY = 'readableFont';
 const TEXT_SIZE_KEY = 'textSize';
 const HIGH_CONTRAST_KEY = 'highContrast';
 const TIMESTAMPS_KEY = 'showTimestamps';
+/** sessionStorage key for Read replies aloud. */
+const AUTO_READ_KEY = 'autoRead';
 const AI_MODEL_KEY = 'aiModel';
 // The visitor's own API key: kept for this tab only, like everything else here, and gone when it closes.
 const API_KEY_KEY = 'apiKey';
@@ -98,6 +100,8 @@ export default function App() {
   const [textSize, setTextSize] = useState(() => sessionStorage.getItem(TEXT_SIZE_KEY) || 'normal');
   // On to start (unlike the others); hides the sent time under each bubble when off.
   const [showTimestamps, setShowTimestamps] = useState(() => sessionStorage.getItem(TIMESTAMPS_KEY) !== 'false');
+  // Read each new reply aloud as it arrives (Settings → Accessibility). Off to start.
+  const [autoRead, setAutoRead] = useState(() => sessionStorage.getItem(AUTO_READ_KEY) === 'true');
   // Which AI answers what the written replies don't cover (aiModels.js); only used with the visitor's own key.
   const [aiModel, setAiModel] = useState(() => sessionStorage.getItem(AI_MODEL_KEY) || 'claude');
   // The visitor's own key for that AI; empty means the site's own AI (if the server has one).
@@ -139,7 +143,7 @@ export default function App() {
       : `Server's own Claude, if it has a key${aiLite ? ', lite' : ''}`;
   // Every setting, as text, so one effect can log whichever changed. The key itself is never logged.
   const settingsText = JSON.stringify({
-    darkMode, lowDetail, reduceMotion, readableFont, highContrast, textSize, studentMode, debateMode, moment, showTimestamps,
+    darkMode, lowDetail, reduceMotion, readableFont, highContrast, textSize, studentMode, debateMode, moment, showTimestamps, autoRead,
     aiModel, apiKey: apiKey ? 'set' : 'empty', aiLite, useSiteKey,
   });
 
@@ -194,6 +198,10 @@ export default function App() {
   useEffect(() => {
     sessionStorage.setItem(TIMESTAMPS_KEY, showTimestamps);
   }, [showTimestamps]);
+
+  useEffect(() => {
+    sessionStorage.setItem(AUTO_READ_KEY, autoRead);
+  }, [autoRead]);
 
   useEffect(() => {
     sessionStorage.setItem(AI_MODEL_KEY, aiModel);
@@ -407,6 +415,7 @@ export default function App() {
     ['Debate mode', debateMode ? (aiAvailable ? 'On' : 'On, but no AI') : 'Off'],
     ['Messages in this chat', String(messages.length)],
     ['Waiting for a reply', isTyping ? 'Yes' : 'No'],
+    ['Read replies aloud', autoRead ? 'On' : 'Off'],
   ];
 
   if (showSettings) {
@@ -431,6 +440,8 @@ export default function App() {
         aiAvailable={aiAvailable}
         moment={moment}
         onMomentChange={setMoment}
+        autoRead={autoRead}
+        onAutoReadChange={setAutoRead}
         showTimestamps={showTimestamps}
         onShowTimestampsChange={setShowTimestamps}
         aiModel={aiModel}
@@ -470,6 +481,7 @@ export default function App() {
       studentMode={studentMode}
       moment={aiAvailable ? moment : 'any'}
       showTimestamps={showTimestamps}
+      autoRead={autoRead}
       debugMode={debugOn}
     />
   ) : (

@@ -39,6 +39,7 @@ const FACT_LABELS = {
  * @param {(question: string) => void} [props.onTopic] Called with the topic question the user picks.
  * @param {string} [props.origin] Where a reply came from (Debug mode), shown small under it.
  * @param {boolean} [props.actions=false] On a bot reply: Listen and Copy beside the time (shown on hover).
+ * @param {boolean} [props.readAloud=false] With actions: start reading the reply aloud as it appears.
  * @param {string} [props.replyText] The whole reply, when this bubble is only its last part; Copy uses it. Defaults to `children`.
  * @param {() => void} [props.onSimpler] On Alexander's latest reply: shows a Simpler button asking for it in plain words.
  * @param {() => void} [props.onEdit] On the visitor's last question: an Edit button beside the time (shown on hover)
@@ -65,6 +66,7 @@ export default function ChatMessage({
   sentAt,
   origin,
   actions = false,
+  readAloud = false,
   replyText,
   onEdit,
   onSimpler,
@@ -180,7 +182,7 @@ export default function ChatMessage({
       {showFooter && (
         <div className="chat-message__footer">
           <div className="chat-message__tools">
-            {showActions && <ReplyActions text={replyText ?? children} />}
+            {showActions && <ReplyActions text={replyText ?? children} autoListen={readAloud} />}
             {onEdit && <ToolButton icon={editIcon} label="Edit" hint="Take this question back and change it" onClick={onEdit} />}
           </div>
           {sentDate && (
