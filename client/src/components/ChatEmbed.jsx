@@ -1,4 +1,4 @@
-import './components.css';
+import '../styles/components.css';
 
 /** Audio and video may only come from Wikimedia's file server: freely licensed, stable, and no third-party tracking. */
 const ALLOWED_MEDIA = 'https://upload.wikimedia.org/';
@@ -11,7 +11,7 @@ const CREDIT_HINT = 'Who made this and its licence, on Wikimedia Commons (opens 
  * Player under a bot reply: Wikimedia audio or video with its licence credit, or a Spotify track.
  * Shows nothing if the media isn't from an allowed source, since the data comes from the server.
  * @param {object} props
- * @param {import('../chatApi.js').Embed} props.embed What to play.
+ * @param {import('../services/chatApi.js').Embed} props.embed What to play.
  * @returns {JSX.Element | null}
  */
 export default function ChatEmbed({ embed }) {

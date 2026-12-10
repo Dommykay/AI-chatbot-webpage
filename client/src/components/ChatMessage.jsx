@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { reduceMotion } from './motion.js';
+import { reduceMotion } from '../utils/motion.js';
 import RichText from './RichText.jsx';
 import ChatEmbed from './ChatEmbed.jsx';
 import SuggestionButton from './SuggestionButton.jsx';
@@ -8,7 +8,7 @@ import ToolButton from './ToolButton.jsx';
 import editIcon from '../assets/edit.svg';
 import AccountsPanel from './AccountsPanel.jsx';
 import ObjectCard from './ObjectCard.jsx';
-import './components.css';
+import '../styles/components.css';
 
 /**
  * What each fact status says under a Student mode reply, and the longer hover text. Small talk ('conversation') gets none.
@@ -29,12 +29,12 @@ const FACT_LABELS = {
  * @param {boolean} [props.typing=false] Show three bouncing dots instead of the text.
  * @param {boolean} [props.still=false] Skip the entry animation (the bubble was already on screen before).
  * @param {string[]} [props.sources=[]] Citations shown under a bot reply (Student mode).
- * @param {import('../chatApi.js').FactStatus} [props.factStatus] How well the sources back a reply (Student mode), shown as a label.
- * @param {import('../chatApi.js').Accounts} [props.accounts] Each ancient writer's version of a disputed event (Student mode),
+ * @param {import('../services/chatApi.js').FactStatus} [props.factStatus] How well the sources back a reply (Student mode), shown as a label.
+ * @param {import('../services/chatApi.js').Accounts} [props.accounts] Each ancient writer's version of a disputed event (Student mode),
  *   offered side by side.
- * @param {import('../museumObjects.js').MuseumObject} [props.museumObject] The museum object a question was asked about, pictured with it.
- * @param {import('../pronunciations.js').Pronunciation[]} [props.names=[]] Hard names first used here, with how to say them.
- * @param {import('../chatApi.js').Embed | null} [props.embed=null] Audio or video shown under a bot reply.
+ * @param {import('../utils/museumObjects.js').MuseumObject} [props.museumObject] The museum object a question was asked about, pictured with it.
+ * @param {import('../utils/pronunciations.js').Pronunciation[]} [props.names=[]] Hard names first used here, with how to say them.
+ * @param {import('../services/chatApi.js').Embed | null} [props.embed=null] Audio or video shown under a bot reply.
  * @param {string[]} [props.topics=[]] Topic questions offered as buttons inside a bot reply.
  * @param {(question: string) => void} [props.onTopic] Called with the topic question the user picks.
  * @param {string} [props.origin] Where a reply came from (Debug mode), shown small under it.

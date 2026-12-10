@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Navigate, Route, Routes, useNavigate } from 'react-router';
-import { ChatPage, SettingsPage, WelcomePage } from './components';
-import { getReply, getSiteFeatures } from './chatApi.js';
-import { SITE_KEY_AI, findAiModel } from './aiModels.js';
-import { describeOrigin, withEntry } from './debugLog.js';
-import { reduceMotion } from './components/motion.js';
-import { MISSES_BEFORE_TOPICS, missStreak, pickTopics } from './suggestTopics.js';
+import { ChatPage, SettingsPage, WelcomePage } from './pages';
+import { getReply, getSiteFeatures } from './services/chatApi.js';
+import { SITE_KEY_AI, findAiModel } from './utils/aiModels.js';
+import { describeOrigin, withEntry } from './services/debugLog.js';
+import { reduceMotion } from './utils/motion.js';
+import { MISSES_BEFORE_TOPICS, missStreak, pickTopics } from './utils/suggestTopics.js';
 
 // Saved in sessionStorage (this tab only) so reloading keeps the chat and settings.
 const CHAT_KEY = 'chat';
@@ -35,7 +35,7 @@ const DEBUG_KEY = 'debugMode';
 
 /**
  * Reads the chat saved for this tab.
- * @returns {import('./chatApi.js').Message[]} The saved chat, or an empty one.
+ * @returns {import('./services/chatApi.js').Message[]} The saved chat, or an empty one.
  */
 function loadMessages() {
   return JSON.parse(sessionStorage.getItem(CHAT_KEY) || '[]');
@@ -183,7 +183,7 @@ export default function App() {
 
   /**
    * Adds a line to the debug log. Callers check Debug mode first.
-   * @param {import('./debugLog.js').LogEntry['kind']} kind What sort of event.
+   * @param {import('./services/debugLog.js').LogEntry['kind']} kind What sort of event.
    * @param {string} text What happened.
    */
   const addLog = useCallback((kind, text) => setDebugLog((log) => withEntry(log, kind, text)), []);

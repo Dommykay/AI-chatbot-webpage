@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import './components.css';
+import '../styles/components.css';
 
 /**
  * One titled group of settings (e.g. "Appearance"), shown as its own card on the Settings page.

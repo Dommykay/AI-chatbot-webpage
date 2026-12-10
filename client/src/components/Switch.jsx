@@ -1,4 +1,4 @@
-import './components.css';
+import '../styles/components.css';
 
 /**
  * Temple-themed on/off switch. Controlled: the value lives with the caller.

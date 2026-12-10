@@ -238,7 +238,7 @@ const history = [
 const result = getPredictedReply('Would you use one?', history);
 if (!result || result.id !== 'would-you-use-phone') fail('follow-up with history did not match');
 
-/** The same conversation in the shape our frontend sends (client/src/chatApi.js: `{ from, text }`). */
+/** The same conversation in the shape our frontend sends (client/src/services/chatApi.js: `{ from, text }`). */
 const frontendHistory = [
   { from: 'user', text: 'What do you think of phones?' },
   { from: 'bot', text: 'Ah, the glowing tablets...' },
@@ -292,8 +292,8 @@ for (const [id, response] of Object.entries(responses)) {
   checkStudentButtons(student.followUps || response.followUps, id);
 }
 checkStudentButtons(NOT_RECORDED.followUps, 'not-recorded');
-// Topic buttons on the Welcome page and after repeated misses (client/src/topics.json) must work in both modes.
-checkStudentButtons(require('../../client/src/topics.json'), 'client topics.json');
+// Topic buttons on the Welcome page and after repeated misses (client/src/data/topics.json) must work in both modes.
+checkStudentButtons(require('../../client/src/data/topics.json'), 'client topics.json');
 const modernTopic = getPredictedReply('What do you think of phones?', [], true);
 if (!modernTopic || modernTopic.factStatus !== 'not_recorded') fail('student mode answered a modern topic instead of declining');
 const horseHistory = [

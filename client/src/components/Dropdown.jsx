@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import chevron from '../assets/chevron-down.svg';
-import { reduceMotion } from './motion.js';
-import './components.css';
+import { reduceMotion } from '../utils/motion.js';
+import '../styles/components.css';
 
 /**
  * Temple-themed dropdown (a button that opens a list of choices), styled like the rest of Settings, which a native

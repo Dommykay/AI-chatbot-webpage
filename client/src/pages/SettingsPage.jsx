@@ -1,15 +1,15 @@
 import { useRef } from 'react';
-import TempleLayout from './TempleLayout.jsx';
-import BackButton from './BackButton.jsx';
-import Switch from './Switch.jsx';
-import Dropdown from './Dropdown.jsx';
-import { canSpeak } from './speech.js';
-import SettingsGroup from './SettingsGroup.jsx';
-import DebugPanel from './DebugPanel.jsx';
-import useOverflow from './useOverflow.js';
-import { AI_MODELS, SITE_KEY_AI, findAiModel } from '../aiModels.js';
-import MOMENTS from '../moments.json';
-import './components.css';
+import TempleLayout from '../components/TempleLayout.jsx';
+import BackButton from '../components/BackButton.jsx';
+import Switch from '../components/Switch.jsx';
+import Dropdown from '../components/Dropdown.jsx';
+import { canSpeak } from '../utils/speech.js';
+import SettingsGroup from '../components/SettingsGroup.jsx';
+import DebugPanel from '../components/DebugPanel.jsx';
+import useOverflow from '../hooks/useOverflow.js';
+import { AI_MODELS, SITE_KEY_AI, findAiModel } from '../utils/aiModels.js';
+import MOMENTS from '../data/moments.json';
+import '../styles/components.css';
 
 // Hover text for the settings whose names don't explain themselves. Dark mode and Reduce animations need none.
 /** What Low detail turns off, so people know it's a speed option, not a picture-quality one. */
@@ -84,7 +84,7 @@ const STUDENT_MODE_HINT = 'Alexander only says what the ancient writers recorded
  * @param {boolean} [props.debugAllowed=false] Whether the server allows Debug mode (a key in server/.env); without it the Debug group is hidden.
  * @param {boolean} [props.debugMode=false] Whether Debug mode is on (shows the debug panel).
  * @param {(value: boolean) => void} [props.onDebugModeChange] Called with the new value when the switch is flipped.
- * @param {import('../debugLog.js').LogEntry[]} [props.debugLog=[]] Debug mode's log.
+ * @param {import('../services/debugLog.js').LogEntry[]} [props.debugLog=[]] Debug mode's log.
  * @param {() => void} [props.onClearDebugLog] Empties the log.
  * @param {(kind: string, text: string) => void} [props.onDebugLog] Adds to the log.
  * @param {[string, string][]} [props.debugRows=[]] The page's own state for the debug panel, as [label, value] pairs.

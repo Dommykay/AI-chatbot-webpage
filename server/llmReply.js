@@ -12,7 +12,7 @@ const MODEL = 'claude-opus-5-5';
 
 /**
  * The AIs a visitor can pick in Settings: the name shown to them, the model asked, and the smaller, cheaper model
- * asked instead in Lite mode. The client's dropdown (client/src/aiModels.js) lists the same ids.
+ * asked instead in Lite mode. The client's dropdown (client/src/utils/aiModels.js) lists the same ids.
  */
 const PROVIDERS = {
   claude: { label: 'Claude', model: MODEL, liteModel: 'claude-haiku-5-5' },
@@ -74,7 +74,7 @@ const DEBATE_RULES =
 
 /**
  * A moment in his life (Settings → Chat): who he is then, and that he can't know what came after.
- * @param {string} moment The moment's description (client/src/moments.json `prompt`).
+ * @param {string} moment The moment's description (client/src/data/moments.json `prompt`).
  * @returns {string} The rule.
  */
 function momentRules(moment) {

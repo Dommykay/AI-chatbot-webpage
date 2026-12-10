@@ -1,5 +1,5 @@
 import gearIcon from '../assets/gear.svg';
-import './components.css';
+import '../styles/components.css';
 
 /**
  * "Settings" text button with a small gear, styled to match the back button.

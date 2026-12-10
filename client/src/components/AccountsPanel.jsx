@@ -1,13 +1,13 @@
 import { useId, useState } from 'react';
 import RichText from './RichText.jsx';
-import { reduceMotion } from './motion.js';
-import './components.css';
+import { reduceMotion } from '../utils/motion.js';
+import '../styles/components.css';
 
 /**
  * "Compare the ancient accounts": under a Student mode reply on a disputed event, opens each ancient writer's version
  * side by side (stacked on phones), like two translations open on a desk, so the reader can see where they disagree.
  * @param {object} props
- * @param {import('../chatApi.js').Accounts} props.accounts The event and what each source says.
+ * @param {import('../services/chatApi.js').Accounts} props.accounts The event and what each source says.
  * @returns {JSX.Element}
  */
 export default function AccountsPanel({ accounts }) {

@@ -1,5 +1,5 @@
 import arrowImg from '../assets/back-arrow.png';
-import './components.css';
+import '../styles/components.css';
 
 /**
  * "Back" button with the arrow image, shown at the top-left of the chat and settings pages.

@@ -1,10 +1,10 @@
-import './components.css';
+import '../styles/components.css';
 
 /**
  * A museum object's picture with its name and licence credit. Full size on Welcome (with what it is and why it matters),
  * compact inside the visitor's first question when the chat started from it.
  * @param {object} props
- * @param {import('../museumObjects.js').MuseumObject} props.object The object.
+ * @param {import('../utils/museumObjects.js').MuseumObject} props.object The object.
  * @param {boolean} [props.compact=false] Just the picture, name and credit (inside a chat bubble).
  * @returns {JSX.Element}
  */

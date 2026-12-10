@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { getServerStatus } from '../chatApi.js';
-import './components.css';
+import { getServerStatus } from '../services/chatApi.js';
+import '../styles/components.css';
 
 /** How often the server is checked while the panel is open (ms). */
 const STATUS_EVERY = 5000;
@@ -21,9 +21,9 @@ function formatUptime(seconds) {
  * Debug mode's panel in Settings: status lights for the server and the chat, and the log, newest first.
  * Only mounted while Debug mode is on, so the server is checked only then (every 5 seconds).
  * @param {object} props
- * @param {import('../debugLog.js').LogEntry[]} props.log What has happened so far.
+ * @param {import('../services/debugLog.js').LogEntry[]} props.log What has happened so far.
  * @param {() => void} props.onClear Empties the log.
- * @param {(kind: import('../debugLog.js').LogEntry['kind'], text: string) => void} props.onLog Adds to the log
+ * @param {(kind: import('../services/debugLog.js').LogEntry['kind'], text: string) => void} props.onLog Adds to the log
  *   (the server going on or offline).
  * @param {[string, string][]} props.rows The page's own state to show, as [label, value] pairs.
  * @returns {JSX.Element}

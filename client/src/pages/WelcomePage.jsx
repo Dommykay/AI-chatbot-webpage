@@ -1,14 +1,14 @@
 import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
-import TempleLayout from './TempleLayout.jsx';
-import ObjectCard from './ObjectCard.jsx';
-import { MUSEUM_OBJECTS, findObject } from '../museumObjects.js';
-import MessageInput from './MessageInput.jsx';
-import SuggestionButton from './SuggestionButton.jsx';
-import Disclaimer from './Disclaimer.jsx';
-import { reduceMotion } from './motion.js';
-import { pickTopics } from '../suggestTopics.js';
-import './components.css';
+import TempleLayout from '../components/TempleLayout.jsx';
+import ObjectCard from '../components/ObjectCard.jsx';
+import { MUSEUM_OBJECTS, findObject } from '../utils/museumObjects.js';
+import MessageInput from '../components/MessageInput.jsx';
+import SuggestionButton from '../components/SuggestionButton.jsx';
+import Disclaimer from '../components/Disclaimer.jsx';
+import { reduceMotion } from '../utils/motion.js';
+import { pickTopics } from '../utils/suggestTopics.js';
+import '../styles/components.css';
 
 /** How long the questions (or an object) take to fade out before the next appears; it then fades in (components.css). */
 const SWAP_FADE_MS = 150;

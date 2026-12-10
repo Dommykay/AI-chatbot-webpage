@@ -1,7 +1,7 @@
 import sunImg from '../assets/temple-sun.png';
 import SettingsButton from './SettingsButton.jsx';
-import './components.css';
-import './pillar.css';
+import '../styles/components.css';
+import '../styles/pillar.css';
 
 /**
  * One column: capital, fluted shaft and base.

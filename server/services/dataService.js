@@ -23,6 +23,6 @@ function loadJSON(filename) {
 const ACCOUNTS = require('../data/accounts.json');
 
 /** Moments in Alexander's life the visitor can pick (Settings → Chat), shared with the page so the ids match. */
-const MOMENTS = require('../../client/src/moments.json');
+const MOMENTS = require('../../client/src/data/moments.json');
 
 module.exports = { loadJSON, ACCOUNTS, MOMENTS };

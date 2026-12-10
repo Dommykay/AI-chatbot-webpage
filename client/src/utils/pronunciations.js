@@ -2,7 +2,7 @@
  * @file Hard names and how to say them (pronunciations.json), shown the first time Alexander uses each in a chat,
  * for visitors who find ancient names hard to read (e.g. with dyslexia).
  */
-import NAMES from './pronunciations.json';
+import NAMES from '../data/pronunciations.json';
 
 /**
  * How to say one name, and who or what it was.
@@ -27,7 +27,7 @@ function namesIn(text) {
 
 /**
  * For each message, the hard names Alexander uses there for the first time in the chat, so each is explained only once.
- * @param {import('./chatApi.js').Message[]} messages The conversation, oldest first.
+ * @param {import('../services/chatApi.js').Message[]} messages The conversation, oldest first.
  * @returns {Pronunciation[][]} One list per message (empty for the visitor's messages and names already explained).
  */
 export function firstMentions(messages) {

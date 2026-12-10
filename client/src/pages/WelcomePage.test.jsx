@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import WelcomePage from './WelcomePage.jsx';
-import { MUSEUM_OBJECTS } from '../museumObjects.js';
+import { MUSEUM_OBJECTS } from '../utils/museumObjects.js';
 
 /**
  * Renders Welcome at an address.

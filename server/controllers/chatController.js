@@ -23,7 +23,7 @@ const { buildBubbles } = require('../services/bubbleService');
  * Body: `{ message, history?, device?, learnerMode?, ai?, aiLite?, plain?, debate?, scenario?, moment? }`; only `message` is required. `ai` is the
  * visitor's own `{ provider, apiKey }` from Settings (see readVisitorAi), `aiLite: true` asks for its smaller model; `plain: true` (Settings'
  * Plain words) and `debate: true` (Debate mode) send everything to the AI, told to answer in simple words or to challenge the visitor, when there is one (otherwise the written replies answer as usual);
- * `moment` (an id from client/src/moments.json) does the same, with the AI speaking from that point in his life; a key that AI turns down gets an explanation (`keyProblem: true`).
+ * `moment` (an id from client/src/data/moments.json) does the same, with the AI speaking from that point in his life; a key that AI turns down gets an explanation (`keyProblem: true`).
  * `debug: true` (the page's Debug mode, only on a server with the right DEBUG_KEY in .env) adds `debug: { origin, detail, steps, serverMs }`: where the reply came from and what was tried first.
  * Responds with `{ messages: string[], timestamp, portraitMood, factStatus, sources, suggestedReplies, ... }`,
  * from the matching dialogue node, a predicted reply or the fallback.

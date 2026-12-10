@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
-import TempleLayout from './TempleLayout.jsx';
-import BackButton from './BackButton.jsx';
-import ChatMessage from './ChatMessage.jsx';
-import MessageInput from './MessageInput.jsx';
-import Disclaimer from './Disclaimer.jsx';
-import { reduceMotion } from './motion.js';
-import useOverflow from './useOverflow.js';
-import { plainText } from './plainText.js';
-import { firstMentions } from '../pronunciations.js';
-import MOMENTS from '../moments.json';
-import { pickTopics } from '../suggestTopics.js';
-import { findObject } from '../museumObjects.js';
-import SuggestionButton from './SuggestionButton.jsx';
-import './components.css';
+import TempleLayout from '../components/TempleLayout.jsx';
+import BackButton from '../components/BackButton.jsx';
+import ChatMessage from '../components/ChatMessage.jsx';
+import MessageInput from '../components/MessageInput.jsx';
+import Disclaimer from '../components/Disclaimer.jsx';
+import { reduceMotion } from '../utils/motion.js';
+import useOverflow from '../hooks/useOverflow.js';
+import { plainText } from '../utils/plainText.js';
+import { firstMentions } from '../utils/pronunciations.js';
+import MOMENTS from '../data/moments.json';
+import { pickTopics } from '../utils/suggestTopics.js';
+import { findObject } from '../utils/museumObjects.js';
+import SuggestionButton from '../components/SuggestionButton.jsx';
+import '../styles/components.css';
 
 /** How long the chat must sit quiet before a topic button is offered by the message box. */
 export const IDLE_MS = 3 * 60 * 1000;
@@ -20,7 +20,7 @@ export const IDLE_MS = 3 * 60 * 1000;
 /**
  * Conversation screen: back button, scrolling message list and message box.
  * @param {object} props
- * @param {import('../chatApi.js').Message[]} props.messages The conversation, oldest first.
+ * @param {import('../services/chatApi.js').Message[]} props.messages The conversation, oldest first.
  * @param {boolean} props.isTyping True while waiting for the bot; shows the typing dots and blocks sending.
  * @param {number} [props.animateFrom=0] Messages before this index were already shown, so they appear without animating.
  * @param {(text: string) => void} props.onSend Called with the user's trimmed message.

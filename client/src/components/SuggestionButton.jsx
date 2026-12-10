@@ -1,4 +1,4 @@
-import './components.css';
+import '../styles/components.css';
 
 /**
  * Numbered starter question shown on the welcome page.

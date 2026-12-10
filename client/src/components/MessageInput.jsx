@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import pigeonImg from '../assets/send-pigeon.png';
 import micIcon from '../assets/microphone.svg';
-import './components.css';
+import '../styles/components.css';
 
 /**
  * The browser's own speech-to-text, if it has one (Chrome and Safari call it webkitSpeechRecognition).
