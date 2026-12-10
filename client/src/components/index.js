@@ -15,3 +15,4 @@ export { default as SettingsButton } from './SettingsButton.jsx';
 export { default as Switch } from './Switch.jsx';
 export { default as Dropdown } from './Dropdown.jsx';
 export { default as DebugPanel } from './DebugPanel.jsx';
+export { default as ReplyActions } from './ReplyActions.jsx';

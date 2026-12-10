@@ -3,6 +3,7 @@ import { reduceMotion } from './motion.js';
 import RichText from './RichText.jsx';
 import ChatEmbed from './ChatEmbed.jsx';
 import SuggestionButton from './SuggestionButton.jsx';
+import ReplyActions from './ReplyActions.jsx';
 import './components.css';
 
 /**
@@ -18,6 +19,7 @@ import './components.css';
  * @param {string[]} [props.topics=[]] Topic questions offered as buttons inside a bot reply.
  * @param {(question: string) => void} [props.onTopic] Called with the topic question the user picks.
  * @param {string} [props.origin] Where a reply came from (Debug mode), shown small under it.
+ * @param {boolean} [props.actions=false] Show buttons under a bot reply (Copy).
  * @param {number} [props.sentAt] When the message was sent (ms since 1970), shown as a time at the bottom; none if missing.
  * @param {string} [props.children] The message text; bot text may use **bold** and *italic*.
  * @returns {JSX.Element}
@@ -33,6 +35,7 @@ export default function ChatMessage({
   onTopic,
   sentAt,
   origin,
+  actions = false,
   children,
 }) {
   const ref = useRef(null);
@@ -79,6 +82,7 @@ export default function ChatMessage({
   const className = still ? `${baseClass} chat-message--still` : baseClass;
   const showAuthor = from === 'bot';
   const hasSources = sources.length > 0;
+  const showActions = actions && from === 'bot';
   const hasTopics = topics.length > 0 && Boolean(onTopic);
   const sourcesText = `Sources: ${sources.join('; ')}`;
   const sentDate = sentAt ? new Date(sentAt) : null;
@@ -106,6 +110,7 @@ export default function ChatMessage({
           <RichText text={sourcesText} />
         </p>
       )}
+      {showActions && <ReplyActions text={children} />}
       {origin && <span className="chat-message__origin">{origin}</span>}
       {sentDate && (
         <time className="chat-message__time" dateTime={sentDate.toISOString()}>

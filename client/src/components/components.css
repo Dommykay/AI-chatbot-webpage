@@ -35,7 +35,8 @@
 .switch__track,
 .dropdown__button,
 .dropdown__list,
-.key-field__input {
+.key-field__input,
+.reply-actions__button {
   --edge: var(--color-stone-edge);
   border-style: solid;
   border-top-color: color-mix(in srgb, var(--edge) calc(var(--stroke-top) * 100%), transparent);
@@ -244,6 +245,17 @@
   line-height: 18px;
   color: var(--color-muted);
   text-align: center;
+}
+
+/* Read out by screen readers but not shown (e.g. "Reply copied"). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .accent {
@@ -458,6 +470,32 @@
   text-align: right;
   font: 11px/14px var(--font-ui);
   opacity: 0.7; /* fainter than the text in both bubble colours, without a colour of its own */
+}
+
+/* Labelled buttons under a reply (ReplyActions): Copy, and the like. Tall enough to hit with a shaky hand. */
+.reply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.reply-actions__button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  background: var(--color-marble);
+  border-width: 1px 0;
+  border-radius: var(--radius);
+  font: 500 14px/1 var(--font-ui);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.reply-actions__button:hover {
+  --edge: var(--color-blue);
+}
+.reply-actions__button:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
 }
 
 /* Debug mode: where a reply came from, under it */
