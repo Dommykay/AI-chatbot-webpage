@@ -154,7 +154,7 @@ export default function App() {
   // On to start (unlike the others); hides the sent time under each bubble when off.
   const [showTimestamps, setShowTimestamps] = useState(() => sessionStorage.getItem(TIMESTAMPS_KEY) !== 'false');
   // A note under a reply on how to say a hard name and who it was (Settings → Accessibility). On to start.
-  const [showPronunciations, setShowPronunciations] = useState(() => sessionStorage.getItem(PRONUNCIATIONS_KEY) !== 'false');
+  const [showPronunciations, setShowPronunciations] = useState(() => sessionStorage.getItem(PRONUNCIATIONS_KEY) === 'true');
   // Read each new reply aloud as it arrives (Settings → Accessibility). Off to start.
   const [autoRead, setAutoRead] = useState(() => sessionStorage.getItem(AUTO_READ_KEY) === 'true');
   // Which AI answers what the written replies don't cover (aiModels.js); only used with the visitor's own key.

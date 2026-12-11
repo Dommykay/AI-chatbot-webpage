@@ -311,16 +311,16 @@ describe('Settings', () => {
     expect(document.querySelectorAll('time')).toHaveLength(2);
   });
 
-  it('pronunciation notes can be turned off and on again', async () => {
+  it('pronunciation notes start off, and can be turned on and off again', async () => {
     getReply.mockResolvedValue(reply({ text: 'Hephaestion was my dearest friend.' }));
     openApp();
     send('Who was your best friend?');
     await replyLanded();
-    expect(screen.getByRole('list', { name: 'How to say the names' })).toBeTruthy();
-    flipSetting('Pronunciation notes');
     expect(screen.queryByRole('list', { name: 'How to say the names' })).toBeNull();
     flipSetting('Pronunciation notes');
     expect(screen.getByRole('list', { name: 'How to say the names' })).toBeTruthy();
+    flipSetting('Pronunciation notes');
+    expect(screen.queryByRole('list', { name: 'How to say the names' })).toBeNull();
   });
 
   it('the display switches change the page and are remembered for the tab', () => {
