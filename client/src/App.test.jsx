@@ -398,11 +398,11 @@ describe('Settings', () => {
     expect(sessionStorage.getItem('aiLite')).toBe('true');
   });
 
-  it("the site's key: offered under any AI, switches to Gemini with Lite mode locked on, and is remembered", async () => {
+  it("the site's key: on to start with Gemini and Lite mode locked on, remembered, and off when another AI is picked", async () => {
     getSiteFeatures.mockResolvedValue({ builtIn: ['gemini'], debug: false });
     openApp();
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    fireEvent.click(await screen.findByRole('switch', { name: "Use the site's key" })); // Claude is chosen
+    expect((await screen.findByRole('switch', { name: "Use the site's key" })).getAttribute('aria-checked')).toBe('true');
     expect(screen.getByRole('button', { name: /AI model/ }).textContent).toContain('Gemini (Google)');
     expect(screen.queryByLabelText('API key')).toBeNull();
     const lite = screen.getByRole('switch', { name: 'Lite mode' });
@@ -422,6 +422,10 @@ describe('Settings', () => {
     expect(screen.getByRole('switch', { name: "Use the site's key" }).getAttribute('aria-checked')).toBe('false');
     expect(screen.getByRole('switch', { name: 'Lite mode' }).disabled).toBe(false);
     expect(screen.getByLabelText('API key')).toBeTruthy();
+
+    // Turning it back on switches the AI to Gemini again.
+    fireEvent.click(screen.getByRole('switch', { name: "Use the site's key" }));
+    expect(screen.getByRole('button', { name: /AI model/ }).textContent).toContain('Gemini (Google)');
   });
 
   it("hides the site's key when the site has none", async () => {

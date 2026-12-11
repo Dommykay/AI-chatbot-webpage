@@ -158,7 +158,7 @@ export default function App() {
   // Read each new reply aloud as it arrives (Settings → Accessibility). Off to start.
   const [autoRead, setAutoRead] = useState(() => sessionStorage.getItem(AUTO_READ_KEY) === 'true');
   // Which AI answers what the written replies don't cover (aiModels.js); only used with the visitor's own key.
-  const [aiModel, setAiModel] = useState(() => sessionStorage.getItem(AI_MODEL_KEY) || 'claude');
+  const [aiModel, setAiModel] = useState(() => sessionStorage.getItem(AI_MODEL_KEY) || SITE_KEY_AI); // the site key's AI, since that's used by default
   // The visitor's own key for that AI; empty means the site's own AI (if the server has one).
   const [apiKey, setApiKey] = useState(() => sessionStorage.getItem(API_KEY_KEY) || '');
   // Off to start; asks the AI's smaller, cheaper model and sends less of the chat, to use fewer tokens.
@@ -167,7 +167,8 @@ export default function App() {
   const [builtInAis, setBuiltInAis] = useState([]);
   // Whether the server has its own AI key (asked once on load), so AI-only buttons work without the visitor's key.
   const [serverAi, setServerAi] = useState(false);
-  const [useSiteKey, setUseSiteKey] = useState(() => loadSetting(SITE_KEY_KEY));
+  // On to start, so visitors get the AI without a key of their own (it only applies when the site has a key for that AI).
+  const [useSiteKey, setUseSiteKey] = useState(() => sessionStorage.getItem(SITE_KEY_KEY) !== 'false');
   // A question taken back to fix (Edit on the last question): its text goes back in the message box. `version` changes
   // each time so the box starts afresh with it.
   const [draft, setDraft] = useState({ text: '', version: 0 });

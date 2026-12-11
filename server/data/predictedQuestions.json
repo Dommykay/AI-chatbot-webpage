@@ -10,22 +10,11 @@
       "evening",
       "afternoon"
     ],
-    "examples": [
-      "Hello",
-      "Hi",
-      "Hey Alexander",
-      "Good morning",
-      "Greetings"
-    ]
+    "examples": ["Hello", "Hi", "Hey Alexander", "Good morning", "Greetings"]
   },
   {
     "id": "bow",
-    "topicWords": [
-      "bow",
-      "kneel",
-      "greet",
-      "bowing"
-    ],
+    "topicWords": ["bow", "kneel", "greet", "bowing"],
     "examples": [
       "Should I bow to you?",
       "How should I greet you?",
@@ -34,12 +23,7 @@
   },
   {
     "id": "how-are-you",
-    "topicWords": [
-      "doing",
-      "feeling",
-      "going",
-      "okay"
-    ],
+    "topicWords": ["doing", "feeling", "going", "okay"],
     "examples": [
       "How are you?",
       "How are you doing?",
@@ -62,9 +46,7 @@
       "fantastic",
       "amazing"
     ],
-    "followUpOf": [
-      "how-are-you"
-    ],
+    "followUpOf": ["how-are-you"],
     "examples": [
       "I am fine",
       "Doing well, thanks",
@@ -88,36 +70,17 @@
       "stressed",
       "not"
     ],
-    "followUpOf": [
-      "how-are-you"
-    ],
-    "examples": [
-      "Not good",
-      "Not great",
-      "I am tired",
-      "Bad",
-      "Rough day"
-    ]
+    "followUpOf": ["how-are-you"],
+    "examples": ["Not good", "Not great", "I am tired", "Bad", "Rough day"]
   },
   {
     "id": "happy",
-    "topicWords": [
-      "happy",
-      "happiness"
-    ],
-    "examples": [
-      "Are you happy?",
-      "What makes you happy?",
-      "Were you happy?"
-    ]
+    "topicWords": ["happy", "happiness"],
+    "examples": ["Are you happy?", "What makes you happy?", "Were you happy?"]
   },
   {
     "id": "who-are-you",
-    "topicWords": [
-      "name",
-      "introduce",
-      "call"
-    ],
+    "topicWords": ["name", "introduce", "call"],
     "examples": [
       "Who are you?",
       "What is your name?",
@@ -127,10 +90,7 @@
   },
   {
     "id": "why-the-great",
-    "topicWords": [
-      "title",
-      "nickname"
-    ],
+    "topicWords": ["title", "nickname"],
     "examples": [
       "Why are you called the Great?",
       "What titles did you have?",
@@ -176,17 +136,11 @@
       "What happened that night?",
       "Yes, tell me more"
     ],
-    "followUpOf": [
-      "favourite-music"
-    ]
+    "followUpOf": ["favourite-music"]
   },
   {
     "id": "favourite-song",
-    "topicWords": [
-      "song",
-      "anthem",
-      "hymn"
-    ],
+    "topicWords": ["song", "anthem", "hymn"],
     "examples": [
       "What's your favourite song?",
       "Which song do you like best?",
@@ -215,14 +169,7 @@
   },
   {
     "id": "favourite-drink",
-    "topicWords": [
-      "drink",
-      "wine",
-      "beer",
-      "water",
-      "coffee",
-      "tea"
-    ],
+    "topicWords": ["drink", "wine", "beer", "water", "coffee", "tea"],
     "examples": [
       "What did you drink?",
       "What is your favourite drink?",
@@ -248,14 +195,7 @@
   },
   {
     "id": "ai",
-    "topicWords": [
-      "ai",
-      "robot",
-      "chatbot",
-      "machine",
-      "real",
-      "bot"
-    ],
+    "topicWords": ["ai", "robot", "chatbot", "machine", "real", "bot"],
     "examples": [
       "Have you heard of AI?",
       "Are you a robot?",
@@ -265,15 +205,8 @@
   },
   {
     "id": "would-you-use-phone",
-    "topicWords": [
-      "use",
-      "own",
-      "buy",
-      "get"
-    ],
-    "followUpOf": [
-      "phone"
-    ],
+    "topicWords": ["use", "own", "buy", "get"],
+    "followUpOf": ["phone"],
     "examples": [
       "Would you use one?",
       "Would you have used one?",
@@ -300,11 +233,7 @@
   },
   {
     "id": "famous-today",
-    "topicWords": [
-      "famous",
-      "fame",
-      "celebrity"
-    ],
+    "topicWords": ["famous", "fame", "celebrity"],
     "examples": [
       "Would you be famous today?",
       "How famous would you be now?",
@@ -348,27 +277,12 @@
   },
   {
     "id": "travel",
-    "topicWords": [
-      "travel",
-      "train",
-      "holiday",
-      "vacation",
-      "trip"
-    ],
-    "examples": [
-      "Where would you go on holiday?",
-      "Do you like travelling?"
-    ]
+    "topicWords": ["travel", "train", "holiday", "vacation", "trip"],
+    "examples": ["Where would you go on holiday?", "Do you like travelling?"]
   },
   {
     "id": "planes",
-    "topicWords": [
-      "plane",
-      "fly",
-      "flying",
-      "airport",
-      "flight"
-    ],
+    "topicWords": ["plane", "fly", "flying", "airport", "flight"],
     "examples": [
       "What do you think of planes?",
       "Have you ever been on a plane?",
@@ -394,9 +308,7 @@
   },
   {
     "id": "dream-car",
-    "topicWords": [
-      "car"
-    ],
+    "topicWords": ["car"],
     "examples": [
       "What is your dream car?",
       "What is your favourite car?",
@@ -405,14 +317,7 @@
   },
   {
     "id": "movies",
-    "topicWords": [
-      "movie",
-      "film",
-      "netflix",
-      "tv",
-      "series",
-      "cinema"
-    ],
+    "topicWords": ["movie", "film", "netflix", "tv", "series", "cinema"],
     "examples": [
       "Have you seen any movies?",
       "Is there a film about you?",
@@ -421,11 +326,7 @@
   },
   {
     "id": "who-played-you",
-    "topicWords": [
-      "actor",
-      "farrell",
-      "cast"
-    ],
+    "topicWords": ["actor", "farrell", "cast"],
     "examples": [
       "Who played you in the movie?",
       "Which actor played you?",
@@ -452,13 +353,7 @@
   },
   {
     "id": "seasons",
-    "topicWords": [
-      "summer",
-      "winter",
-      "season",
-      "spring",
-      "autumn"
-    ],
+    "topicWords": ["summer", "winter", "season", "spring", "autumn"],
     "examples": [
       "Do you prefer summer or winter?",
       "What is your favourite season?",
@@ -486,13 +381,7 @@
   },
   {
     "id": "success",
-    "topicWords": [
-      "success",
-      "successful",
-      "goal",
-      "win",
-      "winner"
-    ],
+    "topicWords": ["success", "successful", "goal", "win", "winner"],
     "examples": [
       "How can I be successful?",
       "How do I reach my goals?",
@@ -520,11 +409,7 @@
   },
   {
     "id": "homework",
-    "topicWords": [
-      "homework",
-      "assignment",
-      "essay"
-    ],
+    "topicWords": ["homework", "assignment", "essay"],
     "examples": [
       "Can you help with my homework?",
       "Can you do my homework?",
@@ -552,12 +437,7 @@
   },
   {
     "id": "crush",
-    "topicWords": [
-      "crush",
-      "ask",
-      "date",
-      "flirt"
-    ],
+    "topicWords": ["crush", "ask", "date", "flirt"],
     "examples": [
       "Any advice for my crush?",
       "How do I talk to my crush?",
@@ -567,10 +447,7 @@
   },
   {
     "id": "best-friend",
-    "topicWords": [
-      "friend",
-      "hephaestion"
-    ],
+    "topicWords": ["friend", "hephaestion"],
     "examples": [
       "Who is your best friend?",
       "Do you have friends?",
@@ -580,9 +457,7 @@
   },
   {
     "id": "hephaestion-death",
-    "topicWords": [
-      "hephaestion"
-    ],
+    "topicWords": ["hephaestion"],
     "examples": [
       "How did Hephaestion die?",
       "What happened to Hephaestion?",
@@ -608,11 +483,7 @@
   },
   {
     "id": "chess",
-    "topicWords": [
-      "chess",
-      "board",
-      "strategy"
-    ],
+    "topicWords": ["chess", "board", "strategy"],
     "examples": [
       "Do you like chess?",
       "Would you be good at chess?",
@@ -621,28 +492,12 @@
   },
   {
     "id": "money",
-    "topicWords": [
-      "money",
-      "rich",
-      "salary",
-      "wealth",
-      "gold",
-      "pay",
-      "poor"
-    ],
-    "examples": [
-      "Are you rich?",
-      "Do you like money?"
-    ]
+    "topicWords": ["money", "rich", "salary", "wealth", "gold", "pay", "poor"],
+    "examples": ["Are you rich?", "Do you like money?"]
   },
   {
     "id": "job",
-    "topicWords": [
-      "job",
-      "career",
-      "work",
-      "earn"
-    ],
+    "topicWords": ["job", "career", "work", "earn"],
     "examples": [
       "What job should I get?",
       "How do I make money?",
@@ -651,25 +506,12 @@
   },
   {
     "id": "pets",
-    "topicWords": [
-      "pet",
-      "dog",
-      "cat",
-      "animal"
-    ],
-    "examples": [
-      "Do you have a pet?",
-      "Do you like dogs?",
-      "Do you like cats?"
-    ]
+    "topicWords": ["pet", "dog", "cat", "animal"],
+    "examples": ["Do you have a pet?", "Do you like dogs?", "Do you like cats?"]
   },
   {
     "id": "bucephalus",
-    "topicWords": [
-      "horse",
-      "bucephalus",
-      "ride"
-    ],
+    "topicWords": ["horse", "bucephalus", "ride"],
     "examples": [
       "Tell me about your horse",
       "What was your horse called?",
@@ -696,20 +538,11 @@
       "How was he tamed?",
       "Yes, tell me more about the trick"
     ],
-    "followUpOf": [
-      "bucephalus"
-    ]
+    "followUpOf": ["bucephalus"]
   },
   {
     "id": "fear",
-    "topicWords": [
-      "fear",
-      "scared",
-      "afraid",
-      "nervous",
-      "anxious",
-      "worry"
-    ],
+    "topicWords": ["fear", "scared", "afraid", "nervous", "anxious", "worry"],
     "examples": [
       "Were you ever scared?",
       "What are you afraid of?",
@@ -718,11 +551,7 @@
   },
   {
     "id": "be-brave",
-    "topicWords": [
-      "brave",
-      "courage",
-      "bravery"
-    ],
+    "topicWords": ["brave", "courage", "bravery"],
     "examples": [
       "How can I be brave?",
       "How do I find courage?",
@@ -747,17 +576,11 @@
       "Did you get hurt?",
       "Yes, tell me more"
     ],
-    "followUpOf": [
-      "be-brave"
-    ]
+    "followUpOf": ["be-brave"]
   },
   {
     "id": "age",
-    "topicWords": [
-      "old",
-      "age",
-      "young"
-    ],
+    "topicWords": ["old", "age", "young"],
     "examples": [
       "How old are you?",
       "How old were you when you died?",
@@ -766,9 +589,7 @@
   },
   {
     "id": "birthday",
-    "topicWords": [
-      "birthday"
-    ],
+    "topicWords": ["birthday"],
     "examples": [
       "When is your birthday?",
       "When were you born?",
@@ -777,37 +598,22 @@
   },
   {
     "id": "joke",
-    "topicWords": [
-      "joke",
-      "laugh"
-    ],
-    "examples": [
-      "Tell me a joke",
-      "Make me laugh"
-    ]
+    "topicWords": ["joke", "laugh"],
+    "examples": ["Tell me a joke", "Make me laugh"]
   },
   {
     "id": "parmenion",
-    "topicWords": [
-      "parmenion",
-      "angry",
-      "offer"
-    ],
+    "topicWords": ["parmenion", "angry", "offer"],
     "examples": [
       "Who was Parmenion?",
       "Was Parmenion angry?",
       "What happened to Parmenion?"
     ],
-    "followUpOf": [
-      "joke"
-    ]
+    "followUpOf": ["joke"]
   },
   {
     "id": "are-you-funny",
-    "topicWords": [
-      "funny",
-      "humour"
-    ],
+    "topicWords": ["funny", "humour"],
     "examples": [
       "Are you funny?",
       "Do you have a sense of humour?",
@@ -816,44 +622,17 @@
   },
   {
     "id": "goodbye",
-    "topicWords": [
-      "bye",
-      "goodbye",
-      "later",
-      "farewell",
-      "goodnight",
-      "night"
-    ],
-    "examples": [
-      "Bye",
-      "Goodbye",
-      "See you later",
-      "Good night",
-      "Thanks, bye"
-    ]
+    "topicWords": ["bye", "goodbye", "later", "farewell", "goodnight", "night"],
+    "examples": ["Bye", "Goodbye", "See you later", "Good night", "Thanks, bye"]
   },
   {
     "id": "thanks",
-    "topicWords": [
-      "thanks",
-      "thank"
-    ],
-    "examples": [
-      "Thank you",
-      "Thanks Alexander",
-      "Thanks for the chat"
-    ]
+    "topicWords": ["thanks", "thank"],
+    "examples": ["Thank you", "Thanks Alexander", "Thanks for the chat"]
   },
   {
     "id": "modern-world",
-    "topicWords": [
-      "today",
-      "modern",
-      "world",
-      "future",
-      "now",
-      "century"
-    ],
+    "topicWords": ["today", "modern", "world", "future", "now", "century"],
     "examples": [
       "What do you think of the modern world?",
       "What do you think of the 21st century?"
@@ -861,11 +640,7 @@
   },
   {
     "id": "live-today",
-    "topicWords": [
-      "live",
-      "alive",
-      "lived"
-    ],
+    "topicWords": ["live", "alive", "lived"],
     "examples": [
       "What would you do if you lived today?",
       "What if you were alive today?",
@@ -889,12 +664,7 @@
   },
   {
     "id": "greatest-battle",
-    "topicWords": [
-      "battle",
-      "victory",
-      "fight",
-      "won"
-    ],
+    "topicWords": ["battle", "victory", "fight", "won"],
     "examples": [
       "What was your greatest battle?",
       "What was your best victory?",
@@ -921,18 +691,11 @@
       "How did you defeat them?",
       "Yes, tell me more"
     ],
-    "followUpOf": [
-      "greatest-battle"
-    ]
+    "followUpOf": ["greatest-battle"]
   },
   {
     "id": "regrets",
-    "topicWords": [
-      "regret",
-      "mistake",
-      "sorry",
-      "wrong"
-    ],
+    "topicWords": ["regret", "mistake", "sorry", "wrong"],
     "examples": [
       "Do you have any regrets?",
       "What was your biggest mistake?",
@@ -958,19 +721,11 @@
       "What happened?",
       "Yes, tell me more"
     ],
-    "followUpOf": [
-      "regrets",
-      "granicus",
-      "favourite-drink"
-    ]
+    "followUpOf": ["regrets", "granicus", "favourite-drink"]
   },
   {
     "id": "do-differently",
-    "topicWords": [
-      "differently",
-      "change",
-      "heir"
-    ],
+    "topicWords": ["differently", "change", "heir"],
     "examples": [
       "What would you do differently?",
       "If you could go back, what would you change?",
@@ -979,11 +734,7 @@
   },
   {
     "id": "gordian-knot",
-    "topicWords": [
-      "gordian",
-      "knot",
-      "gordium"
-    ],
+    "topicWords": ["gordian", "knot", "gordium"],
     "examples": [
       "Did you really cut the Gordian knot?",
       "Tell me about the Gordian knot",
@@ -992,10 +743,7 @@
   },
   {
     "id": "gordian-prophecy",
-    "topicWords": [
-      "prophecy",
-      "prediction"
-    ],
+    "topicWords": ["prophecy", "prediction"],
     "examples": [
       "What was the prophecy?",
       "What did the prophecy say?",
@@ -1004,18 +752,8 @@
   },
   {
     "id": "which-was-it",
-    "topicWords": [
-      "sword",
-      "pin",
-      "cut",
-      "untie",
-      "true",
-      "truth",
-      "which"
-    ],
-    "followUpOf": [
-      "gordian-knot"
-    ],
+    "topicWords": ["sword", "pin", "cut", "untie", "true", "truth", "which"],
+    "followUpOf": ["gordian-knot"],
     "examples": [
       "So which was it?",
       "Which one is true?",
@@ -1042,10 +780,7 @@
   },
   {
     "id": "father",
-    "topicWords": [
-      "father",
-      "philip"
-    ],
+    "topicWords": ["father", "philip"],
     "examples": [
       "Did you get on with your father?",
       "Tell me about your father",
@@ -1054,11 +789,7 @@
   },
   {
     "id": "death",
-    "topicWords": [
-      "death",
-      "kill",
-      "afterlife"
-    ],
+    "topicWords": ["death", "kill", "afterlife"],
     "examples": [
       "How did you die?",
       "Are you afraid of death?",
@@ -1084,18 +815,11 @@
       "What are the other theories?",
       "Yes, tell me more"
     ],
-    "followUpOf": [
-      "death"
-    ]
+    "followUpOf": ["death"]
   },
   {
     "id": "tomb",
-    "topicWords": [
-      "tomb",
-      "grave",
-      "buried",
-      "body"
-    ],
+    "topicWords": ["tomb", "grave", "buried", "body"],
     "examples": [
       "Where is your tomb?",
       "Where were you buried?",
@@ -1104,14 +828,7 @@
   },
   {
     "id": "gods",
-    "topicWords": [
-      "god",
-      "religion",
-      "pray",
-      "heaven",
-      "temple",
-      "oracle"
-    ],
+    "topicWords": ["god", "religion", "pray", "heaven", "temple", "oracle"],
     "examples": [
       "Do you believe in the gods?",
       "Did you pray to Zeus?",
@@ -1121,11 +838,7 @@
   },
   {
     "id": "are-you-a-god",
-    "topicWords": [
-      "immortal",
-      "divine",
-      "zeus"
-    ],
+    "topicWords": ["immortal", "divine", "zeus"],
     "examples": [
       "Are you a god?",
       "Are you the son of Zeus?",
@@ -1191,11 +904,7 @@
   },
   {
     "id": "beard",
-    "topicWords": [
-      "beard",
-      "shave",
-      "shaved"
-    ],
+    "topicWords": ["beard", "shave", "shaved"],
     "examples": [
       "Why did you shave your beard?",
       "Did you have a beard?",
@@ -1204,10 +913,7 @@
   },
   {
     "id": "space",
-    "topicWords": [
-      "space",
-      "moon"
-    ],
+    "topicWords": ["space", "moon"],
     "examples": [
       "What do you think of space?",
       "Would you go to the moon?",
@@ -1216,11 +922,7 @@
   },
   {
     "id": "aliens",
-    "topicWords": [
-      "alien",
-      "ufo",
-      "extraterrestrial"
-    ],
+    "topicWords": ["alien", "ufo", "extraterrestrial"],
     "examples": [
       "Do you believe in aliens?",
       "Are aliens real?",
@@ -1229,14 +931,7 @@
   },
   {
     "id": "hobbies",
-    "topicWords": [
-      "hobby",
-      "fun",
-      "free",
-      "relax",
-      "weekend",
-      "hunt"
-    ],
+    "topicWords": ["hobby", "fun", "free", "relax", "weekend", "hunt"],
     "examples": [
       "What do you do for fun?",
       "Do you have any hobbies?",
@@ -1245,11 +940,7 @@
   },
   {
     "id": "bored",
-    "topicWords": [
-      "bored",
-      "boring",
-      "boredom"
-    ],
+    "topicWords": ["bored", "boring", "boredom"],
     "examples": [
       "I am bored",
       "What should I do when I am bored?",
@@ -1258,12 +949,7 @@
   },
   {
     "id": "dreams",
-    "topicWords": [
-      "dream",
-      "ambition",
-      "wish",
-      "hope"
-    ],
+    "topicWords": ["dream", "ambition", "wish", "hope"],
     "examples": [
       "What is your dream?",
       "What was your ambition?",
@@ -1291,17 +977,11 @@
       "Were you angry?",
       "Yes, tell me more"
     ],
-    "followUpOf": [
-      "dreams"
-    ]
+    "followUpOf": ["dreams"]
   },
   {
     "id": "next-conquest",
-    "topicWords": [
-      "next",
-      "arabia",
-      "plan"
-    ],
+    "topicWords": ["next", "arabia", "plan"],
     "examples": [
       "What were your plans?",
       "What would you have conquered next?",
@@ -1310,13 +990,7 @@
   },
   {
     "id": "sleep",
-    "topicWords": [
-      "sleep",
-      "sleepy",
-      "bed",
-      "nap",
-      "bedtime"
-    ],
+    "topicWords": ["sleep", "sleepy", "bed", "nap", "bedtime"],
     "examples": [
       "How much do you sleep?",
       "When do you go to bed?",
@@ -1325,11 +999,7 @@
   },
   {
     "id": "cant-sleep",
-    "topicWords": [
-      "insomnia",
-      "asleep",
-      "awake"
-    ],
+    "topicWords": ["insomnia", "asleep", "awake"],
     "examples": [
       "I can not sleep",
       "How do I fall asleep?",
@@ -1355,16 +1025,8 @@
   },
   {
     "id": "lonely",
-    "topicWords": [
-      "lonely",
-      "alone",
-      "loneliness"
-    ],
-    "examples": [
-      "I am lonely",
-      "I feel alone",
-      "Were you ever lonely?"
-    ]
+    "topicWords": ["lonely", "alone", "loneliness"],
+    "examples": ["I am lonely", "I feel alone", "Were you ever lonely?"]
   },
   {
     "id": "homeland",
@@ -1385,10 +1047,7 @@
   },
   {
     "id": "are-you-greek",
-    "topicWords": [
-      "greek",
-      "greece"
-    ],
+    "topicWords": ["greek", "greece"],
     "examples": [
       "Are you Greek?",
       "Were Macedonians Greek?",
@@ -1397,14 +1056,7 @@
   },
   {
     "id": "shopping",
-    "topicWords": [
-      "shop",
-      "shopping",
-      "buy",
-      "mall",
-      "spend",
-      "delivery"
-    ],
+    "topicWords": ["shop", "shopping", "buy", "mall", "spend", "delivery"],
     "examples": [
       "What do you think of shopping?",
       "Do you like shopping?",
@@ -1413,10 +1065,7 @@
   },
   {
     "id": "amazon",
-    "topicWords": [
-      "amazon",
-      "amazons"
-    ],
+    "topicWords": ["amazon", "amazons"],
     "examples": [
       "Have you heard of Amazon?",
       "Do you use Amazon?",
@@ -1425,10 +1074,7 @@
   },
   {
     "id": "darius",
-    "topicWords": [
-      "darius",
-      "bessus"
-    ],
+    "topicWords": ["darius", "bessus"],
     "examples": [
       "Who was Darius?",
       "What did you think of Darius?",
@@ -1438,9 +1084,7 @@
   },
   {
     "id": "issus",
-    "topicWords": [
-      "issus"
-    ],
+    "topicWords": ["issus"],
     "examples": [
       "Tell me about Issus",
       "What happened at Issus?",
@@ -1450,13 +1094,7 @@
   },
   {
     "id": "india",
-    "topicWords": [
-      "india",
-      "indian",
-      "porus",
-      "hydaspes",
-      "indus"
-    ],
+    "topicWords": ["india", "indian", "porus", "hydaspes", "indus"],
     "examples": [
       "Tell me about India",
       "What happened in India?",
@@ -1466,9 +1104,7 @@
   },
   {
     "id": "elephants",
-    "topicWords": [
-      "elephant"
-    ],
+    "topicWords": ["elephant"],
     "examples": [
       "Did you fight elephants?",
       "Do you like elephants?",
@@ -1514,13 +1150,7 @@
   },
   {
     "id": "wounds",
-    "topicWords": [
-      "wound",
-      "wounded",
-      "injured",
-      "injury",
-      "arrow"
-    ],
+    "topicWords": ["wound", "wounded", "injured", "injury", "arrow"],
     "examples": [
       "Were you ever injured?",
       "What was your worst wound?",
@@ -1530,13 +1160,7 @@
   },
   {
     "id": "language",
-    "topicWords": [
-      "language",
-      "speak",
-      "english",
-      "macedonian",
-      "translate"
-    ],
+    "topicWords": ["language", "speak", "english", "macedonian", "translate"],
     "examples": [
       "What language do you speak?",
       "Can you speak English?",
@@ -1579,13 +1203,7 @@
   },
   {
     "id": "children",
-    "topicWords": [
-      "children",
-      "kid",
-      "baby",
-      "daughter",
-      "son"
-    ],
+    "topicWords": ["children", "kid", "baby", "daughter", "son"],
     "examples": [
       "Did you have children?",
       "Do you have kids?",
@@ -1626,12 +1244,7 @@
   },
   {
     "id": "legacy",
-    "topicWords": [
-      "legacy",
-      "remembered",
-      "impact",
-      "influence"
-    ],
+    "topicWords": ["legacy", "remembered", "impact", "influence"],
     "examples": [
       "What is your legacy?",
       "How do you want to be remembered?",
@@ -1640,11 +1253,7 @@
   },
   {
     "id": "tyre",
-    "topicWords": [
-      "tyre",
-      "siege",
-      "wall"
-    ],
+    "topicWords": ["tyre", "siege", "wall"],
     "examples": [
       "Tell me about the siege of Tyre",
       "What was your hardest siege?",
@@ -1653,13 +1262,7 @@
   },
   {
     "id": "rome",
-    "topicWords": [
-      "rome",
-      "roman",
-      "caesar",
-      "julius",
-      "augustus"
-    ],
+    "topicWords": ["rome", "roman", "caesar", "julius", "augustus"],
     "examples": [
       "Could you have beaten Rome?",
       "What do you think of Julius Caesar?",
@@ -1685,11 +1288,7 @@
   },
   {
     "id": "babylon",
-    "topicWords": [
-      "city",
-      "babylon",
-      "capital"
-    ],
+    "topicWords": ["city", "babylon", "capital"],
     "examples": [
       "What was your favourite city?",
       "Tell me about Babylon",
@@ -1698,13 +1297,7 @@
   },
   {
     "id": "philosophy",
-    "topicWords": [
-      "philosophy",
-      "philosopher",
-      "meaning",
-      "wisdom",
-      "wise"
-    ],
+    "topicWords": ["philosophy", "philosopher", "meaning", "wisdom", "wise"],
     "examples": [
       "What is the meaning of life?",
       "Do you like philosophy?",
@@ -1713,11 +1306,7 @@
   },
   {
     "id": "swim",
-    "topicWords": [
-      "swim",
-      "swimming",
-      "pool"
-    ],
+    "topicWords": ["swim", "swimming", "pool"],
     "examples": [
       "Can you swim?",
       "Do you like swimming?",
@@ -1726,12 +1315,7 @@
   },
   {
     "id": "songs-about-you",
-    "topicWords": [
-      "maiden",
-      "metal",
-      "rock",
-      "written"
-    ],
+    "topicWords": ["maiden", "metal", "rock", "written"],
     "examples": [
       "Is there a song about you?",
       "Has anyone written a song about you?",
@@ -1741,12 +1325,7 @@
   },
   {
     "id": "music-recommend",
-    "topicWords": [
-      "recommend",
-      "playlist",
-      "suggest",
-      "recommendation"
-    ],
+    "topicWords": ["recommend", "playlist", "suggest", "recommendation"],
     "examples": [
       "Can you recommend a song?",
       "Make me a playlist",
@@ -1756,9 +1335,7 @@
   },
   {
     "id": "laughing",
-    "topicWords": [
-      "haha"
-    ],
+    "topicWords": ["haha"],
     "examples": [
       "haha",
       "lol",
@@ -1769,66 +1346,32 @@
   },
   {
     "id": "unsure",
-    "topicWords": [
-      "unsure"
-    ],
-    "examples": [
-      "idk",
-      "I am not sure",
-      "I am unsure",
-      "dunno"
-    ]
+    "topicWords": ["unsure"],
+    "examples": ["idk", "I am not sure", "I am unsure", "dunno"]
   },
   {
     "id": "agree",
-    "topicWords": [
-      "exactly",
-      "agree",
-      "facts",
-      "indeed"
-    ],
-    "examples": [
-      "ikr",
-      "Exactly",
-      "I agree",
-      "Facts"
-    ]
+    "topicWords": ["exactly", "agree", "facts", "indeed"],
+    "examples": ["ikr", "Exactly", "I agree", "Facts"]
   },
   {
     "id": "what-are-you-doing",
     "topicWords": [],
-    "examples": [
-      "wyd",
-      "What are you doing?",
-      "What are you up to?"
-    ]
+    "examples": ["wyd", "What are you doing?", "What are you up to?"]
   },
   {
     "id": "decline",
     "topicWords": [],
-    "examples": [
-      "No",
-      "No thanks",
-      "Nope",
-      "Nah"
-    ]
+    "examples": ["No", "No thanks", "Nope", "Nah"]
   },
   {
     "id": "acknowledge",
     "topicWords": [],
-    "examples": [
-      "I see",
-      "Understood",
-      "Got it",
-      "Makes sense"
-    ]
+    "examples": ["I see", "Understood", "Got it", "Makes sense"]
   },
   {
     "id": "favourite-colour",
-    "topicWords": [
-      "colour",
-      "purple"
-    ],
+    "topicWords": ["colour", "purple"],
     "examples": [
       "What's your favourite colour?",
       "What is your favorite color?",
@@ -1838,10 +1381,7 @@
   },
   {
     "id": "tattoo",
-    "topicWords": [
-      "tattoo",
-      "piercing"
-    ],
+    "topicWords": ["tattoo", "piercing"],
     "examples": [
       "Do you have a tattoo?",
       "Would you get a tattoo?",
@@ -1869,9 +1409,7 @@
   },
   {
     "id": "memes",
-    "topicWords": [
-      "meme"
-    ],
+    "topicWords": ["meme"],
     "examples": [
       "Do you know any memes?",
       "What do you think of memes?",
@@ -1881,12 +1419,7 @@
   },
   {
     "id": "star-sign",
-    "topicWords": [
-      "zodiac",
-      "horoscope",
-      "astrology",
-      "leo"
-    ],
+    "topicWords": ["zodiac", "horoscope", "astrology", "leo"],
     "examples": [
       "What's your star sign?",
       "What is your zodiac sign?",
@@ -1896,12 +1429,7 @@
   },
   {
     "id": "dinosaurs",
-    "topicWords": [
-      "dinosaur",
-      "fossil",
-      "dragon",
-      "jurassic"
-    ],
+    "topicWords": ["dinosaur", "fossil", "dragon", "jurassic"],
     "examples": [
       "Do you know about dinosaurs?",
       "Have you heard of dinosaurs?",
@@ -1912,11 +1440,7 @@
   },
   {
     "id": "zombies",
-    "topicWords": [
-      "zombie",
-      "apocalypse",
-      "undead"
-    ],
+    "topicWords": ["zombie", "apocalypse", "undead"],
     "examples": [
       "Would you survive a zombie apocalypse?",
       "What would you do in a zombie apocalypse?",
@@ -1925,12 +1449,7 @@
   },
   {
     "id": "anime",
-    "topicWords": [
-      "anime",
-      "manga",
-      "cartoon",
-      "animation"
-    ],
+    "topicWords": ["anime", "manga", "cartoon", "animation"],
     "examples": [
       "Do you watch anime?",
       "Do you like anime?",
@@ -1958,14 +1477,7 @@
   },
   {
     "id": "maps",
-    "topicWords": [
-      "map",
-      "gps",
-      "navigation",
-      "navigate",
-      "lost",
-      "direction"
-    ],
+    "topicWords": ["map", "gps", "navigation", "navigate", "lost", "direction"],
     "examples": [
       "Do you use Google Maps?",
       "How did you not get lost?",
@@ -1975,14 +1487,7 @@
   },
   {
     "id": "bematists",
-    "topicWords": [
-      "step",
-      "counter",
-      "count",
-      "bematist",
-      "more",
-      "yes"
-    ],
+    "topicWords": ["step", "counter", "count", "bematist", "more", "yes"],
     "examples": [
       "Who were the step counters?",
       "How did they count?",
@@ -1990,9 +1495,7 @@
       "Tell me about the bematists",
       "Yes, tell me more about the step counters"
     ],
-    "followUpOf": [
-      "maps"
-    ]
+    "followUpOf": ["maps"]
   },
   {
     "id": "selfie",
@@ -2030,20 +1533,11 @@
       "Yes, who were they?",
       "Yes, tell me more about the artists"
     ],
-    "followUpOf": [
-      "selfie"
-    ]
+    "followUpOf": ["selfie"]
   },
   {
     "id": "crypto",
-    "topicWords": [
-      "crypto",
-      "nft",
-      "stock",
-      "invest",
-      "investment",
-      "trading"
-    ],
+    "topicWords": ["crypto", "nft", "stock", "invest", "investment", "trading"],
     "examples": [
       "Should I buy bitcoin?",
       "What do you think of crypto?",
@@ -2053,12 +1547,7 @@
   },
   {
     "id": "coins",
-    "topicWords": [
-      "coin",
-      "drachma",
-      "tetradrachm",
-      "currency"
-    ],
+    "topicWords": ["coin", "drachma", "tetradrachm", "currency"],
     "examples": [
       "Was your face on coins?",
       "Were there coins with your face on?",
@@ -2083,11 +1572,7 @@
   },
   {
     "id": "what-time",
-    "topicWords": [
-      "time",
-      "clock",
-      "hour"
-    ],
+    "topicWords": ["time", "clock", "hour"],
     "examples": [
       "What time is it?",
       "Do you know the time?",
@@ -2097,10 +1582,7 @@
   },
   {
     "id": "time-travel",
-    "topicWords": [
-      "time",
-      "past"
-    ],
+    "topicWords": ["time", "past"],
     "examples": [
       "If you could time travel where would you go?",
       "Would you use a time machine?",
@@ -2169,16 +1651,11 @@
       "Did you drink the medicine?",
       "Yes, tell me more about the doctor"
     ],
-    "followUpOf": [
-      "medicine"
-    ]
+    "followUpOf": ["medicine"]
   },
   {
     "id": "emoji",
-    "topicWords": [
-      "emoji",
-      "emoticon"
-    ],
+    "topicWords": ["emoji", "emoticon"],
     "examples": [
       "What's your favourite emoji?",
       "Do you use emojis?",
@@ -2204,14 +1681,7 @@
   },
   {
     "id": "athos",
-    "topicWords": [
-      "mountain",
-      "athos",
-      "architect",
-      "answer",
-      "more",
-      "yes"
-    ],
+    "topicWords": ["mountain", "athos", "architect", "answer", "more", "yes"],
     "examples": [
       "What did you say to the architect?",
       "What was your answer?",
@@ -2219,9 +1689,7 @@
       "Yes, tell me about the mountain",
       "Yes, tell me more about the mountain"
     ],
-    "followUpOf": [
-      "build"
-    ]
+    "followUpOf": ["build"]
   },
   {
     "id": "sea",
@@ -2244,12 +1712,7 @@
   },
   {
     "id": "known-for",
-    "topicWords": [
-      "known",
-      "famous",
-      "renowned",
-      "remember"
-    ],
+    "topicWords": ["known", "famous", "renowned", "remember"],
     "examples": [
       "What are you best known for?",
       "Why are you famous?",
@@ -2284,12 +1747,7 @@
   },
   {
     "id": "beliefs",
-    "topicWords": [
-      "believe",
-      "belief",
-      "value",
-      "principle"
-    ],
+    "topicWords": ["believe", "belief", "value", "principle"],
     "examples": [
       "What did you believe in?",
       "What were your beliefs?",
@@ -2299,14 +1757,7 @@
   },
   {
     "id": "tiktok",
-    "topicWords": [
-      "tiktok",
-      "tik",
-      "tok",
-      "tiktoker",
-      "fyp",
-      "trend"
-    ],
+    "topicWords": ["tiktok", "tik", "tok", "tiktoker", "fyp", "trend"],
     "examples": [
       "What do you think of TikTok?",
       "Do you have TikTok?",
@@ -2319,12 +1770,7 @@
   },
   {
     "id": "instagram",
-    "topicWords": [
-      "instagram",
-      "ig",
-      "reel",
-      "reels"
-    ],
+    "topicWords": ["instagram", "ig", "reel", "reels"],
     "examples": [
       "What do you think of Instagram?",
       "Would you be on Instagram?",
@@ -2356,29 +1802,18 @@
   },
   {
     "id": "youtube-channel",
-    "topicWords": [
-      "channel",
-      "name",
-      "called",
-      "more",
-      "yes"
-    ],
+    "topicWords": ["channel", "name", "called", "more", "yes"],
     "examples": [
       "What would your channel be called?",
       "What is the channel name?",
       "Yes, what would you call it?",
       "Yes, tell me more about the channel"
     ],
-    "followUpOf": [
-      "youtube"
-    ]
+    "followUpOf": ["youtube"]
   },
   {
     "id": "twitter",
-    "topicWords": [
-      "twitter",
-      "x"
-    ],
+    "topicWords": ["twitter", "x"],
     "examples": [
       "What do you think of Twitter?",
       "Are you on Twitter?",
@@ -2388,12 +1823,7 @@
   },
   {
     "id": "snapchat",
-    "topicWords": [
-      "snapchat",
-      "snap",
-      "streak",
-      "snapstreak"
-    ],
+    "topicWords": ["snapchat", "snap", "streak", "snapstreak"],
     "examples": [
       "Do you have Snapchat?",
       "What do you think of Snapchat?",
@@ -2402,10 +1832,7 @@
   },
   {
     "id": "facebook",
-    "topicWords": [
-      "facebook",
-      "fb"
-    ],
+    "topicWords": ["facebook", "fb"],
     "examples": [
       "What do you think of Facebook?",
       "Are you on Facebook?",
@@ -2415,13 +1842,7 @@
   },
   {
     "id": "reddit",
-    "topicWords": [
-      "reddit",
-      "subreddit",
-      "redditor",
-      "upvote",
-      "downvote"
-    ],
+    "topicWords": ["reddit", "subreddit", "redditor", "upvote", "downvote"],
     "examples": [
       "What do you think of Reddit?",
       "Do you use Reddit?",
@@ -2430,9 +1851,7 @@
   },
   {
     "id": "discord",
-    "topicWords": [
-      "discord"
-    ],
+    "topicWords": ["discord"],
     "examples": [
       "Do you use Discord?",
       "What do you think of Discord?",
@@ -2441,13 +1860,7 @@
   },
   {
     "id": "twitch",
-    "topicWords": [
-      "twitch",
-      "stream",
-      "streamer",
-      "streaming",
-      "livestream"
-    ],
+    "topicWords": ["twitch", "stream", "streamer", "streaming", "livestream"],
     "examples": [
       "Would you stream on Twitch?",
       "What do you think of Twitch?",
@@ -2475,10 +1888,7 @@
   },
   {
     "id": "go-viral",
-    "topicWords": [
-      "viral",
-      "trending"
-    ],
+    "topicWords": ["viral", "trending"],
     "examples": [
       "Would you go viral?",
       "What would make you go viral?",
@@ -2488,12 +1898,7 @@
   },
   {
     "id": "username",
-    "topicWords": [
-      "username",
-      "handle",
-      "gamertag",
-      "usernames"
-    ],
+    "topicWords": ["username", "handle", "gamertag", "usernames"],
     "examples": [
       "What would your username be?",
       "What's your username?",
@@ -2559,9 +1964,7 @@
   },
   {
     "id": "pizza",
-    "topicWords": [
-      "pizza"
-    ],
+    "topicWords": ["pizza"],
     "examples": [
       "Do you like pizza?",
       "What do you think of pizza?",
@@ -2571,9 +1974,7 @@
   },
   {
     "id": "pizza-topping",
-    "topicWords": [
-      "topping"
-    ],
+    "topicWords": ["topping"],
     "examples": [
       "Can you recommend a pizza topping?",
       "What pizza toppings do you like?",
@@ -2584,9 +1985,7 @@
   },
   {
     "id": "pineapple",
-    "topicWords": [
-      "pineapple"
-    ],
+    "topicWords": ["pineapple"],
     "examples": [
       "Does pineapple go on pizza?",
       "Pineapple on pizza?",
@@ -2621,11 +2020,7 @@
   },
   {
     "id": "burger",
-    "topicWords": [
-      "burger",
-      "cheeseburger",
-      "hamburger"
-    ],
+    "topicWords": ["burger", "cheeseburger", "hamburger"],
     "examples": [
       "Do you like burgers?",
       "What is your favourite burger?",
@@ -2635,12 +2030,7 @@
   },
   {
     "id": "takeaway",
-    "topicWords": [
-      "takeaway",
-      "takeout",
-      "delivery",
-      "uber"
-    ],
+    "topicWords": ["takeaway", "takeout", "delivery", "uber"],
     "examples": [
       "Should I get a takeaway?",
       "What takeaway should I get?",
@@ -2652,10 +2042,7 @@
   },
   {
     "id": "chips",
-    "topicWords": [
-      "chips",
-      "potato"
-    ],
+    "topicWords": ["chips", "potato"],
     "examples": [
       "Do you like chips?",
       "Do you like fries?",
@@ -2701,14 +2088,7 @@
   },
   {
     "id": "curry",
-    "topicWords": [
-      "curry",
-      "spicy",
-      "spice",
-      "chilli",
-      "tikka",
-      "masala"
-    ],
+    "topicWords": ["curry", "spicy", "spice", "chilli", "tikka", "masala"],
     "examples": [
       "Do you like curry?",
       "Do you like spicy food?",
@@ -2736,13 +2116,7 @@
   },
   {
     "id": "tacos",
-    "topicWords": [
-      "taco",
-      "burrito",
-      "mexican",
-      "nachos",
-      "quesadilla"
-    ],
+    "topicWords": ["taco", "burrito", "mexican", "nachos", "quesadilla"],
     "examples": [
       "Do you like tacos?",
       "Do you like Mexican food?",
@@ -2792,13 +2166,7 @@
   },
   {
     "id": "yesterday",
-    "topicWords": [
-      "yesterday",
-      "ago",
-      "week",
-      "month",
-      "year"
-    ],
+    "topicWords": ["yesterday", "ago", "week", "month", "year"],
     "examples": [
       "What happened yesterday?",
       "What did you do yesterday?",
@@ -2809,14 +2177,7 @@
   },
   {
     "id": "tomorrow",
-    "topicWords": [
-      "tomorrow",
-      "week",
-      "month",
-      "year",
-      "tonight",
-      "weekend"
-    ],
+    "topicWords": ["tomorrow", "week", "month", "year", "tonight", "weekend"],
     "examples": [
       "What will you do tomorrow?",
       "What are you doing tomorrow?",
@@ -2827,11 +2188,7 @@
   },
   {
     "id": "what-date",
-    "topicWords": [
-      "date",
-      "calendar",
-      "year"
-    ],
+    "topicWords": ["date", "calendar", "year", "decade", "century"],
     "examples": [
       "What year is it?",
       "What day is it?",
@@ -2842,11 +2199,7 @@
   },
   {
     "id": "last-months",
-    "topicWords": [
-      "month",
-      "final",
-      "leading"
-    ],
+    "topicWords": ["month", "final", "leading"],
     "examples": [
       "What happened in the months leading up to your death?",
       "What happened in the months before you died?",
@@ -2877,11 +2230,7 @@
   },
   {
     "id": "earth",
-    "topicWords": [
-      "earth",
-      "globe",
-      "flat"
-    ],
+    "topicWords": ["earth", "globe", "flat"],
     "examples": [
       "Is the earth round?",
       "Is the earth flat?",
@@ -2934,13 +2283,7 @@
   },
   {
     "id": "reign",
-    "topicWords": [
-      "rule",
-      "ruled",
-      "reign",
-      "king",
-      "throne"
-    ],
+    "topicWords": ["rule", "ruled", "reign", "king", "throne"],
     "examples": [
       "How long did you rule?",
       "How long were you king?",
