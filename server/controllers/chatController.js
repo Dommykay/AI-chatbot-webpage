@@ -181,7 +181,8 @@ async function postChat(req, res) {
       else try {
         const aiStarted = Date.now();
         const ai = await getLlmReply(message, history, learnerMode, visitorAi, aiLite, aiOptions);
-        note(`AI answered in ${Date.now() - aiStarted} ms${ai.recognisedTopic ? '' : " (didn't recognise the topic)"}`);
+        for (const failure of ai.failed || []) note(`AI model failed, trying the next: ${failure}`);
+        note(`AI answered in ${Date.now() - aiStarted} ms${ai.model ? ` with ${ai.model}` : ''}${ai.recognisedTopic ? '' : " (didn't recognise the topic)"}`);
         return reply({
           messages: buildBubbles(ai.reply, device),
           timestamp,
@@ -195,7 +196,7 @@ async function postChat(req, res) {
           understood: ai.recognisedTopic, // false counts towards the topic buttons, like the fallback
           suggestedReplies: [],
           context: { scenario, moment, historyLength: Array.isArray(history) ? history.length : 0 }
-        }, 'ai', aiDetail);
+        }, 'ai', ai.model ? aiDetail.replace(aiModel, ai.model) : aiDetail); // the model that actually answered
       } catch (err) {
         console.error('AI reply failed:', err.message); // the message never contains the key
         note(`AI failed: ${err.message}`);

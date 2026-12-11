@@ -221,3 +221,70 @@ test('a moment in his life is given to the AI, with the rule not to know what ca
   assert.ok(system.includes('Anything that happened later you do not know'));
   assert.ok(!buildRequest('hi').system.includes('ONE MOMENT IN YOUR LIFE'));
 });
+
+/**
+ * Stands in for fetch: answers each Gemini model with the given status (200 = a good reply), and notes which were asked.
+ * @param {Record<string, number>} statusByModel Status per model id; any other model answers 503.
+ * @returns {string[]} The models asked, in order (filled in as getLlmReply runs).
+ */
+function geminiAnswers(statusByModel) {
+  const asked = [];
+  global.fetch = async (url) => {
+    const model = url.match(/models\/(.+):generateContent$/)[1];
+    asked.push(model);
+    const status = statusByModel[model] ?? 503;
+    if (status !== 200) return { ok: false, status, text: async () => '' };
+    return { ok: true, json: async () => ({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: JSON.stringify(ANSWER) }] } }] }) };
+  };
+  return asked;
+}
+
+test('a busy model is skipped: the same tier is tried first, then the nearest tiers, and the debug log learns why', async () => {
+  const realFetch = global.fetch;
+  try {
+    const asked = geminiAnswers({ 'gemini-3.8-flash': 200 });
+    const reply = await getLlmReply('hi', [], false, { provider: 'gemini', apiKey: 'k' }, true);
+    assert.deepStrictEqual(asked, ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.8-flash']);
+    assert.strictEqual(reply.model, 'gemini-3.8-flash');
+    assert.strictEqual(reply.reply, ANSWER.reply);
+    assert.strictEqual(reply.failed.length, 3);
+    assert.match(reply.failed[0], /^gemini-3\.5-flash-lite: .*503/);
+  } finally {
+    global.fetch = realFetch;
+  }
+});
+
+test('every model of each AI is tried once, in its tier order, before giving up with the first error', async () => {
+  for (const lite of [false, true]) {
+    const order = lite ? PROVIDERS.gemini.liteModels : PROVIDERS.gemini.models;
+    assert.strictEqual(new Set(order).size, order.length);
+    assert.deepStrictEqual([...order].sort(), [...PROVIDERS.gemini.models].sort()); // both orders hold every model
+  }
+  const realFetch = global.fetch;
+  try {
+    const asked = geminiAnswers({ 'gemini-3.5-flash-lite': 429 });
+    await assert.rejects(getLlmReply('hi', [], false, { provider: 'gemini', apiKey: 'k' }, true), (err) => err.status === 429 && /backup models failed/.test(err.message));
+    assert.deepStrictEqual(asked, PROVIDERS.gemini.liteModels);
+  } finally {
+    global.fetch = realFetch;
+  }
+});
+
+test('a rejected key stops at the first model: the others would reject it too', async () => {
+  const realFetch = global.fetch;
+  try {
+    const asked = geminiAnswers({ 'gemini-4-hydrogen': 403 });
+    await assert.rejects(getLlmReply('hi', [], false, { provider: 'gemini', apiKey: 'k' }), (err) => err.status === 403);
+    assert.deepStrictEqual(asked, ['gemini-4-hydrogen']);
+  } finally {
+    global.fetch = realFetch;
+  }
+});
+
+test('backup models are asked by name, and only the main Claude model asks for the server-side fallback', () => {
+  assert.strictEqual(buildOpenAiRequest('hi', [], false, false, {}, 'gpt-6.1-terra').model, 'gpt-6.1-terra');
+  const backup = buildRequest('hi', [], false, false, {}, 'claude-sonnet-5-5');
+  assert.strictEqual(backup.model, 'claude-sonnet-5-5');
+  assert.ok(!('fallbacks' in backup));
+  assert.strictEqual(buildRequest('hi').fallbacks, 'default');
+});
