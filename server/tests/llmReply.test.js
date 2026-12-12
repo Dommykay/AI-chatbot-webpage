@@ -43,6 +43,7 @@ test('the system text has the task note, the persona, and the right mode rules',
     assert.ok(system.includes('Write only Alexander'), 'task note');
     assert.ok(system.includes('recognisedTopic'), 'explains recognisedTopic');
     assert.ok(system.length > 1000, 'persona file included');
+    assert.ok(system.includes('present-day politics'), 'told to stay out of modern politics');
   }
   assert.ok(student.includes('STUDENT MODE IS ON') && !playful.includes('STUDENT MODE IS ON'));
   assert.ok(playful.includes('Do not name ancient writers'));
