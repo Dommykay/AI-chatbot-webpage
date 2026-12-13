@@ -37,3 +37,6 @@ Rubric.html
 # Playwright end-to-end test output
 playwright-report
 test-results
+
+# Personal to-do lists for the report (one file per task)
+Program guidance/Tasks/
