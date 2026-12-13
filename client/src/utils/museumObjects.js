@@ -1,6 +1,6 @@
 /**
  * @file Museum objects to start a chat from (objects.json): a picture, what it is, and a question Alexander answers about it.
- * A link such as /?object=coin opens Welcome on that object, so a museum label or QR code can point straight to it.
+ * A link such as /?object=coin opens Welcome on that object, so a museum label can point straight to it.
  * Pictures are freely licensed Wikimedia Commons files; `credit` and `page` are the licence attribution, so keep them.
  */
 import OBJECTS from '../data/objects.json';

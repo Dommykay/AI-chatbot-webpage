@@ -24,7 +24,7 @@ const BIO =
 
 /**
  * Landing screen: title, message box, starter questions, a short bio, and museum objects to
- * start from. With ?object=<id> in the address (e.g. from a museum QR code), that object replaces the starter questions.
+ * start from. With ?object=<id> in the address (e.g. from a museum label), that object replaces the starter questions.
  * @param {object} props
  * @param {(question: string, objectId?: string) => void} props.onAsk Called by the message box and each starter question,
  *   and by "Ask about this" with the object's id.
