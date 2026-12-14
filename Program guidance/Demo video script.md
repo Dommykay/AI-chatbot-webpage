@@ -10,6 +10,7 @@ Each presenter records their own part, and the two are joined in editing.
 ## Before recording (both)
 
 - Use the same site for both parts: the deployed address, or the server running with `server/.env` loaded (`npm --prefix server start`) so the Gemini site key works. Restart it if it has been running since before 12 Dec, 15:33.
+- `server/.env` must contain `USE_PREDICTED_REPLIES=true`, or the written replies are off: the scripted questions, music, video, sources and side-by-side accounts won't appear.
 - Make sure the phones can reach that address.
 - Export both parts at 1920×1080 so they join cleanly.
 - Clear the chat between sections: go back to the Welcome page and ask again.
